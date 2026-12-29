@@ -1,4 +1,4 @@
-# HFM Desk - Auto Trading Room (DEMO)
+# HFM Desk - Auto Trading Room (DEMO) STILL IN TRAINING
 
 Ruangan trading AI otomatis multi-agen + visualisasi kantor 3D isometrik (`/office`) untuk akun **MetaTrader 5 DEMO**.
 
