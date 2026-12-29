@@ -1,0 +1,20 @@
+{
+  "AAPL": {
+    "hfm_symbol": null,
+    "verified": false,
+    "auto_eligible": false,
+    "note": "Public equity research example; not mapped to HFM DEMO until verified in terminal."
+  },
+  "GC=F": {
+    "hfm_symbol": "XAUUSD",
+    "verified": false,
+    "auto_eligible": false,
+    "note": "Proxy warning: GC=F is COMEX gold futures, while HFM XAUUSD is spot CFD. Keep auto_eligible=false until verified."
+  },
+  "EURUSD=X": {
+    "hfm_symbol": "EURUSD",
+    "verified": false,
+    "auto_eligible": false,
+    "note": "Verify exact HFM DEMO Premium symbol suffix (.m/.pro/none), tick specs, and stops level before enabling."
+  }
+}

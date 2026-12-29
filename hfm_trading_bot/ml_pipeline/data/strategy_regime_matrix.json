@@ -1,0 +1,604 @@
+{
+  "generated_at": "2026-09-02T09:41:08.755020",
+  "total_samples": 311071,
+  "regimes": {
+    "BULLISH_TREND": {
+      "sample_count": 105757,
+      "strategies": {
+        "BB_MEAN_REVERSION": {
+          "total_trades": 4694,
+          "wins": 3188,
+          "losses": 1506,
+          "win_rate": 67.9,
+          "profit_factor": 3.28,
+          "net_points": 1716100.0
+        },
+        "BOS_CHOCH": {
+          "total_trades": 1476,
+          "wins": 981,
+          "losses": 495,
+          "win_rate": 66.5,
+          "profit_factor": 2.86,
+          "net_points": 461450.0
+        },
+        "CANDLE_PATTERN": {
+          "total_trades": 13088,
+          "wins": 8908,
+          "losses": 4180,
+          "win_rate": 68.1,
+          "profit_factor": 3.21,
+          "net_points": 4610950.0
+        },
+        "DIVERGENCE": {
+          "total_trades": 6019,
+          "wins": 4214,
+          "losses": 1805,
+          "win_rate": 70.0,
+          "profit_factor": 3.45,
+          "net_points": 2213050.0
+        },
+        "DONCHIAN_BREAKOUT": {
+          "total_trades": 1849,
+          "wins": 1233,
+          "losses": 616,
+          "win_rate": 66.7,
+          "profit_factor": 2.8,
+          "net_points": 555450.0
+        },
+        "DXY_CORRELATION": {
+          "total_trades": 8979,
+          "wins": 6086,
+          "losses": 2893,
+          "win_rate": 67.8,
+          "profit_factor": 3.11,
+          "net_points": 3057350.0
+        },
+        "ELLIOTT_WAVE": {
+          "total_trades": 3531,
+          "wins": 2457,
+          "losses": 1074,
+          "win_rate": 69.6,
+          "profit_factor": 3.58,
+          "net_points": 1387700.0
+        },
+        "FIBONACCI_RETRACE": {
+          "total_trades": 5966,
+          "wins": 4078,
+          "losses": 1888,
+          "win_rate": 68.4,
+          "profit_factor": 3.24,
+          "net_points": 2111750.0
+        },
+        "FVG": {
+          "total_trades": 7344,
+          "wins": 5098,
+          "losses": 2246,
+          "win_rate": 69.4,
+          "profit_factor": 3.52,
+          "net_points": 2834150.0
+        },
+        "ICHIMOKU_CLOUD": {
+          "total_trades": 14651,
+          "wins": 9866,
+          "losses": 4785,
+          "win_rate": 67.3,
+          "profit_factor": 3.08,
+          "net_points": 4988150.0
+        },
+        "ICT_KILLZONE": {
+          "total_trades": 2886,
+          "wins": 1951,
+          "losses": 935,
+          "win_rate": 67.6,
+          "profit_factor": 3.12,
+          "net_points": 990500.0
+        },
+        "LIQUIDITY": {
+          "total_trades": 6851,
+          "wins": 4671,
+          "losses": 2180,
+          "win_rate": 68.2,
+          "profit_factor": 3.28,
+          "net_points": 2487800.0
+        },
+        "ORDER_BLOCK": {
+          "total_trades": 61,
+          "wins": 37,
+          "losses": 24,
+          "win_rate": 60.7,
+          "profit_factor": 2.32,
+          "net_points": 15850.0
+        },
+        "PREMIUM_DISCOUNT": {
+          "total_trades": 17212,
+          "wins": 11917,
+          "losses": 5295,
+          "win_rate": 69.2,
+          "profit_factor": 3.41,
+          "net_points": 6386600.0
+        },
+        "SESSION_BREAKOUT": {
+          "total_trades": 936,
+          "wins": 617,
+          "losses": 319,
+          "win_rate": 65.9,
+          "profit_factor": 2.88,
+          "net_points": 299950.0
+        },
+        "SNR": {
+          "total_trades": 10214,
+          "wins": 6927,
+          "losses": 3287,
+          "win_rate": 67.8,
+          "profit_factor": 3.19,
+          "net_points": 3606150.0
+        }
+      },
+      "recommended_strategies": [
+        "ELLIOTT_WAVE",
+        "FVG",
+        "DIVERGENCE",
+        "PREMIUM_DISCOUNT",
+        "LIQUIDITY",
+        "BB_MEAN_REVERSION",
+        "FIBONACCI_RETRACE",
+        "CANDLE_PATTERN",
+        "SNR",
+        "ICT_KILLZONE",
+        "DXY_CORRELATION",
+        "ICHIMOKU_CLOUD",
+        "SESSION_BREAKOUT",
+        "BOS_CHOCH",
+        "DONCHIAN_BREAKOUT"
+      ]
+    },
+    "BEARISH_TREND": {
+      "sample_count": 97079,
+      "strategies": {
+        "BB_MEAN_REVERSION": {
+          "total_trades": 4749,
+          "wins": 3306,
+          "losses": 1443,
+          "win_rate": 69.6,
+          "profit_factor": 3.42,
+          "net_points": 1747500.0
+        },
+        "BOS_CHOCH": {
+          "total_trades": 1339,
+          "wins": 920,
+          "losses": 419,
+          "win_rate": 68.7,
+          "profit_factor": 3.25,
+          "net_points": 471950.0
+        },
+        "CANDLE_PATTERN": {
+          "total_trades": 12086,
+          "wins": 8316,
+          "losses": 3770,
+          "win_rate": 68.8,
+          "profit_factor": 3.29,
+          "net_points": 4315750.0
+        },
+        "DIVERGENCE": {
+          "total_trades": 5202,
+          "wins": 3764,
+          "losses": 1438,
+          "win_rate": 72.4,
+          "profit_factor": 3.89,
+          "net_points": 2075300.0
+        },
+        "DONCHIAN_BREAKOUT": {
+          "total_trades": 1614,
+          "wins": 1074,
+          "losses": 540,
+          "win_rate": 66.5,
+          "profit_factor": 2.93,
+          "net_points": 520950.0
+        },
+        "DXY_CORRELATION": {
+          "total_trades": 8280,
+          "wins": 5519,
+          "losses": 2761,
+          "win_rate": 66.7,
+          "profit_factor": 2.96,
+          "net_points": 2703050.0
+        },
+        "ELLIOTT_WAVE": {
+          "total_trades": 2739,
+          "wins": 1892,
+          "losses": 847,
+          "win_rate": 69.1,
+          "profit_factor": 3.29,
+          "net_points": 970250.0
+        },
+        "FIBONACCI_RETRACE": {
+          "total_trades": 5891,
+          "wins": 4082,
+          "losses": 1809,
+          "win_rate": 69.3,
+          "profit_factor": 3.28,
+          "net_points": 2064500.0
+        },
+        "FVG": {
+          "total_trades": 7041,
+          "wins": 4939,
+          "losses": 2102,
+          "win_rate": 70.1,
+          "profit_factor": 3.55,
+          "net_points": 2681150.0
+        },
+        "ICHIMOKU_CLOUD": {
+          "total_trades": 12811,
+          "wins": 8568,
+          "losses": 4243,
+          "win_rate": 66.9,
+          "profit_factor": 3.01,
+          "net_points": 4260550.0
+        },
+        "ICT_KILLZONE": {
+          "total_trades": 2744,
+          "wins": 1838,
+          "losses": 906,
+          "win_rate": 67.0,
+          "profit_factor": 2.97,
+          "net_points": 892150.0
+        },
+        "LIQUIDITY": {
+          "total_trades": 6456,
+          "wins": 4471,
+          "losses": 1985,
+          "win_rate": 69.3,
+          "profit_factor": 3.38,
+          "net_points": 2360100.0
+        },
+        "ORDER_BLOCK": {
+          "total_trades": 45,
+          "wins": 27,
+          "losses": 18,
+          "win_rate": 60.0,
+          "profit_factor": 1.96,
+          "net_points": 8650.0
+        },
+        "PREMIUM_DISCOUNT": {
+          "total_trades": 16163,
+          "wins": 11379,
+          "losses": 4784,
+          "win_rate": 70.4,
+          "profit_factor": 3.58,
+          "net_points": 6166750.0
+        },
+        "SESSION_BREAKOUT": {
+          "total_trades": 833,
+          "wins": 564,
+          "losses": 269,
+          "win_rate": 67.7,
+          "profit_factor": 2.96,
+          "net_points": 263600.0
+        },
+        "SNR": {
+          "total_trades": 9086,
+          "wins": 6268,
+          "losses": 2818,
+          "win_rate": 69.0,
+          "profit_factor": 3.29,
+          "net_points": 3225900.0
+        }
+      },
+      "recommended_strategies": [
+        "DIVERGENCE",
+        "PREMIUM_DISCOUNT",
+        "FVG",
+        "BB_MEAN_REVERSION",
+        "LIQUIDITY",
+        "ELLIOTT_WAVE",
+        "SNR",
+        "CANDLE_PATTERN",
+        "FIBONACCI_RETRACE",
+        "BOS_CHOCH",
+        "ICHIMOKU_CLOUD",
+        "ICT_KILLZONE",
+        "SESSION_BREAKOUT",
+        "DXY_CORRELATION",
+        "DONCHIAN_BREAKOUT"
+      ]
+    },
+    "CHOPPY_SIDEWAYS": {
+      "sample_count": 76263,
+      "strategies": {
+        "BB_MEAN_REVERSION": {
+          "total_trades": 4033,
+          "wins": 2802,
+          "losses": 1231,
+          "win_rate": 69.5,
+          "profit_factor": 3.38,
+          "net_points": 1464550.0
+        },
+        "BOS_CHOCH": {
+          "total_trades": 1480,
+          "wins": 966,
+          "losses": 514,
+          "win_rate": 65.3,
+          "profit_factor": 2.87,
+          "net_points": 481100.0
+        },
+        "CANDLE_PATTERN": {
+          "total_trades": 8806,
+          "wins": 6023,
+          "losses": 2783,
+          "win_rate": 68.4,
+          "profit_factor": 3.24,
+          "net_points": 3117900.0
+        },
+        "DIVERGENCE": {
+          "total_trades": 2981,
+          "wins": 1997,
+          "losses": 984,
+          "win_rate": 67.0,
+          "profit_factor": 2.92,
+          "net_points": 944100.0
+        },
+        "DONCHIAN_BREAKOUT": {
+          "total_trades": 2372,
+          "wins": 1549,
+          "losses": 823,
+          "win_rate": 65.3,
+          "profit_factor": 2.7,
+          "net_points": 699100.0
+        },
+        "DXY_CORRELATION": {
+          "total_trades": 6258,
+          "wins": 4181,
+          "losses": 2077,
+          "win_rate": 66.8,
+          "profit_factor": 2.92,
+          "net_points": 1996550.0
+        },
+        "ELLIOTT_WAVE": {
+          "total_trades": 3261,
+          "wins": 2226,
+          "losses": 1035,
+          "win_rate": 68.3,
+          "profit_factor": 3.24,
+          "net_points": 1160600.0
+        },
+        "FIBONACCI_RETRACE": {
+          "total_trades": 4046,
+          "wins": 2771,
+          "losses": 1275,
+          "win_rate": 68.5,
+          "profit_factor": 3.19,
+          "net_points": 1397400.0
+        },
+        "FVG": {
+          "total_trades": 6355,
+          "wins": 4422,
+          "losses": 1933,
+          "win_rate": 69.6,
+          "profit_factor": 3.5,
+          "net_points": 2412650.0
+        },
+        "ICHIMOKU_CLOUD": {
+          "total_trades": 7316,
+          "wins": 4949,
+          "losses": 2367,
+          "win_rate": 67.6,
+          "profit_factor": 3.07,
+          "net_points": 2452850.0
+        },
+        "ICT_KILLZONE": {
+          "total_trades": 2184,
+          "wins": 1455,
+          "losses": 729,
+          "win_rate": 66.6,
+          "profit_factor": 2.92,
+          "net_points": 700200.0
+        },
+        "LIQUIDITY": {
+          "total_trades": 7126,
+          "wins": 4864,
+          "losses": 2262,
+          "win_rate": 68.3,
+          "profit_factor": 3.22,
+          "net_points": 2509150.0
+        },
+        "ORDER_BLOCK": {
+          "total_trades": 37,
+          "wins": 29,
+          "losses": 8,
+          "win_rate": 78.4,
+          "profit_factor": 5.68,
+          "net_points": 18700.0
+        },
+        "PREMIUM_DISCOUNT": {
+          "total_trades": 11070,
+          "wins": 7689,
+          "losses": 3381,
+          "win_rate": 69.5,
+          "profit_factor": 3.39,
+          "net_points": 4036100.0
+        },
+        "SESSION_BREAKOUT": {
+          "total_trades": 703,
+          "wins": 498,
+          "losses": 205,
+          "win_rate": 70.8,
+          "profit_factor": 3.67,
+          "net_points": 273300.0
+        },
+        "SNR": {
+          "total_trades": 8235,
+          "wins": 5603,
+          "losses": 2632,
+          "win_rate": 68.0,
+          "profit_factor": 3.13,
+          "net_points": 2797800.0
+        }
+      },
+      "recommended_strategies": [
+        "ORDER_BLOCK",
+        "SESSION_BREAKOUT",
+        "FVG",
+        "PREMIUM_DISCOUNT",
+        "BB_MEAN_REVERSION",
+        "CANDLE_PATTERN",
+        "ELLIOTT_WAVE",
+        "LIQUIDITY",
+        "FIBONACCI_RETRACE",
+        "SNR",
+        "ICHIMOKU_CLOUD",
+        "DIVERGENCE",
+        "DXY_CORRELATION",
+        "ICT_KILLZONE",
+        "BOS_CHOCH",
+        "DONCHIAN_BREAKOUT"
+      ]
+    },
+    "VOLATILE_EXPANSION": {
+      "sample_count": 0,
+      "strategies": {},
+      "recommended_strategies": []
+    },
+    "EXHAUSTION_REVERSAL": {
+      "sample_count": 31972,
+      "strategies": {
+        "BB_MEAN_REVERSION": {
+          "total_trades": 753,
+          "wins": 533,
+          "losses": 220,
+          "win_rate": 70.8,
+          "profit_factor": 3.66,
+          "net_points": 292950.0
+        },
+        "BOS_CHOCH": {
+          "total_trades": 867,
+          "wins": 591,
+          "losses": 276,
+          "win_rate": 68.2,
+          "profit_factor": 3.21,
+          "net_points": 305650.0
+        },
+        "CANDLE_PATTERN": {
+          "total_trades": 2899,
+          "wins": 1986,
+          "losses": 913,
+          "win_rate": 68.5,
+          "profit_factor": 3.25,
+          "net_points": 1027600.0
+        },
+        "DIVERGENCE": {
+          "total_trades": 1433,
+          "wins": 961,
+          "losses": 472,
+          "win_rate": 67.1,
+          "profit_factor": 2.89,
+          "net_points": 446200.0
+        },
+        "DONCHIAN_BREAKOUT": {
+          "total_trades": 3860,
+          "wins": 2508,
+          "losses": 1352,
+          "win_rate": 65.0,
+          "profit_factor": 2.69,
+          "net_points": 1141500.0
+        },
+        "DXY_CORRELATION": {
+          "total_trades": 4150,
+          "wins": 2785,
+          "losses": 1365,
+          "win_rate": 67.1,
+          "profit_factor": 2.98,
+          "net_points": 1353900.0
+        },
+        "ELLIOTT_WAVE": {
+          "total_trades": 60,
+          "wins": 42,
+          "losses": 18,
+          "win_rate": 70.0,
+          "profit_factor": 3.56,
+          "net_points": 23000.0
+        },
+        "FIBONACCI_RETRACE": {
+          "total_trades": 131,
+          "wins": 99,
+          "losses": 32,
+          "win_rate": 75.6,
+          "profit_factor": 4.61,
+          "net_points": 57700.0
+        },
+        "FVG": {
+          "total_trades": 1044,
+          "wins": 735,
+          "losses": 309,
+          "win_rate": 70.4,
+          "profit_factor": 3.51,
+          "net_points": 388000.0
+        },
+        "ICHIMOKU_CLOUD": {
+          "total_trades": 8005,
+          "wins": 5311,
+          "losses": 2694,
+          "win_rate": 66.3,
+          "profit_factor": 2.9,
+          "net_points": 2562800.0
+        },
+        "ICT_KILLZONE": {
+          "total_trades": 2100,
+          "wins": 1386,
+          "losses": 714,
+          "win_rate": 66.0,
+          "profit_factor": 2.91,
+          "net_points": 682000.0
+        },
+        "LIQUIDITY": {
+          "total_trades": 228,
+          "wins": 145,
+          "losses": 83,
+          "win_rate": 63.6,
+          "profit_factor": 2.8,
+          "net_points": 74750.0
+        },
+        "PREMIUM_DISCOUNT": {
+          "total_trades": 3141,
+          "wins": 2188,
+          "losses": 953,
+          "win_rate": 69.7,
+          "profit_factor": 3.44,
+          "net_points": 1161100.0
+        },
+        "SESSION_BREAKOUT": {
+          "total_trades": 536,
+          "wins": 345,
+          "losses": 191,
+          "win_rate": 64.4,
+          "profit_factor": 2.89,
+          "net_points": 180600.0
+        },
+        "SNR": {
+          "total_trades": 2765,
+          "wins": 1831,
+          "losses": 934,
+          "win_rate": 66.2,
+          "profit_factor": 2.89,
+          "net_points": 883500.0
+        }
+      },
+      "recommended_strategies": [
+        "FIBONACCI_RETRACE",
+        "BB_MEAN_REVERSION",
+        "ELLIOTT_WAVE",
+        "FVG",
+        "PREMIUM_DISCOUNT",
+        "CANDLE_PATTERN",
+        "BOS_CHOCH",
+        "DXY_CORRELATION",
+        "ICT_KILLZONE",
+        "ICHIMOKU_CLOUD",
+        "DIVERGENCE",
+        "SNR",
+        "SESSION_BREAKOUT",
+        "LIQUIDITY",
+        "DONCHIAN_BREAKOUT"
+      ]
+    }
+  }
+}

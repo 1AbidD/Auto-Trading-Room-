@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HFM Trading Desk - TradingAgents &amp; Vibe-Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C1423;
+    --bg-deep: #09101C;
+    --surface: #131F35;
+    --surface-2: #1A2945;
+    --surface-route: #0F1A2E;
+    --border: #273C60;
+    --border-strong: #5475AB;
+
+    --text: #F4F7FB;
+    --muted: #A8BAD6;
+    --muted-2: #B5C5DF;
+
+    --cobalt: #5C9AFF;
+    --cobalt-text: #8BB9FF;
+    --cobalt-ink: #061020;
+    --cobalt-soft: #192E54;
+
+    --buy: #42D48A;
+    --buy-text: #5AE09B;
+    --buy-soft: #142F35;
+
+    --amber: #F2BA56;
+    --amber-text: #F7C86E;
+    --amber-soft: #302A25;
+
+    --sell: #FF8591;
+    --sell-text: #FFA3AC;
+    --sell-soft: #321C2A;
+
+    --font-sans: 'Barlow', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Red Hat Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+    --r-lg: 8px;
+
+    --t-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    color-scheme: dark;
+    scrollbar-color: var(--border-strong) var(--bg-deep);
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    caret-color: var(--cobalt);
+  }
+
+  ::selection { background: var(--cobalt); color: var(--cobalt-ink); }
+
+  /* Base interaction affordances & keyboard focus */
+  a[href], button:not(:disabled), select:not(:disabled), summary, label[for], [role="tab"] {
+    cursor: pointer;
+  }
+  button:disabled, select:disabled, input:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 1000;
+    padding: 10px 16px; background: var(--cobalt); color: var(--cobalt-ink);
+    font-weight: 700; border-radius: var(--r-sm); text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  .pos { color: var(--buy); }
+  .neg { color: var(--sell); }
+  .warn { color: var(--amber); }
+
+  /* Top Command Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .tb-brand-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand-title {
+    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em;
+    color: var(--text); white-space: nowrap;
+  }
+
+  .primary-nav { display: flex; align-items: center; gap: 3px; }
+  .nav-tab {
+    min-height: 36px; padding: 6px 10px; border-radius: var(--r-sm);
+    border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600;
+    white-space: nowrap;
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+  }
+  .nav-tab:hover { background: var(--surface-2); color: var(--text); }
+  .nav-tab[aria-selected="true"] {
+    background: var(--cobalt-soft); color: var(--cobalt-text);
+    border-color: var(--border-strong);
+  }
+
+  .tb-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tb-controls #analysisDate { width: 130px; }
+  .tb-controls #engineSelect { max-width: 172px; }
+
+  select, input[type="date"], input[type="text"], input[type="password"], input[type="number"] {
+    min-height: 36px; padding: 6px 10px; border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong); background: var(--bg);
+    color: var(--text); font-family: var(--font-sans); font-size: 13px;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+  select:hover, input:hover { border-color: var(--cobalt); }
+  select.mono, input.mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+  .btn {
+    min-height: 36px; padding: 6px 13px; border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text); font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    white-space: nowrap;
+    transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  }
+  .btn:hover:not(:disabled) { background: #23375C; border-color: var(--cobalt); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--cobalt); border-color: var(--cobalt);
+    color: var(--cobalt-ink); font-weight: 700;
+  }
+  .btn-primary:hover:not(:disabled) { background: #74AAFF; border-color: #74AAFF; }
+
+  .btn-amber {
+    background: var(--amber-soft); border-color: var(--amber);
+    color: var(--amber-text); font-weight: 700;
+  }
+  .btn-amber:hover:not(:disabled) { background: #3D352B; border-color: var(--amber-text); }
+
+  .btn-danger {
+    background: var(--sell-soft); border-color: var(--sell);
+    color: var(--sell-text); font-weight: 700;
+  }
+  .btn-danger:hover:not(:disabled) { background: #462336; border-color: var(--sell-text); }
+
+  .btn-quiet {
+    background: transparent; border-color: var(--border);
+    color: var(--muted);
+  }
+  .btn-quiet:hover:not(:disabled) { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+
+  /* Alert Banners (HALT & System Feedback) */
+  .alerts-stack { padding: 0 20px; }
+  .alert-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; margin-top: 12px; border-radius: var(--r-md);
+    font-size: 13.5px; font-weight: 600;
+  }
+  .alert-bar.visible { display: flex; }
+  .alert-bar.halt {
+    background: var(--sell-soft); border: 1px solid var(--sell); color: var(--sell-text);
+  }
+  .alert-bar.notice {
+    background: var(--amber-soft); border: 1px solid var(--amber); color: var(--amber-text);
+  }
+
+  /* 5-Stage TradingAgents Schematic Route Bar */
+  .route-band {
+    background: var(--surface-route);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px 16px;
+  }
+  .route-rail {
+    position: relative; max-width: 1520px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+  }
+  .route-conduit {
+    position: absolute; top: 11px; left: 10%; right: 10%; height: 2px;
+    background: var(--border-strong); z-index: 0;
+  }
+  .route-conduit-fill {
+    height: 100%; width: 0%; background: var(--cobalt);
+    transition: width 240ms ease;
+  }
+  .station {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 5px;
+  }
+  .station-node {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+  .station[data-state="buy"] .station-node { border-color: var(--buy); }
+  .station[data-state="sell"] .station-node { border-color: var(--sell); }
+  .station[data-state="hold"] .station-node { border-color: var(--amber); }
+  .station[data-state="focus"] .station-node { border-color: var(--cobalt); background: var(--cobalt-soft); }
+  .station[data-state="loading"] .station-node { border-color: var(--cobalt); border-style: dashed; }
+
+  .station-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .station-status {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .station[data-state="buy"] .station-status { color: var(--buy-text); }
+  .station[data-state="sell"] .station-status { color: var(--sell-text); }
+  .station[data-state="hold"] .station-status { color: var(--amber-text); }
+  .station[data-state="focus"] .station-status { color: var(--cobalt-text); }
+
+  /* Main Container & Tab Panes */
+  main { flex: 1; display: flex; flex-direction: column; }
+  .tab-pane { display: none; flex: 1; }
+  .tab-pane.active { display: flex; flex-direction: column; }
+
+  /* Tab 1: 3-Column Midnight Enamel Operational Grid */
+  .desk-grid {
+    flex: 1; width: 100%; max-width: 1560px; margin: 0 auto;
+    display: grid; grid-template-columns: 308px minmax(0, 1fr) 348px;
+  }
+  .desk-col {
+    padding: 18px 20px; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  }
+  .desk-col:last-child { border-right: none; background: #0E182B; }
+
+  .col-heading {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .col-heading h2 { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+  .module {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 14px 16px; min-width: 0;
+  }
+  .module-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .module-hdr h3 { font-size: 14px; font-weight: 700; color: var(--text); }
+
+  /* Left Column: Live HFM Price + Interactive 7-TF RSI Bars */
+  .live-price {
+    font-size: 2rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.025em;
+    color: var(--text); margin-top: 4px;
+  }
+  .live-sub {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;
+    font-size: 12px; color: var(--muted);
+  }
+  .live-sub strong { color: var(--text); font-weight: 600; }
+
+  .status-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: var(--r-sm);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
+    border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  }
+  .status-tag.live { border-color: var(--buy); background: var(--buy-soft); color: var(--buy-text); }
+  .status-tag.amber { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-text); }
+  .status-tag.cobalt { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt-text); }
+  .status-tag.sell { border-color: var(--sell); background: var(--sell-soft); color: var(--sell-text); }
+
+  .state-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+  .tf-list { display: flex; flex-direction: column; gap: 6px; }
+  .tf-row {
+    width: 100%; min-height: 36px; padding: 6px 10px;
+    border-radius: var(--r-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    display: grid; grid-template-columns: 42px 1fr 48px; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 12.5px; text-align: left;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+  .tf-row:hover { border-color: var(--cobalt); background: var(--surface-2); }
+  .tf-row[aria-pressed="true"] {
+    border-color: var(--cobalt); background: var(--cobalt-soft);
+  }
+  .tf-row[aria-pressed="true"] .tf-code { color: var(--cobalt-text); font-weight: 700; }
+  .tf-track {
+    display: block; width: 100%; height: 6px; border-radius: 3px; background: var(--bg-deep);
+    overflow: hidden; position: relative;
+  }
+  .tf-fill { display: block; height: 100%; background: var(--cobalt); border-radius: 3px; transition: width 200ms ease; }
+  .tf-row[aria-pressed="true"] .tf-fill { background: var(--buy); }
+  .tf-fill.hot { background: var(--sell); }
+  .tf-val { text-align: right; font-weight: 700; }
+
+  .kv-list { display: flex; flex-direction: column; }
+  .kv-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12.5px;
+  }
+  .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .kv-row:first-child { padding-top: 0; }
+  .kv-k { color: var(--muted); }
+  .kv-v { font-weight: 600; color: var(--text); text-align: right; }
+
+  /* Center Column: Verdict & Structured Multi-Agent Debate */
+  .verdict-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .verdict-title-grp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .action-badge {
+    padding: 4px 12px; border-radius: var(--r-sm);
+    font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+  }
+  .action-badge.BUY { background: var(--buy-soft); border-color: var(--buy); color: var(--buy-text); }
+  .action-badge.SELL { background: var(--sell-soft); border-color: var(--sell); color: var(--sell-text); }
+  .action-badge.HOLD { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-text); }
+
+  .thesis-body {
+    font-size: 14.5px; line-height: 1.6; color: #E4ECF8; max-width: 72ch;
+  }
+  .meta-line {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px;
+    border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  }
+  .meta-item {
+    padding: 3px 8px; border-radius: var(--r-sm);
+    background: var(--bg); border: 1px solid var(--border);
+  }
+
+  .debate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .prose-block { font-size: 13.5px; line-height: 1.55; color: #D8E3F4; max-width: 68ch; }
+  .bullet-list { margin: 6px 0 0; padding-left: 18px; color: #D8E3F4; font-size: 13px; }
+  .bullet-list li { margin-bottom: 5px; }
+
+  .details-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 12px 16px;
+  }
+  .details-panel summary {
+    font-size: 13px; font-weight: 700; color: var(--cobalt-text);
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  .details-panel summary::-webkit-details-marker { display: none; }
+  .details-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Right Column: Account, Order Proposal, Live Open Positions */
+  .equity-val { font-size: 1.25rem; font-weight: 700; margin-top: 6px; color: var(--text); white-space: nowrap; }
+  .btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+  .pos-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm);
+    padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 8px;
+  }
+  .pos-card:last-child { margin-bottom: 0; }
+  .tactic-oco-box { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tactic-oco-leg {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm);
+    padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .tactic-oco-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .tactic-oco-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); flex-wrap: wrap; }
+  .empty-note {
+    padding: 14px; border-radius: var(--r-sm); background: var(--bg);
+    border: 1px dashed var(--border-strong); color: var(--muted); font-size: 13px;
+  }
+
+  /* Tab 2 & Tab 3 Container */
+  .page-wrap {
+    width: 100%; max-width: 1440px; margin: 0 auto;
+    padding: 20px 24px 36px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .bt-controls {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .field-grp { display: flex; flex-direction: column; gap: 4px; }
+  .field-grp label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .bt-inputs { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+
+  .metrics-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+  }
+  .metric-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 12px 14px;
+  }
+  .metric-box .k { font-size: 11.5px; color: var(--muted); }
+  .metric-box .v { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; margin-top: 3px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; padding: 10px 14px; background: var(--bg-deep);
+    color: var(--muted); font-size: 11.5px; font-weight: 700;
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: rgba(92, 154, 255, 0.05); }
+
+  /* Settings Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 900;
+    background: rgba(5, 9, 18, 0.8);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-dialog {
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: var(--r-lg); padding: 22px 24px;
+    width: 100%; max-width: 600px; max-height: 90dvh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .modal-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .modal-hdr h2 { font-size: 1.1rem; font-weight: 700; }
+  .provider-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 12px;
+  }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .form-row input, .form-row select { width: 100%; }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Footer */
+  .desk-footer {
+    border-top: 1px solid var(--border); background: var(--bg-deep);
+    padding: 10px 20px; font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+
+  /* Trading Calendar Layout */
+  .cal-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) 400px; gap: 16px; align-items: start; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+  .cal-wd { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 0; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-pad { min-height: 92px; border-radius: var(--r-sm); background: var(--bg-deep); border: 1px dashed rgba(39, 60, 96, 0.45); }
+  .cal-cell {
+    min-height: 92px; padding: 8px 9px; border-radius: var(--r-sm);
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+    text-align: left; font-family: var(--font-sans);
+    transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast);
+  }
+  .cal-cell:hover { border-color: var(--cobalt); background: var(--surface-2); }
+  .cal-cell.win { background: var(--buy-soft); border-color: var(--buy); }
+  .cal-cell.loss { background: var(--sell-soft); border-color: var(--sell); }
+  .cal-cell.even { background: var(--amber-soft); border-color: var(--amber); }
+  .cal-cell[aria-pressed="true"] { outline: 2px solid var(--cobalt); outline-offset: 1px; border-color: var(--cobalt); }
+  .cal-day-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .cal-cell.win .cal-day-top, .cal-cell.loss .cal-day-top { color: var(--text); }
+  .cal-today-dot { font-size: 10px; padding: 1px 5px; border-radius: var(--r-sm); background: var(--cobalt-soft); color: var(--cobalt-text); }
+  .cal-pnl { font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-cell.win .cal-pnl { color: var(--buy-text); }
+  .cal-cell.loss .cal-pnl { color: var(--sell-text); }
+  .cal-cell.even .cal-pnl { color: var(--amber-text); }
+  .cal-meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .cal-cell.win .cal-meta { color: var(--text); }
+  .cal-cell.loss .cal-meta { color: var(--text); }
+  .deal-item {
+    padding: 10px 12px; border-radius: var(--r-sm);
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;
+  }
+  .deal-item:last-child { margin-bottom: 0; }
+  .deal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+  .deal-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+
+  /* Persona Debate Bar, Top-Down MTF Strip & 8-Legend Council */
+  .persona-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .persona-picks { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; }
+  .persona-picks select { min-height: 34px; font-size: 12px; padding: 4px 8px; max-width: 190px; }
+  .persona-vs { font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 2px; }
+  .mtf-strip {
+    display: none; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface); border: 1px solid var(--border); font-size: 12px;
+  }
+  .mtf-strip.visible { display: flex; }
+  .mtf-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: var(--r-sm);
+    background: var(--bg); border: 1px solid var(--border); font-size: 12px;
+  }
+  .council-box { display: none; }
+  .council-box.visible { display: block; }
+  .council-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .council-item {
+    padding: 10px 12px; border-radius: var(--r-sm);
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .council-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .council-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .council-style { font-size: 12px; color: var(--muted); }
+  .council-rat { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+
+  /* Settings Full Page */
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .settings-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .settings-card-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .settings-card-hdr h2 { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .settings-card-hdr span { font-size: 12px; color: var(--muted); }
+  .check-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border);
+    font-size: 12.5px; color: var(--ink-soft); cursor: pointer;
+  }
+  .check-row input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; accent-color: var(--cobalt); flex-shrink: 0; }
+  .settings-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: var(--r-md); padding: 14px 18px;
+  }
+
+  /* Mobile Bottom Navigation (hidden on desktop/tablet) */
+  .mobile-nav {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--surface); border-top: 1px solid var(--border-strong);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(5, 1fr); gap: 4px;
+  }
+  .mobile-nav button {
+    min-height: 44px; border-radius: var(--r-sm); border: 1px solid transparent;
+    background: transparent; color: var(--muted);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; padding: 0 2px;
+  }
+  .mobile-nav button[aria-selected="true"] {
+    background: var(--cobalt-soft); border-color: var(--cobalt); color: var(--cobalt-text);
+  }
+
+  /* Tablet Breakpoint (720px - 1179px): 2-column reflow */
+  @media (max-width: 1179px) {
+    .desk-grid { grid-template-columns: 1fr 1fr; }
+    .desk-col:nth-child(2) { grid-column: 1 / -1; order: 3; border-right: none; border-top: 1px solid var(--border); }
+    .desk-col:nth-child(3) { order: 2; border-right: none; }
+    .desk-col:nth-child(1) { order: 1; }
+    .cal-layout, .settings-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile Breakpoint (< 720px): single column + bottom nav + >=44px tap targets */
+  @media (max-width: 719px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .topbar { position: static; padding: 10px 14px; }
+    .primary-nav { display: none; }
+    .mobile-nav { display: grid; }
+    .tb-controls { width: 100%; }
+    .tb-controls select, .tb-controls input, .tb-controls .btn { min-height: 44px; flex: 1 1 auto; max-width: none; width: auto; }
+    .route-band { padding: 12px 14px; overflow-x: auto; }
+    .route-rail { min-width: 560px; }
+    .desk-grid { grid-template-columns: 1fr; }
+    .desk-col { border-right: none; border-bottom: 1px solid var(--border); padding: 16px 14px; }
+    .desk-col:nth-child(2) { grid-column: auto; order: 2; border-top: none; }
+    .desk-col:nth-child(3) { order: 3; }
+    .debate-grid, .details-body, .two-col, .form-grid-2, .council-grid { grid-template-columns: 1fr; }
+    .persona-picks select { max-width: none; flex: 1 1 140px; }
+    .tf-row, .btn, select, input { min-height: 44px; }
+    .cal-cell, .cal-pad { min-height: 64px; padding: 5px; }
+    .cal-pnl { font-size: 11px; }
+    .cal-meta { display: none; }
+    .page-wrap { padding: 14px 14px 28px; }
+    .desk-footer { padding: 12px 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <header class="topbar">
+    <div class="tb-brand-nav">
+      <h1 class="brand-title">HFM Trading Desk</h1>
+      <nav class="primary-nav" role="tablist" aria-label="Navigasi ruang kerja">
+        <button type="button" class="nav-tab" role="tab" id="tabBtn-desk" aria-selected="true" aria-controls="tab-desk" onclick="switchTab('desk')">Meja Analisis</button>
+        <button type="button" class="nav-tab" role="tab" id="tabBtn-calendar" aria-selected="false" aria-controls="tab-calendar" onclick="switchTab('calendar')">Kalender Trading</button>
+        <button type="button" class="nav-tab" role="tab" id="tabBtn-backtest" aria-selected="false" aria-controls="tab-backtest" onclick="switchTab('backtest')">Backtest Lab</button>
+        <button type="button" class="nav-tab" role="tab" id="tabBtn-execution" aria-selected="false" aria-controls="tab-execution" onclick="switchTab('execution')">Eksekusi &amp; Ledger</button>
+        <button type="button" class="nav-tab" role="tab" id="tabBtn-settings" aria-selected="false" aria-controls="tab-settings" onclick="switchTab('settings')">Pengaturan</button>
+      </nav>
+      <a href="/office" class="nav-tab" style="text-decoration:none; display:inline-flex; align-items:center;">Ruangan AI</a>
+    </div>
+
+    <div class="tb-controls">
+      <label for="tickerSelect" class="sr-only">Instrumen</label>
+      <select id="tickerSelect" class="mono" onchange="onTickerChange(this.value)" title="Pilih instrumen HFM">
+        <option value="XAUUSD" selected>XAUUSD</option>
+        <option value="EURUSD">EURUSD</option>
+        <option value="GBPUSD">GBPUSD</option>
+        <option value="USDJPY">USDJPY</option>
+        <option value="#BTCUSD">#BTCUSD</option>
+        <option value="#ETHUSD">#ETHUSD</option>
+        <option value="AAPL">AAPL</option>
+        <option value="NVDA">NVDA</option>
+        <option value="CUSTOM">+ Simbol Lain...</option>
+      </select>
+
+      <label for="tfSelect" class="sr-only">Timeframe HFM</label>
+      <select id="tfSelect" class="mono" onchange="onTimeframeChange(this.value)" title="Pilih timeframe HFM">
+        <option value="M1">M1</option>
+        <option value="M5" selected>M5</option>
+        <option value="M15">M15</option>
+        <option value="M30">M30</option>
+        <option value="H1">H1</option>
+        <option value="H4">H4</option>
+        <option value="D1">D1</option>
+      </select>
+
+      <label for="analysisDate" class="sr-only">Tanggal Analisis</label>
+      <input type="date" id="analysisDate" class="mono" title="Tanggal cutoff analisis">
+
+      <label for="engineSelect" class="sr-only">Mesin Analis</label>
+      <select id="engineSelect" title="Pilih mesin analisis">
+        <option value="local_onnx">Local ONNX (Colab)</option>
+        <option value="ollama">Local Ollama (hfm-trader:3b)</option>
+        <option value="auto" selected>Auto (AI Aktif)</option>
+        <option value="gemini">Google AI Studio</option>
+        <option value="9router">9Router Gateway</option>
+        <option value="quant">Fast Quant Desk</option>
+      </select>
+
+      <button type="button" class="btn btn-primary" id="runAnalyzeBtn" onclick="runTradingAgents()">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
+        Jalankan Analisis
+      </button>
+
+      <button type="button" class="btn btn-danger" id="haltBtn" onclick="triggerHalt()">HALT</button>
+      <button type="button" class="btn btn-amber" id="resumeBtn" style="display:none;" onclick="triggerResume()">Resume HALT</button>
+    </div>
+  </header>
+
+  <div class="alerts-stack" aria-live="polite">
+    <div class="alert-bar halt" id="haltBanner" role="alert">
+      <div><strong>HALT LATCH AKTIF:</strong> <span id="haltBannerText"></span></div>
+      <button type="button" class="btn btn-amber" onclick="triggerResume()">Reset HALT</button>
+    </div>
+    <div class="alert-bar notice" id="msgBanner" role="status">
+      <span id="msgBannerText"></span>
+      <button type="button" class="btn btn-quiet" onclick="hideBanner()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- 5-Stage TradingAgents Schematic Pipeline Route -->
+  <section class="route-band" aria-label="Rute 5 tahap TradingAgents">
+    <div class="route-rail">
+      <div class="route-conduit" aria-hidden="true"><div class="route-conduit-fill" id="routeFill"></div></div>
+      <div class="station" id="st-analyst" data-state="idle">
+        <div class="station-node" aria-hidden="true"></div>
+        <div class="station-name">1. Market Analyst</div>
+        <div class="station-status" id="stVal-analyst">Menunggu analisis</div>
+      </div>
+      <div class="station" id="st-debate" data-state="idle">
+        <div class="station-node" aria-hidden="true"></div>
+        <div class="station-name">2. Bull vs Bear</div>
+        <div class="station-status" id="stVal-debate">Menunggu debat</div>
+      </div>
+      <div class="station" id="st-trader" data-state="idle">
+        <div class="station-node" aria-hidden="true"></div>
+        <div class="station-name">3. Trader Proposal</div>
+        <div class="station-status" id="stVal-trader">Belum ada proposal</div>
+      </div>
+      <div class="station" id="st-risk" data-state="idle">
+        <div class="station-node" aria-hidden="true"></div>
+        <div class="station-name">4. Risk Veto Gate</div>
+        <div class="station-status" id="stVal-risk">Menunggu validasi</div>
+      </div>
+      <div class="station" id="st-pm" data-state="idle">
+        <div class="station-node" aria-hidden="true"></div>
+        <div class="station-name">5. Portfolio Final</div>
+        <div class="station-status" id="stVal-pm">Siap dijalankan</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <!-- TAB 1: MEJA ANALISIS (3-COLUMN MIDNIGHT ENAMEL DESK) -->
+    <section class="tab-pane active" id="tab-desk" role="tabpanel" aria-labelledby="tabBtn-desk">
+      <div class="desk-grid">
+        <!-- LEFT COLUMN: LIVE HFM FEED & 7-TF RSI -->
+        <div class="desk-col">
+          <div class="col-heading">
+            <h2>Feed Live HFM MT5</h2>
+            <span class="status-tag" id="hfmFeedBadge"><span class="state-dot" aria-hidden="true"></span>Menghubungkan</span>
+          </div>
+
+          <div class="module">
+            <div class="mono" style="font-size:12px; color:var(--muted);" id="liveSymbolLbl">XAUUSD · Bid / Ask</div>
+            <div class="live-price mono" id="snClose">-</div>
+            <div class="live-sub mono" id="hfmQuoteText">Memuat tick langsung dari terminal HFM MT5...</div>
+          </div>
+
+          <div class="col-heading">
+            <h2>RSI(14) Multi-Timeframe HFM</h2>
+            <button type="button" class="btn btn-quiet" id="pausePollBtn" style="min-height:28px; padding:2px 8px; font-size:11.5px;" onclick="toggleLivePolling()" aria-pressed="false">Jeda Live</button>
+          </div>
+
+          <div class="tf-list" id="hfmTfRsiStrip" role="group" aria-label="Pilih timeframe HFM berdasarkan RSI">
+            <div class="empty-note">Memuat RSI(14) untuk M1 hingga D1 dari HFM MT5...</div>
+          </div>
+
+          <div class="module">
+            <div class="col-heading" style="margin-bottom:8px;">
+              <h2>Indikator Live (<span id="snTfTag" class="mono">M5</span>)</h2>
+              <span class="mono" id="snBarTime" style="font-size:12px;">-</span>
+            </div>
+            <div class="kv-list mono">
+              <div class="kv-row"><span class="kv-k">Perubahan 1B / 5B / 20B</span><span class="kv-v" id="snChg">-</span></div>
+              <div class="kv-row"><span class="kv-k">SMA 20 / 50</span><span class="kv-v" id="snSma">-</span></div>
+              <div class="kv-row"><span class="kv-k">SMA 200 (Makro)</span><span class="kv-v" id="snSma200">-</span></div>
+              <div class="kv-row"><span class="kv-k">MACD Hist</span><span class="kv-v" id="snMacd">-</span></div>
+              <div class="kv-row"><span class="kv-k">ATR (14) / ATR%</span><span class="kv-v" id="snAtr">-</span></div>
+              <div class="kv-row"><span class="kv-k">Rentang Low - High</span><span class="kv-v" id="sn52w">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER COLUMN: EXECUTIVE VERDICT & AGENT DEBATE -->
+        <div class="desk-col">
+          <div class="col-heading">
+            <h2>Keputusan &amp; Debat TradingAgents</h2>
+            <span class="mono" style="font-size:12px;" id="activeBrainLbl">Memeriksa provider...</span>
+          </div>
+
+          <article class="module">
+            <div class="verdict-head">
+              <div class="verdict-title-grp">
+                <span class="action-badge" id="taFinalBadge">MENUNGGU</span>
+                <h3 style="font-size:1.1rem;" id="taTickerHeading"><span class="mono" id="taTicker">XAUUSD</span> <span id="taRatingPill" style="font-weight:500; color:var(--muted); font-size:0.95rem;"></span></h3>
+              </div>
+              <span class="status-tag" id="taSentimentPill">Sentimen: -</span>
+            </div>
+
+            <p class="thesis-body" id="taExecSummary">
+              Klik "Jalankan Analisis" di bilah atas untuk menjalankan alur 5 tim TradingAgents menggunakan data HFM MT5 live.
+            </p>
+
+            <div class="meta-line" id="taMetaRow">
+              <span class="meta-item">Bar terakhir: -</span>
+              <span class="meta-item">Provider: -</span>
+            </div>
+          </article>
+
+          <!-- TOP-DOWN MULTI-TIMEFRAME ALIGNMENT STRIP (M15 / M30 / H1 / H4) -->
+          <div class="mtf-strip" id="mtfContextStrip" aria-label="Konfluensi arah multi-timeframe"></div>
+
+          <!-- HYBRID FOREX LEGENDS DEBATE CONTROLS (OPSI C: DUEL CEPAT + SIDANG 8 TOKOH) -->
+          <div class="persona-bar">
+            <div class="persona-picks">
+              <label for="bullPersonaSelect" class="sr-only">Tokoh Bullish</label>
+              <select id="bullPersonaSelect" title="Pilih legenda Forex kubu Bull">
+                <option value="auto" selected>Bull: Auto Legenda</option>
+                <option value="soros">George Soros (Reflexivity)</option>
+                <option value="druckenmiller">Stanley Druckenmiller (Macro Trend)</option>
+                <option value="kovner">Bruce Kovner (Price Confirm)</option>
+                <option value="ptj">Paul Tudor Jones (200-MA Defense)</option>
+                <option value="lipschutz">Bill Lipschutz (Asymmetric Flow)</option>
+                <option value="krieger">Andrew Krieger (Extreme Skew)</option>
+                <option value="marcus">Michael Marcus (3-Pillar)</option>
+                <option value="lien">Kathy Lien (Calendar + MTF)</option>
+              </select>
+              <span class="persona-vs">VS</span>
+              <label for="bearPersonaSelect" class="sr-only">Tokoh Bearish</label>
+              <select id="bearPersonaSelect" title="Pilih legenda Forex kubu Bear">
+                <option value="auto" selected>Bear: Auto Legenda</option>
+                <option value="ptj">Paul Tudor Jones (200-MA Defense)</option>
+                <option value="kovner">Bruce Kovner (Price Confirm)</option>
+                <option value="soros">George Soros (Reflexivity)</option>
+                <option value="druckenmiller">Stanley Druckenmiller (Macro Trend)</option>
+                <option value="krieger">Andrew Krieger (Extreme Skew)</option>
+                <option value="lipschutz">Bill Lipschutz (Asymmetric Flow)</option>
+                <option value="marcus">Michael Marcus (3-Pillar)</option>
+                <option value="lien">Kathy Lien (Calendar + MTF)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn" id="runDuelBtn" onclick="runTradingAgents('duel')" title="Duel cepat 2 tokoh (~24 detik)">Duel 2 Tokoh</button>
+              <button type="button" class="btn btn-amber" id="runCouncilBtn" onclick="runTradingAgents('council')" title="Panggil ke-8 legenda Forex untuk berdebat &amp; voting (~45 detik)">Sidang 8 Tokoh</button>
+            </div>
+          </div>
+
+          <div class="debate-grid">
+            <article class="module">
+              <div class="module-hdr">
+                <div>
+                  <h3 class="pos" id="bullLegendName">Bull Researcher</h3>
+                  <div style="font-size:12px; color:var(--muted);" id="bullLegendStyle">Menunggu duel legenda</div>
+                </div>
+                <span class="status-tag live">BULL CASE</span>
+              </div>
+              <p class="prose-block" id="bullText">Belum ada argumen bullish. Klik Jalankan Analisis (Duel Cepat) atau Sidang 8 Tokoh.</p>
+            </article>
+
+            <article class="module">
+              <div class="module-hdr">
+                <div>
+                  <h3 class="neg" id="bearLegendName">Bear Researcher</h3>
+                  <div style="font-size:12px; color:var(--muted);" id="bearLegendStyle">Menunggu duel legenda</div>
+                </div>
+                <span class="status-tag sell">BEAR CASE</span>
+              </div>
+              <p class="prose-block" id="bearText">Belum ada argumen bearish. Klik Jalankan Analisis (Duel Cepat) atau Sidang 8 Tokoh.</p>
+            </article>
+          </div>
+
+          <!-- 8-LEGEND COUNCIL VOTING BOARD (VISIBLE IN COUNCIL MODE) -->
+          <article class="module council-box" id="councilPanel">
+            <div class="module-hdr">
+              <h3 style="color:var(--amber-text);">Dewan Sidang 8 Legenda Forex</h3>
+              <span class="mono status-tag amber" id="councilTallyBadge">BUY 0 · SELL 0 · HOLD 0</span>
+            </div>
+            <div class="council-grid" id="councilGrid"></div>
+          </article>
+
+          <article class="module">
+            <div class="module-hdr">
+              <h3 style="color:var(--cobalt-text);" id="riskGateHeading">Trader Proposal &amp; Risk Gate (Paul Tudor Jones)</h3>
+              <span class="status-tag" id="riskVerdictBadge">MENUNGGU</span>
+            </div>
+            <p class="prose-block" id="traderText">Belum ada rencana transaksi dari Trader.</p>
+            <div class="kv-list" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+              <div class="kv-row"><span class="kv-k">Aggressive Risk</span><span class="kv-v" style="font-weight:400; max-width:72%;" id="riskAggText">-</span></div>
+              <div class="kv-row"><span class="kv-k">Neutral Risk</span><span class="kv-v" style="font-weight:400; max-width:72%;" id="riskNeuText">-</span></div>
+              <div class="kv-row"><span class="kv-k">Conservative &amp; Catatan Veto</span><span class="kv-v" style="font-weight:400; max-width:72%;" id="riskNotesText">-</span></div>
+            </div>
+            <div id="riskFlagsBox" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
+          </article>
+
+          <details class="details-panel">
+            <summary>
+              <span>Detail Laporan Stage I: Technical, MTF &amp; News Analyst</span>
+              <span class="mono" style="font-size:12px; color:var(--muted);" id="techStance">NEUTRAL</span>
+            </summary>
+            <div class="details-body">
+              <div>
+                <h3 style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Temuan Kunci Teknikal</h3>
+                <ul class="bullet-list" id="techPoints"><li>Menunggu analisis dijalankan.</li></ul>
+                <h3 style="font-size:12.5px; color:var(--muted); margin:10px 0 6px;">Risiko Invalidasi</h3>
+                <ul class="bullet-list" id="techRisks"><li>-</li></ul>
+              </div>
+              <div>
+                <h3 style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Catatan Sentimen &amp; Makro</h3>
+                <p class="prose-block" id="sentSummary">Mengevaluasi momentum teknikal, ekstrem RSI, dan katalis pasar.</p>
+                <ul class="bullet-list" id="newsPoints"></ul>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE MT5 ACCOUNT, ORDER PROPOSAL & OPEN POSITIONS -->
+        <aside class="desk-col" aria-label="Akun MT5 dan eksekusi order">
+          <div class="col-heading">
+            <h2>Akun &amp; Posisi MT5 DEMO</h2>
+            <span class="status-tag amber" id="modeChip">SIGNAL</span>
+          </div>
+
+          <div class="module">
+            <div class="mono" style="font-size:12px; color:var(--muted);" id="mt5ServerLbl">Menghubungkan ke terminal MT5...</div>
+            <div class="equity-val mono" id="mt5EquityLbl">-</div>
+            <div class="live-sub mono" id="mt5BalanceMeta">Status koneksi MT5 sedang diperiksa.</div>
+          </div>
+
+          <div class="module">
+            <div class="module-hdr">
+              <h3>Rencana Taktis RL (SL/TP &amp; Timing)</h3>
+              <span class="status-tag" id="traderActionBadge">HOLD</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <span class="status-tag cobalt mono" id="timingScoreBadge">TIMING -/100</span>
+              <span class="mono" style="font-size:12px; color:var(--muted);" id="rlBanditBadge">RL Bandit: 0 trade</span>
+            </div>
+            <p style="font-size:12.5px; line-height:1.45; color:var(--muted); margin:0 0 10px;" id="tacticHeadlineText">
+              Jalankan Analisis untuk menghitung SL struktur Swing, TP adaptif, skor timing sesi, atau skenario 2 arah OCO.
+            </p>
+            <div class="kv-list mono" id="singleLegLevels">
+              <div class="kv-row"><span class="kv-k" id="lvlOrderKindLbl">Ref Entry</span><span class="kv-v" id="lvlEntry">-</span></div>
+              <div class="kv-row"><span class="kv-k" id="lvlSlMultLbl">Stop Loss</span><span class="kv-v neg" id="lvlSl">-</span></div>
+              <div class="kv-row"><span class="kv-k" id="lvlTpRrLbl">Take Profit</span><span class="kv-v pos" id="lvlTp">-</span></div>
+            </div>
+            <div id="ocoLegsBox" class="tactic-oco-box mono" style="display:none;"></div>
+            <div class="field-grp" style="margin-top:10px;">
+              <label for="tacticOverrideSelect" style="font-size:12px;">Mode Taktik &amp; Skenario Order</label>
+              <select id="tacticOverrideSelect" style="width:100%; font-size:12.5px; min-height:34px;">
+                <option value="">Auto Taktik RL (Rekomendasi AI)</option>
+                <option value="MARKET_SWING_RUNNER">Market Sekarang · Swing Runner (TP Lebar)</option>
+                <option value="MARKET_RANGE_SCALP">Market Sekarang · Range Target (TP Realistis)</option>
+                <option value="LIMIT_PULLBACK">Pending Limit · Tunggu Jemputan Pullback</option>
+                <option value="STOP_BREAKOUT">Pending Stop · Tunggu Tembus Breakout</option>
+                <option value="OCO_BRACKET_2WAY">Jebakan 2 Arah · OCO Buy Stop + Sell Stop</option>
+              </select>
+            </div>
+            <div class="btn-pair">
+              <button type="button" class="btn" id="dryRunBtn" onclick="executeDemoOrder(true)">Dry-Run</button>
+              <button type="button" class="btn btn-amber" id="execDemoBtn" onclick="executeDemoOrder(false)">Eksekusi DEMO</button>
+            </div>
+          </div>
+
+          <div class="module" style="flex:1; display:flex; flex-direction:column; gap:10px;">
+            <div class="module-hdr" style="margin-bottom:0;">
+              <h3>Posisi Terbuka MT5</h3>
+              <button type="button" class="btn btn-quiet" style="min-height:28px; padding:2px 8px; font-size:12px;" onclick="refreshMt5Account(); syncTacticalOcoAndRl();">Refresh</button>
+            </div>
+            <div id="mt5PositionsQuick">
+              <div class="empty-note">Memuat posisi aktif dari MT5...</div>
+            </div>
+            <div style="padding-top:8px; border-top:1px solid var(--border);">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                <h3 style="font-size:13px; margin:0;">Pending &amp; Watcher OCO</h3>
+                <span class="mono" style="font-size:12px; color:var(--cobalt-text);" id="pendingCountTag">0 AKTIF</span>
+              </div>
+              <div id="mt5PendingQuick">
+                <div class="empty-note">Tidak ada pending / OCO order aktif.</div>
+              </div>
+            </div>
+            <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px;" id="gateSummaryBox">
+              Memeriksa syarat keamanan AUTO_DEMO...
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: KALENDER PERFORMA & JURNAL RIWAYAT TRADE MT5 -->
+    <section class="tab-pane" id="tab-calendar" role="tabpanel" aria-labelledby="tabBtn-calendar">
+      <div class="page-wrap">
+        <div class="module bt-controls">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+              <h2 style="font-size:1.1rem;">Kalender Trading &amp; Evaluasi Model</h2>
+              <span class="status-tag" id="calRetrainBadge">Memuat...</span>
+            </div>
+            <p style="font-size:13px; color:var(--muted);" id="calRetrainHint">
+              Klik tanggal hijau atau merah di kalender untuk melihat riwayat trade, win rate, dan P/L harian langsung dari MT5 HFM.
+            </p>
+          </div>
+          <div class="bt-inputs">
+            <button type="button" class="btn" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya">&lsaquo; Lalu</button>
+            <span class="mono" id="calMonthLabel" style="font-weight:700; min-width:136px; text-align:center; padding:8px 6px;">-</span>
+            <button type="button" class="btn" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya">Berikut &rsaquo;</button>
+            <button type="button" class="btn btn-quiet" onclick="goCalendarToday()">Bulan Ini</button>
+            <button type="button" class="btn" id="calExportBtn" onclick="exportCalendarCsv()">Export CSV</button>
+            <button type="button" class="btn btn-primary" onclick="loadTradeCalendar()">Refresh MT5</button>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box"><div class="k">Net P/L Bulan Ini</div><div class="v" id="calNetPnl">-</div></div>
+          <div class="metric-box"><div class="k">Win Rate Bulan Ini</div><div class="v" id="calWinRate">-</div></div>
+          <div class="metric-box"><div class="k">Profit Factor</div><div class="v" id="calPf">-</div></div>
+          <div class="metric-box"><div class="k">Total Trade (W / L)</div><div class="v" id="calTrades">-</div></div>
+          <div class="metric-box"><div class="k">Hari Hijau / Merah</div><div class="v" id="calDaysRatio">-</div></div>
+        </div>
+
+        <div class="cal-layout">
+          <article class="module">
+            <div class="module-hdr">
+              <h3>Kalender Harian MT5 (<span id="calAcctTag" class="mono" style="font-weight:500; color:var(--muted);">-</span>)</h3>
+              <span class="mono" style="font-size:12px; color:var(--muted);">Hijau = Profit · Merah = Loss</span>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <div class="cal-wd">Min</div>
+              <div class="cal-wd">Sen</div>
+              <div class="cal-wd">Sel</div>
+              <div class="cal-wd">Rab</div>
+              <div class="cal-wd">Kam</div>
+              <div class="cal-wd">Jum</div>
+              <div class="cal-wd">Sab</div>
+            </div>
+            <div class="cal-grid" id="calGrid" role="grid" aria-label="Kalender P/L trading bulanan">
+              <div class="empty-note" style="grid-column: 1 / -1;">Memuat riwayat deal dari terminal HFM MT5...</div>
+            </div>
+          </article>
+
+          <aside class="module" id="calDetailPanel" aria-label="Detail transaksi harian">
+            <div class="module-hdr">
+              <h3 id="calDayTitle">Detail Transaksi Harian</h3>
+              <span class="status-tag" id="calDayBadge">Pilih tanggal</span>
+            </div>
+            <div class="kv-list mono" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+              <div class="kv-row"><span class="kv-k">Net P/L Hari Ini</span><span class="kv-v" id="calDayPnl">-</span></div>
+              <div class="kv-row"><span class="kv-k">Win Rate / Trade</span><span class="kv-v" id="calDayWr">-</span></div>
+              <div class="kv-row"><span class="kv-k">Profit Factor / Lot</span><span class="kv-v" id="calDayPf">-</span></div>
+            </div>
+            <div id="calDealsList">
+              <div class="empty-note">Klik salah satu tanggal di kalender untuk memeriksa setiap posisi yang ditutup hari itu.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VIBE-TRADING CAUSAL BACKTEST LAB -->
+    <section class="tab-pane" id="tab-backtest" role="tabpanel" aria-labelledby="tabBtn-backtest">
+      <div class="page-wrap">
+        <div class="module bt-controls">
+          <div>
+            <h2 style="font-size:1.05rem; margin-bottom:4px;">Vibe-Trading Causal Daily Backtester</h2>
+            <p style="font-size:13px; color:var(--muted);">Eksekusi long-only pada Open bar berikutnya (1-bar shift kausal tanpa look-ahead).</p>
+          </div>
+          <div class="bt-inputs">
+            <div class="field-grp">
+              <label for="btStrategy">Strategi</label>
+              <select id="btStrategy">
+                <option value="sma_cross">SMA Crossover (20 / 50)</option>
+                <option value="rsi_reversion">RSI Mean Reversion (14, 30/55)</option>
+                <option value="donchian_breakout">Donchian Breakout (20 / 10)</option>
+                <option value="macd_trend">MACD + SMA50 Trend</option>
+              </select>
+            </div>
+            <div class="field-grp">
+              <label for="btStart">Mulai</label>
+              <input type="date" id="btStart" class="mono" value="2025-01-01">
+            </div>
+            <div class="field-grp">
+              <label for="btEnd">Sampai</label>
+              <input type="date" id="btEnd" class="mono">
+            </div>
+            <div class="field-grp">
+              <label for="btCostBps">Fee+Slip (bps)</label>
+              <input type="number" id="btCostBps" class="mono" value="3" step="0.5" style="width:92px;">
+            </div>
+            <button type="button" class="btn btn-primary" id="runBtBtn" onclick="runVibeBacktest()">Jalankan Backtest</button>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box"><div class="k">Total Return</div><div class="v" id="btRet">-</div></div>
+          <div class="metric-box"><div class="k">Buy &amp; Hold</div><div class="v" id="btBh">-</div></div>
+          <div class="metric-box"><div class="k">CAGR %</div><div class="v" id="btCagr">-</div></div>
+          <div class="metric-box"><div class="k">Max Drawdown</div><div class="v neg" id="btDd">-</div></div>
+          <div class="metric-box"><div class="k">Sharpe Ratio</div><div class="v" id="btSharpe">-</div></div>
+          <div class="metric-box"><div class="k">Profit Factor</div><div class="v" id="btPf">-</div></div>
+          <div class="metric-box"><div class="k">Win Rate</div><div class="v" id="btWr">-</div></div>
+          <div class="metric-box"><div class="k">Trades / Exposure</div><div class="v" id="btTrades">-</div></div>
+        </div>
+
+        <div class="module">
+          <div class="module-hdr">
+            <h3>Kurva Ekuitas Simulasi (Modal Awal $10.000)</h3>
+            <span class="mono" style="font-size:12px; color:var(--muted);" id="btSummaryTag">Belum dijalankan</span>
+          </div>
+          <div id="btChartBox" style="width:100%; min-height:230px; display:flex; align-items:center; justify-content:center; color:var(--muted);">
+            Pilih strategi dan klik "Jalankan Backtest" untuk menampilkan kurva ekuitas.
+          </div>
+        </div>
+
+        <div class="module" style="padding:0; overflow:hidden;">
+          <div style="padding:14px 16px; border-bottom:1px solid var(--border); font-weight:700;">
+            Riwayat Transaksi Backtest (30 Trade Terakhir)
+          </div>
+          <div class="table-wrap" style="max-height:360px;" id="btTradesBody">
+            <div class="empty-note" style="margin:16px;">Belum ada riwayat backtest. Klik "Jalankan Backtest" di atas untuk memulai simulasi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HFM DEMO EXECUTION, SAFETY GATE & SQLITE LEDGER -->
+    <section class="tab-pane" id="tab-execution" role="tabpanel" aria-labelledby="tabBtn-execution">
+      <div class="page-wrap">
+        <div class="two-col">
+          <article class="module">
+            <div class="module-hdr">
+              <h3>Gate Keamanan AUTO_DEMO</h3>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-primary" style="min-height:32px; font-size:12px;" onclick="syncAutoDemoConfig()">Sync dari MT5 DEMO</button>
+                <span class="status-tag amber" id="execModeBadge">SIGNAL</span>
+              </div>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+              Eksekusi order hanya diizinkan pada akun HFM DEMO yang terverifikasi. Semua syarat di bawah wajib terpenuhi sebelum order live DEMO dapat dikirim.
+            </p>
+            <ul class="bullet-list" id="blockersList"><li>Memuat daftar pemeriksaan keamanan...</li></ul>
+          </article>
+
+          <article class="module">
+            <div class="module-hdr">
+              <h3>Posisi &amp; Pending OCO Real-Time</h3>
+              <button type="button" class="btn" style="min-height:32px; font-size:12px;" onclick="refreshMt5Account(); syncTacticalOcoAndRl();">Refresh MT5</button>
+            </div>
+            <div id="mt5PositionsBox">
+              <div class="empty-note">Memuat posisi aktif dari terminal MT5...</div>
+            </div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <div style="font-size:12.5px; font-weight:700; color:var(--cobalt-text); margin-bottom:6px;">Pending Orders &amp; Grup OCO Aktif</div>
+              <div id="mt5PendingBox">
+                <div class="empty-note">Tidak ada pending / OCO order aktif di MT5.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="module" style="padding:0; overflow:hidden;">
+          <div style="padding:14px 16px; border-bottom:1px solid var(--border); font-weight:700;">
+            SQLite Durable Order Intents Ledger (Anti-Double-Order &amp; Reconcile)
+          </div>
+          <div class="table-wrap" id="intentsTableBox">
+            <div class="empty-note" style="margin:16px;">Memuat catatan intent order dari SQLite...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PENGATURAN LENGKAP (SEMUA SETTING) -->
+    <section id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-settings">
+      <div class="page-wrap">
+        <div class="cal-head">
+          <div class="cal-head-left">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h2 style="font-size:17px; font-weight:700;">Pengaturan Lengkap Trading Desk</h2>
+              <span class="status-tag cobalt" id="settingsModeTag">AUTO_DEMO</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted);">
+              Semua batas risiko, limit eksekusi harian, AI provider, watchlist, identitas broker MT5, dan scheduler disimpan langsung ke config.json dan .env lokal.
+            </p>
+          </div>
+          <div class="cal-nav">
+            <button type="button" class="btn" onclick="loadState().then(() => showBanner('Nilai pengaturan dimuat ulang dari server.'))">Muat Ulang</button>
+            <button type="button" class="btn btn-primary" onclick="saveSettings()">Simpan Semua Pengaturan</button>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- CARD 1: MANAJEMEN RISIKO & LIMIT ORDER -->
+          <article class="settings-card">
+            <div class="settings-card-hdr">
+              <h2>1. Manajemen Risiko &amp; Limit Order (MT5 DEMO)</h2>
+              <span class="mono">risk.*</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cfgMaxEntriesDay">Maksimal Entry / Hari (1 - 50)</label>
+                <input type="number" id="cfgMaxEntriesDay" class="mono" min="1" max="50" step="1" value="1">
+              </div>
+              <div class="form-row">
+                <label for="cfgLotCap">Batas Lot Maksimum (0.001 - 1.0)</label>
+                <input type="number" id="cfgLotCap" class="mono" min="0.001" max="1" step="0.01" value="0.01">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cfgMaxPosAccount">Maks Posisi Terbuka Akun (1 - 20)</label>
+                <input type="number" id="cfgMaxPosAccount" class="mono" min="1" max="20" step="1" value="1">
+              </div>
+              <div class="form-row">
+                <label for="cfgMaxPosSymbol">Maks Posisi / Simbol (1 - 20)</label>
+                <input type="number" id="cfgMaxPosSymbol" class="mono" min="1" max="20" step="1" value="1">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cfgRiskPerTrade">Risiko / Trade (% Ekuitas, 0.01 - 2.0)</label>
+                <input type="number" id="cfgRiskPerTrade" class="mono" min="0.01" max="2" step="0.05" value="0.25">
+              </div>
+              <div class="form-row">
+                <label for="cfgDailyLossPct">Batas Loss Harian (% Ekuitas, 0.1 - 10.0)</label>
+                <input type="number" id="cfgDailyLossPct" class="mono" min="0.1" max="10" step="0.1" value="1.0">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cfgSlAtrMult">Stop Loss (x ATR, 0.5 - 10.0)</label>
+                <input type="number" id="cfgSlAtrMult" class="mono" min="0.5" max="10" step="0.1" value="1.5">
+              </div>
+              <div class="form-row">
+                <label for="cfgTpRr">Take Profit (R:R, 0.5 - 10.0)</label>
+                <input type="number" id="cfgTpRr" class="mono" min="0.5" max="10" step="0.1" value="2.0">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cfgMaxSpread">Maks Spread (Points)</label>
+                <input type="number" id="cfgMaxSpread" class="mono" min="1" step="1" value="80">
+              </div>
+              <div class="form-row">
+                <label for="cfgMaxQuoteAge">Maks Umur Quote (Detik)</label>
+                <input type="number" id="cfgMaxQuoteAge" class="mono" min="1" step="1" value="60">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cfgDeviationPts">Deviasi Slippage (Points)</label>
+                <input type="number" id="cfgDeviationPts" class="mono" min="1" step="1" value="30">
+              </div>
+              <div class="form-row">
+                <label for="cfgMaxHoldingDays">Maks Tahan Posisi (Hari, 1 - 365)</label>
+                <input type="number" id="cfgMaxHoldingDays" class="mono" min="1" max="365" step="1" value="10">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgMagic">Magic Number MT5</label>
+              <input type="number" id="cfgMagic" class="mono" min="1" step="1" value="99001">
+            </div>
+          </article>
+
+          <!-- CARD 2: AI PROVIDER, MODEL & BUDGET LLM -->
+          <article class="settings-card">
+            <div class="settings-card-hdr">
+              <h2>2. AI Provider, Model &amp; Budget LLM</h2>
+              <span class="mono" id="settingsCallsBadge">Tanpa Batas Call</span>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgProvider">Provider AI Utama (Default Multi-Agent Desk)</label>
+              <select id="cfgProvider" onchange="onProviderPresetHint(this.value)">
+                <option value="ollama">Local Ollama (Qwen 2.5 3B Fine-Tuned · Gratis)</option>
+                <option value="9router">9Router (OpenAI-Compatible AI Gateway)</option>
+                <option value="gemini">Google AI Studio (Gemini API)</option>
+              </select>
+            </div>
+
+            <div class="provider-card" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:12.5px; color:var(--amber-text);">Local Ollama (Colab Fine-Tuned Qwen 2.5 3B)</strong>
+                <span class="mono" style="font-size:12px; color:var(--buy-text);">Tanpa API Key</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="cfgOllamaModel">Ollama Model</label>
+                  <input type="text" id="cfgOllamaModel" class="mono" value="hfm-trader:3b">
+                </div>
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="cfgOllamaUrl">Ollama Base URL</label>
+                  <input type="text" id="cfgOllamaUrl" class="mono" value="http://localhost:11434/v1">
+                </div>
+              </div>
+            </div>
+
+            <div class="provider-card" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:12.5px; color:var(--buy-text);">9Router &amp; Google AI Studio (Opsional)</strong>
+                <span style="font-size:12px; color:var(--muted);">
+                  9R: <span id="ninerouterKeyStatus" class="mono">-</span> · Gem: <span id="geminiKeyStatus" class="mono">-</span>
+                </span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="cfgNineRouterKey">9Router API Key (.env)</label>
+                  <input type="password" id="cfgNineRouterKey" class="mono" placeholder="Kosongkan jika tetap">
+                </div>
+                <div class="form-row">
+                  <label for="cfgNineRouterUrl">9Router Base URL</label>
+                  <input type="text" id="cfgNineRouterUrl" class="mono" value="http://localhost:20128/v1">
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgApiKey">Google AI Studio API Key (.env)</label>
+                <input type="password" id="cfgApiKey" class="mono" placeholder="AIzaSy... (kosongkan jika tetap)">
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:12px; color:var(--muted);">Model Cloud (Quick &amp; Deep):</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-quiet" style="min-height:28px; padding:2px 8px; font-size:12px;" onclick="applyModelPreset('gemini')">Preset Gemini</button>
+                <button type="button" class="btn btn-quiet" style="min-height:28px; padding:2px 8px; font-size:12px;" onclick="applyModelPreset('9router')">Preset 9Router</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgQuickModel">Quick Model</label>
+                <input type="text" id="cfgQuickModel" class="mono" value="zed-combo">
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgDeepModel">Deep Model</label>
+                <input type="text" id="cfgDeepModel" class="mono" value="zed-combo">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgRounds">Ronde Debat Bull vs Bear</label>
+                <select id="cfgRounds">
+                  <option value="1">1 Ronde (Min 6 Calls/Run)</option>
+                  <option value="2">2 Ronde (Min 8 Calls/Run)</option>
+                  <option value="3">3 Ronde (Min 10 Calls/Run)</option>
+                </select>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgMaxCallsDay">Batas Call Cloud / Hari (0 = Tanpa Batas)</label>
+                <input type="number" id="cfgMaxCallsDay" class="mono" min="0" max="1000000" step="10" value="0">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgMaxCallsRun">Batas Call Cloud / Run (0 = Tanpa Batas)</label>
+                <input type="number" id="cfgMaxCallsRun" class="mono" min="0" max="100000" step="1" value="0">
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgLlmTimeout">Timeout LLM (Detik, 5 - 600)</label>
+                <input type="number" id="cfgLlmTimeout" class="mono" min="5" max="600" step="5" value="90">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgMaxOutputTokens">Maks Output Tokens (256 - 65536)</label>
+                <input type="number" id="cfgMaxOutputTokens" class="mono" min="256" max="65536" step="256" value="2048">
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgLlmRetries">Retries LLM (0 - 5)</label>
+                <input type="number" id="cfgLlmRetries" class="mono" min="0" max="5" step="1" value="2">
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:4px;">
+              <button type="button" class="btn" onclick="testAiConnection()">Tes Koneksi AI</button>
+              <span id="llmCheckResult" class="mono" style="font-size:12px;" aria-live="polite"></span>
+            </div>
+          </article>
+
+          <!-- CARD 3: MODE SISTEM, WATCHLIST & DATA -->
+          <article class="settings-card">
+            <div class="settings-card-hdr">
+              <h2>3. Mode Eksekusi, Watchlist &amp; Data</h2>
+              <span class="mono">mode · analysis · data</span>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgMode">Mode Eksekusi Sistem</label>
+              <select id="cfgMode">
+                <option value="SIGNAL">SIGNAL (Riset &amp; Log Saja)</option>
+                <option value="AUTO_DEMO">AUTO_DEMO (Guarded HFM DEMO)</option>
+              </select>
+            </div>
+
+            <label class="check-row" for="cfgAutoDemoApproved">
+              <input type="checkbox" id="cfgAutoDemoApproved">
+              <span><strong>Persetujuan AUTO_DEMO (auto_demo_approved)</strong> · Wajib dicentang agar order DEMO diizinkan lewat gerbang keamanan.</span>
+            </label>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgWatchlist">Watchlist Simbol (pisahkan dengan koma)</label>
+              <input type="text" id="cfgWatchlist" class="mono" placeholder="XAUUSD, EURUSD, GBPUSD, USDJPY, #BTCUSD, AAPL">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgMaxSignalAge">Maks Umur Sinyal (Jam, 1 - 336)</label>
+                <input type="number" id="cfgMaxSignalAge" class="mono" min="1" max="336" step="1" value="36">
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgLookbackDays">Lookback Data Historis (Hari, 60 - 5000)</label>
+                <input type="number" id="cfgLookbackDays" class="mono" min="60" max="5000" step="10" value="400">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgDataProvider">Provider Data Historis (Fallback Backtest)</label>
+              <select id="cfgDataProvider">
+                <option value="yfinance">yfinance (Yahoo Finance)</option>
+                <option value="csv">CSV Lokal (agent_desk/data)</option>
+              </select>
+            </div>
+
+            <label class="check-row" for="cfgRestrictWatchlist">
+              <input type="checkbox" id="cfgRestrictWatchlist">
+              <span>Batasi eksekusi hanya untuk simbol di Watchlist (restrict_to_watchlist)</span>
+            </label>
+          </article>
+
+          <!-- CARD 4: IDENTITAS BROKER MT5 & SCHEDULER -->
+          <article class="settings-card">
+            <div class="settings-card-hdr">
+              <h2>4. Identitas Broker MT5 &amp; Scheduler</h2>
+              <span class="mono">broker.* · scheduler.*</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgBrokerLogin">Expected Login MT5 (DEMO)</label>
+                <input type="number" id="cfgBrokerLogin" class="mono" min="1" step="1" placeholder="12345678">
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgBrokerServer">Expected Server MT5</label>
+                <input type="text" id="cfgBrokerServer" class="mono" placeholder="HFMarketsGlobal-Demo">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgBrokerTerminal">Path Terminal MT5 (terminal64.exe)</label>
+              <input type="text" id="cfgBrokerTerminal" class="mono" placeholder="C:\Program Files\HFM MetaTrader 5\terminal64.exe">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgBrokerUtcOffset">Server UTC Offset (Jam, -14 s/d 14)</label>
+                <input type="number" id="cfgBrokerUtcOffset" class="mono" min="-14" max="14" step="1" value="2">
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="cfgSchedRunAt">Jadwal Run Harian (HH:MM Lokal)</label>
+                <input type="text" id="cfgSchedRunAt" class="mono" value="07:30" placeholder="07:30">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <label for="cfgSchedPoll">Interval Poll Scheduler (Detik)</label>
+              <input type="number" id="cfgSchedPoll" class="mono" min="5" step="5" value="60">
+            </div>
+
+            <div class="empty-note" style="margin-top:auto;">
+              Perubahan langsung tervalidasi oleh <code>config.py</code>. Jika ada nilai di luar batas aman, sistem menolak penyimpanan dan menampilkan alasan error di bawah.
+            </div>
+          </article>
+        </div>
+
+        <div class="settings-bar">
+          <span id="settingsSaveStatus" class="mono" style="font-size:12.5px; color:var(--muted);" aria-live="polite">Siap menyimpan perubahan ke agent_desk/config.json.</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="loadState().then(() => { document.getElementById('settingsSaveStatus').textContent = 'Form dikembalikan ke konfigurasi tersimpan.'; })">Batal / Muat Ulang</button>
+            <button type="button" class="btn btn-primary" onclick="saveSettings()">Simpan Semua Pengaturan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="desk-footer">
+    <span>HFM Trading Desk · Guarded DEMO Only (Eksekusi REAL dinonaktifkan)</span>
+    <span class="mono" id="footerModelInfo">Model Lokal ONNX: memeriksa...</span>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" role="tablist" aria-label="Navigasi seluler">
+    <button type="button" role="tab" id="mobTab-desk" aria-selected="true" onclick="switchTab('desk')">Analisis</button>
+    <button type="button" role="tab" id="mobTab-calendar" aria-selected="false" onclick="switchTab('calendar')">Kalender</button>
+    <button type="button" role="tab" id="mobTab-backtest" aria-selected="false" onclick="switchTab('backtest')">Backtest</button>
+    <button type="button" role="tab" id="mobTab-execution" aria-selected="false" onclick="switchTab('execution')">Eksekusi</button>
+    <button type="button" role="tab" id="mobTab-settings" aria-selected="false" onclick="switchTab('settings')">Setting</button>
+  </nav>
+
+<script>
+let deskState = null;
+let livePaused = false;
+let liveTickTimer = null;
+let mt5Timer = null;
+
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function showBanner(msg) {
+  const b = document.getElementById('msgBanner');
+  document.getElementById('msgBannerText').textContent = msg;
+  b.classList.add('visible');
+}
+
+function hideBanner() {
+  document.getElementById('msgBanner').classList.remove('visible');
+}
+
+function switchTab(name) {
+  for (const t of ['desk', 'calendar', 'backtest', 'execution', 'settings']) {
+    const active = t === name;
+    document.getElementById('tab-' + t).classList.toggle('active', active);
+    const topBtn = document.getElementById('tabBtn-' + t);
+    const mobBtn = document.getElementById('mobTab-' + t);
+    if (topBtn) topBtn.setAttribute('aria-selected', String(active));
+    if (mobBtn) mobBtn.setAttribute('aria-selected', String(active));
+  }
+  if (name === 'calendar' && !calData) {
+    loadTradeCalendar();
+  }
+}
+
+function toggleLivePolling() {
+  livePaused = !livePaused;
+  const btn = document.getElementById('pausePollBtn');
+  btn.setAttribute('aria-pressed', String(livePaused));
+  btn.textContent = livePaused ? 'Lanjut Live' : 'Jeda Live';
+  if (!livePaused) {
+    pollLiveHfmTick();
+    refreshMt5Account();
+    syncTacticalOcoAndRl();
+  }
+}
+
+function onTickerChange(val) {
+  if (val === 'CUSTOM') {
+    const c = prompt('Masukkan kode simbol (contoh: XAUUSD, EURUSD, AAPL, BTC-USD):');
+    if (!c) {
+      document.getElementById('tickerSelect').value = 'XAUUSD';
+      return;
+    }
+    const clean = c.trim().toUpperCase();
+    const sel = document.getElementById('tickerSelect');
+    const opt = document.createElement('option');
+    opt.value = clean;
+    opt.textContent = clean;
+    sel.insertBefore(opt, sel.lastElementChild);
+    sel.value = clean;
+  }
+  const sym = document.getElementById('tickerSelect').value;
+  document.getElementById('taTicker').textContent = sym;
+  pollLiveHfmTick();
+  if (deskState && deskState.latest_analyses && deskState.latest_analyses[sym]) {
+    renderAnalysis(deskState.latest_analyses[sym]);
+  } else {
+    runTradingAgents();
+  }
+}
+
+function onTimeframeChange(tf) {
+  document.getElementById('tfSelect').value = tf;
+  pollLiveHfmTick();
+}
+
+function setStation(id, state, text) {
+  const el = document.getElementById('st-' + id);
+  const val = document.getElementById('stVal-' + id);
+  if (el) el.setAttribute('data-state', state);
+  if (val) val.textContent = text;
+}
+
+function fmtPct(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '-';
+  const num = Number(v);
+  const cls = num >= 0 ? 'pos' : 'neg';
+  return `<span class="${cls}">${num >= 0 ? '+' : ''}${num.toFixed(2)}%</span>`;
+}
+
+function fmtSigned(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '-';
+  const num = Number(v);
+  const cls = num >= 0 ? 'pos' : 'neg';
+  return `<span class="${cls}">${num >= 0 ? '+' : ''}${num.toFixed(4)}</span>`;
+}
+
+async function pollLiveHfmTick() {
+  if (livePaused) return;
+  const ticker = document.getElementById('tickerSelect').value;
+  const tf = document.getElementById('tfSelect').value || 'M5';
+  try {
+    const res = await fetch(`/api/desk/live-tick?ticker=${encodeURIComponent(ticker)}&timeframe=${encodeURIComponent(tf)}`);
+    const d = await res.json();
+    if (!d || d.status !== 'ok') {
+      throw new Error((d && d.error) || 'Feed MT5 tidak tersedia');
+    }
+    const t = d.technical || {};
+    const hfm = d.hfm_live || {};
+    const tfRsi = d.tf_rsi || {};
+
+    const digits = Number(hfm.digits ?? 2);
+    const fmtPx = (v) => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : Number(v).toFixed(digits);
+    document.getElementById('liveSymbolLbl').textContent = `${hfm.symbol || ticker} · Bid / Ask (${tf})`;
+    document.getElementById('snTfTag').textContent = tf;
+    document.getElementById('snBarTime').textContent = hfm.bar_time || t.bar_time || '-';
+    document.getElementById('snClose').textContent = fmtPx(t.close);
+    document.getElementById('snChg').innerHTML = `${fmtPct(t.chg_1d_pct)} / ${fmtPct(t.chg_5d_pct)} / ${fmtPct(t.chg_20d_pct)}`;
+    document.getElementById('snSma').textContent = `${t.sma20 ?? '-'} / ${t.sma50 ?? '-'}`;
+    document.getElementById('snSma200').textContent = t.sma200 ?? '-';
+    document.getElementById('snMacd').innerHTML = fmtSigned(t.macd_hist);
+    document.getElementById('snAtr').textContent = `${t.atr14 ?? '-'} (${t.atr_pct ?? '-'}%)`;
+    document.getElementById('sn52w').textContent = `${t.low_252 ?? '-'} - ${t.high_252 ?? '-'}`;
+
+    const badge = document.getElementById('hfmFeedBadge');
+    const qEl = document.getElementById('hfmQuoteText');
+    if (hfm && hfm.symbol) {
+      badge.className = 'status-tag live';
+      badge.innerHTML = '<span class="state-dot" aria-hidden="true"></span>HFM LIVE';
+      qEl.innerHTML = `<span>Ask <strong>${esc(fmtPx(hfm.ask))}</strong></span><span>Spread <strong>${esc(hfm.spread_points)} pts</strong></span>`;
+    } else {
+      badge.className = 'status-tag amber';
+      badge.innerHTML = '<span class="state-dot" aria-hidden="true"></span>FALLBACK';
+      qEl.textContent = `Data harian fallback untuk ${ticker}. Buka terminal HFM MT5 untuk live tick.`;
+    }
+
+    const order = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1'];
+    const rows = order.filter(k => tfRsi[k] !== undefined && tfRsi[k] !== null).map(k => {
+      const val = Number(tfRsi[k]);
+      const pct = Math.max(0, Math.min(100, val));
+      const isAct = k === tf;
+      const valCls = val >= 70 ? 'neg' : (val <= 30 ? 'pos' : (isAct ? 'pos' : ''));
+      const fillCls = val >= 70 ? 'tf-fill hot' : 'tf-fill';
+      return `<button type="button" class="tf-row" aria-pressed="${isAct}" onclick="onTimeframeChange('${k}')">
+        <span class="tf-code">${k}</span>
+        <span class="tf-track" aria-hidden="true"><span class="${fillCls}" style="width:${pct.toFixed(1)}%;"></span></span>
+        <span class="tf-val ${valCls}">${val.toFixed(1)}</span>
+      </button>`;
+    });
+    document.getElementById('hfmTfRsiStrip').innerHTML = rows.length
+      ? rows.join('')
+      : '<div class="empty-note">Data RSI multi-timeframe tidak tersedia untuk simbol ini.</div>';
+  } catch (e) {
+    const badge = document.getElementById('hfmFeedBadge');
+    badge.className = 'status-tag sell';
+    badge.innerHTML = '<span class="state-dot" aria-hidden="true"></span>OFFLINE';
+    document.getElementById('hfmQuoteText').textContent = `Gagal memuat live tick (${e.message}). Pastikan terminal HFM MT5 aktif.`;
+  }
+}
+
+async function loadState() {
+  try {
+    const res = await fetch('/api/desk/state');
+    const s = await res.json();
+    deskState = s;
+
+    const dateEl = document.getElementById('analysisDate');
+    const btEndEl = document.getElementById('btEnd');
+    if (!dateEl.value && s.today) dateEl.value = s.today;
+    if (!btEndEl.value && s.today) btEndEl.value = s.today;
+
+    const mc = document.getElementById('modeChip');
+    mc.className = 'status-tag ' + (s.mode === 'AUTO_DEMO' ? 'amber' : 'cobalt');
+    mc.textContent = s.mode;
+    const execBadge = document.getElementById('execModeBadge');
+    execBadge.className = mc.className;
+    execBadge.textContent = s.mode;
+
+    const prov = s.llm.provider || 'gemini';
+    const brainName = prov === 'ollama'
+      ? `Ollama (${s.llm.ollama_model || 'hfm-trader:3b'})`
+      : (prov === '9router' ? `9Router (${s.llm.quick_model})` : `Gemini (${s.llm.quick_model})`);
+    document.getElementById('activeBrainLbl').textContent = `Default: ${brainName}`;
+
+    const onnxList = s.onnx_models || [];
+    document.getElementById('footerModelInfo').textContent = onnxList.length
+      ? `Model ONNX terpasang: ${onnxList.map(m => `${m.name} (${m.arch})`).join(', ')}`
+      : 'Belum ada model .onnx di ai_engine/models/';
+
+    const hb = document.getElementById('haltBanner');
+    const resumeBtn = document.getElementById('resumeBtn');
+    if (s.halt) {
+      hb.classList.add('visible');
+      document.getElementById('haltBannerText').textContent = s.halt;
+      resumeBtn.style.display = 'inline-flex';
+    } else {
+      hb.classList.remove('visible');
+      resumeBtn.style.display = 'none';
+    }
+
+    const setModeTag = document.getElementById('settingsModeTag');
+    if (setModeTag) { setModeTag.className = mc.className; setModeTag.textContent = s.mode; }
+    const setCalls = document.getElementById('settingsCallsBadge');
+    if (setCalls) {
+      setCalls.textContent = (prov === 'ollama' || !s.llm.max_calls_per_day)
+        ? 'Tanpa Batas Call'
+        : `Calls cloud: ${s.llm.calls_today} / ${s.llm.max_calls_per_day}`;
+    }
+
+    document.getElementById('cfgProvider').value = prov;
+    document.getElementById('cfgNineRouterUrl').value = s.llm.ninerouter_base_url || 'http://localhost:20128/v1';
+    document.getElementById('cfgOllamaUrl').value = s.llm.ollama_base_url || 'http://localhost:11434/v1';
+    document.getElementById('cfgOllamaModel').value = s.llm.ollama_model || 'hfm-trader:3b';
+    document.getElementById('cfgQuickModel').value = s.llm.quick_model;
+    document.getElementById('cfgDeepModel').value = s.llm.deep_model;
+    document.getElementById('cfgRounds').value = String(s.llm.debate_rounds);
+    document.getElementById('cfgMaxCallsDay').value = s.llm.max_calls_per_day ?? 0;
+    document.getElementById('cfgMaxCallsRun').value = s.llm.max_calls_per_run ?? 0;
+    document.getElementById('cfgLlmTimeout').value = s.llm.timeout_s ?? 90;
+    document.getElementById('cfgMaxOutputTokens').value = s.llm.max_output_tokens ?? 2048;
+    document.getElementById('cfgLlmRetries').value = s.llm.retries ?? 2;
+
+    document.getElementById('cfgMode').value = s.mode;
+    document.getElementById('cfgAutoDemoApproved').checked = Boolean(s.auto_demo_approved);
+    document.getElementById('cfgWatchlist').value = (s.watchlist || []).join(', ');
+    if (s.analysis) {
+      document.getElementById('cfgMaxSignalAge').value = s.analysis.max_signal_age_hours ?? 36;
+      document.getElementById('cfgRestrictWatchlist').checked = Boolean(s.analysis.restrict_to_watchlist);
+    }
+    if (s.data) {
+      document.getElementById('cfgDataProvider').value = s.data.provider || 'yfinance';
+      document.getElementById('cfgLookbackDays').value = s.data.lookback_days ?? 400;
+    }
+    if (s.risk) {
+      document.getElementById('cfgMaxEntriesDay').value = s.risk.max_entries_per_day ?? 1;
+      document.getElementById('cfgLotCap').value = s.risk.lot_cap ?? 0.01;
+      document.getElementById('cfgMaxPosAccount').value = s.risk.max_positions_account ?? 1;
+      document.getElementById('cfgMaxPosSymbol').value = s.risk.max_positions_per_symbol ?? 1;
+      document.getElementById('cfgRiskPerTrade').value = s.risk.max_risk_per_trade_pct ?? 0.25;
+      document.getElementById('cfgDailyLossPct').value = s.risk.max_daily_loss_pct ?? 1.0;
+      document.getElementById('cfgSlAtrMult').value = s.risk.sl_atr_mult ?? 1.5;
+      document.getElementById('cfgTpRr').value = s.risk.tp_rr ?? 2.0;
+      document.getElementById('cfgMaxSpread').value = s.risk.max_spread_points ?? '';
+      document.getElementById('cfgMaxQuoteAge').value = s.risk.max_quote_age_s ?? '';
+      document.getElementById('cfgDeviationPts').value = s.risk.deviation_points ?? '';
+      document.getElementById('cfgMaxHoldingDays').value = s.risk.max_holding_days ?? 10;
+      document.getElementById('cfgMagic').value = s.risk.magic ?? '';
+    }
+    if (s.broker) {
+      document.getElementById('cfgBrokerLogin').value = s.broker.expected_login ?? '';
+      document.getElementById('cfgBrokerServer').value = s.broker.expected_server ?? '';
+      document.getElementById('cfgBrokerTerminal').value = s.broker.terminal_path ?? '';
+      document.getElementById('cfgBrokerUtcOffset').value = s.broker.server_utc_offset_hours ?? '';
+    }
+    if (s.scheduler) {
+      document.getElementById('cfgSchedRunAt').value = s.scheduler.run_at_local || '07:30';
+      document.getElementById('cfgSchedPoll').value = s.scheduler.poll_seconds ?? 60;
+    }
+
+    const gStat = document.getElementById('geminiKeyStatus');
+    gStat.textContent = s.has_gemini_key ? 'Key tersimpan' : 'Belum diisi';
+    gStat.style.color = s.has_gemini_key ? 'var(--buy-text)' : 'var(--muted)';
+
+    const nrStat = document.getElementById('ninerouterKeyStatus');
+    nrStat.textContent = s.has_ninerouter_key ? 'Key tersimpan' : 'Belum diisi';
+    nrStat.style.color = s.has_ninerouter_key ? 'var(--buy-text)' : 'var(--muted)';
+
+    const blockers = s.auto_blockers || [];
+    const bl = document.getElementById('blockersList');
+    const gateSummary = document.getElementById('gateSummaryBox');
+    if (!blockers.length) {
+      bl.innerHTML = '<li class="pos">Semua syarat keamanan AUTO_DEMO terpenuhi (0 blocker).</li>';
+      gateSummary.innerHTML = '<span class="pos" style="font-weight:700;">Gate AUTO_DEMO: Siap (0 blocker)</span>';
+    } else {
+      bl.innerHTML = blockers.map(x => `<li>${esc(x)}</li>`).join('');
+      gateSummary.innerHTML = `<span class="warn" style="font-weight:700;">Gate AUTO_DEMO: ${blockers.length} syarat belum lengkap</span> (buka tab Eksekusi &amp; Ledger).`;
+    }
+
+    renderIntents(s.recent_intents || []);
+    renderRlSummary(s.tactics_rl || null);
+
+    const sym = document.getElementById('tickerSelect').value;
+    if (s.latest_analyses && s.latest_analyses[sym]) {
+      renderAnalysis(s.latest_analyses[sym]);
+    }
+  } catch (e) {
+    showBanner(`Gagal memuat state server: ${e.message}. Pastikan Dashboard.py aktif di port 5000.`);
+  }
+}
+
+function renderIntents(intents) {
+  const box = document.getElementById('intentsTableBox');
+  if (!intents.length) {
+    box.innerHTML = '<div class="empty-note" style="margin:16px;">Belum ada intent order tercatat di SQLite. Jalankan Dry-Run atau Eksekusi DEMO di tab Meja Analisis untuk membuat intent pertama.</div>';
+    return;
+  }
+  let html = '<table><thead><tr><th>ID</th><th>Tanggal</th><th>Akun</th><th>Simbol</th><th>Aksi</th><th>State</th><th>Ticket</th><th>Detail</th></tr></thead><tbody>';
+  for (const it of intents) {
+    const stCls = it.state === 'CONFIRMED' ? 'pos' : ((it.state === 'REJECTED' || it.state === 'UNKNOWN') ? 'neg' : '');
+    html += `<tr>
+      <td class="mono">#${esc(it.id)}</td>
+      <td class="mono">${esc(it.day)}</td>
+      <td class="mono">${esc(it.account)}</td>
+      <td class="mono"><strong>${esc(it.symbol)}</strong></td>
+      <td class="mono">${esc(it.action)}</td>
+      <td class="mono ${stCls}"><strong>${esc(it.state)}</strong></td>
+      <td class="mono">${esc(it.ticket || '-')}</td>
+      <td class="mono" style="font-size:12px; color:var(--muted);">${esc(it.detail || '-')}</td>
+    </tr>`;
+  }
+  html += '</tbody></table>';
+  box.innerHTML = html;
+}
+
+async function runTradingAgents(debateMode = 'duel') {
+  const btn = document.getElementById('runAnalyzeBtn');
+  const duelBtn = document.getElementById('runDuelBtn');
+  const councilBtn = document.getElementById('runCouncilBtn');
+  const ticker = document.getElementById('tickerSelect').value;
+  const timeframe = document.getElementById('tfSelect').value || 'M5';
+  const day = document.getElementById('analysisDate').value;
+  const engine = document.getElementById('engineSelect').value;
+  const bull_persona = document.getElementById('bullPersonaSelect').value || 'auto';
+  const bear_persona = document.getElementById('bearPersonaSelect').value || 'auto';
+
+  btn.disabled = true;
+  if (duelBtn) duelBtn.disabled = true;
+  if (councilBtn) councilBtn.disabled = true;
+  const modeLbl = debateMode === 'council' ? 'Sidang 8 Tokoh' : 'Duel Legenda';
+  btn.textContent = `${modeLbl} ${ticker} (${timeframe})...`;
+  document.getElementById('routeFill').style.width = '30%';
+  setStation('analyst', 'loading', 'Memindai MTF & news...');
+  setStation('debate', 'loading', debateMode === 'council' ? 'Sidang 8 tokoh...' : 'Duel 2 tokoh...');
+  setStation('trader', 'loading', 'Menunggu debat...');
+  setStation('risk', 'loading', 'Menunggu proposal...');
+  setStation('pm', 'loading', 'Menghitung keputusan...');
+
+  try {
+    const res = await fetch('/api/desk/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        ticker, timeframe, date: day, engine, force: true,
+        debate_mode: debateMode, bull_persona, bear_persona,
+      }),
+    });
+    const d = await res.json();
+    if (d.status !== 'ok') {
+      const errMsg = `Analisis gagal (${d.status || 'error'}): ${d.error || 'Respons tidak valid'}`;
+      showBanner(errMsg);
+      document.getElementById('taExecSummary').textContent = errMsg;
+      document.getElementById('routeFill').style.width = '0%';
+      setStation('pm', 'sell', 'GAGAL');
+    } else {
+      hideBanner();
+      renderAnalysis(d);
+    }
+    await loadState();
+  } catch (e) {
+    showBanner(`Gagal menghubungi server analisis: ${e.message}. Periksa apakah Dashboard.py sedang berjalan.`);
+    document.getElementById('routeFill').style.width = '0%';
+    setStation('pm', 'sell', 'ERROR JARINGAN');
+  } finally {
+    btn.disabled = false;
+    if (duelBtn) duelBtn.disabled = false;
+    if (councilBtn) councilBtn.disabled = false;
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg> Jalankan Analisis';
+  }
+}
+
+function renderAnalysis(d) {
+  if (!d || d.status !== 'ok') return;
+  const pm = d.portfolio_decision || {};
+  const sent = d.sentiment || {};
+  const tp = d.trader_proposal || {};
+  const rd = d.risk_debate || {};
+  const t = d.technical || {};
+  const techRep = (d.reports && d.reports.technical) || {};
+  const newsRep = (d.reports && d.reports.news) || {};
+  const act = d.action || 'HOLD';
+  const actState = act === 'BUY' ? 'buy' : (act === 'SELL' ? 'sell' : 'hold');
+
+  // Update 5-Station Schematic Route
+  document.getElementById('routeFill').style.width = '100%';
+  const stance = (techRep.stance || 'neutral').toLowerCase();
+  setStation('analyst', stance === 'bullish' ? 'buy' : (stance === 'bearish' ? 'sell' : 'hold'),
+    `${stance.toUpperCase()} · RSI ${t.rsi14 ?? '-'}`);
+  setStation('debate', actState, sent.overall_band ? `${sent.overall_band} (${sent.overall_score}/10)` : 'SELESAI');
+  const trAct = d.trader_action || act;
+  setStation('trader', trAct === 'BUY' ? 'buy' : (trAct === 'SELL' ? 'sell' : 'hold'), trAct);
+  const rv = d.risk_verdict || 'approve';
+  setStation('risk', rv === 'approve' ? 'buy' : 'sell', rv.toUpperCase());
+  const confStr = d.local_onnx ? ` · ${Math.round(d.local_onnx.confidence * 100)}%` : '';
+  setStation('pm', 'focus', `${act}${confStr}`);
+
+  // Masthead Verdict
+  document.getElementById('taTicker').textContent = `${d.ticker} (${d.timeframe || t.timeframe || 'M5'})`;
+  document.getElementById('taRatingPill').textContent = pm.rating ? `Rating: ${pm.rating}` : '';
+  const badge = document.getElementById('taFinalBadge');
+  badge.className = `action-badge ${act}`;
+  badge.textContent = `${act}${confStr}`;
+
+  const sp = document.getElementById('taSentimentPill');
+  sp.textContent = sent.overall_band ? `Sentimen: ${sent.overall_band} (${sent.overall_score}/10)` : 'Sentimen: Netral';
+  sp.className = 'status-tag ' + ((sent.overall_score || 5) >= 5.5 ? 'live' : ((sent.overall_score || 5) <= 4.5 ? 'sell' : ''));
+
+  document.getElementById('taExecSummary').textContent = pm.executive_summary || d.debate_summary || 'Analisis selesai.';
+
+  const warns = (d.warnings || []).map(w => `<span class="meta-item warn">Peringatan: ${esc(w)}</span>`).join('');
+  const oosMeta = (d.local_onnx && d.local_onnx.oos_metrics)
+    ? `<span class="meta-item pos">OOS PF: ${esc(d.local_onnx.oos_metrics.oos_pf)} (${esc(d.local_onnx.oos_metrics.trades)} trade)</span>`
+    : '';
+  document.getElementById('taMetaRow').innerHTML = `
+    <span class="meta-item">Bar: ${esc(d.data_as_of || '-')}</span>
+    <span class="meta-item">Mesin: ${esc(d.provider)} (${esc(d.quick_model)})${d.cached ? ' · cache' : ''}</span>
+    ${oosMeta}
+    ${warns}
+  `;
+
+  // Proposal levels & Tactical Bandit RL plan (right column)
+  const tBadge = document.getElementById('traderActionBadge');
+  const tplan = d.tactical_plan || null;
+  renderTacticalPlan(tplan, tp, t, trAct, tBadge);
+
+  // Stage I details
+  document.getElementById('techStance').textContent = stance.toUpperCase();
+  document.getElementById('techPoints').innerHTML =
+    (techRep.key_points || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>-</li>';
+  document.getElementById('techRisks').innerHTML =
+    (techRep.risks || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>-</li>';
+  document.getElementById('newsPoints').innerHTML =
+    (newsRep.key_points || []).map(x => `<li>${esc(x)}</li>`).join('');
+
+  // Top-Down Multi-Timeframe Alignment Strip (M15 / M30 / H1 / H4)
+  const mtfBox = document.getElementById('mtfContextStrip');
+  const mtf = d.mtf_context || (t && t.mtf_context) || null;
+  if (mtfBox) {
+    if (mtf && mtf.higher_timeframes && Object.keys(mtf.higher_timeframes).length) {
+      const alignMap = {
+        strong_bullish_alignment: ['live', 'SEARAH BULLISH'],
+        bullish_lean: ['live', 'CONDONG BULLISH'],
+        strong_bearish_alignment: ['sell', 'SEARAH BEARISH'],
+        bearish_lean: ['sell', 'CONDONG BEARISH'],
+        mixed_conflict: ['amber', 'KONFLIK ARAH'],
+      };
+      const [alCls, alTxt] = alignMap[mtf.alignment] || ['amber', mtf.alignment || 'MTF'];
+      const chips = Object.values(mtf.higher_timeframes).map(h => {
+        const cls = h.bias === 'bullish' ? 'pos' : (h.bias === 'bearish' ? 'neg' : 'warn');
+        return `<span class="mtf-chip mono"><strong>${esc(h.timeframe)}</strong> <span class="${cls}">${esc(h.bias.toUpperCase())}</span> · RSI ${esc(h.rsi14)}</span>`;
+      }).join('');
+      mtfBox.innerHTML = `<span style="color:var(--muted); font-weight:700;">Arah Top-Down (${esc(mtf.entry_timeframe)}):</span> ${chips} <span class="status-tag ${alCls}" style="margin-left:auto;">${esc(alTxt)}</span>`;
+      mtfBox.classList.add('visible');
+    } else {
+      mtfBox.classList.remove('visible');
+      mtfBox.innerHTML = '';
+    }
+  }
+
+  // Stage II Bull vs Bear Personas & Optional 8-Legend Council Board
+  const pd = d.persona_debate || null;
+  const bNameEl = document.getElementById('bullLegendName');
+  const bStyleEl = document.getElementById('bullLegendStyle');
+  const rNameEl = document.getElementById('bearLegendName');
+  const rStyleEl = document.getElementById('bearLegendStyle');
+  const councilPanel = document.getElementById('councilPanel');
+
+  if (pd && pd.mode === 'council' && Array.isArray(pd.council) && pd.council.length) {
+    if (bNameEl) bNameEl.textContent = 'Kubu Bull (Sidang 8 Legenda)';
+    if (bStyleEl) bStyleEl.textContent = `Suara BUY: ${(pd.votes && pd.votes.BUY) || 0} tokoh`;
+    if (rNameEl) rNameEl.textContent = 'Kubu Bear / Waspada (Sidang 8 Legenda)';
+    if (rStyleEl) rStyleEl.textContent = `Suara SELL: ${(pd.votes && pd.votes.SELL) || 0} · HOLD: ${(pd.votes && pd.votes.HOLD) || 0}`;
+    if (councilPanel) {
+      const vt = pd.votes || {};
+      document.getElementById('councilTallyBadge').textContent = `BUY ${vt.BUY || 0} · SELL ${vt.SELL || 0} · HOLD ${vt.HOLD || 0}`;
+      document.getElementById('councilGrid').innerHTML = pd.council.map(c => {
+        const tagCls = c.action === 'BUY' ? 'live' : (c.action === 'SELL' ? 'sell' : 'amber');
+        return `<div class="council-item">
+          <div class="council-top">
+            <div>
+              <div class="council-name">${esc(c.name)}</div>
+              <div class="council-style">${esc(c.style)}</div>
+            </div>
+            <span class="status-tag mono ${tagCls}">${esc(c.action)}</span>
+          </div>
+          <div class="council-rat">${esc(c.rationale)}</div>
+        </div>`;
+      }).join('');
+      councilPanel.classList.add('visible');
+    }
+  } else {
+    if (councilPanel) councilPanel.classList.remove('visible');
+    if (pd && pd.bull_legend) {
+      if (bNameEl) bNameEl.textContent = pd.bull_legend.name;
+      if (bStyleEl) bStyleEl.textContent = pd.bull_legend.style;
+    } else {
+      if (bNameEl) bNameEl.textContent = 'Bull Researcher';
+      if (bStyleEl) bStyleEl.textContent = 'Analisis kuantitatif standar';
+    }
+    if (pd && pd.bear_legend) {
+      if (rNameEl) rNameEl.textContent = pd.bear_legend.name;
+      if (rStyleEl) rStyleEl.textContent = pd.bear_legend.style;
+    } else {
+      if (rNameEl) rNameEl.textContent = 'Bear Researcher';
+      if (rStyleEl) rStyleEl.textContent = 'Analisis risiko standar';
+    }
+  }
+
+  document.getElementById('bullText').textContent = d.bull_summary || '-';
+  document.getElementById('bearText').textContent = d.bear_summary || '-';
+
+  // Stage III & IV Trader + Risk Debate
+  document.getElementById('traderText').textContent = d.debate_summary || '-';
+  document.getElementById('riskAggText').textContent = rd.aggressive || '-';
+  document.getElementById('riskNeuText').textContent = rd.neutral || '-';
+  document.getElementById('riskNotesText').textContent = d.risk_notes || '-';
+
+  const rvBadge = document.getElementById('riskVerdictBadge');
+  rvBadge.textContent = rv.toUpperCase();
+  rvBadge.className = 'status-tag ' + (rv === 'approve' ? 'live' : 'sell');
+  document.getElementById('riskFlagsBox').innerHTML =
+    (d.risk_flags || []).map(f => `<span class="status-tag amber">${esc(f)}</span>`).join('');
+}
+
+async function runVibeBacktest() {
+  const btn = document.getElementById('runBtBtn');
+  const ticker = document.getElementById('tickerSelect').value;
+  const strategy = document.getElementById('btStrategy').value;
+  const start = document.getElementById('btStart').value;
+  const end = document.getElementById('btEnd').value;
+  const totalCost = parseFloat(document.getElementById('btCostBps').value) || 3.0;
+
+  btn.disabled = true;
+  btn.textContent = 'Menghitung...';
+  document.getElementById('btChartBox').textContent = `Menjalankan simulasi ${strategy} untuk ${ticker}...`;
+
+  try {
+    const res = await fetch('/api/desk/backtest', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ticker, strategy, start, end, fee_bps: totalCost / 3, slippage_bps: totalCost * 2 / 3}),
+    });
+    const d = await res.json();
+    if (d.status !== 'ok') {
+      const msg = `Backtest gagal: ${d.error || 'Error tidak dikenal'}`;
+      showBanner(msg);
+      document.getElementById('btChartBox').textContent = msg;
+      return;
+    }
+    const m = d.metrics;
+    document.getElementById('btRet').innerHTML = fmtPct(m.total_return_pct);
+    document.getElementById('btBh').innerHTML = fmtPct(m.buy_hold_return_pct);
+    document.getElementById('btCagr').innerHTML = fmtPct(m.cagr_pct);
+    document.getElementById('btDd').textContent = m.max_drawdown_pct !== null ? `${m.max_drawdown_pct.toFixed(2)}%` : '-';
+    document.getElementById('btSharpe').textContent = m.sharpe !== null ? m.sharpe.toFixed(2) : '-';
+    document.getElementById('btPf').textContent = m.profit_factor !== null ? m.profit_factor.toFixed(2) : '-';
+    document.getElementById('btWr').textContent = m.win_rate_pct !== null ? `${m.win_rate_pct.toFixed(1)}%` : '-';
+    document.getElementById('btTrades').textContent = `${m.trades} (${m.exposure_pct.toFixed(1)}% exp)`;
+    document.getElementById('btSummaryTag').textContent = `${d.ticker} · ${d.strategy} · ${m.bars} bar harian`;
+
+    renderEquityCurve(d.equity_curve || []);
+    renderBtTrades(d.trades || []);
+  } catch (e) {
+    showBanner(`Backtest error: ${e.message}`);
+    document.getElementById('btChartBox').textContent = `Gagal memanggil server backtest: ${e.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Jalankan Backtest';
+  }
+}
+
+function renderEquityCurve(pts) {
+  const box = document.getElementById('btChartBox');
+  if (!pts.length) {
+    box.innerHTML = '<div class="empty-note">Tidak ada titik ekuitas pada rentang tanggal yang dipilih.</div>';
+    return;
+  }
+  const w = 960, h = 220, pad = 26;
+  const vals = pts.map(p => p.equity);
+  const lo = Math.min(...vals, 9900), hi = Math.max(...vals, 10100);
+  const span = (hi - lo) || 1;
+  const coords = pts.map((p, i) => {
+    const x = pad + (i / Math.max(1, pts.length - 1)) * (w - 2 * pad);
+    const y = h - pad - ((p.equity - lo) / span) * (h - 2 * pad);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const isUp = vals[vals.length - 1] >= vals[0];
+  const stroke = isUp ? '#42D48A' : '#FF8591';
+  box.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafik kurva ekuitas backtest" style="width:100%; height:220px;">
+      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#273C60" stroke-width="1"/>
+      <polyline fill="none" stroke="${stroke}" stroke-width="2.5" points="${coords}"/>
+      <text x="${pad}" y="16" fill="#A8BAD6" font-family="Red Hat Mono, monospace" font-size="11.5">Maks: $${hi.toLocaleString()} | Min: $${lo.toLocaleString()}</text>
+      <text x="${w - pad}" y="16" text-anchor="end" fill="${stroke}" font-family="Red Hat Mono, monospace" font-size="12.5" font-weight="700">Akhir: $${vals[vals.length - 1].toLocaleString()}</text>
+    </svg>
+  `;
+}
+
+function renderBtTrades(trades) {
+  const box = document.getElementById('btTradesBody');
+  if (!trades.length) {
+    box.innerHTML = '<div class="empty-note" style="margin:16px;">Tidak ada transaksi tertutup pada periode ini. Coba perlebar rentang tanggal mulai.</div>';
+    return;
+  }
+  let html = '<table><thead><tr><th>#</th><th>Tanggal Entry (Open)</th><th>Tanggal Exit (Open)</th><th>Return Bersih (%)</th></tr></thead><tbody>';
+  trades.slice().reverse().slice(0, 30).forEach((t, idx) => {
+    const cls = t.ret_pct >= 0 ? 'pos' : 'neg';
+    html += `<tr>
+      <td class="mono">${trades.length - idx}</td>
+      <td class="mono">${esc(t.entry)}</td>
+      <td class="mono">${esc(t.exit)}</td>
+      <td class="mono ${cls}"><strong>${t.ret_pct >= 0 ? '+' : ''}${t.ret_pct.toFixed(2)}%</strong></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  box.innerHTML = html;
+}
+
+function renderRlSummary(rlSum) {
+  const el = document.getElementById('rlBanditBadge');
+  if (!el || !rlSum) return;
+  const n = Number(rlSum.learned_trades || 0);
+  const avgR = Number(rlSum.avg_r || 0);
+  const sign = avgR >= 0 ? '+' : '';
+  el.textContent = n > 0 ? `RL Bandit: ${n} trade · Avg ${sign}${avgR.toFixed(2)}R` : 'RL Bandit: Siap belajar';
+  el.style.color = n > 0 ? (avgR >= 0 ? 'var(--buy-text)' : 'var(--amber-text)') : 'var(--muted)';
+}
+
+function renderTacticalPlan(tplan, tp, t, trAct, tBadge) {
+  const timingEl = document.getElementById('timingScoreBadge');
+  const headEl = document.getElementById('tacticHeadlineText');
+  const singleBox = document.getElementById('singleLegLevels');
+  const ocoBox = document.getElementById('ocoLegsBox');
+  const kindLbl = document.getElementById('lvlOrderKindLbl');
+  const slLbl = document.getElementById('lvlSlMultLbl');
+  const tpLbl = document.getElementById('lvlTpRrLbl');
+
+  if (!tplan) {
+    if (tBadge) {
+      tBadge.textContent = `Trader: ${trAct}`;
+      tBadge.className = 'status-tag ' + (trAct === 'BUY' ? 'live' : (trAct === 'SELL' ? 'sell' : 'amber'));
+    }
+    if (timingEl) { timingEl.className = 'status-tag cobalt mono'; timingEl.textContent = 'TIMING STANDAR'; }
+    if (headEl) headEl.textContent = 'Level SL/TP standar mengikuti multiplier ATR dari konfigurasi.';
+    if (singleBox) singleBox.style.display = '';
+    if (ocoBox) { ocoBox.style.display = 'none'; ocoBox.innerHTML = ''; }
+    if (kindLbl) kindLbl.textContent = 'Ref Entry';
+    if (slLbl) slLbl.textContent = 'Stop Loss';
+    if (tpLbl) tpLbl.textContent = 'Take Profit';
+    document.getElementById('lvlEntry').textContent = (tp && tp.entry_price) ?? (t && t.close) ?? '-';
+    document.getElementById('lvlSl').textContent = (tp && tp.stop_loss) ?? '-';
+    document.getElementById('lvlTp').textContent = (tp && tp.take_profit) ?? '-';
+    return;
+  }
+
+  const score = Number(tplan.timing_score ?? 50);
+  const verdict = String(tplan.timing_verdict || '');
+  const tac = String(tplan.tactic || '');
+  const legs = Array.isArray(tplan.legs) ? tplan.legs : [];
+
+  if (tBadge) {
+    if (verdict === 'SKIP_BAD_TIMING') {
+      tBadge.textContent = 'TUNDA ENTRY';
+      tBadge.className = 'status-tag sell';
+    } else if (verdict === 'BRACKET_2WAY') {
+      tBadge.textContent = 'OCO 2 ARAH';
+      tBadge.className = 'status-tag amber';
+    } else {
+      tBadge.textContent = `${trAct} · ${tac.replace('MARKET_', '').replace('_', ' ')}`;
+      tBadge.className = 'status-tag ' + (trAct === 'BUY' ? 'live' : (trAct === 'SELL' ? 'sell' : 'amber'));
+    }
+  }
+  if (timingEl) {
+    const sessShort = String(tplan.session_label || '').split('(')[0].trim().toUpperCase() || 'SESI';
+    timingEl.textContent = `TIMING ${score}/100 · ${sessShort}`;
+    timingEl.className = 'status-tag mono ' + (score >= 75 ? 'live' : (score >= 45 ? 'cobalt' : 'sell'));
+  }
+  if (headEl) {
+    headEl.textContent = tplan.headline || 'Rencana taktis RL siap dieksekusi.';
+  }
+
+  if (legs.length >= 2) {
+    if (singleBox) singleBox.style.display = 'none';
+    if (ocoBox) {
+      ocoBox.style.display = 'flex';
+      ocoBox.innerHTML = legs.map(lg => {
+        const sCls = lg.side === 'BUY' ? 'pos' : 'neg';
+        return `<div class="tactic-oco-leg">
+          <div class="tactic-oco-top">
+            <strong class="${sCls}">${esc(lg.order_type)}</strong>
+            <span>Entry <strong>${esc(lg.entry_price)}</strong></span>
+          </div>
+          <div class="tactic-oco-sub">
+            <span class="neg">SL ${esc(lg.sl)} (${esc(lg.sl_atr_mult)}x ATR)</span>
+            <span class="pos">TP ${esc(lg.tp)} (${esc(lg.tp_rr)}R)</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  } else {
+    if (ocoBox) { ocoBox.style.display = 'none'; ocoBox.innerHTML = ''; }
+    if (singleBox) singleBox.style.display = '';
+    const lg = legs[0] || null;
+    if (kindLbl) kindLbl.textContent = lg ? (lg.order_type === 'MARKET' ? `Market (${lg.side})` : lg.order_type) : 'Ref Entry';
+    if (slLbl) slLbl.textContent = lg && lg.sl_atr_mult ? `Stop Loss (${lg.sl_atr_mult}x ATR)` : 'Stop Loss';
+    if (tpLbl) tpLbl.textContent = lg && lg.tp_rr ? `Take Profit (${lg.tp_rr}R)` : 'Take Profit';
+    document.getElementById('lvlEntry').textContent = lg ? lg.entry_price : ((tp && tp.entry_price) ?? '-');
+    document.getElementById('lvlSl').textContent = lg ? lg.sl : ((tp && tp.stop_loss) ?? '-');
+    document.getElementById('lvlTp').textContent = lg ? lg.tp : ((tp && tp.take_profit) ?? '-');
+  }
+}
+
+async function syncTacticalOcoAndRl() {
+  try {
+    const res = await fetch('/api/desk/tactical-sync', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'});
+    const d = await res.json();
+    if (!d || d.status !== 'ok') return;
+    if (d.rl_summary) renderRlSummary(d.rl_summary);
+
+    if (Array.isArray(d.oco_events) && d.oco_events.some(ev => ev.event === 'oco_cancelled')) {
+      const cEv = d.oco_events.filter(ev => ev.event === 'oco_cancelled').map(ev => `#${ev.ticket}`).join(', ');
+      showBanner(`Watcher OCO aktif: salah satu skenario terpicu, order arah lawan (${cEv}) otomatis dibatalkan.`);
+      refreshMt5Account();
+    }
+
+    const pends = Array.isArray(d.pending_orders) ? d.pending_orders : [];
+    const cntEl = document.getElementById('pendingCountTag');
+    if (cntEl) cntEl.textContent = `${pends.length} AKTIF`;
+
+    const renderPendHtml = (rows) => {
+      if (!rows.length) {
+        return '<div class="empty-note">Tidak ada pending / OCO order aktif.</div>';
+      }
+      return rows.map(o => {
+        const isBuy = String(o.order_type || '').includes('BUY');
+        const dirCls = isBuy ? 'pos' : 'neg';
+        const ocoLbl = o.oco_group ? ` · OCO ${o.oco_group}` : '';
+        return `<div class="pos-card mono">
+          <div>
+            <div><strong>#${esc(o.ticket)} ${esc(o.symbol)}</strong> <span class="${dirCls}" style="font-weight:700;">${esc(o.order_type)}</span></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">@ ${esc(o.price)} · SL ${esc(o.sl)} · TP ${esc(o.tp)}${esc(ocoLbl)}</div>
+          </div>
+          <button type="button" class="btn btn-quiet" style="min-height:28px; padding:2px 9px; font-size:12px; color:var(--sell-text); border-color:var(--sell);" onclick="cancelPendingOrder(${Number(o.ticket)})">Batal</button>
+        </div>`;
+      }).join('');
+    };
+
+    const html = renderPendHtml(pends);
+    const qBox = document.getElementById('mt5PendingQuick');
+    const fBox = document.getElementById('mt5PendingBox');
+    if (qBox) qBox.innerHTML = html;
+    if (fBox) fBox.innerHTML = html;
+  } catch (e) {
+    // Silent background poll fallback when server is restarting
+  }
+}
+
+async function cancelPendingOrder(ticket) {
+  if (!ticket || !confirm(`Batalkan pending order #${ticket} di terminal HFM MT5 DEMO?`)) return;
+  try {
+    const res = await fetch('/api/desk/cancel-pending', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ticket}),
+    });
+    const d = await res.json();
+    if (d.status === 'ok') {
+      showBanner(`Pending order #${ticket} berhasil dibatalkan.`);
+      await Promise.all([syncTacticalOcoAndRl(), loadState()]);
+    } else {
+      showBanner(`Gagal membatalkan order #${ticket}: ${d.error || 'Error tidak dikenal'}`);
+    }
+  } catch (e) {
+    showBanner(`Error jaringan saat membatalkan order: ${e.message}`);
+  }
+}
+
+async function executeDemoOrder(dryRun) {
+  const ticker = document.getElementById('tickerSelect').value;
+  const tacSel = document.getElementById('tacticOverrideSelect');
+  const tactic = tacSel && tacSel.value ? tacSel.value : null;
+  const tacNote = tactic ? ` [Taktik: ${tactic}]` : ' [Auto Taktik RL]';
+  if (!dryRun && !confirm(`Kirim order DEMO terproteksi untuk ${ticker}${tacNote} ke terminal MT5 HFM DEMO?`)) return;
+  try {
+    const res = await fetch('/api/desk/execute-demo', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ticker, dry_run: dryRun, tactic}),
+    });
+    const d = await res.json();
+    if (d.tactical_plan) {
+      renderTacticalPlan(d.tactical_plan, null, null, d.tactical_plan.tactic, document.getElementById('traderActionBadge'));
+    }
+    const reasons = (d.reasons || []).join('; ');
+    showBanner(`Hasil Eksekusi (${dryRun ? 'DRY-RUN' : 'LIVE DEMO'}): ${String(d.outcome || 'unknown').toUpperCase()} (${reasons})`);
+    await Promise.all([loadState(), refreshMt5Account(), syncTacticalOcoAndRl()]);
+  } catch (e) {
+    showBanner(`Gagal mengeksekusi order DEMO: ${e.message}`);
+  }
+}
+
+async function syncAutoDemoConfig() {
+  if (!confirm('Sync login, server broker, path terminal, dan batas risiko dari MT5 DEMO aktif?')) return;
+  try {
+    const res = await fetch('/api/desk/auto-config-demo', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}',
+    });
+    const d = await res.json();
+    if (d.status === 'ok') {
+      showBanner('Konfigurasi AUTO_DEMO berhasil disinkronkan dari MT5 DEMO aktif.');
+      await loadState();
+    } else {
+      showBanner(`Gagal sync AUTO_DEMO: ${d.error || 'Error tidak dikenal'}`);
+    }
+  } catch (e) {
+    showBanner(`Error sync: ${e.message}`);
+  }
+}
+
+async function triggerHalt() {
+  const reason = prompt('Alasan mengaktifkan HALT darurat:', 'Manual HALT oleh operator');
+  if (reason === null) return;
+  await fetch('/api/desk/halt', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({reason}),
+  });
+  await loadState();
+}
+
+async function triggerResume() {
+  await fetch('/api/desk/resume', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'});
+  await loadState();
+}
+
+function applyModelPreset(prov) {
+  if (prov === '9router') {
+    document.getElementById('cfgQuickModel').value = 'zed-combo';
+    document.getElementById('cfgDeepModel').value = 'zed-combo';
+  } else {
+    document.getElementById('cfgQuickModel').value = 'gemini-2.5-flash';
+    document.getElementById('cfgDeepModel').value = 'gemini-2.5-flash';
+  }
+}
+
+function onProviderPresetHint(prov) {
+  const q = document.getElementById('cfgQuickModel').value.trim();
+  if (prov === '9router' && q.startsWith('gemini-')) applyModelPreset('9router');
+  else if (prov === 'gemini' && !q.startsWith('gemini-')) applyModelPreset('gemini');
+}
+
+function _optNum(id, isInt = false) {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return null;
+  const n = isInt ? parseInt(raw, 10) : parseFloat(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
+function _collectSettingsPayload() {
+  const wl = document.getElementById('cfgWatchlist').value
+    .split(',').map(x => x.trim()).filter(Boolean);
+  return {
+    mode: document.getElementById('cfgMode').value,
+    auto_demo_approved: document.getElementById('cfgAutoDemoApproved').checked,
+    watchlist: wl,
+    gemini_api_key: document.getElementById('cfgApiKey').value.trim() || null,
+    ninerouter_api_key: document.getElementById('cfgNineRouterKey').value.trim() || null,
+    llm: {
+      provider: document.getElementById('cfgProvider').value,
+      ninerouter_base_url: document.getElementById('cfgNineRouterUrl').value.trim() || 'http://localhost:20128/v1',
+      ollama_base_url: document.getElementById('cfgOllamaUrl').value.trim() || 'http://localhost:11434/v1',
+      ollama_model: document.getElementById('cfgOllamaModel').value.trim() || 'hfm-trader:3b',
+      quick_model: document.getElementById('cfgQuickModel').value.trim(),
+      deep_model: document.getElementById('cfgDeepModel').value.trim(),
+      debate_rounds: parseInt(document.getElementById('cfgRounds').value, 10) || 1,
+      max_calls_per_day: _optNum('cfgMaxCallsDay', true),
+      max_calls_per_run: _optNum('cfgMaxCallsRun', true),
+      timeout_s: _optNum('cfgLlmTimeout', true),
+      max_output_tokens: _optNum('cfgMaxOutputTokens', true),
+      retries: _optNum('cfgLlmRetries', true),
+    },
+    risk: {
+      max_entries_per_day: _optNum('cfgMaxEntriesDay', true),
+      lot_cap: _optNum('cfgLotCap', false),
+      max_positions_account: _optNum('cfgMaxPosAccount', true),
+      max_positions_per_symbol: _optNum('cfgMaxPosSymbol', true),
+      max_risk_per_trade_pct: _optNum('cfgRiskPerTrade', false),
+      max_daily_loss_pct: _optNum('cfgDailyLossPct', false),
+      sl_atr_mult: _optNum('cfgSlAtrMult', false),
+      tp_rr: _optNum('cfgTpRr', false),
+      max_spread_points: _optNum('cfgMaxSpread', false),
+      max_quote_age_s: _optNum('cfgMaxQuoteAge', false),
+      deviation_points: _optNum('cfgDeviationPts', false),
+      max_holding_days: _optNum('cfgMaxHoldingDays', true),
+      magic: _optNum('cfgMagic', true),
+    },
+    analysis: {
+      max_signal_age_hours: _optNum('cfgMaxSignalAge', true),
+      restrict_to_watchlist: document.getElementById('cfgRestrictWatchlist').checked,
+    },
+    data: {
+      provider: document.getElementById('cfgDataProvider').value,
+      lookback_days: _optNum('cfgLookbackDays', true),
+    },
+    broker: {
+      expected_login: _optNum('cfgBrokerLogin', true),
+      expected_server: document.getElementById('cfgBrokerServer').value.trim() || null,
+      terminal_path: document.getElementById('cfgBrokerTerminal').value.trim() || null,
+      server_utc_offset_hours: _optNum('cfgBrokerUtcOffset', false),
+    },
+    scheduler: {
+      run_at_local: document.getElementById('cfgSchedRunAt').value.trim() || '07:30',
+      poll_seconds: _optNum('cfgSchedPoll', true),
+    },
+  };
+}
+
+async function saveSettings() {
+  const statusEl = document.getElementById('settingsSaveStatus');
+  statusEl.style.color = 'var(--amber-text)';
+  statusEl.textContent = 'Menyimpan semua pengaturan...';
+  const res = await fetch('/api/desk/config', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(_collectSettingsPayload()),
+  });
+  const d = await res.json();
+  if (d.status === 'error') {
+    statusEl.style.color = 'var(--sell-text)';
+    statusEl.textContent = `Gagal menyimpan: ${d.error}`;
+    return;
+  }
+  document.getElementById('cfgApiKey').value = '';
+  document.getElementById('cfgNineRouterKey').value = '';
+  await loadState();
+  statusEl.style.color = 'var(--buy-text)';
+  statusEl.textContent = 'Semua pengaturan berhasil disimpan ke config.json.';
+  showBanner('Semua pengaturan sistem, risiko, dan AI provider berhasil disimpan.');
+}
+
+async function testAiConnection() {
+  const el = document.getElementById('llmCheckResult');
+  const prov = document.getElementById('cfgProvider').value;
+  el.style.color = 'var(--amber-text)';
+  el.textContent = `Menyimpan dan menguji koneksi ke ${prov}...`;
+  await fetch('/api/desk/config', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(_collectSettingsPayload()),
+  });
+  try {
+    const res = await fetch('/api/desk/check-llm', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({provider: prov}),
+    });
+    const d = await res.json();
+    if (d.status === 'ok') {
+      el.style.color = 'var(--buy-text)';
+      el.textContent = `Koneksi ${prov} BERHASIL: ${JSON.stringify(d.response)}`;
+    } else {
+      el.style.color = 'var(--sell-text)';
+      el.textContent = `Koneksi ${prov} gagal: ${d.error}`;
+    }
+    await loadState();
+  } catch (e) {
+    el.style.color = 'var(--sell-text)';
+    el.textContent = `Error jaringan: ${e.message}`;
+  }
+}
+
+async function refreshMt5Account() {
+  try {
+    const [accRes, posRes] = await Promise.all([
+      fetch('/api/account').then(r => r.json()).catch(() => null),
+      fetch('/api/positions').then(r => r.json()).catch(() => []),
+    ]);
+
+    const srvEl = document.getElementById('mt5ServerLbl');
+    const eqEl = document.getElementById('mt5EquityLbl');
+    const metaEl = document.getElementById('mt5BalanceMeta');
+
+    if (accRes && !accRes.error && accRes.login && accRes.login !== '-') {
+      const cur = accRes.currency || 'USD';
+      srvEl.textContent = `${accRes.server} · Login ${accRes.login} (${accRes.trade_mode})`;
+      eqEl.textContent = `${cur} ${Number(accRes.equity || 0).toLocaleString('id-ID')}`;
+      metaEl.innerHTML = `<span>Balance <strong>${Number(accRes.balance || 0).toLocaleString('id-ID')}</strong></span><span>Floating P/L <strong>${Number(accRes.profit || 0).toFixed(2)}</strong></span>`;
+    } else {
+      srvEl.textContent = 'Terminal MT5 belum terhubung (Mode Standby)';
+      eqEl.textContent = '-';
+      metaEl.textContent = 'Buka dan login terminal HFM MetaTrader 5 untuk melihat saldo live.';
+    }
+
+    const renderPosHtml = (rows) => {
+      if (!Array.isArray(rows) || !rows.length) {
+        return '<div class="empty-note">Tidak ada posisi terbuka di MT5 saat ini.</div>';
+      }
+      return rows.map(p => {
+        const pVal = Number(p.profit || 0);
+        const cls = pVal >= 0 ? 'pos' : 'neg';
+        const dirCls = String(p.direction || '').toUpperCase() === 'BUY' ? 'pos' : 'neg';
+        return `<div class="pos-card mono">
+          <div>
+            <div><strong>#${esc(p.ticket)} ${esc(p.symbol)}</strong> <span class="${dirCls}" style="font-weight:700;">${esc(p.direction)}</span></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(p.volume)} lot · Open ${esc(p.price_open ?? '-')}</div>
+          </div>
+          <strong class="${cls}" style="font-size:15px;">${pVal >= 0 ? '+' : ''}${pVal.toFixed(2)}</strong>
+        </div>`;
+      }).join('');
+    };
+
+    const posMarkup = renderPosHtml(posRes);
+    document.getElementById('mt5PositionsQuick').innerHTML = posMarkup;
+    document.getElementById('mt5PositionsBox').innerHTML = posMarkup;
+  } catch (e) {
+    document.getElementById('mt5PositionsQuick').innerHTML = '<div class="empty-note">Gagal memuat posisi MT5. Klik Refresh untuk mencoba lagi.</div>';
+  }
+}
+
+let calData = null;
+let calSelectedDay = null;
+let calMonth = (() => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+})();
+
+const ID_MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const ID_DAYS = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+function fmtMoneyShort(val, cur) {
+  const sign = val > 0 ? '+' : (val < 0 ? '-' : '');
+  const a = Math.abs(Number(val || 0));
+  if (a >= 1e9) return `${sign}${(a / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${sign}${(a / 1e6).toFixed(2)}M`;
+  if (a >= 1e3) return `${sign}${(a / 1e3).toFixed(1)}k`;
+  return `${sign}${a.toFixed(cur === 'IDR' ? 0 : 2)}`;
+}
+
+function fmtMoneyFull(val, cur) {
+  const sign = val > 0 ? '+' : (val < 0 ? '-' : '');
+  const a = Math.abs(Number(val || 0));
+  return `${sign}${cur} ${a.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+}
+
+function shiftCalendarMonth(delta) {
+  const [y, m] = calMonth.split('-').map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  calMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  calSelectedDay = null;
+  loadTradeCalendar();
+}
+
+function goCalendarToday() {
+  const now = new Date();
+  calMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  calSelectedDay = null;
+  loadTradeCalendar();
+}
+
+async function loadTradeCalendar() {
+  const [y, m] = calMonth.split('-').map(Number);
+  document.getElementById('calMonthLabel').textContent = `${ID_MONTHS[m - 1]} ${y}`;
+  document.getElementById('calGrid').innerHTML = '<div class="empty-note" style="grid-column:1 / -1;">Memuat riwayat transaksi MT5...</div>';
+  try {
+    const res = await fetch(`/api/desk/calendar?month=${encodeURIComponent(calMonth)}`);
+    const d = await res.json();
+    if (!d || d.status !== 'ok') {
+      throw new Error((d && d.error) || 'Gagal memuat kalender MT5');
+    }
+    calData = d;
+    renderTradeCalendar(d);
+  } catch (e) {
+    document.getElementById('calGrid').innerHTML = `<div class="empty-note" style="grid-column:1 / -1;">${esc(e.message)}</div>`;
+    document.getElementById('calRetrainBadge').className = 'status-tag sell';
+    document.getElementById('calRetrainBadge').textContent = 'MT5 OFFLINE';
+  }
+}
+
+function renderTradeCalendar(d) {
+  const s = d.summary || {};
+  const cur = d.currency || 'USD';
+  document.getElementById('calAcctTag').textContent = `${d.server} · ${d.account}`;
+
+  const pnlEl = document.getElementById('calNetPnl');
+  pnlEl.textContent = fmtMoneyFull(s.net_pnl || 0, cur);
+  pnlEl.className = 'v ' + ((s.net_pnl || 0) > 0 ? 'pos' : ((s.net_pnl || 0) < 0 ? 'neg' : ''));
+
+  const wrEl = document.getElementById('calWinRate');
+  wrEl.textContent = s.win_rate_pct !== null && s.win_rate_pct !== undefined ? `${s.win_rate_pct.toFixed(1)}%` : '-';
+  wrEl.className = 'v ' + ((s.win_rate_pct || 0) >= 50 ? 'pos' : (s.trades ? 'warn' : ''));
+
+  const pfEl = document.getElementById('calPf');
+  pfEl.textContent = s.profit_factor !== null && s.profit_factor !== undefined ? (s.profit_factor >= 99 ? 'Inf' : s.profit_factor.toFixed(2)) : '-';
+  pfEl.className = 'v ' + ((s.profit_factor || 0) >= 1.2 ? 'pos' : (s.trades ? 'neg' : ''));
+
+  document.getElementById('calTrades').textContent = `${s.trades || 0} (${s.wins || 0}W / ${s.losses || 0}L)`;
+  document.getElementById('calDaysRatio').innerHTML = `<span class="pos">${s.green_days || 0} Hijau</span> / <span class="neg">${s.red_days || 0} Merah</span>`;
+
+  const rb = document.getElementById('calRetrainBadge');
+  if (s.retrain_status === 'healthy') {
+    rb.className = 'status-tag live';
+    rb.textContent = 'PERFORMA SEHAT';
+  } else if (s.retrain_status === 'retrain_recommended') {
+    rb.className = 'status-tag sell';
+    rb.textContent = 'SARAN RETRAIN COLAB';
+  } else {
+    rb.className = 'status-tag amber';
+    rb.textContent = 'KUMPULKAN DATA';
+  }
+  document.getElementById('calRetrainHint').textContent = s.retrain_hint || '';
+
+  const [year, month] = d.month.split('-').map(Number);
+  const firstDow = new Date(year, month - 1, 1).getDay();
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const daysMap = d.days || {};
+
+  // Pick default selected day: latest active trading day in this month, or today if in month
+  const activeDates = Object.keys(daysMap).sort();
+  if (!calSelectedDay || !calSelectedDay.startsWith(d.month)) {
+    calSelectedDay = activeDates.length ? activeDates[activeDates.length - 1] : (todayIso.startsWith(d.month) ? todayIso : `${d.month}-01`);
+  }
+
+  let html = '';
+  for (let i = 0; i < firstDow; i++) {
+    html += '<div class="cal-pad" aria-hidden="true"></div>';
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const iso = `${d.month}-${String(day).padStart(2, '0')}`;
+    const rec = daysMap[iso];
+    const cls = !rec ? '' : (rec.net_pnl > 0 ? 'win' : (rec.net_pnl < 0 ? 'loss' : 'even'));
+    const sel = iso === calSelectedDay;
+    const todayMark = iso === todayIso ? '<span class="cal-today-dot">Hari Ini</span>' : '';
+    const pnlLine = rec ? `<div class="cal-pnl" title="${esc(fmtMoneyFull(rec.net_pnl, cur))}">${esc(fmtMoneyShort(rec.net_pnl, cur))}</div>` : '<div class="cal-pnl" style="color:var(--muted); font-weight:400;">-</div>';
+    const metaLine = rec ? `<div class="cal-meta">${rec.wins}W/${rec.losses}L · ${rec.win_rate_pct}%</div>` : '<div class="cal-meta">0 trade</div>';
+    html += `<button type="button" class="cal-cell ${cls}" aria-pressed="${sel}" data-day="${iso}" onclick="selectCalendarDay('${iso}')">
+      <div class="cal-day-top"><span class="mono">${day}</span>${todayMark}</div>
+      <div>${pnlLine}${metaLine}</div>
+    </button>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+  selectCalendarDay(calSelectedDay);
+}
+
+function selectCalendarDay(iso) {
+  calSelectedDay = iso;
+  document.querySelectorAll('#calGrid .cal-cell').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.day === iso));
+  });
+  if (!calData) return;
+  const cur = calData.currency || 'USD';
+  const rec = (calData.days || {})[iso];
+  const [y, m, dd] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, dd);
+  document.getElementById('calDayTitle').textContent = `${ID_DAYS[dt.getDay()]}, ${dd} ${ID_MONTHS[m - 1]} ${y}`;
+
+  const badge = document.getElementById('calDayBadge');
+  const pnlEl = document.getElementById('calDayPnl');
+  if (!rec) {
+    badge.className = 'status-tag';
+    badge.textContent = '0 TRADE';
+    pnlEl.textContent = '-';
+    pnlEl.className = 'kv-v';
+    document.getElementById('calDayWr').textContent = '-';
+    document.getElementById('calDayPf').textContent = '-';
+    document.getElementById('calDealsList').innerHTML = `<div class="empty-note">Tidak ada transaksi tertutup pada ${dd} ${ID_MONTHS[m - 1]} ${y}.</div>`;
+    return;
+  }
+
+  badge.className = 'status-tag ' + (rec.net_pnl > 0 ? 'live' : (rec.net_pnl < 0 ? 'sell' : 'amber'));
+  badge.textContent = rec.net_pnl > 0 ? 'PROFIT' : (rec.net_pnl < 0 ? 'LOSS' : 'IMPASS');
+  pnlEl.textContent = fmtMoneyFull(rec.net_pnl, cur);
+  pnlEl.className = 'kv-v ' + (rec.net_pnl > 0 ? 'pos' : (rec.net_pnl < 0 ? 'neg' : ''));
+  document.getElementById('calDayWr').textContent = `${rec.win_rate_pct}% (${rec.wins}W / ${rec.losses}L · ${rec.trades} trade)`;
+  const pfStr = rec.profit_factor === null ? '-' : (rec.profit_factor >= 99 ? 'Inf' : rec.profit_factor.toFixed(2));
+  document.getElementById('calDayPf').textContent = `PF ${pfStr} · ${rec.volume} lot`;
+
+  document.getElementById('calDealsList').innerHTML = rec.deals.map(t => {
+    const netCls = t.net > 0 ? 'pos' : (t.net < 0 ? 'neg' : '');
+    const dirCls = t.direction === 'BUY' ? 'pos' : 'neg';
+    const pxStr = t.open_price ? `${t.open_price} -> ${t.close_price}` : `${t.close_price}`;
+    return `<div class="deal-item mono">
+      <div class="deal-top">
+        <span><strong>${esc(t.symbol)}</strong> <span class="${dirCls}" style="font-weight:700;">${esc(t.direction)}</span> ${esc(t.volume)} lot</span>
+        <strong class="${netCls}">${esc(fmtMoneyFull(t.net, cur))}</strong>
+      </div>
+      <div class="deal-sub">
+        <span>${esc(t.time)} · #${esc(t.ticket)}</span>
+        <span>${esc(pxStr)}</span>
+      </div>
+      <div style="font-size:12px; color:var(--muted);">Catatan: ${esc(t.comment)}</div>
+    </div>`;
+  }).join('');
+}
+
+function exportCalendarCsv() {
+  if (!calData || !calData.days) {
+    showBanner('Belum ada data kalender untuk di-export.');
+    return;
+  }
+  const rows = [['date','datetime','ticket','symbol','direction','volume','open_price','close_price','profit','swap','commission','net','comment']];
+  for (const iso of Object.keys(calData.days).sort()) {
+    for (const t of calData.days[iso].deals) {
+      rows.push([iso, t.datetime, t.ticket, t.symbol, t.direction, t.volume, t.open_price ?? '', t.close_price, t.profit, t.swap, t.commission, t.net, `"${String(t.comment).replace(/"/g, '""')}"`]);
+    }
+  }
+  if (rows.length <= 1) {
+    showBanner(`Tidak ada transaksi tertutup di bulan ${calData.month} untuk di-export.`);
+    return;
+  }
+  const blob = new Blob([rows.map(r => r.join(',')).join('\n')], {type: 'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `hfm_trade_journal_${calData.month}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showBanner(`Riwayat ${rows.length - 1} transaksi bulan ${calData.month} berhasil di-export ke CSV.`);
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  await loadState();
+  await Promise.all([pollLiveHfmTick(), refreshMt5Account(), syncTacticalOcoAndRl()]);
+  liveTickTimer = setInterval(pollLiveHfmTick, 2000);
+  mt5Timer = setInterval(() => {
+    if (!livePaused) {
+      refreshMt5Account();
+      syncTacticalOcoAndRl();
+    }
+  }, 5000);
+});
+</script>
+</body>
+</html>

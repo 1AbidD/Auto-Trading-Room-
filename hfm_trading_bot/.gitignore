@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+logs/
+*.log
+ai_engine/models/*.onnx

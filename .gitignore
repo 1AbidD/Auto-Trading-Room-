@@ -1,0 +1,48 @@
+# Secrets & personal account configs (NEVER commit)
+.env
+.env.*
+!.env.example
+hfm_trading_bot/agent_desk/config.json
+hfm_trading_bot/agent_desk/symbol_map.json
+
+# Runtime state, databases, logs, locks
+logs/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.lock
+hfm_trading_bot/agent_desk/runtime/
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local backups, upstream third-party repos, personal tools & journals
+/hfm_trading_bot_backup/
+/tradingagents/
+/Vibe-Trading/
+/HFM_LAWS/
+/ml_pipeline/
+/.agents/
+/.impeccable/
+/AGENTS.MD
+hfm_trading_bot/HFM_LAWS/
+hfm_trading_bot/bot_knowledge_vault/
+hfm_trading_bot/.obsidian/
+hfm_trading_bot/.claude/
+
+# Large model weights, archives, PDFs, and training/trade CSV datasets
+*.gguf
+*.onnx
+*.zip
+*.gz
+*.pkl
+*.joblib
+*.pdf
+hfm_trading_bot/ml_pipeline/data/*.csv

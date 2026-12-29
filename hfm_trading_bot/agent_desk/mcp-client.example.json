@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-desk": {
+      "command": "D:\\trading + github\\hfm_trading_bot\\agent_desk\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "desk.mcp_server"],
+      "cwd": "D:\\trading + github\\hfm_trading_bot\\agent_desk"
+    }
+  }
+}

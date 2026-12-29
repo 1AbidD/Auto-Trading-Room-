@@ -1,0 +1,32 @@
+{
+  "CUSTOM_PERLU_TRAINING": {
+    "name": "\u2b50 perlu training",
+    "description": "Custom user preset",
+    "strategies": [
+      "SNR",
+      "ORDER_BLOCK",
+      "ELLIOTT_WAVE",
+      "AI_ML",
+      "BOS_CHOCH",
+      "DIVERGENCE",
+      "SESSION_BREAKOUT",
+      "PREMIUM_DISCOUNT",
+      "FIBONACCI_RETRACE",
+      "DONCHIAN_BREAKOUT"
+    ],
+    "is_custom": true
+  },
+  "CUSTOM_HIJAU": {
+    "name": "\u2b50 HIJAU",
+    "description": "Custom user preset",
+    "strategies": [
+      "FVG",
+      "LIQUIDITY",
+      "DXY_CORRELATION",
+      "BB_MEAN_REVERSION",
+      "CANDLE_PATTERN",
+      "ICHIMOKU_CLOUD"
+    ],
+    "is_custom": true
+  }
+}

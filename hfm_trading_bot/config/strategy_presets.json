@@ -1,0 +1,65 @@
+{
+  "SNR": {
+    "fractal_lookback": 6,
+    "zone_tolerance_atr_mult": 0.5,
+    "min_touches": 3
+  },
+  "FVG": {
+    "lookback_candles": 25,
+    "min_gap_atr_mult": 0.35
+  },
+  "ORDER_BLOCK": {
+    "lookback_candles": 25,
+    "displacement_atr_mult": 1.8,
+    "max_mitigations": 1
+  },
+  "LIQUIDITY": {
+    "lookback_candles": 20,
+    "sweep_tolerance_atr_mult": 0.45,
+    "equal_level_atr_mult": 0.35
+  },
+  "ELLIOTT_WAVE": {
+    "pivot_depth": 7
+  },
+  "BOS_CHOCH": {
+    "swing_window": 6,
+    "min_candles": 25
+  },
+  "DIVERGENCE": {
+    "rsi_period": 21,
+    "min_candles": 25
+  },
+  "SESSION_BREAKOUT": {
+    "asian_start_utc": 2,
+    "asian_end_utc": 8,
+    "trade_end_utc": 20
+  },
+  "DXY_CORRELATION": {
+    "fast_ema": 12,
+    "slow_ema": 28
+  },
+  "BB_MEAN_REVERSION": {
+    "period": 32,
+    "num_std": 2.8
+  },
+  "PREMIUM_DISCOUNT": {
+    "lookback": 65
+  },
+  "FIBONACCI_RETRACE": {
+    "swing_window": 2
+  },
+  "ICT_KILLZONE": {
+    "min_candles": 20
+  },
+  "CANDLE_PATTERN": {
+    "min_candles": 20
+  },
+  "DONCHIAN_BREAKOUT": {
+    "period": 45
+  },
+  "ICHIMOKU_CLOUD": {
+    "tenkan_period": 14,
+    "kijun_period": 30,
+    "span_b_period": 44
+  }
+}

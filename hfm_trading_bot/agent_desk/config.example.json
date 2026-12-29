@@ -1,0 +1,54 @@
+{
+  "mode": "SIGNAL",
+  "auto_demo_approved": false,
+  "runtime_dir": "runtime",
+  "watchlist": ["AAPL", "GC=F", "EURUSD=X"],
+  "llm": {
+    "provider": "gemini",
+    "ninerouter_base_url": "http://localhost:20128/v1",
+    "quick_model": "gemini-3.5-flash-lite",
+    "deep_model": "gemini-3.8-flash",
+    "api_revision": "2026-05-20",
+    "thinking_level": null,
+    "max_output_tokens": 2048,
+    "timeout_s": 90,
+    "retries": 2,
+    "debate_rounds": 1,
+    "max_calls_per_run": 12,
+    "max_calls_per_day": 60
+  },
+  "data": {
+    "provider": "yfinance",
+    "csv_dir": "data",
+    "lookback_days": 400
+  },
+  "analysis": {
+    "max_signal_age_hours": 36,
+    "restrict_to_watchlist": true
+  },
+  "risk": {
+    "lot_cap": 0.01,
+    "max_positions_account": 1,
+    "max_positions_per_symbol": 1,
+    "max_entries_per_day": 1,
+    "max_risk_per_trade_pct": 0.25,
+    "max_daily_loss_pct": 1.0,
+    "sl_atr_mult": 1.5,
+    "tp_rr": 2.0,
+    "max_holding_days": 10,
+    "max_spread_points": null,
+    "max_quote_age_s": null,
+    "deviation_points": null,
+    "magic": null
+  },
+  "broker": {
+    "expected_login": null,
+    "expected_server": null,
+    "terminal_path": null,
+    "server_utc_offset_hours": null
+  },
+  "scheduler": {
+    "run_at_local": "07:30",
+    "poll_seconds": 60
+  }
+}

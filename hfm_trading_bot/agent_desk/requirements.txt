@@ -1,0 +1,8 @@
+mcp==2.3.0
+MetaTrader5==5.0.6231
+numpy==2.5.4
+pandas==3.1.0
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2
+yfinance==1.7.0
