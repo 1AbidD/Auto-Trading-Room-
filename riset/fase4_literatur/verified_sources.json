@@ -1,0 +1,1447 @@
+{
+  "total_sources": 79,
+  "verified_ok": 79,
+  "failed": 0,
+  "crossref_ok": 59,
+  "arxiv_ok": 12,
+  "http_ok": 8,
+  "sources": [
+    {
+      "id": "S01",
+      "key": "gao2018",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2018.05.009",
+      "url": "https://doi.org/10.1016/j.jfineco.2018.05.009",
+      "title": "Market intraday momentum",
+      "authors": [
+        "Gao, Lei",
+        "Han, Yufeng",
+        "Zhengzi Li, Sophia",
+        "Zhou, Guofu"
+      ],
+      "year": 2018,
+      "journal": "Journal of Financial Economics",
+      "volume": "129",
+      "issue": "2",
+      "page": "394-414"
+    },
+    {
+      "id": "S02",
+      "key": "baltussen2021",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2021.04.029",
+      "url": "https://doi.org/10.1016/j.jfineco.2021.04.029",
+      "title": "Hedging demand and market intraday momentum",
+      "authors": [
+        "Baltussen, Guido",
+        "Da, Zhi",
+        "Lammers, Sten",
+        "Martens, Martin"
+      ],
+      "year": 2021,
+      "journal": "Journal of Financial Economics",
+      "volume": "142",
+      "issue": "1",
+      "page": "377-403"
+    },
+    {
+      "id": "S03",
+      "key": "liu2023",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jempfin.2023.03.001",
+      "url": "https://doi.org/10.1016/j.jempfin.2023.03.001",
+      "title": "Time series momentum and reversal: Intraday information from realized semivariance",
+      "authors": [
+        "Liu, Zhenya",
+        "Lu, Shanglin",
+        "Li, Bo",
+        "Wang, Shixuan"
+      ],
+      "year": 2023,
+      "journal": "Journal of Empirical Finance",
+      "volume": "72",
+      "issue": "",
+      "page": "54-77"
+    },
+    {
+      "id": "S04",
+      "key": "sullivan1999",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/0022-1082.00163",
+      "url": "https://doi.org/10.1111/0022-1082.00163",
+      "title": "Data‐Snooping, Technical Trading Rule Performance, and the Bootstrap",
+      "authors": [
+        "Sullivan, Ryan",
+        "Timmermann, Allan",
+        "White, Halbert"
+      ],
+      "year": 1999,
+      "journal": "The Journal of Finance",
+      "volume": "54",
+      "issue": "5",
+      "page": "1647-1691"
+    },
+    {
+      "id": "S05",
+      "key": "park2007",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/j.1467-6419.2007.00519.x",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "title": "WHAT DO WE KNOW ABOUT THE PROFITABILITY OF TECHNICAL ANALYSIS?",
+      "authors": [
+        "Park, Cheol‐Ho",
+        "Irwin, Scott H."
+      ],
+      "year": 2007,
+      "journal": "Journal of Economic Surveys",
+      "volume": "21",
+      "issue": "4",
+      "page": "786-826"
+    },
+    {
+      "id": "S06",
+      "key": "marshall2008eq",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jempfin.2006.05.003",
+      "url": "https://doi.org/10.1016/j.jempfin.2006.05.003",
+      "title": "Does intraday technical analysis in the U.S. equity market have value?",
+      "authors": [
+        "Marshall, Ben R.",
+        "Cahan, Rochester H.",
+        "Cahan, Jared M."
+      ],
+      "year": 2008,
+      "journal": "Journal of Empirical Finance",
+      "volume": "15",
+      "issue": "2",
+      "page": "199-210"
+    },
+    {
+      "id": "S07",
+      "key": "marshall2008com",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jbankfin.2007.12.011",
+      "url": "https://doi.org/10.1016/j.jbankfin.2007.12.011",
+      "title": "Can commodity futures be profitably traded with quantitative market timing strategies?",
+      "authors": [
+        "Marshall, Ben R.",
+        "Cahan, Rochester H.",
+        "Cahan, Jared M."
+      ],
+      "year": 2008,
+      "journal": "Journal of Banking & Finance",
+      "volume": "32",
+      "issue": "9",
+      "page": "1810-1819"
+    },
+    {
+      "id": "S08",
+      "key": "schulmeister2009",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.rfe.2008.10.001",
+      "url": "https://doi.org/10.1016/j.rfe.2008.10.001",
+      "title": "Profitability of technical stock trading: Has it moved from daily to intraday data?",
+      "authors": [
+        "Schulmeister, Stephan"
+      ],
+      "year": 2009,
+      "journal": "Review of Financial Economics",
+      "volume": "18",
+      "issue": "4",
+      "page": "190-201"
+    },
+    {
+      "id": "S09",
+      "key": "bajgrowicz2012",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2012.06.001",
+      "url": "https://doi.org/10.1016/j.jfineco.2012.06.001",
+      "title": "Technical trading revisited: False discoveries, persistence tests, and transaction costs",
+      "authors": [
+        "Bajgrowicz, Pierre",
+        "Scaillet, Olivier"
+      ],
+      "year": 2012,
+      "journal": "Journal of Financial Economics",
+      "volume": "106",
+      "issue": "3",
+      "page": "473-491"
+    },
+    {
+      "id": "S10",
+      "key": "caminschi2014",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1002/fut.21636",
+      "url": "https://doi.org/10.1002/fut.21636",
+      "title": "Fixing a Leaky Fixing: Short‐Term Market Reactions to the London PM Gold Price Fixing",
+      "authors": [
+        "Caminschi, Andrew",
+        "Heaney, Richard"
+      ],
+      "year": 2014,
+      "journal": "Journal of Futures Markets",
+      "volume": "34",
+      "issue": "11",
+      "page": "1003-1039"
+    },
+    {
+      "id": "S11",
+      "key": "aspris2020",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1002/fut.22120",
+      "url": "https://doi.org/10.1002/fut.22120",
+      "title": "Benchmarks in the spotlight: The impact on exchange traded markets",
+      "authors": [
+        "Aspris, Angelo",
+        "Foley, Sean",
+        "O'Neill, Peter"
+      ],
+      "year": 2020,
+      "journal": "Journal of Futures Markets",
+      "volume": "40",
+      "issue": "11",
+      "page": "1691-1710"
+    },
+    {
+      "id": "S12",
+      "key": "hauptfleisch2016",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1002/fut.21775",
+      "url": "https://doi.org/10.1002/fut.21775",
+      "title": "Who Sets the Price of Gold? London or New York",
+      "authors": [
+        "Hauptfleisch, Martin",
+        "Putniņš, Tālis J.",
+        "Lucey, Brian"
+      ],
+      "year": 2016,
+      "journal": "Journal of Futures Markets",
+      "volume": "36",
+      "issue": "6",
+      "page": "564-586"
+    },
+    {
+      "id": "S13",
+      "key": "xu2005",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.intfin.2004.03.002",
+      "url": "https://doi.org/10.1016/j.intfin.2004.03.002",
+      "title": "Cross-market linkages between U.S. and Japanese precious metals futures trading",
+      "authors": [
+        "Xu, Xiaoqing Eleanor",
+        "Fung, Hung-Gay"
+      ],
+      "year": 2005,
+      "journal": "Journal of International Financial Markets, Institutions and Money",
+      "volume": "15",
+      "issue": "2",
+      "page": "107-124"
+    },
+    {
+      "id": "S14",
+      "key": "lou2019",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2019.03.011",
+      "url": "https://doi.org/10.1016/j.jfineco.2019.03.011",
+      "title": "A tug of war: Overnight versus intraday expected returns",
+      "authors": [
+        "Lou, Dong",
+        "Polk, Christopher",
+        "Skouras, Spyros"
+      ],
+      "year": 2019,
+      "journal": "Journal of Financial Economics",
+      "volume": "134",
+      "issue": "1",
+      "page": "192-213"
+    },
+    {
+      "id": "S15",
+      "key": "lbma_gold_price",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price",
+      "final_url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price",
+      "title": "LBMA Gold Price | LBMA"
+    },
+    {
+      "id": "S16",
+      "key": "wgc_volumes",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.gold.org/goldhub/data/gold-trading-volumes",
+      "final_url": "https://www.gold.org/goldhub/data/gold-trading-volumes",
+      "title": "Gold Trading Volume | Gold Daily Volume | World Gold Council"
+    },
+    {
+      "id": "S17",
+      "key": "holmberg2013",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.frl.2012.09.001",
+      "url": "https://doi.org/10.1016/j.frl.2012.09.001",
+      "title": "Assessing the profitability of intraday opening range breakout strategies",
+      "authors": [
+        "Holmberg, Ulf",
+        "Lönnbark, Carl",
+        "Lundström, Christian"
+      ],
+      "year": 2013,
+      "journal": "Finance Research Letters",
+      "volume": "10",
+      "issue": "1",
+      "page": "27-33"
+    },
+    {
+      "id": "S18",
+      "key": "zarattini2024",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.2139/ssrn.4729284",
+      "url": "https://doi.org/10.2139/ssrn.4729284",
+      "title": "A Profitable Day Trading Strategy For The U.S. Equity Market",
+      "authors": [
+        "Zarattini, Carlo",
+        "Barbon, Andrea",
+        "Aziz, Andrew"
+      ],
+      "year": 2024,
+      "journal": "",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "id": "S19",
+      "key": "fang2014",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.rfe.2013.05.004",
+      "url": "https://doi.org/10.1016/j.rfe.2013.05.004",
+      "title": "Predictability of the simple technical trading rules: An out‐of‐sample test",
+      "authors": [
+        "Fang, Jiali",
+        "Jacobsen, Ben",
+        "Qin, Yafeng"
+      ],
+      "year": 2014,
+      "journal": "Review of Financial Economics",
+      "volume": "23",
+      "issue": "1",
+      "page": "30-45"
+    },
+    {
+      "id": "S20",
+      "key": "lento2007",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1080/17446540701206576",
+      "url": "https://doi.org/10.1080/17446540701206576",
+      "title": "Investment information content in Bollinger Bands?",
+      "authors": [
+        "Lento, C.",
+        "Gradojevic, N.",
+        "Wright, C. S."
+      ],
+      "year": 2007,
+      "journal": "Applied Financial Economics Letters",
+      "volume": "3",
+      "issue": "4",
+      "page": "263-267"
+    },
+    {
+      "id": "S21",
+      "key": "moskowitz2012",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2011.11.003",
+      "url": "https://doi.org/10.1016/j.jfineco.2011.11.003",
+      "title": "Time series momentum",
+      "authors": [
+        "Moskowitz, Tobias J.",
+        "Ooi, Yao Hua",
+        "Pedersen, Lasse Heje"
+      ],
+      "year": 2012,
+      "journal": "Journal of Financial Economics",
+      "volume": "104",
+      "issue": "2",
+      "page": "228-250"
+    },
+    {
+      "id": "S22",
+      "key": "hurst2017",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.3905/jpm.2017.44.1.015",
+      "url": "https://doi.org/10.3905/jpm.2017.44.1.015",
+      "title": "A Century of Evidence on Trend-Following Investing",
+      "authors": [
+        "Hurst, Brian",
+        "Ooi, Yao Hua",
+        "Pedersen, Lasse Heje"
+      ],
+      "year": 2017,
+      "journal": "The Journal of Portfolio Management",
+      "volume": "44",
+      "issue": "1",
+      "page": "15-29"
+    },
+    {
+      "id": "S23",
+      "key": "andersen1997",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/S0927-5398(97)00004-2",
+      "url": "https://doi.org/10.1016/S0927-5398(97)00004-2",
+      "title": "Intraday periodicity and volatility persistence in financial markets",
+      "authors": [
+        "Andersen, Torben G.",
+        "Bollerslev, Tim"
+      ],
+      "year": 1997,
+      "journal": "Journal of Empirical Finance",
+      "volume": "4",
+      "issue": "2-3",
+      "page": "115-158"
+    },
+    {
+      "id": "S24",
+      "key": "andersen1998",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/0022-1082.85732",
+      "url": "https://doi.org/10.1111/0022-1082.85732",
+      "title": "Deutsche Mark–Dollar Volatility: Intraday Activity Patterns, Macroeconomic Announcements, and Longer Run Dependencies",
+      "authors": [
+        "Andersen, Torben G.",
+        "Bollerslev, Tim"
+      ],
+      "year": 1998,
+      "journal": "The Journal of Finance",
+      "volume": "53",
+      "issue": "1",
+      "page": "219-265"
+    },
+    {
+      "id": "S25",
+      "key": "corsi2009",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1093/jjfinec/nbp001",
+      "url": "https://doi.org/10.1093/jjfinec/nbp001",
+      "title": "A Simple Approximate Long-Memory Model of Realized Volatility",
+      "authors": [
+        "Corsi, F."
+      ],
+      "year": 2008,
+      "journal": "Journal of Financial Econometrics",
+      "volume": "7",
+      "issue": "2",
+      "page": "174-196"
+    },
+    {
+      "id": "S26",
+      "key": "batten2010",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1080/13504850701719991",
+      "url": "https://doi.org/10.1080/13504850701719991",
+      "title": "Volatility in the gold futures market",
+      "authors": [
+        "Batten, Jonathan Andrew",
+        "Lucey, Brian M."
+      ],
+      "year": 2010,
+      "journal": "Applied Economics Letters",
+      "volume": "17",
+      "issue": "2",
+      "page": "187-190"
+    },
+    {
+      "id": "S27",
+      "key": "baur2012",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.3905/jai.2012.14.4.026",
+      "url": "https://doi.org/10.3905/jai.2012.14.4.026",
+      "title": "Asymmetric Volatility in the Gold Market",
+      "authors": [
+        "Baur, Dirk G."
+      ],
+      "year": 2012,
+      "journal": "The Journal of Alternative Investments",
+      "volume": "14",
+      "issue": "4",
+      "page": "26-38"
+    },
+    {
+      "id": "S28",
+      "key": "ma2021",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1002/for.2753",
+      "url": "https://doi.org/10.1002/for.2753",
+      "title": "Global economic policy uncertainty and gold futures market volatility: Evidence from Markov regime‐switching GARCH‐MIDAS models",
+      "authors": [
+        "Ma, Feng",
+        "Lu, Xinjie",
+        "Wang, Lu",
+        "Chevallier, Julien"
+      ],
+      "year": 2021,
+      "journal": "Journal of Forecasting",
+      "volume": "40",
+      "issue": "6",
+      "page": "1070-1085"
+    },
+    {
+      "id": "S29",
+      "key": "demirer2021",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1080/13504851.2020.1854658",
+      "url": "https://doi.org/10.1080/13504851.2020.1854658",
+      "title": "A note on oil price shocks and the forecastability of gold realized volatility",
+      "authors": [
+        "Demirer, Riza",
+        "Gupta, Rangan",
+        "Pierdzioch, Christian",
+        "Hussain Shahzad, Syed Jawad"
+      ],
+      "year": 2021,
+      "journal": "Applied Economics Letters",
+      "volume": "28",
+      "issue": "21",
+      "page": "1889-1897"
+    },
+    {
+      "id": "S30",
+      "key": "christiedavid2000",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/S0148-6195(00)00029-1",
+      "url": "https://doi.org/10.1016/S0148-6195(00)00029-1",
+      "title": "Do macroeconomics news releases affect gold and silver prices?",
+      "authors": [
+        "Christie–David, Rohan",
+        "Chaudhry, Mukesh",
+        "Koch, Timothy W."
+      ],
+      "year": 2000,
+      "journal": "Journal of Economics and Business",
+      "volume": "52",
+      "issue": "5",
+      "page": "405-421"
+    },
+    {
+      "id": "S31",
+      "key": "cai2001",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1002/1096-9934(200103)21:3<257::AID-FUT4>3.0.CO;2-W",
+      "url": "https://doi.org/10.1002/1096-9934(200103)21:3<257::AID-FUT4>3.0.CO;2-W",
+      "title": "What moves the gold market?",
+      "authors": [
+        "Cai, Jun",
+        "Cheung, Yan-Leung",
+        "Wong, Michael C. S."
+      ],
+      "year": 2001,
+      "journal": "Journal of Futures Markets",
+      "volume": "21",
+      "issue": "3",
+      "page": "257-278"
+    },
+    {
+      "id": "S32",
+      "key": "roache2010",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.qref.2010.02.007",
+      "url": "https://doi.org/10.1016/j.qref.2010.02.007",
+      "title": "The effects of economic news on commodity prices",
+      "authors": [
+        "Roache, Shaun K.",
+        "Rossi, Marco"
+      ],
+      "year": 2010,
+      "journal": "The Quarterly Review of Economics and Finance",
+      "volume": "50",
+      "issue": "3",
+      "page": "377-385"
+    },
+    {
+      "id": "S33",
+      "key": "elder2012",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jbankfin.2011.06.007",
+      "url": "https://doi.org/10.1016/j.jbankfin.2011.06.007",
+      "title": "Impact of macroeconomic news on metal futures",
+      "authors": [
+        "Elder, John",
+        "Miao, Hong",
+        "Ramchander, Sanjay"
+      ],
+      "year": 2012,
+      "journal": "Journal of Banking & Finance",
+      "volume": "36",
+      "issue": "1",
+      "page": "51-65"
+    },
+    {
+      "id": "S34",
+      "key": "smales2015",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.irfa.2015.01.017",
+      "url": "https://doi.org/10.1016/j.irfa.2015.01.017",
+      "title": "The importance of belief dispersion in the response of gold futures to macroeconomic announcements",
+      "authors": [
+        "Smales, Lee A.",
+        "Yang, Yi"
+      ],
+      "year": 2015,
+      "journal": "International Review of Financial Analysis",
+      "volume": "41",
+      "issue": "",
+      "page": "292-302"
+    },
+    {
+      "id": "S35",
+      "key": "chaboud2014",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/jofi.12186",
+      "url": "https://doi.org/10.1111/jofi.12186",
+      "title": "Rise of the Machines: Algorithmic Trading in the Foreign Exchange Market",
+      "authors": [
+        "CHABOUD, ALAIN P.",
+        "CHIQUOINE, BENJAMIN",
+        "HJALMARSSON, ERIK",
+        "VEGA, CLARA"
+      ],
+      "year": 2014,
+      "journal": "The Journal of Finance",
+      "volume": "69",
+      "issue": "5",
+      "page": "2045-2084"
+    },
+    {
+      "id": "S36",
+      "key": "lucca2015",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/jofi.12196",
+      "url": "https://doi.org/10.1111/jofi.12196",
+      "title": "The Pre‐FOMC Announcement Drift",
+      "authors": [
+        "LUCCA, DAVID O.",
+        "MOENCH, EMANUEL"
+      ],
+      "year": 2015,
+      "journal": "The Journal of Finance",
+      "volume": "70",
+      "issue": "1",
+      "page": "329-371"
+    },
+    {
+      "id": "S37",
+      "key": "kurov2021",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.frl.2020.101781",
+      "url": "https://doi.org/10.1016/j.frl.2020.101781",
+      "title": "The disappearing pre-FOMC announcement drift",
+      "authors": [
+        "Kurov, Alexander",
+        "Wolfe, Marketa Halova",
+        "Gilbert, Thomas"
+      ],
+      "year": 2021,
+      "journal": "Finance Research Letters",
+      "volume": "40",
+      "issue": "",
+      "page": "101781"
+    },
+    {
+      "id": "S38",
+      "key": "capie2005",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.intfin.2004.07.002",
+      "url": "https://doi.org/10.1016/j.intfin.2004.07.002",
+      "title": "Gold as a hedge against the dollar",
+      "authors": [
+        "Capie, Forrest",
+        "Mills, Terence C.",
+        "Wood, Geoffrey"
+      ],
+      "year": 2005,
+      "journal": "Journal of International Financial Markets, Institutions and Money",
+      "volume": "15",
+      "issue": "4",
+      "page": "343-352"
+    },
+    {
+      "id": "S39",
+      "key": "baurlucey2010",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/j.1540-6288.2010.00244.x",
+      "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+      "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+      "authors": [
+        "Baur, Dirk G.",
+        "Lucey, Brian M."
+      ],
+      "year": 2010,
+      "journal": "Financial Review",
+      "volume": "45",
+      "issue": "2",
+      "page": "217-229"
+    },
+    {
+      "id": "S40",
+      "key": "erbharvey2013",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.2469/faj.v69.n4.1",
+      "url": "https://doi.org/10.2469/faj.v69.n4.1",
+      "title": "The Golden Dilemma",
+      "authors": [
+        "Erb, Claude B.",
+        "Harvey, Campbell R."
+      ],
+      "year": 2013,
+      "journal": "Financial Analysts Journal",
+      "volume": "69",
+      "issue": "4",
+      "page": "10-42"
+    },
+    {
+      "id": "S41",
+      "key": "oconnor2015",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.irfa.2015.07.005",
+      "url": "https://doi.org/10.1016/j.irfa.2015.07.005",
+      "title": "The financial economics of gold — A survey",
+      "authors": [
+        "O'Connor, Fergal A.",
+        "Lucey, Brian M.",
+        "Batten, Jonathan A.",
+        "Baur, Dirk G."
+      ],
+      "year": 2015,
+      "journal": "International Review of Financial Analysis",
+      "volume": "41",
+      "issue": "",
+      "page": "186-205"
+    },
+    {
+      "id": "S42",
+      "key": "chicagofed_464",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.chicagofed.org/publications/chicago-fed-letter/2021/464",
+      "final_url": "https://www.chicagofed.org/publications/chicago-fed-letter/2021/464",
+      "title": "What Drives Gold Prices? - Federal Reserve Bank of Chicago"
+    },
+    {
+      "id": "S43",
+      "key": "wgc_gram",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.gold.org/goldhub/tools/gold-return-attribution-model",
+      "final_url": "https://www.gold.org/goldhub/tools/gold-return-attribution-model",
+      "title": "Gold Return Attribution Model | World Gold Council"
+    },
+    {
+      "id": "S44",
+      "key": "ecb_fsr_2025",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2025/html/ecb.fsrbox202505_02~7f616fcd3f.en.html",
+      "final_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2025/html/ecb.fsrbox202505_02~7f616fcd3f.en.html",
+      "title": "What does the record price of gold tell us about risk perceptions in financial markets?"
+    },
+    {
+      "id": "S45",
+      "key": "bis_wp1380",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.bis.org/publications/working-paper-1380-chasing-el-dorado-gold-under-shifting-geopolitical-and-financial-condition",
+      "final_url": "https://www.bis.org/publications/working-paper-1380-chasing-el-dorado-gold-under-shifting-geopolitical-and-financial-condition",
+      "title": "Chasing El Dorado: gold under shifting geopolitical and financial conditions"
+    },
+    {
+      "id": "S46",
+      "key": "roll1984",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/j.1540-6261.1984.tb03897.x",
+      "url": "https://doi.org/10.1111/j.1540-6261.1984.tb03897.x",
+      "title": "A Simple Implicit Measure of the Effective Bid‐Ask Spread in an Efficient Market",
+      "authors": [
+        "ROLL, RICHARD"
+      ],
+      "year": 1984,
+      "journal": "The Journal of Finance",
+      "volume": "39",
+      "issue": "4",
+      "page": "1127-1139"
+    },
+    {
+      "id": "S47",
+      "key": "glosten1985",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/0304-405X(85)90044-3",
+      "url": "https://doi.org/10.1016/0304-405X(85)90044-3",
+      "title": "Bid, ask and transaction prices in a specialist market with heterogeneously informed traders",
+      "authors": [
+        "Glosten, Lawrence R.",
+        "Milgrom, Paul R."
+      ],
+      "year": 1985,
+      "journal": "Journal of Financial Economics",
+      "volume": "14",
+      "issue": "1",
+      "page": "71-100"
+    },
+    {
+      "id": "S48",
+      "key": "handa1996",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/j.1540-6261.1996.tb05228.x",
+      "url": "https://doi.org/10.1111/j.1540-6261.1996.tb05228.x",
+      "title": "Limit Order Trading",
+      "authors": [
+        "HANDA, PUNEET",
+        "SCHWARTZ, ROBERT A."
+      ],
+      "year": 1996,
+      "journal": "The Journal of Finance",
+      "volume": "51",
+      "issue": "5",
+      "page": "1835-1861"
+    },
+    {
+      "id": "S49",
+      "key": "lo2002",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/S0304-405X(02)00134-4",
+      "url": "https://doi.org/10.1016/S0304-405X(02)00134-4",
+      "title": "Econometric models of limit-order executions",
+      "authors": [
+        "Lo, Andrew W.",
+        "MacKinlay, A.Craig",
+        "Zhang, June"
+      ],
+      "year": 2002,
+      "journal": "Journal of Financial Economics",
+      "volume": "65",
+      "issue": "1",
+      "page": "31-71"
+    },
+    {
+      "id": "S50",
+      "key": "cont2014",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1093/jjfinec/nbt003",
+      "url": "https://doi.org/10.1093/jjfinec/nbt003",
+      "title": "The Price Impact of Order Book Events",
+      "authors": [
+        "Cont, R.",
+        "Kukanov, A.",
+        "Stoikov, S."
+      ],
+      "year": 2014,
+      "journal": "Journal of Financial Econometrics",
+      "volume": "12",
+      "issue": "1",
+      "page": "47-88"
+    },
+    {
+      "id": "S51",
+      "key": "ohara2015",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2015.01.003",
+      "url": "https://doi.org/10.1016/j.jfineco.2015.01.003",
+      "title": "High frequency market microstructure",
+      "authors": [
+        "O’Hara, Maureen"
+      ],
+      "year": 2015,
+      "journal": "Journal of Financial Economics",
+      "volume": "116",
+      "issue": "2",
+      "page": "257-270"
+    },
+    {
+      "id": "S52",
+      "key": "novymarx2016",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1093/rfs/hhv063",
+      "url": "https://doi.org/10.1093/rfs/hhv063",
+      "title": "A Taxonomy of Anomalies and Their Trading Costs",
+      "authors": [
+        "Novy-Marx, Robert",
+        "Velikov, Mihail"
+      ],
+      "year": 2016,
+      "journal": "Review of Financial Studies",
+      "volume": "29",
+      "issue": "1",
+      "page": "104-147"
+    },
+    {
+      "id": "S53",
+      "key": "patton2020",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.jfineco.2020.02.012",
+      "url": "https://doi.org/10.1016/j.jfineco.2020.02.012",
+      "title": "What you see is not what you get: The costs of trading market anomalies",
+      "authors": [
+        "Patton, Andrew J.",
+        "Weller, Brian M."
+      ],
+      "year": 2020,
+      "journal": "Journal of Financial Economics",
+      "volume": "137",
+      "issue": "2",
+      "page": "515-549"
+    },
+    {
+      "id": "S54",
+      "key": "barber2014",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1016/j.finmar.2013.05.006",
+      "url": "https://doi.org/10.1016/j.finmar.2013.05.006",
+      "title": "The cross-section of speculator skill: Evidence from day trading",
+      "authors": [
+        "Barber, Brad M.",
+        "Lee, Yi-Tsung",
+        "Liu, Yu-Jane",
+        "Odean, Terrance"
+      ],
+      "year": 2014,
+      "journal": "Journal of Financial Markets",
+      "volume": "18",
+      "issue": "",
+      "page": "1-24"
+    },
+    {
+      "id": "S55",
+      "key": "chague2020",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.2139/ssrn.3423101",
+      "url": "https://doi.org/10.2139/ssrn.3423101",
+      "title": "Day Trading for a Living?",
+      "authors": [
+        "Chague, Fernando",
+        "De-Losso, Rodrigo",
+        "Giovannetti, Bruno"
+      ],
+      "year": 2019,
+      "journal": "",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "id": "S56",
+      "key": "esma_2018",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors",
+      "final_url": "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors",
+      "title": "ESMA agrees to prohibit binary options and restrict CFDs to protect retail investors"
+    },
+    {
+      "id": "S57",
+      "key": "harris2003",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1093/oso/9780195144703.001.0001",
+      "url": "https://doi.org/10.1093/oso/9780195144703.001.0001",
+      "title": "Trading and Exchanges",
+      "authors": [
+        "Harris, Larry"
+      ],
+      "year": 2002,
+      "journal": "",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "id": "S58",
+      "key": "white2000",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/1468-0262.00152",
+      "url": "https://doi.org/10.1111/1468-0262.00152",
+      "title": "A Reality Check for Data Snooping",
+      "authors": [
+        "White, Halbert"
+      ],
+      "year": 2000,
+      "journal": "Econometrica",
+      "volume": "68",
+      "issue": "5",
+      "page": "1097-1126"
+    },
+    {
+      "id": "S59",
+      "key": "hansen2005",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1198/073500105000000063",
+      "url": "https://doi.org/10.1198/073500105000000063",
+      "title": "A Test for Superior Predictive Ability",
+      "authors": [
+        "Hansen, Peter Reinhard"
+      ],
+      "year": 2005,
+      "journal": "Journal of Business & Economic Statistics",
+      "volume": "23",
+      "issue": "4",
+      "page": "365-380"
+    },
+    {
+      "id": "S60",
+      "key": "romanowolf2005",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1111/j.1468-0262.2005.00615.x",
+      "url": "https://doi.org/10.1111/j.1468-0262.2005.00615.x",
+      "title": "Stepwise Multiple Testing as Formalized Data Snooping",
+      "authors": [
+        "Romano, Joseph P.",
+        "Wolf, Michael"
+      ],
+      "year": 2005,
+      "journal": "Econometrica",
+      "volume": "73",
+      "issue": "4",
+      "page": "1237-1282"
+    },
+    {
+      "id": "S61",
+      "key": "bailey2014notices",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1090/noti1105",
+      "url": "https://doi.org/10.1090/noti1105",
+      "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+      "authors": [
+        "Bailey, David H.",
+        "Borwein, Jonathan M.",
+        "López de Prado, Marcos",
+        "Zhu, Qiji Jim"
+      ],
+      "year": 2014,
+      "journal": "Notices of the American Mathematical Society",
+      "volume": "61",
+      "issue": "5",
+      "page": "458"
+    },
+    {
+      "id": "S62",
+      "key": "bailey2014dsr",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.3905/jpm.2014.40.5.094",
+      "url": "https://doi.org/10.3905/jpm.2014.40.5.094",
+      "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+      "authors": [
+        "Bailey, David H.",
+        "López de Prado, Marcos"
+      ],
+      "year": 2014,
+      "journal": "The Journal of Portfolio Management",
+      "volume": "40",
+      "issue": "5",
+      "page": "94-107"
+    },
+    {
+      "id": "S63",
+      "key": "bailey2017pbo",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.21314/JCF.2016.322",
+      "url": "https://doi.org/10.21314/JCF.2016.322",
+      "title": "The probability of backtest overfitting",
+      "authors": [
+        "Bailey, David",
+        "Borwein, Jonathan",
+        "López de Prado, Marcos",
+        "Zhu, Qiji Jim"
+      ],
+      "year": 2016,
+      "journal": "The Journal of Computational Finance",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "id": "S64",
+      "key": "harvey2016",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.1093/rfs/hhv059",
+      "url": "https://doi.org/10.1093/rfs/hhv059",
+      "title": "… and the Cross-Section of Expected Returns",
+      "authors": [
+        "Harvey, Campbell R.",
+        "Liu, Yan",
+        "Zhu, Heqing"
+      ],
+      "year": 2016,
+      "journal": "Review of Financial Studies",
+      "volume": "29",
+      "issue": "1",
+      "page": "5-68"
+    },
+    {
+      "id": "S65",
+      "key": "wiley_afml",
+      "method": "http",
+      "ok": true,
+      "status": 200,
+      "url": "https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086",
+      "final_url": "https://www.wiley.com/en-us/shop/general-finance-investments/advances-in-financial-machine-learning-p-9781119482086",
+      "title": "Advances in Financial Machine Learning | Wiley"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2304.07619",
+      "url": "https://arxiv.org/abs/2304.07619",
+      "title": "Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models",
+      "authors": [
+        "Alejandro Lopez-Lira",
+        "Yuehua Tang"
+      ],
+      "year": 2023,
+      "published": "2023-04-15",
+      "summary": "We document the capability of large language models (LLMs) like ChatGPT to predict stock market reactions from news headlines without direct financial training. Using post-knowledge-cutoff headlines, GPT-4 captures initial market responses, achieving approximately 90% portfolio-day hit rates for the non-tradable initial reaction. GPT-4 scores also significantly predict the subsequent drift, especially for small stocks and negative news. Forecasting ability generally increases with model size, suggesting that financial reasoning is an emerging capacity of complex LLMs. Strategy returns decline as LLM adoption rises, consistent with improved price efficiency. To rationalize these findings, we develop a theoretical model that incorporates LLM technology, information-processing capacity constraints, underreaction, and limits to arbitrage.",
+      "id": "S66",
+      "key": "lopezlira2023",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2306.06031",
+      "url": "https://arxiv.org/abs/2306.06031",
+      "title": "FinGPT: Open-Source Financial Large Language Models",
+      "authors": [
+        "Hongyang Yang",
+        "Xiao-Yang Liu",
+        "Christina Dan Wang"
+      ],
+      "year": 2023,
+      "published": "2023-06-09",
+      "summary": "Large language models (LLMs) have shown the potential of revolutionizing natural language processing tasks in diverse domains, sparking great interest in finance. Accessing high-quality financial data is the first challenge for financial LLMs (FinLLMs). While proprietary models like BloombergGPT have taken advantage of their unique data accumulation, such privileged access calls for an open-source alternative to democratize Internet-scale financial data. In this paper, we present an open-source large language model, FinGPT, for the finance sector. Unlike proprietary models, FinGPT takes a data-centric approach, providing researchers and practitioners with accessible and transparent resources to develop their FinLLMs. We highlight the importance of an automatic data curation pipeline and the lightweight low-rank adaptation technique in building FinGPT. Furthermore, we showcase several potential applications as stepping stones for users, such as robo-advising, algorithmic trading, and low-code development. Through collaborative efforts within the open-source AI4Finance community, FinGPT aims to stimulate innovation, democratize FinLLMs, and unlock new opportunities in open finance. Two associated code repos are https://github.com/AI4Finance-Foundation/FinGPT and https://github.com/AI4Finance-Foundation/FinNLP",
+      "id": "S67",
+      "key": "fingpt2023",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2311.13743",
+      "url": "https://arxiv.org/abs/2311.13743",
+      "title": "FinMem: A Performance-Enhanced LLM Trading Agent with Layered Memory and Character Design",
+      "authors": [
+        "Yangyang Yu",
+        "Haohang Li",
+        "Zhi Chen",
+        "Yuechen Jiang",
+        "Yang Li",
+        "Denghui Zhang",
+        "Rong Liu",
+        "Jordan W. Suchow",
+        "Khaldoun Khashanah"
+      ],
+      "year": 2023,
+      "published": "2023-11-23",
+      "summary": "Recent advancements in Large Language Models (LLMs) have exhibited notable efficacy in question-answering (QA) tasks across diverse domains. Their prowess in integrating extensive web knowledge has fueled interest in developing LLM-based autonomous agents. While LLMs are efficient in decoding human instructions and deriving solutions by holistically processing historical inputs, transitioning to purpose-driven agents requires a supplementary rational architecture to process multi-source information, establish reasoning chains, and prioritize critical tasks. Addressing this, we introduce \\textsc{FinMem}, a novel LLM-based agent framework devised for financial decision-making. It encompasses three core modules: Profiling, to customize the agent's characteristics; Memory, with layered message processing, to aid the agent in assimilating hierarchical financial data; and Decision-making, to convert insights gained from memories into investment decisions. Notably, \\textsc{FinMem}'s memory module aligns closely with the cognitive structure of human traders, offering robust interpretability and real-time tuning. Its adjustable cognitive span allows for the retention of critical information beyond human perceptual limits, thereby enhancing trading outcomes. This framework enables the agent to self-evolve its professional knowledge, react agilely to new investment cues, and continuously refine trading decisions in the volatile financial environment. We first compare \\textsc{FinMem} with various algorithmic agents on a scalable real-world financial dataset, underscoring its leading trading performance in stocks. We then fine-tuned the agent's perceptual span and character setting to achieve a significantly enhanced trading performance. Collectively, \\textsc{FinMem} presents a cutting-edge LLM agent framework for automated trading, boosting cumulative investment returns.",
+      "id": "S68",
+      "key": "finmem2023",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2407.06567",
+      "url": "https://arxiv.org/abs/2407.06567",
+      "title": "FinCon: A Synthesized LLM Multi-Agent System with Conceptual Verbal Reinforcement for Enhanced Financial Decision Making",
+      "authors": [
+        "Yangyang Yu",
+        "Zhiyuan Yao",
+        "Haohang Li",
+        "Zhiyang Deng",
+        "Yupeng Cao",
+        "Zhi Chen",
+        "Jordan W. Suchow",
+        "Rong Liu",
+        "Zhenyu Cui",
+        "Zhaozhuo Xu",
+        "Denghui Zhang",
+        "Koduvayur Subbalakshmi",
+        "Guojun Xiong",
+        "Yueru He",
+        "Jimin Huang",
+        "Dong Li",
+        "Qianqian Xie"
+      ],
+      "year": 2024,
+      "published": "2024-07-09",
+      "summary": "Large language models (LLMs) have demonstrated notable potential in conducting complex tasks and are increasingly utilized in various financial applications. However, high-quality sequential financial investment decision-making remains challenging. These tasks require multiple interactions with a volatile environment for every decision, demanding sufficient intelligence to maximize returns and manage risks. Although LLMs have been used to develop agent systems that surpass human teams and yield impressive investment returns, opportunities to enhance multi-sourced information synthesis and optimize decision-making outcomes through timely experience refinement remain unexplored. Here, we introduce the FinCon, an LLM-based multi-agent framework with CONceptual verbal reinforcement tailored for diverse FINancial tasks. Inspired by effective real-world investment firm organizational structures, FinCon utilizes a manager-analyst communication hierarchy. This structure allows for synchronized cross-functional agent collaboration towards unified goals through natural language interactions and equips each agent with greater memory capacity than humans. Additionally, a risk-control component in FinCon enhances decision quality by episodically initiating a self-critiquing mechanism to update systematic investment beliefs. The conceptualized beliefs serve as verbal reinforcement for the future agent's behavior and can be selectively propagated to the appropriate node that requires knowledge updates. This feature significantly improves performance while reducing unnecessary peer-to-peer communication costs. Moreover, FinCon demonstrates strong generalization capabilities in various financial tasks, including single stock trading and portfolio management.",
+      "id": "S69",
+      "key": "fincon2024",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2407.18957",
+      "url": "https://arxiv.org/abs/2407.18957",
+      "title": "When AI Meets Finance (StockAgent): Large Language Model-based Stock Trading in Simulated Real-world Environments",
+      "authors": [
+        "Chong Zhang",
+        "Xinyi Liu",
+        "Zhongmou Zhang",
+        "Mingyu Jin",
+        "Lingyao Li",
+        "Zhenting Wang",
+        "Wenyue Hua",
+        "Dong Shu",
+        "Suiyuan Zhu",
+        "Xiaobo Jin",
+        "Sujian Li",
+        "Mengnan Du",
+        "Yongfeng Zhang"
+      ],
+      "year": 2024,
+      "published": "2024-07-15",
+      "summary": "Can AI Agents simulate real-world trading environments to investigate the impact of external factors on stock trading activities (e.g., macroeconomics, policy changes, company fundamentals, and global events)? These factors, which frequently influence trading behaviors, are critical elements in the quest for maximizing investors' profits. Our work attempts to solve this problem through large language model based agents. We have developed a multi-agent AI system called StockAgent, driven by LLMs, designed to simulate investors' trading behaviors in response to the real stock market. The StockAgent allows users to evaluate the impact of different external factors on investor trading and to analyze trading behavior and profitability effects. Additionally, StockAgent avoids the test set leakage issue present in existing trading simulation systems based on AI Agents. Specifically, it prevents the model from leveraging prior knowledge it may have acquired related to the test data. We evaluate different LLMs under the framework of StockAgent in a stock trading environment that closely resembles real-world conditions. The experimental results demonstrate the impact of key external factors on stock market trading, including trading behavior and stock price fluctuation rules. This research explores the study of agents' free trading gaps in the context of no prior knowledge related to market data. The patterns identified through StockAgent simulations provide valuable insights for LLM-based investment advice and stock recommendation. The code is available at https://github.com/MingyuJ666/Stockagent.",
+      "id": "S70",
+      "key": "stockagent2024",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2412.20138",
+      "url": "https://arxiv.org/abs/2412.20138",
+      "title": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+      "authors": [
+        "Yijia Xiao",
+        "Edward Sun",
+        "Di Luo",
+        "Wei Wang"
+      ],
+      "year": 2024,
+      "published": "2024-12-28",
+      "summary": "Significant progress has been made in automated problem-solving using societies of agents powered by large language models (LLMs). In finance, efforts have largely focused on single-agent systems handling specific tasks or multi-agent frameworks independently gathering data. However, the multi-agent systems' potential to replicate real-world trading firms' collaborative dynamics remains underexplored. TradingAgents proposes a novel stock trading framework inspired by trading firms, featuring LLM-powered agents in specialized roles such as fundamental analysts, sentiment analysts, technical analysts, and traders with varied risk profiles. The framework includes Bull and Bear researcher agents assessing market conditions, a risk management team monitoring exposure, and traders synthesizing insights from debates and historical data to make informed decisions. By simulating a dynamic, collaborative trading environment, this framework aims to improve trading performance. Detailed architecture and extensive experiments reveal its superiority over baseline models, with notable improvements in cumulative returns, Sharpe ratio, and maximum drawdown, highlighting the potential of multi-agent LLM frameworks in financial trading. TradingAgents is available at https://github.com/TauricResearch/TradingAgents.",
+      "id": "S71",
+      "key": "tradingagents2024",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2309.17322",
+      "url": "https://arxiv.org/abs/2309.17322",
+      "title": "Assessing Look-Ahead Bias in Stock Return Predictions Generated By GPT Sentiment Analysis",
+      "authors": [
+        "Paul Glasserman",
+        "Caden Lin"
+      ],
+      "year": 2023,
+      "published": "2023-09-29",
+      "summary": "Large language models (LLMs), including ChatGPT, can extract profitable trading signals from the sentiment in news text. However, backtesting such strategies poses a challenge because LLMs are trained on many years of data, and backtesting produces biased results if the training and backtesting periods overlap. This bias can take two forms: a look-ahead bias, in which the LLM may have specific knowledge of the stock returns that followed a news article, and a distraction effect, in which general knowledge of the companies named interferes with the measurement of a text's sentiment. We investigate these sources of bias through trading strategies driven by the sentiment of financial news headlines. We compare trading performance based on the original headlines with de-biased strategies in which we remove the relevant company's identifiers from the text. In-sample (within the LLM training window), we find, surprisingly, that the anonymized headlines outperform, indicating that the distraction effect has a greater impact than look-ahead bias. This tendency is particularly strong for larger companies--companies about which we expect an LLM to have greater general knowledge. Out-of-sample, look-ahead bias is not a concern but distraction remains possible. Our proposed anonymization procedure is therefore potentially useful in out-of-sample implementation, as well as for de-biased backtesting.",
+      "id": "S72",
+      "key": "glasserman2023",
+      "method": "arxiv"
+    },
+    {
+      "id": "S73",
+      "key": "sarkar2024",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.2139/ssrn.4754678",
+      "url": "https://doi.org/10.2139/ssrn.4754678",
+      "title": "Lookahead Bias in Pretrained Language Models",
+      "authors": [
+        "Sarkar, Suproteem",
+        "Vafa, Keyon"
+      ],
+      "year": 2024,
+      "journal": "",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2504.14765",
+      "url": "https://arxiv.org/abs/2504.14765",
+      "title": "The Memorization Problem: Can We Trust LLMs' Economic Forecasts?",
+      "authors": [
+        "Alejandro Lopez-Lira",
+        "Yuehua Tang",
+        "Mingyin Zhu"
+      ],
+      "year": 2025,
+      "published": "2025-04-20",
+      "summary": "Large language models (LLMs) cannot be trusted for economic forecasts during periods covered by their training data. Counterfactual forecasting ability is non-identified when the model has seen the realized values: any observed output is consistent with both genuine skill and memorization. Any evidence of memorization represents only a lower bound on encoded knowledge. We demonstrate LLMs have memorized economic and financial data, recalling exact values before their knowledge cutoff. Instructions to respect historical boundaries fail to prevent recall-level accuracy, and masking fails as LLMs reconstruct entities and dates from minimal context. Post-cutoff, we observe no recall. Memorization extends to embeddings.",
+      "id": "S74",
+      "key": "lopezlira2025",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2505.07078",
+      "url": "https://arxiv.org/abs/2505.07078",
+      "title": "Can LLM-based Financial Investing Strategies Outperform the Market in Long Run?",
+      "authors": [
+        "Weixian Waylon Li",
+        "Hyeonjun Kim",
+        "Mihai Cucuringu",
+        "Tiejun Ma"
+      ],
+      "year": 2025,
+      "published": "2025-05-11",
+      "summary": "Large Language Models (LLMs) have recently been leveraged for asset pricing tasks and stock trading applications, enabling AI agents to generate investment decisions from unstructured financial data. However, most evaluations of LLM timing-based investing strategies are conducted on narrow timeframes and limited stock universes, overstating effectiveness due to survivorship and data-snooping biases. We critically assess their generalizability and robustness by proposing FINSABER, a backtesting framework evaluating timing-based strategies across longer periods and a larger universe of symbols. Systematic backtests over two decades and 100+ symbols reveal that previously reported LLM advantages deteriorate significantly under broader cross-section and over a longer-term evaluation. Our market regime analysis further demonstrates that LLM strategies are overly conservative in bull markets, underperforming passive benchmarks, and overly aggressive in bear markets, incurring heavy losses. These findings highlight the need to develop LLM strategies that are able to prioritise trend detection and regime-aware risk controls over mere scaling of framework complexity.",
+      "id": "S75",
+      "key": "finsaber2025",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2310.13548",
+      "url": "https://arxiv.org/abs/2310.13548",
+      "title": "Towards Understanding Sycophancy in Language Models",
+      "authors": [
+        "Mrinank Sharma",
+        "Meg Tong",
+        "Tomasz Korbak",
+        "David Duvenaud",
+        "Amanda Askell",
+        "Samuel R. Bowman",
+        "Newton Cheng",
+        "Esin Durmus",
+        "Zac Hatfield-Dodds",
+        "Scott R. Johnston",
+        "Shauna Kravec",
+        "Timothy Maxwell",
+        "Sam McCandlish",
+        "Kamal Ndousse",
+        "Oliver Rausch",
+        "Nicholas Schiefer",
+        "Da Yan",
+        "Miranda Zhang",
+        "Ethan Perez"
+      ],
+      "year": 2023,
+      "published": "2023-10-20",
+      "summary": "Human feedback is commonly utilized to finetune AI assistants. But human feedback may also encourage model responses that match user beliefs over truthful ones, a behaviour known as sycophancy. We investigate the prevalence of sycophancy in models whose finetuning procedure made use of human feedback, and the potential role of human preference judgments in such behavior. We first demonstrate that five state-of-the-art AI assistants consistently exhibit sycophancy across four varied free-form text-generation tasks. To understand if human preferences drive this broadly observed behavior, we analyze existing human preference data. We find that when a response matches a user's views, it is more likely to be preferred. Moreover, both humans and preference models (PMs) prefer convincingly-written sycophantic responses over correct ones a non-negligible fraction of the time. Optimizing model outputs against PMs also sometimes sacrifices truthfulness in favor of sycophancy. Overall, our results indicate that sycophancy is a general behavior of state-of-the-art AI assistants, likely driven in part by human preference judgments favoring sycophantic responses.",
+      "id": "S76",
+      "key": "sharma2023",
+      "method": "arxiv"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2311.17371",
+      "url": "https://arxiv.org/abs/2311.17371",
+      "title": "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
+      "authors": [
+        "Andries Smit",
+        "Paul Duckworth",
+        "Nathan Grinsztajn",
+        "Thomas D. Barrett",
+        "Arnu Pretorius"
+      ],
+      "year": 2023,
+      "published": "2023-11-29",
+      "summary": "Recent advancements in large language models (LLMs) underscore their potential for responding to inquiries in various domains. However, ensuring that generative agents provide accurate and reliable answers remains an ongoing challenge. In this context, multi-agent debate (MAD) has emerged as a promising strategy for enhancing the truthfulness of LLMs. We benchmark a range of debating and prompting strategies to explore the trade-offs between cost, time, and accuracy. Importantly, we find that multi-agent debating systems, in their current form, do not reliably outperform other proposed prompting strategies, such as self-consistency and ensembling using multiple reasoning paths. However, when performing hyperparameter tuning, several MAD systems, such as Multi-Persona, perform better. This suggests that MAD protocols might not be inherently worse than other approaches, but that they are more sensitive to different hyperparameter settings and difficult to optimize. We build on these results to offer insights into improving debating strategies, such as adjusting agent agreement levels, which can significantly enhance performance and even surpass all other non-debate protocols we evaluated. We provide an open-source repository to the community with several state-of-the-art protocols together with evaluation scripts to benchmark across popular research datasets.",
+      "id": "S77",
+      "key": "smit2023",
+      "method": "arxiv"
+    },
+    {
+      "id": "S78",
+      "key": "estornell2024",
+      "method": "crossref",
+      "ok": true,
+      "doi": "10.52202/079017-0911",
+      "url": "https://doi.org/10.52202/079017-0911",
+      "title": "Multi-LLM Debate: Framework, Principals, and Interventions",
+      "authors": [
+        "Estornell, Andrew",
+        "Liu, Yang"
+      ],
+      "year": 2024,
+      "journal": "Advances in Neural Information Processing Systems 37",
+      "volume": "",
+      "issue": "",
+      "page": "28938-28964"
+    },
+    {
+      "ok": true,
+      "arxiv_id": "2408.04667",
+      "url": "https://arxiv.org/abs/2408.04667",
+      "title": "Non-Determinism of \"Deterministic\" LLM Settings",
+      "authors": [
+        "Berk Atil",
+        "Sarp Aykent",
+        "Alexa Chittams",
+        "Lisheng Fu",
+        "Rebecca J. Passonneau",
+        "Evan Radcliffe",
+        "Guru Rajan Rajagopal",
+        "Adam Sloan",
+        "Tomasz Tudrej",
+        "Ferhan Ture",
+        "Zhe Wu",
+        "Lixinyu Xu",
+        "Breck Baldwin"
+      ],
+      "year": 2024,
+      "published": "2024-08-06",
+      "summary": "LLM (large language model) practitioners commonly notice that outputs can vary for the same inputs under settings expected to be deterministic. Yet the questions of how pervasive this is, and with what impact on results, have not to our knowledge been systematically investigated. We investigate non-determinism in five LLMs configured to be deterministic when applied to eight common tasks in across 10 runs, in both zero-shot and few-shot settings. We see accuracy variations up to 15% across naturally occurring runs with a gap of best possible performance to worst possible performance up to 70%. In fact, none of the LLMs consistently delivers repeatable accuracy across all tasks, much less identical output strings. Sharing preliminary results with insiders has revealed that non-determinism perhaps essential to the efficient use of compute resources via co-mingled data in input buffers so this issue is not going away anytime soon. To better quantify our observations, we introduce metrics focused on quantifying determinism, TARr@N for the total agreement rate at N runs over raw output, and TARa@N for total agreement rate of parsed-out answers. Our code and data are publicly available at https://github.com/breckbaldwin/llm-stability.",
+      "id": "S79",
+      "key": "atil2024",
+      "method": "arxiv"
+    }
+  ]
+}

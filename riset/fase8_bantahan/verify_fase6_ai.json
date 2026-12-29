@@ -1,0 +1,59 @@
+{
+  "holdout_lock_all_checkpoints": "PASS",
+  "contamination_cutoff_verified": "2026-09-22T18:20:00+00:00",
+  "scorecard_power_verified": {
+    "n_iid_2s": 1469,
+    "n_iid_1s": 1157,
+    "n_overlap_2s": 5074,
+    "vif16": 3.4538
+  },
+  "raw_jsonl_repro": {
+    "latency_council_s": 56.98,
+    "latency_single_s": 11.15,
+    "exp_a_single_tara5": 0.8125,
+    "combined_risk_vetoes_all_220_runs": 1,
+    "council_risk_vetoes_all_80_runs": 0,
+    "exp_b_buy_sell_hold": [
+      371,
+      92,
+      17
+    ],
+    "exp_b_unanimous_8of8": 28,
+    "exp_b_macro_halluc_council_vs_single": [
+      57,
+      0
+    ],
+    "exp_b2_flips_and_soros": [
+      13,
+      9
+    ],
+    "exp_c_blocked_9_sells_mean_r_buruk": 0.5191
+  },
+  "adversarial_simulator_comparison_buruk": {
+    "tactics_rl_unmapped_session_keys": [],
+    "dst_session_mismatches_in_60_moments": 3,
+    "mean_diff_exact_simcore_minus_evalutils_quant": -0.0172,
+    "max_abs_diff_single_trade": 0.0935,
+    "conditions_exact_simcore_vs_evalutils": {
+      "a_quant": {
+        "n": 60,
+        "eval_utils_mean_R": -0.2763,
+        "exact_simcore_mean_R": -0.2935,
+        "delta_R": -0.0172
+      },
+      "c_single": {
+        "n": 58,
+        "eval_utils_mean_R": -0.2881,
+        "exact_simcore_mean_R": -0.304,
+        "delta_R": -0.016
+      },
+      "d_council_eq": {
+        "n": 51,
+        "eval_utils_mean_R": -0.3039,
+        "exact_simcore_mean_R": -0.3192,
+        "delta_R": -0.0153
+      }
+    }
+  },
+  "percobaan_fase6_rows": 27
+}

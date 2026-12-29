@@ -1,0 +1,53 @@
+{
+  "git_status_raw": "?? riset/",
+  "git_clean_only_riset": true,
+  "py_scripts_scanned": 47,
+  "forbidden_code_hits": [],
+  "cryptographic_sha256_all_pass": true,
+  "sha256_details": {
+    "XAUUSD_M5.csv": true,
+    "XAUUSD_M15.csv": true,
+    "XAUUSD_10Y_RL.csv.gz": true,
+    "holdout_block_csv_35722": true
+  },
+  "master_percobaan_audit": {
+    "master_rows": 100,
+    "sum_phase_csv_rows": 100,
+    "per_phase_csv_rows": {
+      "fase1": 8,
+      "fase2": 15,
+      "fase3": 24,
+      "fase5": 20,
+      "fase6": 27,
+      "fase7a": 6
+    },
+    "schema_16col_exact": true,
+    "exp_id_unique": true,
+    "invalid_statuses": [],
+    "missing_in_master_vs_phase_csvs": [],
+    "extra_in_master_vs_phase_csvs": [],
+    "null_required_fields": {
+      "exp_id": 0,
+      "fase": 0,
+      "agen": 0,
+      "hipotesis": 0,
+      "strategi_atau_uji": 0,
+      "metrik_utama": 0,
+      "status": 0,
+      "script": 0
+    },
+    "status_distribution": {
+      "TERBANTAH": 77,
+      "TERBUKTI": 21,
+      "BELUM DIKETAHUI": 2
+    },
+    "fase_distribution": {
+      "fase6_ai": 27,
+      "fase3": 24,
+      "fase5": 20,
+      "2": 15,
+      "Fase 1": 8,
+      "fase7": 6
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "nfp_atomic_clock_hfm": [
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2025-09-05",
+      "true_nfp_utc": "12:30 UTC",
+      "peak_bar_raw_hm": "15:30",
+      "peak_range_usd": 28.21,
+      "implied_offset_raw_minus_utc_hours": 3.0
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2025-10-03",
+      "true_nfp_utc": "12:30 UTC",
+      "peak_bar_raw_hm": "17:10",
+      "peak_range_usd": 12.95,
+      "implied_offset_raw_minus_utc_hours": 4.67
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2025-11-07",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "18:35",
+      "peak_range_usd": 11.89,
+      "implied_offset_raw_minus_utc_hours": 5.08
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2025-12-05",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "18:10",
+      "peak_range_usd": 24.12,
+      "implied_offset_raw_minus_utc_hours": 4.67
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2026-01-09",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "15:30",
+      "peak_range_usd": 29.81,
+      "implied_offset_raw_minus_utc_hours": 2.0
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2026-02-06",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "03:00",
+      "peak_range_usd": 69.67,
+      "implied_offset_raw_minus_utc_hours": -10.5
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2026-03-06",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "15:30",
+      "peak_range_usd": 43.34,
+      "implied_offset_raw_minus_utc_hours": 2.0
+    },
+    {
+      "source": "HFM_raw",
+      "nfp_date": "2026-05-01",
+      "true_nfp_utc": "12:30 UTC",
+      "peak_bar_raw_hm": "17:10",
+      "peak_range_usd": 25.14,
+      "implied_offset_raw_minus_utc_hours": 4.67
+    }
+  ],
+  "nfp_atomic_clock_histdata": [
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2025-09-05",
+      "true_nfp_utc": "12:30 UTC",
+      "peak_bar_raw_hm": "08:30",
+      "peak_range_usd": 30.18,
+      "implied_offset_raw_minus_utc_hours": -4.0
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2025-10-03",
+      "true_nfp_utc": "12:30 UTC",
+      "peak_bar_raw_hm": "10:10",
+      "peak_range_usd": 13.04,
+      "implied_offset_raw_minus_utc_hours": -2.33
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2025-11-07",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "11:35",
+      "peak_range_usd": 11.84,
+      "implied_offset_raw_minus_utc_hours": -1.92
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2025-12-05",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "08:00",
+      "peak_range_usd": 8.98,
+      "implied_offset_raw_minus_utc_hours": -5.5
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2026-01-09",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "08:30",
+      "peak_range_usd": 29.47,
+      "implied_offset_raw_minus_utc_hours": -5.0
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2026-02-06",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "09:30",
+      "peak_range_usd": 32.88,
+      "implied_offset_raw_minus_utc_hours": -4.0
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2026-03-06",
+      "true_nfp_utc": "13:30 UTC",
+      "peak_bar_raw_hm": "08:30",
+      "peak_range_usd": 43.85,
+      "implied_offset_raw_minus_utc_hours": -5.0
+    },
+    {
+      "source": "HistData_raw",
+      "nfp_date": "2026-05-01",
+      "true_nfp_utc": "12:30 UTC",
+      "peak_bar_raw_hm": "10:10",
+      "peak_range_usd": 25.6,
+      "implied_offset_raw_minus_utc_hours": -2.33
+    }
+  ],
+  "yahoo_gcf_1h_lag_proof": {
+    "summer_2025_sep_oct": {
+      "window": "2025-09-01..2025-10-24",
+      "HFM_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": 3,
+        "pearson_r": 0.92339,
+        "n_hours": 882
+      },
+      "HistData_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": -4,
+        "pearson_r": 0.92016,
+        "n_hours": 881
+      }
+    },
+    "dst_gap_oct_2025": {
+      "window": "2025-10-26..2025-11-01",
+      "HFM_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": 2,
+        "pearson_r": 0.9744,
+        "n_hours": 109
+      },
+      "HistData_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": -5,
+        "pearson_r": 0.9922,
+        "n_hours": 114
+      }
+    },
+    "winter_2025_2026": {
+      "window": "2025-11-05..2026-03-06",
+      "HFM_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": 2,
+        "pearson_r": 0.9769,
+        "n_hours": 1855
+      },
+      "HistData_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": -5,
+        "pearson_r": 0.9755,
+        "n_hours": 1852
+      }
+    },
+    "dst_gap_mar_2026": {
+      "window": "2026-03-09..2026-03-27",
+      "HFM_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": 2,
+        "pearson_r": 0.9843,
+        "n_hours": 328
+      },
+      "HistData_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": -5,
+        "pearson_r": 0.99098,
+        "n_hours": 341
+      }
+    },
+    "summer_2026_apr_may": {
+      "window": "2026-03-30..2026-05-31",
+      "HFM_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": 3,
+        "pearson_r": 0.98913,
+        "n_hours": 976
+      },
+      "HistData_raw_vs_Yahoo_UTC": {
+        "best_offset_raw_minus_utc_hours": -4,
+        "pearson_r": 0.98816,
+        "n_hours": 976
+      }
+    }
+  },
+  "histdata_raw_rollover_by_month": {
+    "2025-01": "16:55->18:00",
+    "2025-02": "16:55->18:00",
+    "2025-03": "15:55->17:00",
+    "2025-04": "16:55->18:00",
+    "2025-05": "16:55->18:00",
+    "2025-06": "16:55->18:00",
+    "2025-07": "16:55->18:00",
+    "2025-08": "16:55->18:00",
+    "2025-09": "16:55->18:00",
+    "2025-10": "16:55->18:00",
+    "2025-11": "16:55->18:00",
+    "2025-12": "16:55->18:00",
+    "2026-01": "16:55->18:00",
+    "2026-02": "16:55->18:00",
+    "2026-03": "15:55->17:00",
+    "2026-04": "16:55->18:00",
+    "2026-05": "16:55->18:00"
+  }
+}

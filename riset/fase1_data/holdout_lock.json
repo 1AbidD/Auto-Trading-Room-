@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-29T11:02:38.475168+00:00",
+  "primary_dataset": {
+    "path": "hfm_trading_bot/ml_pipeline/data/XAUUSD_M5.csv",
+    "sha256": "9810a0f400ef1c80e9e9f763bb619b50c121f042238bbaac712ee6daed09ef6e",
+    "total_rows_raw": 90000,
+    "total_closed_bars": 89999,
+    "excluded_last_forming_bar": {
+      "raw_server_epoch": 1796611500,
+      "raw_server_iso": "2026-12-07T02:45:00",
+      "true_utc": "2026-12-07T00:45:00+00:00",
+      "reason": "Proven unclosed/forming candle vs MT5 live history (tick_volume 1179 vs 2201, close 3808.05 vs 3807.45)"
+    }
+  },
+  "timezone_specification": {
+    "broker_server": "HFMarketsGlobal-Demo4",
+    "raw_epoch_encoding": "MT5 broker server local time encoded as naive Unix seconds (NOT UTC!)",
+    "proven_server_tz_iana": "Europe/Athens",
+    "winter_offset": "UTC+2 (EET)",
+    "summer_offset": "UTC+3 (EEST, follows European DST: last Sunday of March to last Sunday of October)",
+    "conversion_rule": "pd.to_datetime(time, unit='s').dt.tz_localize('Europe/Athens').dt.tz_convert('UTC')"
+  },
+  "holdout_policy": {
+    "rule": "Exact last 6 calendar months of primary M5 dataset (2026-06-07 .. 2026-12-07), clean weekend boundary.",
+    "cutoff_utc": "2026-06-07T00:00:00+00:00",
+    "strict_lock_notice": "DO NOT inspect returns, direction, signals, or strategy metrics on true_utc >= 2026-06-07T00:00:00+00:00 (including post-CSV MT5 bars 2026-12-07..2026-12-29) until Phase 7."
+  },
+  "boundaries": {
+    "train_val_start_utc": "2025-08-28T10:50:00+00:00",
+    "train_val_end_utc": "2026-06-05T20:55:00+00:00",
+    "train_val_start_raw_server_epoch": 1756389000,
+    "train_val_end_raw_server_epoch": 1780703700,
+    "train_val_end_raw_server_iso": "2026-06-05T23:55:00",
+    "holdout_start_utc": "2026-06-07T22:00:00+00:00",
+    "holdout_end_utc": "2026-12-07T00:40:00+00:00",
+    "holdout_start_raw_server_epoch": 1780880400,
+    "holdout_end_raw_server_epoch": 1796611200,
+    "holdout_start_raw_server_iso": "2026-06-08T01:00:00",
+    "holdout_end_raw_server_iso": "2026-12-07T02:40:00",
+    "holdout_calendar_days": 182.11,
+    "train_val_calendar_days": 281.42
+  },
+  "integrity_only_no_returns": {
+    "train_val": {
+      "rows": 54277,
+      "duplicate_timestamps": 0,
+      "strictly_increasing": true,
+      "nan_ohlc": 0,
+      "price_le_zero": 0,
+      "high_lt_low": 0,
+      "high_lt_max_oc": 0,
+      "low_gt_min_oc": 0,
+      "gaps_gt_300s": 200,
+      "intraday_gaps_300s_to_3000s": 0
+    },
+    "holdout": {
+      "rows": 35722,
+      "duplicate_timestamps": 0,
+      "strictly_increasing": true,
+      "nan_ohlc": 0,
+      "price_le_zero": 0,
+      "high_lt_low": 0,
+      "high_lt_max_oc": 0,
+      "low_gt_min_oc": 0,
+      "gaps_gt_300s": 130,
+      "intraday_gaps_300s_to_3000s": 0
+    }
+  },
+  "hashes": {
+    "XAUUSD_M5_csv_sha256": "9810a0f400ef1c80e9e9f763bb619b50c121f042238bbaac712ee6daed09ef6e",
+    "XAUUSD_M15_csv_sha256": "8381ad9463e9d490f63ca90302ec73d4d811974016dc9e3ad514316010f05aed",
+    "XAUUSD_10Y_RL_csv_gz_sha256": "c4254838041f7cbf65e2840d18391c2678b6de39f8aa082c858bef569dc4d035",
+    "train_val_block_csv_sha256": "c26b44d6d9569af3b86ab87cf97aa31b7fe4c723653b12f3d18790018193ec4f",
+    "holdout_block_csv_sha256": "2a35f8cfd1c478b9c26373d10a4b4dad06abe88ad16a0c637beb089928e8d713"
+  },
+  "ai_model_contamination_reference_timestamps_only": {
+    "note": "colab_rl_grpo_qwen25_3b.ipynb splits each timeframe 85%/15% of XAUUSD_10Y_RL.csv.gz. M5/M15/H1 train slices overlap into the 6-month holdout!",
+    "per_timeframe_85pct_cutoffs": {
+      "D1": {
+        "total_bars": 604,
+        "train_85pct_last_idx": 512,
+        "train_85pct_end_raw_server": "2018-01-18 00:00:00+00:00",
+        "train_85pct_end_true_utc": "2018-01-18T00:00:00+00:00",
+        "oos_15pct_start_true_utc": "2018-01-19T00:00:00+00:00",
+        "oos_15pct_end_true_utc": "2018-05-31T00:00:00+00:00"
+      },
+      "H1": {
+        "total_bars": 53906,
+        "train_85pct_last_idx": 45819,
+        "train_85pct_end_raw_server": "2025-07-25 17:00:00+00:00",
+        "train_85pct_end_true_utc": "2025-07-25T14:00:00+00:00",
+        "oos_15pct_start_true_utc": "2025-07-25T15:00:00+00:00",
+        "oos_15pct_end_true_utc": "2026-12-08T07:00:00+00:00"
+      },
+      "M15": {
+        "total_bars": 99999,
+        "train_85pct_last_idx": 84998,
+        "train_85pct_end_raw_server": "2026-04-22 15:00:00+00:00",
+        "train_85pct_end_true_utc": "2026-04-22T12:00:00+00:00",
+        "oos_15pct_start_true_utc": "2026-04-22T12:15:00+00:00",
+        "oos_15pct_end_true_utc": "2026-12-08T07:30:00+00:00"
+      },
+      "M5": {
+        "total_bars": 99999,
+        "train_85pct_last_idx": 84998,
+        "train_85pct_end_raw_server": "2026-09-22 20:00:00+00:00",
+        "train_85pct_end_true_utc": "2026-09-22T17:00:00+00:00",
+        "oos_15pct_start_true_utc": "2026-09-22T17:05:00+00:00",
+        "oos_15pct_end_true_utc": "2026-12-08T07:40:00+00:00"
+      }
+    }
+  }
+}

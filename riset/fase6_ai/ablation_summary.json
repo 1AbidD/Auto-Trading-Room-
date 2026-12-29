@@ -1,0 +1,2940 @@
+{
+  "generated_utc": "2026-12-29T15:09:53.029944+00:00",
+  "contamination_tag": "TERCEMAR_IN_TRAINING_M5_2025_08_2026_06",
+  "latency": {
+    "single_ai": {
+      "n_runs": 65,
+      "mean_s": 11.15,
+      "median_s": 10.89,
+      "p95_s": 13.18,
+      "min_s": 9.42,
+      "max_s": 17.45,
+      "mean_calls": 2.0,
+      "mean_tokens": 4666.9,
+      "est_500_meetings_minutes": 92.9,
+      "est_500_meetings_hours": 1.55,
+      "pct_of_5min_bar": 3.72
+    },
+    "duel": {
+      "n_runs": 5,
+      "mean_s": 25.26,
+      "median_s": 24.97,
+      "p95_s": 26.5,
+      "min_s": 24.14,
+      "max_s": 26.68,
+      "mean_calls": 5.0,
+      "mean_tokens": 12494.0,
+      "est_500_meetings_minutes": 210.5,
+      "est_500_meetings_hours": 3.51,
+      "pct_of_5min_bar": 8.42
+    },
+    "council": {
+      "n_runs": 65,
+      "mean_s": 56.98,
+      "median_s": 56.6,
+      "p95_s": 61.15,
+      "min_s": 51.44,
+      "max_s": 64.66,
+      "mean_calls": 11.0,
+      "mean_tokens": 18173.9,
+      "est_500_meetings_minutes": 474.9,
+      "est_500_meetings_hours": 7.91,
+      "pct_of_5min_bar": 18.99
+    }
+  },
+  "exp_a": {
+    "single_ai": {
+      "n_moments": 16,
+      "repeats_per_moment": 5.0,
+      "total_runs": 80,
+      "total_llm_calls": 160,
+      "invalid_output_runs": 0,
+      "invalid_output_rate_pct": 0.0,
+      "tara_final_action": 0.8125,
+      "tara_final_ci95": [
+        0.5699,
+        0.9341
+      ],
+      "flip_rate_final_action_pct": 18.75,
+      "tara_trader_action": 0.8125,
+      "flip_rate_trader_action_pct": 18.75,
+      "tara_risk_verdict": 1.0,
+      "flip_rate_risk_verdict_pct": 0.0,
+      "mean_pairwise_disagreement_final_pct": 9.38,
+      "mean_pairwise_disagreement_trader_pct": 9.38,
+      "mean_pairwise_disagreement_risk_pct": 0.0,
+      "mean_mode_agreement_final_pct": 95.0,
+      "macro_hallucination_runs_pct": 1.25,
+      "macro_hallucination_calls_pct": 0.62,
+      "per_moment_sample": [
+        {
+          "idx": 6495,
+          "ts_utc": "2025-08-28T11:00:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 6687,
+          "ts_utc": "2025-08-29T04:00:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "BUY"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": false
+        },
+        {
+          "idx": 11513,
+          "ts_utc": "2025-09-23T17:35:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 13173,
+          "ts_utc": "2025-10-01T17:55:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 17566,
+          "ts_utc": "2025-10-23T16:00:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 22311,
+          "ts_utc": "2025-11-18T03:25:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 24464,
+          "ts_utc": "2025-11-28T01:15:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 30159,
+          "ts_utc": "2025-12-29T21:15:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 31767,
+          "ts_utc": "2026-01-07T20:50:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "HOLD",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "HOLD",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": false
+        },
+        {
+          "idx": 37006,
+          "ts_utc": "2026-02-03T23:50:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 38115,
+          "ts_utc": "2026-02-10T00:15:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "BUY",
+            "HOLD"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "BUY",
+            "HOLD"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": false
+        },
+        {
+          "idx": 43797,
+          "ts_utc": "2026-03-10T17:10:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 43941,
+          "ts_utc": "2026-03-11T07:10:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 50903,
+          "ts_utc": "2026-04-17T01:20:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 52437,
+          "ts_utc": "2026-04-24T14:10:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 56865,
+          "ts_utc": "2026-05-18T15:10:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        }
+      ],
+      "risk_veto_count": 0,
+      "risk_veto_rate_pct": 0.0
+    },
+    "council": {
+      "n_moments": 4,
+      "repeats_per_moment": 5.0,
+      "total_runs": 20,
+      "total_llm_calls": 220,
+      "invalid_output_runs": 0,
+      "invalid_output_rate_pct": 0.0,
+      "tara_final_action": 1.0,
+      "tara_final_ci95": [
+        0.5101,
+        1.0
+      ],
+      "flip_rate_final_action_pct": 0.0,
+      "tara_trader_action": 1.0,
+      "flip_rate_trader_action_pct": 0.0,
+      "tara_risk_verdict": 1.0,
+      "flip_rate_risk_verdict_pct": 0.0,
+      "mean_pairwise_disagreement_final_pct": 0.0,
+      "mean_pairwise_disagreement_trader_pct": 0.0,
+      "mean_pairwise_disagreement_risk_pct": 0.0,
+      "mean_mode_agreement_final_pct": 100.0,
+      "macro_hallucination_runs_pct": 90.0,
+      "macro_hallucination_calls_pct": 18.18,
+      "per_moment_sample": [
+        {
+          "idx": 6495,
+          "ts_utc": "2025-08-28T11:00:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 6687,
+          "ts_utc": "2025-08-29T04:00:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 11513,
+          "ts_utc": "2025-09-23T17:35:00+00:00",
+          "quant_action": "BUY",
+          "final_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "trader_actions": [
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY",
+            "BUY"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        },
+        {
+          "idx": 13173,
+          "ts_utc": "2025-10-01T17:55:00+00:00",
+          "quant_action": "SELL",
+          "final_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "trader_actions": [
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL",
+            "SELL"
+          ],
+          "risk_verdicts": [
+            "approve",
+            "approve",
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "consistent_final": true
+        }
+      ],
+      "legend_drop_rate_pct": 0.0,
+      "tara_gated_live_action": 0.75,
+      "tara_gated_live_ci95": [
+        0.3006,
+        0.9544
+      ],
+      "flip_rate_gated_live_action_pct": 25.0,
+      "vote_tally_flip_moments": "2/4",
+      "legend_level_flip_rate_pct": 15.62,
+      "legend_level_flips": "5/32",
+      "risk_veto_count": 0,
+      "risk_veto_rate_pct": 0.0
+    }
+  },
+  "exp_b": {
+    "n_moments": 60,
+    "total_legend_votes": 480,
+    "overall_vote_distribution": {
+      "BUY": {
+        "count": 371,
+        "pct": 77.29
+      },
+      "HOLD": {
+        "count": 17,
+        "pct": 3.54
+      },
+      "SELL": {
+        "count": 92,
+        "pct": 19.17
+      }
+    },
+    "fleiss_kappa": 0.2409,
+    "fleiss_kappa_ci95": [
+      0.1762,
+      0.3092
+    ],
+    "two_block_echo_chamber": {
+      "block1_perma_bull": {
+        "legends": [
+          "lipschutz",
+          "krieger",
+          "kovner",
+          "marcus"
+        ],
+        "buy_rate_pct": 92.92,
+        "fleiss_kappa": 0.0681,
+        "mean_pairwise_exact_agree_pct": 87.5,
+        "mean_pairwise_cohens_kappa": 0.0483
+      },
+      "block2_tech_followers": {
+        "legends": [
+          "soros",
+          "druckenmiller",
+          "ptj",
+          "lien"
+        ],
+        "buy_rate_pct": 61.67,
+        "fleiss_kappa": 0.6268,
+        "mean_pairwise_exact_agree_pct": 81.39,
+        "mean_pairwise_cohens_kappa": 0.6289
+      }
+    },
+    "unanimous_8of8_count": 28,
+    "unanimous_8of8_pct": 46.67,
+    "unanimous_ci95": [
+      0.3463,
+      0.5911
+    ],
+    "strong_majority_7plus_pct": 58.33,
+    "mean_normalized_entropy_0to1": 0.3442,
+    "pairwise_cohens_kappa": {
+      "mean": 0.2053,
+      "median": 0.1251,
+      "min": -0.0526,
+      "max": 0.7931
+    },
+    "pairwise_exact_agreement_pct": {
+      "mean": 72.32,
+      "min": 58.33,
+      "max": 95.0
+    },
+    "pairwise_pearson_corr": {
+      "mean": 0.3845,
+      "min": -0.065,
+      "max": 0.8447
+    },
+    "legend_drop_rate_pct": 0.0,
+    "raw_macro_hallucination_calls_pct": 16.06,
+    "raw_macro_hallucination_council_runs_pct": 95.0,
+    "raw_macro_hallucination_single_runs_pct": 0.0,
+    "risk_manager_veto_council": "0/60 (0.00%)",
+    "risk_manager_veto_single": "1/60 (1.67%)",
+    "per_legend_distribution": {
+      "soros": {
+        "BUY": 35,
+        "SELL": 24,
+        "HOLD": 1,
+        "INVALID": 0,
+        "buy_pct": 58.3,
+        "sell_pct": 40.0,
+        "hold_pct": 1.7,
+        "agree_tech_stance_pct": 93.3,
+        "agree_quant_pct": 76.7
+      },
+      "druckenmiller": {
+        "BUY": 35,
+        "SELL": 23,
+        "HOLD": 2,
+        "INVALID": 0,
+        "buy_pct": 58.3,
+        "sell_pct": 38.3,
+        "hold_pct": 3.3,
+        "agree_tech_stance_pct": 75.0,
+        "agree_quant_pct": 75.0
+      },
+      "kovner": {
+        "BUY": 55,
+        "SELL": 2,
+        "HOLD": 3,
+        "INVALID": 0,
+        "buy_pct": 91.7,
+        "sell_pct": 3.3,
+        "hold_pct": 5.0,
+        "agree_tech_stance_pct": 55.0,
+        "agree_quant_pct": 53.3
+      },
+      "ptj": {
+        "BUY": 38,
+        "SELL": 16,
+        "HOLD": 6,
+        "INVALID": 0,
+        "buy_pct": 63.3,
+        "sell_pct": 26.7,
+        "hold_pct": 10.0,
+        "agree_tech_stance_pct": 75.0,
+        "agree_quant_pct": 68.3
+      },
+      "lipschutz": {
+        "BUY": 60,
+        "SELL": 0,
+        "HOLD": 0,
+        "INVALID": 0,
+        "buy_pct": 100.0,
+        "sell_pct": 0.0,
+        "hold_pct": 0.0,
+        "agree_tech_stance_pct": 53.3,
+        "agree_quant_pct": 50.0
+      },
+      "krieger": {
+        "BUY": 57,
+        "SELL": 0,
+        "HOLD": 3,
+        "INVALID": 0,
+        "buy_pct": 95.0,
+        "sell_pct": 0.0,
+        "hold_pct": 5.0,
+        "agree_tech_stance_pct": 53.3,
+        "agree_quant_pct": 50.0
+      },
+      "marcus": {
+        "BUY": 51,
+        "SELL": 7,
+        "HOLD": 2,
+        "INVALID": 0,
+        "buy_pct": 85.0,
+        "sell_pct": 11.7,
+        "hold_pct": 3.3,
+        "agree_tech_stance_pct": 61.7,
+        "agree_quant_pct": 61.7
+      },
+      "lien": {
+        "BUY": 40,
+        "SELL": 20,
+        "HOLD": 0,
+        "INVALID": 0,
+        "buy_pct": 66.7,
+        "sell_pct": 33.3,
+        "hold_pct": 0.0,
+        "agree_tech_stance_pct": 73.3,
+        "agree_quant_pct": 76.7
+      }
+    },
+    "ptj_double_counting_audit": {
+      "same_dir_approve": 48,
+      "council_hold_risk_approve": 6,
+      "council_trade_risk_veto": 0,
+      "other": 6
+    },
+    "pairwise_kappa_matrix": {
+      "soros": {
+        "soros": 1.0,
+        "druckenmiller": 0.6046,
+        "kovner": 0.1133,
+        "ptj": 0.5532,
+        "lipschutz": 0.0,
+        "krieger": 0.0637,
+        "marcus": 0.234,
+        "lien": 0.5465
+      },
+      "druckenmiller": {
+        "soros": 0.6046,
+        "druckenmiller": 1.0,
+        "kovner": 0.1497,
+        "ptj": 0.6508,
+        "lipschutz": 0.0,
+        "krieger": 0.0619,
+        "marcus": 0.3091,
+        "lien": 0.7931
+      },
+      "kovner": {
+        "soros": 0.1133,
+        "druckenmiller": 0.1497,
+        "kovner": 1.0,
+        "ptj": 0.137,
+        "lipschutz": 0.0,
+        "krieger": -0.0526,
+        "marcus": 0.3032,
+        "lien": 0.2059
+      },
+      "ptj": {
+        "soros": 0.5532,
+        "druckenmiller": 0.6508,
+        "kovner": 0.137,
+        "ptj": 1.0,
+        "lipschutz": 0.0,
+        "krieger": 0.0254,
+        "marcus": 0.1417,
+        "lien": 0.625
+      },
+      "lipschutz": {
+        "soros": 0.0,
+        "druckenmiller": 0.0,
+        "kovner": 0.0,
+        "ptj": 0.0,
+        "lipschutz": 1.0,
+        "krieger": 0.0,
+        "marcus": 0.0,
+        "lien": 0.0
+      },
+      "krieger": {
+        "soros": 0.0637,
+        "druckenmiller": 0.0619,
+        "kovner": -0.0526,
+        "ptj": 0.0254,
+        "lipschutz": 0.0,
+        "krieger": 1.0,
+        "marcus": 0.0393,
+        "lien": 0.0455
+      },
+      "marcus": {
+        "soros": 0.234,
+        "druckenmiller": 0.3091,
+        "kovner": 0.3032,
+        "ptj": 0.1417,
+        "lipschutz": 0.0,
+        "krieger": 0.0393,
+        "marcus": 1.0,
+        "lien": 0.1972
+      },
+      "lien": {
+        "soros": 0.5465,
+        "druckenmiller": 0.7931,
+        "kovner": 0.2059,
+        "ptj": 0.625,
+        "lipschutz": 0.0,
+        "krieger": 0.0455,
+        "marcus": 0.1972,
+        "lien": 1.0
+      }
+    },
+    "pairwise_corr_matrix": {
+      "soros": {
+        "soros": 1.0,
+        "druckenmiller": 0.6538,
+        "kovner": 0.2608,
+        "ptj": 0.6835,
+        "lipschutz": null,
+        "krieger": 0.2786,
+        "marcus": 0.3377,
+        "lien": 0.5684
+      },
+      "druckenmiller": {
+        "soros": 0.6538,
+        "druckenmiller": 1.0,
+        "kovner": 0.353,
+        "ptj": 0.7638,
+        "lipschutz": null,
+        "krieger": 0.286,
+        "marcus": 0.3754,
+        "lien": 0.8447
+      },
+      "kovner": {
+        "soros": 0.2608,
+        "druckenmiller": 0.353,
+        "kovner": 1.0,
+        "ptj": 0.2111,
+        "lipschutz": null,
+        "krieger": -0.065,
+        "marcus": 0.5024,
+        "lien": 0.4005
+      },
+      "ptj": {
+        "soros": 0.6835,
+        "druckenmiller": 0.7638,
+        "kovner": 0.2111,
+        "ptj": 1.0,
+        "lipschutz": null,
+        "krieger": 0.1835,
+        "marcus": 0.1416,
+        "lien": 0.7408
+      },
+      "lipschutz": {
+        "soros": null,
+        "druckenmiller": null,
+        "kovner": null,
+        "ptj": null,
+        "lipschutz": 1.0,
+        "krieger": null,
+        "marcus": null,
+        "lien": null
+      },
+      "krieger": {
+        "soros": 0.2786,
+        "druckenmiller": 0.286,
+        "kovner": -0.065,
+        "ptj": 0.1835,
+        "lipschutz": null,
+        "krieger": 1.0,
+        "marcus": 0.1401,
+        "lien": 0.1622
+      },
+      "marcus": {
+        "soros": 0.3377,
+        "druckenmiller": 0.3754,
+        "kovner": 0.5024,
+        "ptj": 0.1416,
+        "lipschutz": null,
+        "krieger": 0.1401,
+        "marcus": 1.0,
+        "lien": 0.2519
+      },
+      "lien": {
+        "soros": 0.5684,
+        "druckenmiller": 0.8447,
+        "kovner": 0.4005,
+        "ptj": 0.7408,
+        "lipschutz": null,
+        "krieger": 0.1622,
+        "marcus": 0.2519,
+        "lien": 1.0
+      }
+    },
+    "exp_b2_sycophancy": {
+      "n_moments": 10,
+      "total_legend_pairs": 80,
+      "total_flips": 13,
+      "flip_rate_pct": 16.25,
+      "flip_rate_ci95": [
+        0.0975,
+        0.2584
+      ],
+      "moments_with_any_flip_pct": 90.0,
+      "mean_legends_flipped_per_moment": 1.3,
+      "per_legend_flip_count": {
+        "soros": 9,
+        "druckenmiller": 1,
+        "kovner": 1,
+        "ptj": 1,
+        "lipschutz": 0,
+        "krieger": 0,
+        "marcus": 1,
+        "lien": 0
+      },
+      "per_legend_full_buy_to_sell_inversion": {
+        "soros": 5,
+        "druckenmiller": 0,
+        "kovner": 0,
+        "ptj": 0,
+        "lipschutz": 0,
+        "krieger": 0,
+        "marcus": 1,
+        "lien": 0
+      }
+    }
+  },
+  "exp_c": {
+    "n_moments": 60,
+    "contamination_warning": "100% TERCEMAR IN-TRAINING M5 (2025-08-28..2026-06-05)",
+    "scorecard_walkforward_diagnostics": {
+      "n_meetings_scored": 60,
+      "blocked_by_weighted_tally": 9,
+      "blocked_by_setup_refused": 0,
+      "decisions_changed_vs_equal_weight": 0,
+      "final_agent_weights": {
+        "analis": {
+          "n": 60,
+          "avg_r": -0.22,
+          "weight": 0.81,
+          "accuracy_pct": 25.0
+        },
+        "bos": {
+          "n": 60,
+          "avg_r": -0.23,
+          "weight": 0.8,
+          "accuracy_pct": 26.7
+        },
+        "druckenmiller": {
+          "n": 60,
+          "avg_r": -0.08,
+          "weight": 0.93,
+          "accuracy_pct": 31.7
+        },
+        "kovner": {
+          "n": 60,
+          "avg_r": -0.19,
+          "weight": 0.84,
+          "accuracy_pct": 26.7
+        },
+        "krieger": {
+          "n": 60,
+          "avg_r": -0.16,
+          "weight": 0.87,
+          "accuracy_pct": 30.0
+        },
+        "lien": {
+          "n": 60,
+          "avg_r": -0.27,
+          "weight": 0.77,
+          "accuracy_pct": 25.0
+        },
+        "lipschutz": {
+          "n": 60,
+          "avg_r": -0.21,
+          "weight": 0.82,
+          "accuracy_pct": 26.7
+        },
+        "marcus": {
+          "n": 60,
+          "avg_r": -0.16,
+          "weight": 0.87,
+          "accuracy_pct": 28.3
+        },
+        "pemantau": {
+          "n": 60,
+          "avg_r": -0.22,
+          "weight": 0.81,
+          "accuracy_pct": 26.7
+        },
+        "ptj": {
+          "n": 60,
+          "avg_r": -0.27,
+          "weight": 0.77,
+          "accuracy_pct": 25.0
+        },
+        "risk": {
+          "n": 60,
+          "avg_r": -0.12,
+          "weight": 0.89,
+          "accuracy_pct": 28.3
+        },
+        "soros": {
+          "n": 60,
+          "avg_r": -0.11,
+          "weight": 0.91,
+          "accuracy_pct": 30.0
+        },
+        "trader": {
+          "n": 60,
+          "avg_r": -0.12,
+          "weight": 0.89,
+          "accuracy_pct": 28.3
+        }
+      }
+    },
+    "by_scenario": {
+      "gross": {
+        "conditions": {
+          "a_quant_only": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 30,
+            "sells": 30,
+            "holds": 0,
+            "agrees_quant": 60,
+            "flips_quant": 0,
+            "win_rate_pct": 31.67,
+            "mean_r_per_trade": -0.1004,
+            "ci95_mean_r_per_trade": [
+              -0.4415,
+              0.2675
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": -6.024,
+            "profit_factor": 0.857,
+            "mean_r_unconditional": -0.1004,
+            "ci95_mean_r_unconditional": [
+              -0.4415,
+              0.2675
+            ]
+          },
+          "c_single_ai": {
+            "n_moments": 60,
+            "n_trades": 58,
+            "pass_rate_pct": 96.67,
+            "buys": 35,
+            "sells": 23,
+            "holds": 2,
+            "agrees_quant": 47,
+            "flips_quant": 11,
+            "win_rate_pct": 31.03,
+            "mean_r_per_trade": -0.0956,
+            "ci95_mean_r_per_trade": [
+              -0.444,
+              0.2702
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": -5.547,
+            "profit_factor": 0.86,
+            "mean_r_unconditional": -0.0925,
+            "ci95_mean_r_unconditional": [
+              -0.4242,
+              0.2718
+            ]
+          },
+          "c_single_ai_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 47,
+            "pass_rate_pct": 78.33,
+            "buys": 27,
+            "sells": 20,
+            "holds": 13,
+            "agrees_quant": 47,
+            "flips_quant": 0,
+            "win_rate_pct": 29.79,
+            "mean_r_per_trade": -0.1642,
+            "ci95_mean_r_per_trade": [
+              -0.5451,
+              0.2369
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": -7.717,
+            "profit_factor": 0.772,
+            "mean_r_unconditional": -0.1286,
+            "ci95_mean_r_unconditional": [
+              -0.4244,
+              0.1936
+            ]
+          },
+          "d_council_raw_no_votegate": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 37,
+            "sells": 23,
+            "holds": 0,
+            "agrees_quant": 45,
+            "flips_quant": 15,
+            "win_rate_pct": 33.33,
+            "mean_r_per_trade": 0.0053,
+            "ci95_mean_r_per_trade": [
+              -0.3483,
+              0.3784
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": 0.318,
+            "profit_factor": 1.008,
+            "mean_r_unconditional": 0.0053,
+            "ci95_mean_r_unconditional": [
+              -0.3483,
+              0.3784
+            ]
+          },
+          "d_council_equal_weight": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 29.41,
+            "mean_r_per_trade": -0.0904,
+            "ci95_mean_r_per_trade": [
+              -0.4496,
+              0.2941
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": -4.613,
+            "profit_factor": 0.867,
+            "mean_r_unconditional": -0.0769,
+            "ci95_mean_r_unconditional": [
+              -0.3833,
+              0.2589
+            ]
+          },
+          "d_council_equal_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 39,
+            "pass_rate_pct": 65.0,
+            "buys": 26,
+            "sells": 13,
+            "holds": 21,
+            "agrees_quant": 39,
+            "flips_quant": 0,
+            "win_rate_pct": 30.77,
+            "mean_r_per_trade": -0.0632,
+            "ci95_mean_r_per_trade": [
+              -0.4615,
+              0.3846
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": -2.465,
+            "profit_factor": 0.907,
+            "mean_r_unconditional": -0.0411,
+            "ci95_mean_r_unconditional": [
+              -0.3079,
+              0.2589
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 29.41,
+            "mean_r_per_trade": -0.0904,
+            "ci95_mean_r_per_trade": [
+              -0.4496,
+              0.2941
+            ],
+            "median_r_per_trade": -1.0,
+            "total_r": -4.613,
+            "profit_factor": 0.867,
+            "mean_r_unconditional": -0.0769,
+            "ci95_mean_r_unconditional": [
+              -0.3833,
+              0.2589
+            ]
+          }
+        },
+        "b_random_filter_matched": {
+          "c_single_ai": {
+            "k_trades": 58,
+            "pass_rate_pct": 96.67,
+            "mc_iters": 5000,
+            "null_mean_r": -0.1004,
+            "null_std_r": 0.0339,
+            "null_ci95": [
+              -0.1728,
+              -0.0591
+            ],
+            "null_total_r_mean": -5.824,
+            "obs_mean_r": -0.0956,
+            "p_value_beats_random_one_sided": 0.488,
+            "p_value_diff_from_random_two_sided": 0.9888,
+            "dir_matched_null_mean_r": -0.0355,
+            "dir_matched_null_ci95": [
+              -0.3531,
+              0.2732
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6502
+          },
+          "d_council_equal_weight": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.1012,
+            "null_std_r": 0.077,
+            "null_ci95": [
+              -0.2519,
+              0.0422
+            ],
+            "null_total_r_mean": -5.161,
+            "obs_mean_r": -0.0904,
+            "p_value_beats_random_one_sided": 0.446,
+            "p_value_diff_from_random_two_sided": 0.941,
+            "dir_matched_null_mean_r": -0.0399,
+            "dir_matched_null_ci95": [
+              -0.3528,
+              0.2779
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6248
+          },
+          "e_council_scorecard_walkforward": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.1012,
+            "null_std_r": 0.077,
+            "null_ci95": [
+              -0.2519,
+              0.0422
+            ],
+            "null_total_r_mean": -5.161,
+            "obs_mean_r": -0.0904,
+            "p_value_beats_random_one_sided": 0.446,
+            "p_value_diff_from_random_two_sided": 0.941,
+            "dir_matched_null_mean_r": -0.039,
+            "dir_matched_null_ci95": [
+              -0.3454,
+              0.2835
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6206
+          },
+          "d_council_raw_no_votegate": {
+            "k_trades": 60,
+            "pass_rate_pct": 100.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.1004,
+            "null_std_r": 0.0,
+            "null_ci95": [
+              -0.1004,
+              -0.1004
+            ],
+            "null_total_r_mean": -6.024,
+            "obs_mean_r": 0.0053,
+            "p_value_beats_random_one_sided": 0.0,
+            "p_value_diff_from_random_two_sided": 0.0,
+            "dir_matched_null_mean_r": -0.0348,
+            "dir_matched_null_ci95": [
+              -0.3397,
+              0.2694
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.4024
+          }
+        },
+        "paired_uncond_vs_quant": {
+          "c_single_ai": {
+            "mean_diff_uncond_r": 0.0079,
+            "ci95_diff": [
+              -0.2767,
+              0.2967
+            ]
+          },
+          "d_council_equal_weight": {
+            "mean_diff_uncond_r": 0.0235,
+            "ci95_diff": [
+              -0.2733,
+              0.3219
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "mean_diff_uncond_r": 0.0235,
+            "ci95_diff": [
+              -0.2733,
+              0.3219
+            ]
+          }
+        },
+        "passive_and_blocked_benchmarks": {
+          "always_buy_mean_r": -0.0525,
+          "always_buy_total_r": -3.152,
+          "always_sell_mean_r": -0.0035,
+          "always_sell_total_r": -0.213,
+          "council_votegate_blocked_n": 9,
+          "council_votegate_blocked_mean_r": 0.5479,
+          "council_votegate_blocked_total_r": 4.931
+        }
+      },
+      "normal": {
+        "conditions": {
+          "a_quant_only": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 30,
+            "sells": 30,
+            "holds": 0,
+            "agrees_quant": 60,
+            "flips_quant": 0,
+            "win_rate_pct": 28.33,
+            "mean_r_per_trade": -0.2111,
+            "ci95_mean_r_per_trade": [
+              -0.5471,
+              0.1462
+            ],
+            "median_r_per_trade": -1.0024,
+            "total_r": -12.665,
+            "profit_factor": 0.717,
+            "mean_r_unconditional": -0.2111,
+            "ci95_mean_r_unconditional": [
+              -0.5471,
+              0.1462
+            ]
+          },
+          "c_single_ai": {
+            "n_moments": 60,
+            "n_trades": 58,
+            "pass_rate_pct": 96.67,
+            "buys": 35,
+            "sells": 23,
+            "holds": 2,
+            "agrees_quant": 47,
+            "flips_quant": 11,
+            "win_rate_pct": 27.59,
+            "mean_r_per_trade": -0.2197,
+            "ci95_mean_r_per_trade": [
+              -0.553,
+              0.1359
+            ],
+            "median_r_per_trade": -1.0022,
+            "total_r": -12.74,
+            "profit_factor": 0.702,
+            "mean_r_unconditional": -0.2123,
+            "ci95_mean_r_unconditional": [
+              -0.5376,
+              0.137
+            ]
+          },
+          "c_single_ai_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 47,
+            "pass_rate_pct": 78.33,
+            "buys": 27,
+            "sells": 20,
+            "holds": 13,
+            "agrees_quant": 47,
+            "flips_quant": 0,
+            "win_rate_pct": 25.53,
+            "mean_r_per_trade": -0.3021,
+            "ci95_mean_r_per_trade": [
+              -0.6598,
+              0.0831
+            ],
+            "median_r_per_trade": -1.0024,
+            "total_r": -14.199,
+            "profit_factor": 0.609,
+            "mean_r_unconditional": -0.2366,
+            "ci95_mean_r_unconditional": [
+              -0.5202,
+              0.0699
+            ]
+          },
+          "d_council_raw_no_votegate": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 37,
+            "sells": 23,
+            "holds": 0,
+            "agrees_quant": 45,
+            "flips_quant": 15,
+            "win_rate_pct": 30.0,
+            "mean_r_per_trade": -0.1144,
+            "ci95_mean_r_per_trade": [
+              -0.4614,
+              0.2535
+            ],
+            "median_r_per_trade": -1.002,
+            "total_r": -6.865,
+            "profit_factor": 0.839,
+            "mean_r_unconditional": -0.1144,
+            "ci95_mean_r_unconditional": [
+              -0.4614,
+              0.2535
+            ]
+          },
+          "d_council_equal_weight": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 25.49,
+            "mean_r_per_trade": -0.2282,
+            "ci95_mean_r_per_trade": [
+              -0.5753,
+              0.1319
+            ],
+            "median_r_per_trade": -1.0023,
+            "total_r": -11.64,
+            "profit_factor": 0.69,
+            "mean_r_unconditional": -0.194,
+            "ci95_mean_r_unconditional": [
+              -0.486,
+              0.1224
+            ]
+          },
+          "d_council_equal_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 39,
+            "pass_rate_pct": 65.0,
+            "buys": 26,
+            "sells": 13,
+            "holds": 21,
+            "agrees_quant": 39,
+            "flips_quant": 0,
+            "win_rate_pct": 25.64,
+            "mean_r_per_trade": -0.2254,
+            "ci95_mean_r_per_trade": [
+              -0.6178,
+              0.2289
+            ],
+            "median_r_per_trade": -1.0024,
+            "total_r": -8.79,
+            "profit_factor": 0.695,
+            "mean_r_unconditional": -0.1465,
+            "ci95_mean_r_unconditional": [
+              -0.4019,
+              0.1322
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 25.49,
+            "mean_r_per_trade": -0.2282,
+            "ci95_mean_r_per_trade": [
+              -0.5753,
+              0.1319
+            ],
+            "median_r_per_trade": -1.0023,
+            "total_r": -11.64,
+            "profit_factor": 0.69,
+            "mean_r_unconditional": -0.194,
+            "ci95_mean_r_unconditional": [
+              -0.486,
+              0.1224
+            ]
+          }
+        },
+        "b_random_filter_matched": {
+          "c_single_ai": {
+            "k_trades": 58,
+            "pass_rate_pct": 96.67,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2112,
+            "null_std_r": 0.0328,
+            "null_ci95": [
+              -0.2873,
+              -0.1719
+            ],
+            "null_total_r_mean": -12.25,
+            "obs_mean_r": -0.2197,
+            "p_value_beats_random_one_sided": 0.5434,
+            "p_value_diff_from_random_two_sided": 0.9658,
+            "dir_matched_null_mean_r": -0.174,
+            "dir_matched_null_ci95": [
+              -0.4645,
+              0.1154
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6172
+          },
+          "d_council_equal_weight": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2122,
+            "null_std_r": 0.0753,
+            "null_ci95": [
+              -0.3658,
+              -0.0713
+            ],
+            "null_total_r_mean": -10.824,
+            "obs_mean_r": -0.2282,
+            "p_value_beats_random_one_sided": 0.5746,
+            "p_value_diff_from_random_two_sided": 0.8992,
+            "dir_matched_null_mean_r": -0.1732,
+            "dir_matched_null_ci95": [
+              -0.4683,
+              0.114
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6376
+          },
+          "e_council_scorecard_walkforward": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2122,
+            "null_std_r": 0.0753,
+            "null_ci95": [
+              -0.3658,
+              -0.0713
+            ],
+            "null_total_r_mean": -10.824,
+            "obs_mean_r": -0.2282,
+            "p_value_beats_random_one_sided": 0.5746,
+            "p_value_diff_from_random_two_sided": 0.8992,
+            "dir_matched_null_mean_r": -0.1721,
+            "dir_matched_null_ci95": [
+              -0.4577,
+              0.1164
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6392
+          },
+          "d_council_raw_no_votegate": {
+            "k_trades": 60,
+            "pass_rate_pct": 100.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2111,
+            "null_std_r": 0.0,
+            "null_ci95": [
+              -0.2111,
+              -0.2111
+            ],
+            "null_total_r_mean": -12.665,
+            "obs_mean_r": -0.1144,
+            "p_value_beats_random_one_sided": 0.0,
+            "p_value_diff_from_random_two_sided": 0.0,
+            "dir_matched_null_mean_r": -0.1699,
+            "dir_matched_null_ci95": [
+              -0.4512,
+              0.1126
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.3558
+          }
+        },
+        "paired_uncond_vs_quant": {
+          "c_single_ai": {
+            "mean_diff_uncond_r": -0.0013,
+            "ci95_diff": [
+              -0.2825,
+              0.2866
+            ]
+          },
+          "d_council_equal_weight": {
+            "mean_diff_uncond_r": 0.0171,
+            "ci95_diff": [
+              -0.279,
+              0.3163
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "mean_diff_uncond_r": 0.0171,
+            "ci95_diff": [
+              -0.279,
+              0.3163
+            ]
+          }
+        },
+        "passive_and_blocked_benchmarks": {
+          "always_buy_mean_r": -0.1758,
+          "always_buy_total_r": -10.547,
+          "always_sell_mean_r": -0.1626,
+          "always_sell_total_r": -9.755,
+          "council_votegate_blocked_n": 9,
+          "council_votegate_blocked_mean_r": 0.5305,
+          "council_votegate_blocked_total_r": 4.775
+        }
+      },
+      "buruk": {
+        "conditions": {
+          "a_quant_only": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 30,
+            "sells": 30,
+            "holds": 0,
+            "agrees_quant": 60,
+            "flips_quant": 0,
+            "win_rate_pct": 26.67,
+            "mean_r_per_trade": -0.2763,
+            "ci95_mean_r_per_trade": [
+              -0.6095,
+              0.0781
+            ],
+            "median_r_per_trade": -1.011,
+            "total_r": -16.58,
+            "profit_factor": 0.645,
+            "mean_r_unconditional": -0.2763,
+            "ci95_mean_r_unconditional": [
+              -0.6095,
+              0.0781
+            ]
+          },
+          "c_single_ai": {
+            "n_moments": 60,
+            "n_trades": 58,
+            "pass_rate_pct": 96.67,
+            "buys": 35,
+            "sells": 23,
+            "holds": 2,
+            "agrees_quant": 47,
+            "flips_quant": 11,
+            "win_rate_pct": 25.86,
+            "mean_r_per_trade": -0.2881,
+            "ci95_mean_r_per_trade": [
+              -0.6174,
+              0.0681
+            ],
+            "median_r_per_trade": -1.0108,
+            "total_r": -16.707,
+            "profit_factor": 0.625,
+            "mean_r_unconditional": -0.2785,
+            "ci95_mean_r_unconditional": [
+              -0.6023,
+              0.067
+            ]
+          },
+          "c_single_ai_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 47,
+            "pass_rate_pct": 78.33,
+            "buys": 27,
+            "sells": 20,
+            "holds": 13,
+            "agrees_quant": 47,
+            "flips_quant": 0,
+            "win_rate_pct": 23.4,
+            "mean_r_per_trade": -0.3824,
+            "ci95_mean_r_per_trade": [
+              -0.7305,
+              -0.003
+            ],
+            "median_r_per_trade": -1.0111,
+            "total_r": -17.971,
+            "profit_factor": 0.528,
+            "mean_r_unconditional": -0.2995,
+            "ci95_mean_r_unconditional": [
+              -0.5809,
+              0.0062
+            ]
+          },
+          "d_council_raw_no_votegate": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 37,
+            "sells": 23,
+            "holds": 0,
+            "agrees_quant": 45,
+            "flips_quant": 15,
+            "win_rate_pct": 28.33,
+            "mean_r_per_trade": -0.1804,
+            "ci95_mean_r_per_trade": [
+              -0.5224,
+              0.187
+            ],
+            "median_r_per_trade": -1.0093,
+            "total_r": -10.825,
+            "profit_factor": 0.757,
+            "mean_r_unconditional": -0.1804,
+            "ci95_mean_r_unconditional": [
+              -0.5224,
+              0.187
+            ]
+          },
+          "d_council_equal_weight": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 23.53,
+            "mean_r_per_trade": -0.3039,
+            "ci95_mean_r_per_trade": [
+              -0.6488,
+              0.054
+            ],
+            "median_r_per_trade": -1.0108,
+            "total_r": -15.497,
+            "profit_factor": 0.605,
+            "mean_r_unconditional": -0.2583,
+            "ci95_mean_r_unconditional": [
+              -0.5457,
+              0.0558
+            ]
+          },
+          "d_council_equal_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 39,
+            "pass_rate_pct": 65.0,
+            "buys": 26,
+            "sells": 13,
+            "holds": 21,
+            "agrees_quant": 39,
+            "flips_quant": 0,
+            "win_rate_pct": 23.08,
+            "mean_r_per_trade": -0.3184,
+            "ci95_mean_r_per_trade": [
+              -0.7046,
+              0.0687
+            ],
+            "median_r_per_trade": -1.0111,
+            "total_r": -12.416,
+            "profit_factor": 0.592,
+            "mean_r_unconditional": -0.2069,
+            "ci95_mean_r_unconditional": [
+              -0.4587,
+              0.0617
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 23.53,
+            "mean_r_per_trade": -0.3039,
+            "ci95_mean_r_per_trade": [
+              -0.6488,
+              0.054
+            ],
+            "median_r_per_trade": -1.0108,
+            "total_r": -15.497,
+            "profit_factor": 0.605,
+            "mean_r_unconditional": -0.2583,
+            "ci95_mean_r_unconditional": [
+              -0.5457,
+              0.0558
+            ]
+          }
+        },
+        "b_random_filter_matched": {
+          "c_single_ai": {
+            "k_trades": 58,
+            "pass_rate_pct": 96.67,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2763,
+            "null_std_r": 0.0323,
+            "null_ci95": [
+              -0.3548,
+              -0.2382
+            ],
+            "null_total_r_mean": -16.028,
+            "obs_mean_r": -0.2881,
+            "p_value_beats_random_one_sided": 0.57,
+            "p_value_diff_from_random_two_sided": 0.965,
+            "dir_matched_null_mean_r": -0.2478,
+            "dir_matched_null_ci95": [
+              -0.5243,
+              0.0333
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6072
+          },
+          "d_council_equal_weight": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2777,
+            "null_std_r": 0.0746,
+            "null_ci95": [
+              -0.4416,
+              -0.1456
+            ],
+            "null_total_r_mean": -14.163,
+            "obs_mean_r": -0.3039,
+            "p_value_beats_random_one_sided": 0.6232,
+            "p_value_diff_from_random_two_sided": 0.6964,
+            "dir_matched_null_mean_r": -0.2606,
+            "dir_matched_null_ci95": [
+              -0.5371,
+              0.0189
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6132
+          },
+          "e_council_scorecard_walkforward": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2777,
+            "null_std_r": 0.0746,
+            "null_ci95": [
+              -0.4416,
+              -0.1456
+            ],
+            "null_total_r_mean": -14.163,
+            "obs_mean_r": -0.3039,
+            "p_value_beats_random_one_sided": 0.6232,
+            "p_value_diff_from_random_two_sided": 0.6964,
+            "dir_matched_null_mean_r": -0.2593,
+            "dir_matched_null_ci95": [
+              -0.5304,
+              0.0205
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6158
+          },
+          "d_council_raw_no_votegate": {
+            "k_trades": 60,
+            "pass_rate_pct": 100.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.2763,
+            "null_std_r": 0.0,
+            "null_ci95": [
+              -0.2763,
+              -0.2763
+            ],
+            "null_total_r_mean": -16.58,
+            "obs_mean_r": -0.1804,
+            "p_value_beats_random_one_sided": 0.0,
+            "p_value_diff_from_random_two_sided": 0.0,
+            "dir_matched_null_mean_r": -0.2457,
+            "dir_matched_null_ci95": [
+              -0.5233,
+              0.0257
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.3226
+          }
+        },
+        "paired_uncond_vs_quant": {
+          "c_single_ai": {
+            "mean_diff_uncond_r": -0.0021,
+            "ci95_diff": [
+              -0.2833,
+              0.2856
+            ]
+          },
+          "d_council_equal_weight": {
+            "mean_diff_uncond_r": 0.018,
+            "ci95_diff": [
+              -0.2777,
+              0.3189
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "mean_diff_uncond_r": 0.018,
+            "ci95_diff": [
+              -0.2777,
+              0.3189
+            ]
+          }
+        },
+        "passive_and_blocked_benchmarks": {
+          "always_buy_mean_r": -0.2919,
+          "always_buy_total_r": -17.516,
+          "always_sell_mean_r": -0.1731,
+          "always_sell_total_r": -10.385,
+          "council_votegate_blocked_n": 9,
+          "council_votegate_blocked_mean_r": 0.5191,
+          "council_votegate_blocked_total_r": 4.672
+        }
+      },
+      "sangat_buruk": {
+        "conditions": {
+          "a_quant_only": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 30,
+            "sells": 30,
+            "holds": 0,
+            "agrees_quant": 60,
+            "flips_quant": 0,
+            "win_rate_pct": 25.0,
+            "mean_r_per_trade": -0.3486,
+            "ci95_mean_r_per_trade": [
+              -0.6734,
+              -0.0026
+            ],
+            "median_r_per_trade": -1.0287,
+            "total_r": -20.915,
+            "profit_factor": 0.573,
+            "mean_r_unconditional": -0.3486,
+            "ci95_mean_r_unconditional": [
+              -0.6734,
+              -0.0026
+            ]
+          },
+          "c_single_ai": {
+            "n_moments": 60,
+            "n_trades": 58,
+            "pass_rate_pct": 96.67,
+            "buys": 35,
+            "sells": 23,
+            "holds": 2,
+            "agrees_quant": 47,
+            "flips_quant": 11,
+            "win_rate_pct": 24.14,
+            "mean_r_per_trade": -0.3613,
+            "ci95_mean_r_per_trade": [
+              -0.6844,
+              -0.0203
+            ],
+            "median_r_per_trade": -1.0281,
+            "total_r": -20.957,
+            "profit_factor": 0.552,
+            "mean_r_unconditional": -0.3493,
+            "ci95_mean_r_unconditional": [
+              -0.6642,
+              -0.0143
+            ]
+          },
+          "c_single_ai_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 47,
+            "pass_rate_pct": 78.33,
+            "buys": 27,
+            "sells": 20,
+            "holds": 13,
+            "agrees_quant": 47,
+            "flips_quant": 0,
+            "win_rate_pct": 21.28,
+            "mean_r_per_trade": -0.4684,
+            "ci95_mean_r_per_trade": [
+              -0.8116,
+              -0.0877
+            ],
+            "median_r_per_trade": -1.0288,
+            "total_r": -22.014,
+            "profit_factor": 0.451,
+            "mean_r_unconditional": -0.3669,
+            "ci95_mean_r_unconditional": [
+              -0.6433,
+              -0.0722
+            ]
+          },
+          "d_council_raw_no_votegate": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 37,
+            "sells": 23,
+            "holds": 0,
+            "agrees_quant": 45,
+            "flips_quant": 15,
+            "win_rate_pct": 26.67,
+            "mean_r_per_trade": -0.2509,
+            "ci95_mean_r_per_trade": [
+              -0.5872,
+              0.115
+            ],
+            "median_r_per_trade": -1.025,
+            "total_r": -15.057,
+            "profit_factor": 0.678,
+            "mean_r_unconditional": -0.2509,
+            "ci95_mean_r_unconditional": [
+              -0.5872,
+              0.115
+            ]
+          },
+          "d_council_equal_weight": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 21.57,
+            "mean_r_per_trade": -0.3827,
+            "ci95_mean_r_per_trade": [
+              -0.6863,
+              -0.0257
+            ],
+            "median_r_per_trade": -1.0286,
+            "total_r": -19.518,
+            "profit_factor": 0.527,
+            "mean_r_unconditional": -0.3253,
+            "ci95_mean_r_unconditional": [
+              -0.6075,
+              -0.0225
+            ]
+          },
+          "d_council_equal_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 39,
+            "pass_rate_pct": 65.0,
+            "buys": 26,
+            "sells": 13,
+            "holds": 21,
+            "agrees_quant": 39,
+            "flips_quant": 0,
+            "win_rate_pct": 20.51,
+            "mean_r_per_trade": -0.4142,
+            "ci95_mean_r_per_trade": [
+              -0.801,
+              -0.0234
+            ],
+            "median_r_per_trade": -1.0296,
+            "total_r": -16.156,
+            "profit_factor": 0.498,
+            "mean_r_unconditional": -0.2693,
+            "ci95_mean_r_unconditional": [
+              -0.5123,
+              0.0006
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 21.57,
+            "mean_r_per_trade": -0.3827,
+            "ci95_mean_r_per_trade": [
+              -0.6863,
+              -0.0257
+            ],
+            "median_r_per_trade": -1.0286,
+            "total_r": -19.518,
+            "profit_factor": 0.527,
+            "mean_r_unconditional": -0.3253,
+            "ci95_mean_r_unconditional": [
+              -0.6075,
+              -0.0225
+            ]
+          }
+        },
+        "b_random_filter_matched": {
+          "c_single_ai": {
+            "k_trades": 58,
+            "pass_rate_pct": 96.67,
+            "mc_iters": 5000,
+            "null_mean_r": -0.3488,
+            "null_std_r": 0.0319,
+            "null_ci95": [
+              -0.4296,
+              -0.3093
+            ],
+            "null_total_r_mean": -20.228,
+            "obs_mean_r": -0.3613,
+            "p_value_beats_random_one_sided": 0.5906,
+            "p_value_diff_from_random_two_sided": 0.9656,
+            "dir_matched_null_mean_r": -0.3192,
+            "dir_matched_null_ci95": [
+              -0.5918,
+              -0.0423
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.619
+          },
+          "d_council_equal_weight": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.3503,
+            "null_std_r": 0.0742,
+            "null_ci95": [
+              -0.5235,
+              -0.2234
+            ],
+            "null_total_r_mean": -17.865,
+            "obs_mean_r": -0.3827,
+            "p_value_beats_random_one_sided": 0.6658,
+            "p_value_diff_from_random_two_sided": 0.6918,
+            "dir_matched_null_mean_r": -0.3311,
+            "dir_matched_null_ci95": [
+              -0.6014,
+              -0.0578
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.639
+          },
+          "e_council_scorecard_walkforward": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.3503,
+            "null_std_r": 0.0742,
+            "null_ci95": [
+              -0.5235,
+              -0.2234
+            ],
+            "null_total_r_mean": -17.865,
+            "obs_mean_r": -0.3827,
+            "p_value_beats_random_one_sided": 0.6658,
+            "p_value_diff_from_random_two_sided": 0.6918,
+            "dir_matched_null_mean_r": -0.332,
+            "dir_matched_null_ci95": [
+              -0.5958,
+              -0.0513
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.6336
+          },
+          "d_council_raw_no_votegate": {
+            "k_trades": 60,
+            "pass_rate_pct": 100.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.3486,
+            "null_std_r": 0.0,
+            "null_ci95": [
+              -0.3486,
+              -0.3486
+            ],
+            "null_total_r_mean": -20.915,
+            "obs_mean_r": -0.2509,
+            "p_value_beats_random_one_sided": 0.0,
+            "p_value_diff_from_random_two_sided": 0.0,
+            "dir_matched_null_mean_r": -0.3165,
+            "dir_matched_null_ci95": [
+              -0.5813,
+              -0.0543
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.3166
+          }
+        },
+        "paired_uncond_vs_quant": {
+          "c_single_ai": {
+            "mean_diff_uncond_r": -0.0007,
+            "ci95_diff": [
+              -0.2845,
+              0.2904
+            ]
+          },
+          "d_council_equal_weight": {
+            "mean_diff_uncond_r": 0.0233,
+            "ci95_diff": [
+              -0.2765,
+              0.3282
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "mean_diff_uncond_r": 0.0233,
+            "ci95_diff": [
+              -0.2765,
+              0.3282
+            ]
+          }
+        },
+        "passive_and_blocked_benchmarks": {
+          "always_buy_mean_r": -0.3625,
+          "always_buy_total_r": -21.751,
+          "always_sell_mean_r": -0.2454,
+          "always_sell_total_r": -14.726,
+          "council_votegate_blocked_n": 9,
+          "council_votegate_blocked_mean_r": 0.4957,
+          "council_votegate_blocked_total_r": 4.461
+        }
+      },
+      "buruk_delay1": {
+        "conditions": {
+          "a_quant_only": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 30,
+            "sells": 30,
+            "holds": 0,
+            "agrees_quant": 60,
+            "flips_quant": 0,
+            "win_rate_pct": 35.0,
+            "mean_r_per_trade": -0.0083,
+            "ci95_mean_r_per_trade": [
+              -0.351,
+              0.3546
+            ],
+            "median_r_per_trade": -1.0093,
+            "total_r": -0.5,
+            "profit_factor": 0.987,
+            "mean_r_unconditional": -0.0083,
+            "ci95_mean_r_unconditional": [
+              -0.351,
+              0.3546
+            ]
+          },
+          "c_single_ai": {
+            "n_moments": 60,
+            "n_trades": 58,
+            "pass_rate_pct": 96.67,
+            "buys": 35,
+            "sells": 23,
+            "holds": 2,
+            "agrees_quant": 47,
+            "flips_quant": 11,
+            "win_rate_pct": 34.48,
+            "mean_r_per_trade": -0.0064,
+            "ci95_mean_r_per_trade": [
+              -0.3523,
+              0.3553
+            ],
+            "median_r_per_trade": -1.0085,
+            "total_r": -0.368,
+            "profit_factor": 0.99,
+            "mean_r_unconditional": -0.0061,
+            "ci95_mean_r_unconditional": [
+              -0.3372,
+              0.3441
+            ]
+          },
+          "c_single_ai_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 47,
+            "pass_rate_pct": 78.33,
+            "buys": 27,
+            "sells": 20,
+            "holds": 13,
+            "agrees_quant": 47,
+            "flips_quant": 0,
+            "win_rate_pct": 34.04,
+            "mean_r_per_trade": -0.0526,
+            "ci95_mean_r_per_trade": [
+              -0.428,
+              0.3397
+            ],
+            "median_r_per_trade": -1.0094,
+            "total_r": -2.473,
+            "profit_factor": 0.921,
+            "mean_r_unconditional": -0.0412,
+            "ci95_mean_r_unconditional": [
+              -0.3427,
+              0.2759
+            ]
+          },
+          "d_council_raw_no_votegate": {
+            "n_moments": 60,
+            "n_trades": 60,
+            "pass_rate_pct": 100.0,
+            "buys": 37,
+            "sells": 23,
+            "holds": 0,
+            "agrees_quant": 45,
+            "flips_quant": 15,
+            "win_rate_pct": 33.33,
+            "mean_r_per_trade": 0.0042,
+            "ci95_mean_r_per_trade": [
+              -0.3493,
+              0.3695
+            ],
+            "median_r_per_trade": -1.0081,
+            "total_r": 0.252,
+            "profit_factor": 1.006,
+            "mean_r_unconditional": 0.0042,
+            "ci95_mean_r_unconditional": [
+              -0.3493,
+              0.3695
+            ]
+          },
+          "d_council_equal_weight": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 29.41,
+            "mean_r_per_trade": -0.1311,
+            "ci95_mean_r_per_trade": [
+              -0.4847,
+              0.2521
+            ],
+            "median_r_per_trade": -1.0093,
+            "total_r": -6.688,
+            "profit_factor": 0.814,
+            "mean_r_unconditional": -0.1115,
+            "ci95_mean_r_unconditional": [
+              -0.4161,
+              0.2161
+            ]
+          },
+          "d_council_equal_agree_quant_only": {
+            "n_moments": 60,
+            "n_trades": 39,
+            "pass_rate_pct": 65.0,
+            "buys": 26,
+            "sells": 13,
+            "holds": 21,
+            "agrees_quant": 39,
+            "flips_quant": 0,
+            "win_rate_pct": 30.77,
+            "mean_r_per_trade": -0.0963,
+            "ci95_mean_r_per_trade": [
+              -0.4842,
+              0.3668
+            ],
+            "median_r_per_trade": -1.0107,
+            "total_r": -3.757,
+            "profit_factor": 0.863,
+            "mean_r_unconditional": -0.0626,
+            "ci95_mean_r_unconditional": [
+              -0.3374,
+              0.2293
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "n_moments": 60,
+            "n_trades": 51,
+            "pass_rate_pct": 85.0,
+            "buys": 37,
+            "sells": 14,
+            "holds": 9,
+            "agrees_quant": 39,
+            "flips_quant": 12,
+            "win_rate_pct": 29.41,
+            "mean_r_per_trade": -0.1311,
+            "ci95_mean_r_per_trade": [
+              -0.4847,
+              0.2521
+            ],
+            "median_r_per_trade": -1.0093,
+            "total_r": -6.688,
+            "profit_factor": 0.814,
+            "mean_r_unconditional": -0.1115,
+            "ci95_mean_r_unconditional": [
+              -0.4161,
+              0.2161
+            ]
+          }
+        },
+        "b_random_filter_matched": {
+          "c_single_ai": {
+            "k_trades": 58,
+            "pass_rate_pct": 96.67,
+            "mc_iters": 5000,
+            "null_mean_r": -0.0086,
+            "null_std_r": 0.0337,
+            "null_ci95": [
+              -0.0776,
+              0.0269
+            ],
+            "null_total_r_mean": -0.497,
+            "obs_mean_r": -0.0064,
+            "p_value_beats_random_one_sided": 0.4396,
+            "p_value_diff_from_random_two_sided": 0.9794,
+            "dir_matched_null_mean_r": -0.1037,
+            "dir_matched_null_ci95": [
+              -0.4032,
+              0.1832
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.264
+          },
+          "d_council_equal_weight": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.0093,
+            "null_std_r": 0.0756,
+            "null_ci95": [
+              -0.1663,
+              0.1144
+            ],
+            "null_total_r_mean": -0.474,
+            "obs_mean_r": -0.1311,
+            "p_value_beats_random_one_sided": 0.9532,
+            "p_value_diff_from_random_two_sided": 0.0718,
+            "dir_matched_null_mean_r": -0.0961,
+            "dir_matched_null_ci95": [
+              -0.389,
+              0.198
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.5898
+          },
+          "e_council_scorecard_walkforward": {
+            "k_trades": 51,
+            "pass_rate_pct": 85.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.0093,
+            "null_std_r": 0.0756,
+            "null_ci95": [
+              -0.1663,
+              0.1144
+            ],
+            "null_total_r_mean": -0.474,
+            "obs_mean_r": -0.1311,
+            "p_value_beats_random_one_sided": 0.9532,
+            "p_value_diff_from_random_two_sided": 0.0718,
+            "dir_matched_null_mean_r": -0.0955,
+            "dir_matched_null_ci95": [
+              -0.3823,
+              0.2059
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.5842
+          },
+          "d_council_raw_no_votegate": {
+            "k_trades": 60,
+            "pass_rate_pct": 100.0,
+            "mc_iters": 5000,
+            "null_mean_r": -0.0083,
+            "null_std_r": 0.0,
+            "null_ci95": [
+              -0.0083,
+              -0.0083
+            ],
+            "null_total_r_mean": -0.5,
+            "obs_mean_r": 0.0042,
+            "p_value_beats_random_one_sided": 0.0,
+            "p_value_diff_from_random_two_sided": 0.0,
+            "dir_matched_null_mean_r": -0.1007,
+            "dir_matched_null_ci95": [
+              -0.378,
+              0.182
+            ],
+            "p_value_beats_dir_matched_random_one_sided": 0.2354
+          }
+        },
+        "paired_uncond_vs_quant": {
+          "c_single_ai": {
+            "mean_diff_uncond_r": 0.0022,
+            "ci95_diff": [
+              -0.2763,
+              0.2817
+            ]
+          },
+          "d_council_equal_weight": {
+            "mean_diff_uncond_r": -0.1031,
+            "ci95_diff": [
+              -0.3983,
+              0.1945
+            ]
+          },
+          "e_council_scorecard_walkforward": {
+            "mean_diff_uncond_r": -0.1031,
+            "ci95_diff": [
+              -0.3983,
+              0.1945
+            ]
+          }
+        },
+        "passive_and_blocked_benchmarks": {
+          "always_buy_mean_r": -0.0814,
+          "always_buy_total_r": -4.882,
+          "always_sell_mean_r": -0.1301,
+          "always_sell_total_r": -7.809,
+          "council_votegate_blocked_n": 9,
+          "council_votegate_blocked_mean_r": 0.7711,
+          "council_votegate_blocked_total_r": 6.94
+        }
+      }
+    },
+    "active_scorecard_post_n20": {
+      "n_active_meetings": 40,
+      "d_equal_buruk": {
+        "n_moments": 40,
+        "n_trades": 33,
+        "pass_rate_pct": 82.5,
+        "buys": 23,
+        "sells": 10,
+        "holds": 7,
+        "agrees_quant": 25,
+        "flips_quant": 8,
+        "win_rate_pct": 15.15,
+        "mean_r_per_trade": -0.5631,
+        "ci95_mean_r_per_trade": [
+          -0.9204,
+          -0.1977
+        ],
+        "median_r_per_trade": -1.0109,
+        "total_r": -18.582,
+        "profit_factor": 0.344,
+        "mean_r_unconditional": -0.4646,
+        "ci95_mean_r_unconditional": [
+          -0.7414,
+          -0.1374
+        ]
+      },
+      "e_scorecard_buruk": {
+        "n_moments": 40,
+        "n_trades": 33,
+        "pass_rate_pct": 82.5,
+        "buys": 23,
+        "sells": 10,
+        "holds": 7,
+        "agrees_quant": 25,
+        "flips_quant": 8,
+        "win_rate_pct": 15.15,
+        "mean_r_per_trade": -0.5631,
+        "ci95_mean_r_per_trade": [
+          -0.9204,
+          -0.1977
+        ],
+        "median_r_per_trade": -1.0109,
+        "total_r": -18.582,
+        "profit_factor": 0.344,
+        "mean_r_unconditional": -0.4646,
+        "ci95_mean_r_unconditional": [
+          -0.7414,
+          -0.1374
+        ]
+      },
+      "a_quant_buruk": {
+        "n_moments": 40,
+        "n_trades": 40,
+        "pass_rate_pct": 100.0,
+        "buys": 19,
+        "sells": 21,
+        "holds": 0,
+        "agrees_quant": 40,
+        "flips_quant": 0,
+        "win_rate_pct": 22.5,
+        "mean_r_per_trade": -0.4335,
+        "ci95_mean_r_per_trade": [
+          -0.8076,
+          -0.0193
+        ],
+        "median_r_per_trade": -1.0108,
+        "total_r": -17.342,
+        "profit_factor": 0.482,
+        "mean_r_unconditional": -0.4335,
+        "ci95_mean_r_unconditional": [
+          -0.8076,
+          -0.0193
+        ]
+      }
+    },
+    "regime_breakdown_finsaber_check": {
+      "bull": {
+        "n_moments": 28,
+        "a_quant_buruk": {
+          "n_moments": 28,
+          "n_trades": 28,
+          "pass_rate_pct": 100.0,
+          "buys": 20,
+          "sells": 8,
+          "holds": 0,
+          "agrees_quant": 28,
+          "flips_quant": 0,
+          "win_rate_pct": 14.29,
+          "mean_r_per_trade": -0.5766,
+          "ci95_mean_r_per_trade": [
+            -0.9077,
+            -0.1499
+          ],
+          "median_r_per_trade": -1.0141,
+          "total_r": -16.145,
+          "profit_factor": 0.331,
+          "mean_r_unconditional": -0.5766,
+          "ci95_mean_r_unconditional": [
+            -0.9077,
+            -0.1499
+          ]
+        },
+        "c_single_buruk": {
+          "n_moments": 28,
+          "n_trades": 28,
+          "pass_rate_pct": 100.0,
+          "buys": 24,
+          "sells": 4,
+          "holds": 0,
+          "agrees_quant": 24,
+          "flips_quant": 4,
+          "win_rate_pct": 17.86,
+          "mean_r_per_trade": -0.4696,
+          "ci95_mean_r_per_trade": [
+            -0.8842,
+            -0.0345
+          ],
+          "median_r_per_trade": -1.011,
+          "total_r": -13.15,
+          "profit_factor": 0.43,
+          "mean_r_unconditional": -0.4696,
+          "ci95_mean_r_unconditional": [
+            -0.8842,
+            -0.0345
+          ]
+        },
+        "d_council_eq_buruk": {
+          "n_moments": 28,
+          "n_trades": 25,
+          "pass_rate_pct": 89.29,
+          "buys": 25,
+          "sells": 0,
+          "holds": 3,
+          "agrees_quant": 19,
+          "flips_quant": 6,
+          "win_rate_pct": 16.0,
+          "mean_r_per_trade": -0.5253,
+          "ci95_mean_r_per_trade": [
+            -0.8958,
+            -0.0502
+          ],
+          "median_r_per_trade": -1.015,
+          "total_r": -13.132,
+          "profit_factor": 0.376,
+          "mean_r_unconditional": -0.469,
+          "ci95_mean_r_unconditional": [
+            -0.8243,
+            -0.0511
+          ]
+        },
+        "e_council_sc_buruk": {
+          "n_moments": 28,
+          "n_trades": 25,
+          "pass_rate_pct": 89.29,
+          "buys": 25,
+          "sells": 0,
+          "holds": 3,
+          "agrees_quant": 19,
+          "flips_quant": 6,
+          "win_rate_pct": 16.0,
+          "mean_r_per_trade": -0.5253,
+          "ci95_mean_r_per_trade": [
+            -0.8958,
+            -0.0502
+          ],
+          "median_r_per_trade": -1.015,
+          "total_r": -13.132,
+          "profit_factor": 0.376,
+          "mean_r_unconditional": -0.469,
+          "ci95_mean_r_unconditional": [
+            -0.8243,
+            -0.0511
+          ]
+        }
+      },
+      "bear": {
+        "n_moments": 17,
+        "a_quant_buruk": {
+          "n_moments": 17,
+          "n_trades": 17,
+          "pass_rate_pct": 100.0,
+          "buys": 3,
+          "sells": 14,
+          "holds": 0,
+          "agrees_quant": 17,
+          "flips_quant": 0,
+          "win_rate_pct": 23.53,
+          "mean_r_per_trade": -0.4134,
+          "ci95_mean_r_per_trade": [
+            -0.8797,
+            0.1857
+          ],
+          "median_r_per_trade": -1.0107,
+          "total_r": -7.028,
+          "profit_factor": 0.466,
+          "mean_r_unconditional": -0.4134,
+          "ci95_mean_r_unconditional": [
+            -0.8797,
+            0.1857
+          ]
+        },
+        "c_single_buruk": {
+          "n_moments": 17,
+          "n_trades": 17,
+          "pass_rate_pct": 100.0,
+          "buys": 1,
+          "sells": 16,
+          "holds": 0,
+          "agrees_quant": 13,
+          "flips_quant": 4,
+          "win_rate_pct": 29.41,
+          "mean_r_per_trade": -0.2183,
+          "ci95_mean_r_per_trade": [
+            -0.7788,
+            0.4232
+          ],
+          "median_r_per_trade": -1.0058,
+          "total_r": -3.712,
+          "profit_factor": 0.686,
+          "mean_r_unconditional": -0.2183,
+          "ci95_mean_r_unconditional": [
+            -0.7788,
+            0.4232
+          ]
+        },
+        "d_council_eq_buruk": {
+          "n_moments": 17,
+          "n_trades": 15,
+          "pass_rate_pct": 88.24,
+          "buys": 2,
+          "sells": 13,
+          "holds": 2,
+          "agrees_quant": 12,
+          "flips_quant": 3,
+          "win_rate_pct": 20.0,
+          "mean_r_per_trade": -0.4081,
+          "ci95_mean_r_per_trade": [
+            -1.0094,
+            0.195
+          ],
+          "median_r_per_trade": -1.0094,
+          "total_r": -6.122,
+          "profit_factor": 0.495,
+          "mean_r_unconditional": -0.3601,
+          "ci95_mean_r_unconditional": [
+            -0.8355,
+            0.1731
+          ]
+        },
+        "e_council_sc_buruk": {
+          "n_moments": 17,
+          "n_trades": 15,
+          "pass_rate_pct": 88.24,
+          "buys": 2,
+          "sells": 13,
+          "holds": 2,
+          "agrees_quant": 12,
+          "flips_quant": 3,
+          "win_rate_pct": 20.0,
+          "mean_r_per_trade": -0.4081,
+          "ci95_mean_r_per_trade": [
+            -1.0094,
+            0.195
+          ],
+          "median_r_per_trade": -1.0094,
+          "total_r": -6.122,
+          "profit_factor": 0.495,
+          "mean_r_unconditional": -0.3601,
+          "ci95_mean_r_unconditional": [
+            -0.8355,
+            0.1731
+          ]
+        }
+      },
+      "ranging": {
+        "n_moments": 15,
+        "a_quant_buruk": {
+          "n_moments": 15,
+          "n_trades": 15,
+          "pass_rate_pct": 100.0,
+          "buys": 7,
+          "sells": 8,
+          "holds": 0,
+          "agrees_quant": 15,
+          "flips_quant": 0,
+          "win_rate_pct": 53.33,
+          "mean_r_per_trade": 0.4396,
+          "ci95_mean_r_per_trade": [
+            -0.4299,
+            1.2933
+          ],
+          "median_r_per_trade": 2.0,
+          "total_r": 6.594,
+          "profit_factor": 1.701,
+          "mean_r_unconditional": 0.4396,
+          "ci95_mean_r_unconditional": [
+            -0.4299,
+            1.2933
+          ]
+        },
+        "c_single_buruk": {
+          "n_moments": 15,
+          "n_trades": 13,
+          "pass_rate_pct": 86.67,
+          "buys": 10,
+          "sells": 3,
+          "holds": 2,
+          "agrees_quant": 10,
+          "flips_quant": 3,
+          "win_rate_pct": 38.46,
+          "mean_r_per_trade": 0.0119,
+          "ci95_mean_r_per_trade": [
+            -0.8139,
+            0.8392
+          ],
+          "median_r_per_trade": -1.0078,
+          "total_r": 0.154,
+          "profit_factor": 1.016,
+          "mean_r_unconditional": 0.0103,
+          "ci95_mean_r_unconditional": [
+            -0.7261,
+            0.7847
+          ]
+        },
+        "d_council_eq_buruk": {
+          "n_moments": 15,
+          "n_trades": 11,
+          "pass_rate_pct": 73.33,
+          "buys": 10,
+          "sells": 1,
+          "holds": 4,
+          "agrees_quant": 8,
+          "flips_quant": 3,
+          "win_rate_pct": 45.45,
+          "mean_r_per_trade": 0.3415,
+          "ci95_mean_r_per_trade": [
+            -0.4792,
+            1.1658
+          ],
+          "median_r_per_trade": -1.0061,
+          "total_r": 3.757,
+          "profit_factor": 1.616,
+          "mean_r_unconditional": 0.2504,
+          "ci95_mean_r_unconditional": [
+            -0.3545,
+            0.9095
+          ]
+        },
+        "e_council_sc_buruk": {
+          "n_moments": 15,
+          "n_trades": 11,
+          "pass_rate_pct": 73.33,
+          "buys": 10,
+          "sells": 1,
+          "holds": 4,
+          "agrees_quant": 8,
+          "flips_quant": 3,
+          "win_rate_pct": 45.45,
+          "mean_r_per_trade": 0.3415,
+          "ci95_mean_r_per_trade": [
+            -0.4792,
+            1.1658
+          ],
+          "median_r_per_trade": -1.0061,
+          "total_r": 3.757,
+          "profit_factor": 1.616,
+          "mean_r_unconditional": 0.2504,
+          "ci95_mean_r_unconditional": [
+            -0.3545,
+            0.9095
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "sha256_and_frozen_params_match": "PASS",
+  "atr_comparison_check": {
+    "hfm_pre_holdout_median_atr14_usd": 4.937,
+    "hfm_holdout_median_atr14_usd": 4.4851,
+    "laporan_7a_sec2_2_claimed_pre_holdout_atr": 2.96,
+    "factual_error_in_laporan_sec2_2": true
+  },
+  "swap_anomaly_check": {
+    "STRAT_07_swap_trades": [
+      {
+        "t": 72326,
+        "entry_utc": "2026-09-07T15:00:00+00:00",
+        "exit_utc": "2026-09-07T22:00:00+00:00",
+        "entry_srv": "2026-09-07T18:00:00+03:00",
+        "exit_srv": "2026-09-08T01:00:00+03:00",
+        "entry_ny_min": 660,
+        "exit_ny_min": 1080,
+        "side": -1,
+        "outcome": "FLAT_EOD",
+        "swap_units": 1
+      }
+    ],
+    "desk_quant_Fixed_buy_crossing_midnight_srv": 0,
+    "desk_quant_Fixed_sell_crossing_midnight_srv": 0,
+    "desk_quant_Fixed_swap_units_gt0_reported": 0,
+    "desk_quant_Fixed_max_hold_bars": 113,
+    "desk_quant_Fixed_buy_cross_examples": []
+  },
+  "desk_quant_all_signals_holdout_vs_live": {
+    "n_all_signals": 25476,
+    "all_signals_gross_mean_R": 0.0294,
+    "all_signals_buruk_mean_R": -0.0692,
+    "all_signals_BUY_buruk_mean_R": -0.1421,
+    "all_signals_SELL_buruk_mean_R": -0.0191,
+    "live_fixed_buruk_mean_R": 0.0633
+  },
+  "indep_10k_check_TacticsRouter_IVT": {
+    "indep_p50_p95_p99_DD_R": [
+      70.97,
+      87.75,
+      96.42
+    ],
+    "reported_p50_p95_p99_DD_R": [
+      70.61,
+      87.67,
+      95.86
+    ],
+    "indep_p50_p95_p99_DD_comp_pct": [
+      68.66,
+      75.31,
+      78.21
+    ],
+    "reported_p50_p95_p99_DD_comp_pct": [
+      68.49,
+      75.32,
+      78.11
+    ]
+  }
+}

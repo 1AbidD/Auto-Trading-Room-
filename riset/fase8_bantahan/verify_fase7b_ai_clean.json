@@ -1,0 +1,143 @@
+{
+  "checks": {
+    "integrity": {
+      "frozen_sha_ok": true,
+      "m5_sha_ok": true,
+      "holdout_sha_ok": true,
+      "n_rows": 30,
+      "n_contaminated_bars": 0,
+      "min_spacing_bars": 480,
+      "ts_idx_mismatches": 0,
+      "clean_bars": 14624,
+      "clean_bh_pct": -12.56
+    },
+    "ablation_parity": {
+      "max_diff_mean_r": 0.0,
+      "max_diff_total_r": 0.0,
+      "scorecard_changes_vs_eq": [
+        {
+          "meeting_no": 21,
+          "ts_utc": "2026-11-12T02:10:00+00:00",
+          "eq": "SELL",
+          "sc": "HOLD",
+          "buruk_r_of_eq": 1.988
+        },
+        {
+          "meeting_no": 22,
+          "ts_utc": "2026-11-15T23:25:00+00:00",
+          "eq": "SELL",
+          "sc": "HOLD",
+          "buruk_r_of_eq": -1.0241
+        },
+        {
+          "meeting_no": 23,
+          "ts_utc": "2026-11-17T17:50:00+00:00",
+          "eq": "SELL",
+          "sc": "HOLD",
+          "buruk_r_of_eq": 1.9857
+        },
+        {
+          "meeting_no": 24,
+          "ts_utc": "2026-11-19T11:50:00+00:00",
+          "eq": "SELL",
+          "sc": "HOLD",
+          "buruk_r_of_eq": 1.9859
+        }
+      ],
+      "scorecard_buruk_delta_r": -4.936,
+      "replicated_buruk": {
+        "buruk": {
+          "a_quant_only": {
+            "n": 30,
+            "mean_r": 0.2258,
+            "total_r": 6.774
+          },
+          "c_single_ai": {
+            "n": 30,
+            "mean_r": 0.331,
+            "total_r": 9.929
+          },
+          "d_council_raw_no_votegate": {
+            "n": 29,
+            "mean_r": 0.3199,
+            "total_r": 9.278
+          },
+          "d_council_equal_weight": {
+            "n": 26,
+            "mean_r": 0.3593,
+            "total_r": 9.343
+          },
+          "e_council_scorecard_walkforward": {
+            "n": 22,
+            "mean_r": 0.2003,
+            "total_r": 4.407
+          }
+        },
+        "buruk_delay1": {
+          "a_quant_only": {
+            "n": 30,
+            "mean_r": 0.1185,
+            "total_r": 3.555
+          },
+          "c_single_ai": {
+            "n": 30,
+            "mean_r": 0.1279,
+            "total_r": 3.838
+          },
+          "d_council_raw_no_votegate": {
+            "n": 29,
+            "mean_r": 0.11,
+            "total_r": 3.189
+          },
+          "d_council_equal_weight": {
+            "n": 26,
+            "mean_r": 0.1252,
+            "total_r": 3.254
+          },
+          "e_council_scorecard_walkforward": {
+            "n": 22,
+            "mean_r": 0.0636,
+            "total_r": 1.399
+          }
+        }
+      }
+    },
+    "telemetry": {
+      "n_calls": 390,
+      "non_200_errors": 0,
+      "exact_13_call_role_cadence": true,
+      "council_runs_halluc": "24/30",
+      "council_calls_halluc": "48/330",
+      "single_runs_halluc": "1/30",
+      "token_counts": {
+        "DXY": 41,
+        "VIX": 36,
+        "US10Y": 10
+      }
+    },
+    "structural": {
+      "total_votes": 240,
+      "BUY": 168,
+      "SELL": 65,
+      "HOLD": 7,
+      "buy_pct": 70.0,
+      "b1_buy_pct": 95.0,
+      "b2_fleiss_kappa": 0.7975,
+      "veto_single": 0,
+      "veto_council": 0,
+      "council_med_s": 60.94,
+      "council_mean_s": 98.38,
+      "council_p95_s": 254.67,
+      "single_med_s": 12.8,
+      "single_mean_s": 19.84
+    },
+    "csv": {
+      "cols_exact": true,
+      "n_rows": 16,
+      "prof_rows_all_belum_diketahui": true,
+      "struct_rows_all_terbantah": true
+    }
+  },
+  "discrepancies": [],
+  "verdict": "PASS"
+}

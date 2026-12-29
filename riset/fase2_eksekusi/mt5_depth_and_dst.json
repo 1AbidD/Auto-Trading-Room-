@@ -1,0 +1,107 @@
+{
+  "M5_meta": {
+    "total_bars": 100759,
+    "first_server_time": "2025-07-28 01:45",
+    "last_server_time": "2026-12-29 12:55",
+    "by_year": {
+      "2022": 12,
+      "2023": 12,
+      "2024": 12,
+      "2025": 30679,
+      "2026": 70044
+    }
+  },
+  "M1_meta": {
+    "total_bars": 100032,
+    "first_server_time": "2026-09-16 16:58",
+    "last_server_time": "2026-12-29 12:59",
+    "by_year": {
+      "2024": 12,
+      "2025": 12,
+      "2026": 100008
+    }
+  },
+  "earliest_tick_day": {
+    "date": "2026-07-03",
+    "ticks_5m": 836
+  },
+  "dst_checks": [
+    {
+      "date": "2025-10-22",
+      "note": "Both US+EU in DST",
+      "missing_hrs_server": [
+        0
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2025-10-29",
+      "note": "Gap week: EU winter, US still DST",
+      "missing_hrs_server": [
+        0,
+        23
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2025-11-05",
+      "note": "Both US+EU in winter",
+      "missing_hrs_server": [
+        0
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2026-03-04",
+      "note": "Both US+EU in winter",
+      "missing_hrs_server": [
+        0
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2026-03-11",
+      "note": "Gap week: US DST, EU still winter",
+      "missing_hrs_server": [
+        0,
+        23
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2026-03-18",
+      "note": "Gap week: US DST, EU still winter",
+      "missing_hrs_server": [
+        0,
+        23
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2026-03-25",
+      "note": "Gap week: US DST, EU still winter",
+      "missing_hrs_server": [
+        0,
+        23
+      ],
+      "intraday_gaps": []
+    },
+    {
+      "date": "2026-04-01",
+      "note": "Both US+EU in DST",
+      "missing_hrs_server": [
+        0
+      ],
+      "intraday_gaps": []
+    }
+  ],
+  "mt5_constants": {
+    "ORDER_FILLING_BOC": 3,
+    "ORDER_FILLING_FOK": 0,
+    "ORDER_FILLING_IOC": 1,
+    "ORDER_FILLING_RETURN": 2,
+    "SYMBOL_ORDERS_DAILY": 1,
+    "SYMBOL_ORDERS_DAILY_NO_STOPS": 2,
+    "SYMBOL_ORDERS_GTC": 0
+  }
+}

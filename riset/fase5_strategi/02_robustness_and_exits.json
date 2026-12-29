@@ -1,0 +1,6339 @@
+{
+  "exit_ablation_all_12": {
+    "STRAT_01_AsiaSweepFade": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 870,
+          "wr_pct": 37.01,
+          "mean_R": -0.0351,
+          "median_R": -1.0,
+          "total_R": -30.5,
+          "pf": 0.9456,
+          "max_dd_R": 74.5,
+          "sharpe_daily": -0.01909,
+          "sharpe_ann": -0.303,
+          "ci95_daily": [
+            -0.1198,
+            0.0524
+          ],
+          "ci95_weekly": [
+            -0.1179,
+            0.0473
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 862,
+          "wr_pct": 35.38,
+          "mean_R": -0.0949,
+          "median_R": -1.0184,
+          "total_R": -81.77,
+          "pf": 0.8593,
+          "max_dd_R": 106.06,
+          "sharpe_daily": -0.05164,
+          "sharpe_ann": -0.82,
+          "ci95_daily": [
+            -0.182,
+            -0.0027
+          ],
+          "ci95_weekly": [
+            -0.1776,
+            -0.0094
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 869,
+          "wr_pct": 30.72,
+          "mean_R": -0.2458,
+          "median_R": -1.0514,
+          "total_R": -213.6,
+          "pf": 0.6685,
+          "max_dd_R": 228.0,
+          "sharpe_daily": -0.14258,
+          "sharpe_ann": -2.263,
+          "ci95_daily": [
+            -0.3284,
+            -0.1653
+          ],
+          "ci95_weekly": [
+            -0.3263,
+            -0.1576
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 88,
+          "wr_pct": 43.18,
+          "mean_R": 0.0795,
+          "median_R": -1.0,
+          "total_R": 7.0,
+          "pf": 1.14,
+          "max_dd_R": 12.0,
+          "sharpe_daily": 0.03881,
+          "sharpe_ann": 0.616,
+          "ci95_daily": [
+            -0.1764,
+            0.3484
+          ],
+          "ci95_weekly": [
+            -0.2241,
+            0.389
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 88,
+          "wr_pct": 40.91,
+          "mean_R": 0.0045,
+          "median_R": -1.0138,
+          "total_R": 0.4,
+          "pf": 1.0075,
+          "max_dd_R": 14.93,
+          "sharpe_daily": 0.00222,
+          "sharpe_ann": 0.035,
+          "ci95_daily": [
+            -0.2711,
+            0.2764
+          ],
+          "ci95_weekly": [
+            -0.2942,
+            0.3136
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 864,
+          "wr_pct": 50.69,
+          "mean_R": 0.0106,
+          "median_R": 0.0483,
+          "total_R": 9.12,
+          "pf": 1.0214,
+          "max_dd_R": 30.74,
+          "sharpe_daily": 0.00642,
+          "sharpe_ann": 0.102,
+          "ci95_daily": [
+            -0.0582,
+            0.0878
+          ],
+          "ci95_weekly": [
+            -0.0646,
+            0.0913
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 856,
+          "wr_pct": 47.43,
+          "mean_R": -0.0848,
+          "median_R": -1.017,
+          "total_R": -72.6,
+          "pf": 0.8444,
+          "max_dd_R": 85.87,
+          "sharpe_daily": -0.05043,
+          "sharpe_ann": -0.801,
+          "ci95_daily": [
+            -0.1626,
+            -0.0019
+          ],
+          "ci95_weekly": [
+            -0.1591,
+            -0.0037
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 863,
+          "wr_pct": 39.86,
+          "mean_R": -0.2609,
+          "median_R": -1.0414,
+          "total_R": -225.15,
+          "pf": 0.592,
+          "max_dd_R": 233.92,
+          "sharpe_daily": -0.16597,
+          "sharpe_ann": -2.635,
+          "ci95_daily": [
+            -0.3347,
+            -0.1891
+          ],
+          "ci95_weekly": [
+            -0.3322,
+            -0.187
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 88,
+          "wr_pct": 51.14,
+          "mean_R": -0.0315,
+          "median_R": 0.0179,
+          "total_R": -2.77,
+          "pf": 0.9356,
+          "max_dd_R": 14.01,
+          "sharpe_daily": -0.01699,
+          "sharpe_ann": -0.27,
+          "ci95_daily": [
+            -0.2554,
+            0.1949
+          ],
+          "ci95_weekly": [
+            -0.3042,
+            0.2748
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 88,
+          "wr_pct": 46.59,
+          "mean_R": -0.1028,
+          "median_R": -1.0054,
+          "total_R": -9.04,
+          "pf": 0.8034,
+          "max_dd_R": 17.57,
+          "sharpe_daily": -0.05619,
+          "sharpe_ann": -0.892,
+          "ci95_daily": [
+            -0.3314,
+            0.1271
+          ],
+          "ci95_weekly": [
+            -0.3659,
+            0.1844
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 849,
+          "wr_pct": 35.34,
+          "mean_R": -0.0336,
+          "median_R": -1.0,
+          "total_R": -28.48,
+          "pf": 0.9444,
+          "max_dd_R": 49.96,
+          "sharpe_daily": -0.01661,
+          "sharpe_ann": -0.264,
+          "ci95_daily": [
+            -0.1208,
+            0.0658
+          ],
+          "ci95_weekly": [
+            -0.1241,
+            0.0624
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 841,
+          "wr_pct": 33.17,
+          "mean_R": -0.1079,
+          "median_R": -1.0183,
+          "total_R": -90.77,
+          "pf": 0.8311,
+          "max_dd_R": 99.33,
+          "sharpe_daily": -0.05411,
+          "sharpe_ann": -0.859,
+          "ci95_daily": [
+            -0.202,
+            -0.0122
+          ],
+          "ci95_weekly": [
+            -0.1982,
+            -0.0168
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 849,
+          "wr_pct": 28.74,
+          "mean_R": -0.2742,
+          "median_R": -1.0481,
+          "total_R": -232.79,
+          "pf": 0.6214,
+          "max_dd_R": 238.07,
+          "sharpe_daily": -0.14358,
+          "sharpe_ann": -2.279,
+          "ci95_daily": [
+            -0.3568,
+            -0.1841
+          ],
+          "ci95_weekly": [
+            -0.3695,
+            -0.1796
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 88,
+          "wr_pct": 36.36,
+          "mean_R": -0.0443,
+          "median_R": -1.0,
+          "total_R": -3.89,
+          "pf": 0.9264,
+          "max_dd_R": 12.91,
+          "sharpe_daily": -0.02033,
+          "sharpe_ann": -0.323,
+          "ci95_daily": [
+            -0.3198,
+            0.2253
+          ],
+          "ci95_weekly": [
+            -0.3577,
+            0.2562
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 88,
+          "wr_pct": 36.36,
+          "mean_R": -0.0948,
+          "median_R": -1.0133,
+          "total_R": -8.34,
+          "pf": 0.8472,
+          "max_dd_R": 13.9,
+          "sharpe_daily": -0.04446,
+          "sharpe_ann": -0.706,
+          "ci95_daily": [
+            -0.3688,
+            0.1764
+          ],
+          "ci95_weekly": [
+            -0.3863,
+            0.194
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 842,
+          "wr_pct": 27.55,
+          "mean_R": -0.0716,
+          "median_R": -1.0,
+          "total_R": -60.28,
+          "pf": 0.8989,
+          "max_dd_R": 77.29,
+          "sharpe_daily": -0.02869,
+          "sharpe_ann": -0.455,
+          "ci95_daily": [
+            -0.1833,
+            0.0435
+          ],
+          "ci95_weekly": [
+            -0.1803,
+            0.0528
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 834,
+          "wr_pct": 26.38,
+          "mean_R": -0.146,
+          "median_R": -1.0189,
+          "total_R": -121.78,
+          "pf": 0.8024,
+          "max_dd_R": 133.02,
+          "sharpe_daily": -0.05963,
+          "sharpe_ann": -0.947,
+          "ci95_daily": [
+            -0.2625,
+            -0.0248
+          ],
+          "ci95_weekly": [
+            -0.2485,
+            -0.0386
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 842,
+          "wr_pct": 22.21,
+          "mean_R": -0.3032,
+          "median_R": -1.055,
+          "total_R": -255.31,
+          "pf": 0.6267,
+          "max_dd_R": 264.42,
+          "sharpe_daily": -0.12985,
+          "sharpe_ann": -2.061,
+          "ci95_daily": [
+            -0.4058,
+            -0.1949
+          ],
+          "ci95_weekly": [
+            -0.407,
+            -0.1849
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 88,
+          "wr_pct": 23.86,
+          "mean_R": -0.1909,
+          "median_R": -1.0,
+          "total_R": -16.8,
+          "pf": 0.7492,
+          "max_dd_R": 27.83,
+          "sharpe_daily": -0.06239,
+          "sharpe_ann": -0.99,
+          "ci95_daily": [
+            -0.5498,
+            0.2039
+          ],
+          "ci95_weekly": [
+            -0.5489,
+            0.2613
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 88,
+          "wr_pct": 23.86,
+          "mean_R": -0.2299,
+          "median_R": -1.0192,
+          "total_R": -20.23,
+          "pf": 0.7048,
+          "max_dd_R": 31.06,
+          "sharpe_daily": -0.07611,
+          "sharpe_ann": -1.208,
+          "ci95_daily": [
+            -0.5985,
+            0.1697
+          ],
+          "ci95_weekly": [
+            -0.5799,
+            0.2161
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_02_LondonORB": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 1328,
+          "wr_pct": 29.82,
+          "mean_R": -0.0553,
+          "median_R": -1.0,
+          "total_R": -73.46,
+          "pf": 0.9213,
+          "max_dd_R": 99.96,
+          "sharpe_daily": -0.03372,
+          "sharpe_ann": -0.535,
+          "ci95_daily": [
+            -0.134,
+            0.0208
+          ],
+          "ci95_weekly": [
+            -0.1301,
+            0.0152
+          ],
+          "overnight_swaps": 1
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1309,
+          "wr_pct": 28.5,
+          "mean_R": -0.1149,
+          "median_R": -1.0189,
+          "total_R": -150.39,
+          "pf": 0.8429,
+          "max_dd_R": 160.33,
+          "sharpe_daily": -0.07014,
+          "sharpe_ann": -1.113,
+          "ci95_daily": [
+            -0.1924,
+            -0.037
+          ],
+          "ci95_weekly": [
+            -0.1942,
+            -0.0375
+          ],
+          "overnight_swaps": 1
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1328,
+          "wr_pct": 24.77,
+          "mean_R": -0.2741,
+          "median_R": -1.0582,
+          "total_R": -363.97,
+          "pf": 0.6605,
+          "max_dd_R": 370.8,
+          "sharpe_daily": -0.17344,
+          "sharpe_ann": -2.753,
+          "ci95_daily": [
+            -0.3482,
+            -0.2003
+          ],
+          "ci95_weekly": [
+            -0.3436,
+            -0.201
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_gross": {
+          "n": 181,
+          "wr_pct": 30.94,
+          "mean_R": -0.0718,
+          "median_R": -1.0,
+          "total_R": -13.0,
+          "pf": 0.896,
+          "max_dd_R": 30.0,
+          "sharpe_daily": -0.04525,
+          "sharpe_ann": -0.718,
+          "ci95_daily": [
+            -0.2707,
+            0.1436
+          ],
+          "ci95_weekly": [
+            -0.2748,
+            0.1331
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 181,
+          "wr_pct": 29.28,
+          "mean_R": -0.1374,
+          "median_R": -1.0132,
+          "total_R": -24.87,
+          "pf": 0.8092,
+          "max_dd_R": 37.04,
+          "sharpe_daily": -0.08762,
+          "sharpe_ann": -1.391,
+          "ci95_daily": [
+            -0.3216,
+            0.0618
+          ],
+          "ci95_weekly": [
+            -0.3405,
+            0.0584
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 1328,
+          "wr_pct": 48.34,
+          "mean_R": -0.0319,
+          "median_R": -1.0,
+          "total_R": -42.4,
+          "pf": 0.9378,
+          "max_dd_R": 62.22,
+          "sharpe_daily": -0.02452,
+          "sharpe_ann": -0.389,
+          "ci95_daily": [
+            -0.0928,
+            0.0331
+          ],
+          "ci95_weekly": [
+            -0.0943,
+            0.0316
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1309,
+          "wr_pct": 46.07,
+          "mean_R": -0.0992,
+          "median_R": -1.0177,
+          "total_R": -129.91,
+          "pf": 0.8182,
+          "max_dd_R": 139.61,
+          "sharpe_daily": -0.07663,
+          "sharpe_ann": -1.217,
+          "ci95_daily": [
+            -0.16,
+            -0.0352
+          ],
+          "ci95_weekly": [
+            -0.1655,
+            -0.0385
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1328,
+          "wr_pct": 38.18,
+          "mean_R": -0.2807,
+          "median_R": -1.0344,
+          "total_R": -372.72,
+          "pf": 0.5712,
+          "max_dd_R": 376.89,
+          "sharpe_daily": -0.22024,
+          "sharpe_ann": -3.496,
+          "ci95_daily": [
+            -0.3388,
+            -0.2221
+          ],
+          "ci95_weekly": [
+            -0.3439,
+            -0.2139
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 181,
+          "wr_pct": 48.62,
+          "mean_R": -0.0392,
+          "median_R": -1.0,
+          "total_R": -7.1,
+          "pf": 0.9236,
+          "max_dd_R": 31.25,
+          "sharpe_daily": -0.03012,
+          "sharpe_ann": -0.478,
+          "ci95_daily": [
+            -0.1878,
+            0.1245
+          ],
+          "ci95_weekly": [
+            -0.2152,
+            0.1452
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 181,
+          "wr_pct": 45.86,
+          "mean_R": -0.096,
+          "median_R": -1.0089,
+          "total_R": -17.37,
+          "pf": 0.8241,
+          "max_dd_R": 36.46,
+          "sharpe_daily": -0.07408,
+          "sharpe_ann": -1.176,
+          "ci95_daily": [
+            -0.2497,
+            0.0745
+          ],
+          "ci95_weekly": [
+            -0.268,
+            0.0812
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 1328,
+          "wr_pct": 33.21,
+          "mean_R": -0.072,
+          "median_R": -1.0,
+          "total_R": -95.66,
+          "pf": 0.8861,
+          "max_dd_R": 107.91,
+          "sharpe_daily": -0.04329,
+          "sharpe_ann": -0.687,
+          "ci95_daily": [
+            -0.1476,
+            0.0025
+          ],
+          "ci95_weekly": [
+            -0.1524,
+            0.0078
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1309,
+          "wr_pct": 31.25,
+          "mean_R": -0.1336,
+          "median_R": -1.0187,
+          "total_R": -174.88,
+          "pf": 0.7986,
+          "max_dd_R": 186.71,
+          "sharpe_daily": -0.08072,
+          "sharpe_ann": -1.281,
+          "ci95_daily": [
+            -0.2104,
+            -0.0528
+          ],
+          "ci95_weekly": [
+            -0.2169,
+            -0.0519
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1328,
+          "wr_pct": 27.33,
+          "mean_R": -0.3096,
+          "median_R": -1.054,
+          "total_R": -411.2,
+          "pf": 0.5861,
+          "max_dd_R": 417.97,
+          "sharpe_daily": -0.19799,
+          "sharpe_ann": -3.143,
+          "ci95_daily": [
+            -0.3797,
+            -0.2381
+          ],
+          "ci95_weekly": [
+            -0.3847,
+            -0.2331
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 181,
+          "wr_pct": 36.46,
+          "mean_R": -0.0325,
+          "median_R": -1.0,
+          "total_R": -5.89,
+          "pf": 0.9424,
+          "max_dd_R": 35.39,
+          "sharpe_daily": -0.02073,
+          "sharpe_ann": -0.329,
+          "ci95_daily": [
+            -0.2216,
+            0.1675
+          ],
+          "ci95_weekly": [
+            -0.2557,
+            0.2151
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 181,
+          "wr_pct": 34.25,
+          "mean_R": -0.1043,
+          "median_R": -1.0098,
+          "total_R": -18.87,
+          "pf": 0.8271,
+          "max_dd_R": 43.73,
+          "sharpe_daily": -0.06738,
+          "sharpe_ann": -1.07,
+          "ci95_daily": [
+            -0.2928,
+            0.0968
+          ],
+          "ci95_weekly": [
+            -0.3271,
+            0.1377
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 1328,
+          "wr_pct": 25.6,
+          "mean_R": -0.0595,
+          "median_R": -1.0,
+          "total_R": -79.04,
+          "pf": 0.9187,
+          "max_dd_R": 89.85,
+          "sharpe_daily": -0.02671,
+          "sharpe_ann": -0.424,
+          "ci95_daily": [
+            -0.1693,
+            0.0416
+          ],
+          "ci95_weekly": [
+            -0.1648,
+            0.045
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1309,
+          "wr_pct": 24.22,
+          "mean_R": -0.1351,
+          "median_R": -1.0191,
+          "total_R": -176.89,
+          "pf": 0.8231,
+          "max_dd_R": 187.37,
+          "sharpe_daily": -0.06147,
+          "sharpe_ann": -0.976,
+          "ci95_daily": [
+            -0.2341,
+            -0.0308
+          ],
+          "ci95_weekly": [
+            -0.2343,
+            -0.033
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1328,
+          "wr_pct": 21.16,
+          "mean_R": -0.3057,
+          "median_R": -1.0621,
+          "total_R": -406.03,
+          "pf": 0.6327,
+          "max_dd_R": 409.85,
+          "sharpe_daily": -0.14929,
+          "sharpe_ann": -2.37,
+          "ci95_daily": [
+            -0.4008,
+            -0.2115
+          ],
+          "ci95_weekly": [
+            -0.4039,
+            -0.2078
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 181,
+          "wr_pct": 29.83,
+          "mean_R": -0.1046,
+          "median_R": -1.0,
+          "total_R": -18.93,
+          "pf": 0.845,
+          "max_dd_R": 35.66,
+          "sharpe_daily": -0.05537,
+          "sharpe_ann": -0.879,
+          "ci95_daily": [
+            -0.337,
+            0.1466
+          ],
+          "ci95_weekly": [
+            -0.3324,
+            0.1964
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 181,
+          "wr_pct": 27.62,
+          "mean_R": -0.1748,
+          "median_R": -1.0131,
+          "total_R": -31.64,
+          "pf": 0.7532,
+          "max_dd_R": 44.28,
+          "sharpe_daily": -0.09379,
+          "sharpe_ann": -1.489,
+          "ci95_daily": [
+            -0.3999,
+            0.0807
+          ],
+          "ci95_weekly": [
+            -0.4037,
+            0.1084
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_03_COMEXOverlapCont": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 826,
+          "wr_pct": 34.87,
+          "mean_R": -0.0028,
+          "median_R": -1.0,
+          "total_R": -2.33,
+          "pf": 0.9955,
+          "max_dd_R": 40.34,
+          "sharpe_daily": -0.00138,
+          "sharpe_ann": -0.022,
+          "ci95_daily": [
+            -0.0973,
+            0.0952
+          ],
+          "ci95_weekly": [
+            -0.0961,
+            0.1014
+          ],
+          "overnight_swaps": 13
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 796,
+          "wr_pct": 33.42,
+          "mean_R": -0.0707,
+          "median_R": -1.0179,
+          "total_R": -56.25,
+          "pf": 0.8922,
+          "max_dd_R": 71.79,
+          "sharpe_daily": -0.03419,
+          "sharpe_ann": -0.543,
+          "ci95_daily": [
+            -0.1756,
+            0.0245
+          ],
+          "ci95_weekly": [
+            -0.1645,
+            0.0242
+          ],
+          "overnight_swaps": 10
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 828,
+          "wr_pct": 30.92,
+          "mean_R": -0.1625,
+          "median_R": -1.029,
+          "total_R": -134.54,
+          "pf": 0.7672,
+          "max_dd_R": 155.17,
+          "sharpe_daily": -0.08018,
+          "sharpe_ann": -1.273,
+          "ci95_daily": [
+            -0.2585,
+            -0.0677
+          ],
+          "ci95_weekly": [
+            -0.252,
+            -0.0603
+          ],
+          "overnight_swaps": 10
+        },
+        "hfm_transfer_gross": {
+          "n": 81,
+          "wr_pct": 33.33,
+          "mean_R": 0.1103,
+          "median_R": -1.0,
+          "total_R": 8.93,
+          "pf": 1.1654,
+          "max_dd_R": 17.05,
+          "sharpe_daily": 0.03943,
+          "sharpe_ann": 0.626,
+          "ci95_daily": [
+            -0.2336,
+            0.4626
+          ],
+          "ci95_weekly": [
+            -0.2751,
+            0.5448
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 80,
+          "wr_pct": 32.5,
+          "mean_R": 0.0649,
+          "median_R": -1.0126,
+          "total_R": 5.2,
+          "pf": 1.0946,
+          "max_dd_R": 17.58,
+          "sharpe_daily": 0.02344,
+          "sharpe_ann": 0.372,
+          "ci95_daily": [
+            -0.2723,
+            0.4196
+          ],
+          "ci95_weekly": [
+            -0.3203,
+            0.5209
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 980,
+          "wr_pct": 50.0,
+          "mean_R": -0.01,
+          "median_R": 0.0074,
+          "total_R": -9.78,
+          "pf": 0.9794,
+          "max_dd_R": 43.28,
+          "sharpe_daily": -0.00653,
+          "sharpe_ann": -0.104,
+          "ci95_daily": [
+            -0.0816,
+            0.0703
+          ],
+          "ci95_weekly": [
+            -0.0826,
+            0.0679
+          ],
+          "overnight_swaps": 8
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 928,
+          "wr_pct": 47.74,
+          "mean_R": -0.0777,
+          "median_R": -0.7444,
+          "total_R": -72.13,
+          "pf": 0.8499,
+          "max_dd_R": 79.02,
+          "sharpe_daily": -0.05018,
+          "sharpe_ann": -0.797,
+          "ci95_daily": [
+            -0.158,
+            -0.0037
+          ],
+          "ci95_weekly": [
+            -0.15,
+            -0.0055
+          ],
+          "overnight_swaps": 7
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 956,
+          "wr_pct": 43.31,
+          "mean_R": -0.1788,
+          "median_R": -1.0174,
+          "total_R": -170.97,
+          "pf": 0.6876,
+          "max_dd_R": 176.27,
+          "sharpe_daily": -0.11646,
+          "sharpe_ann": -1.849,
+          "ci95_daily": [
+            -0.2492,
+            -0.1066
+          ],
+          "ci95_weekly": [
+            -0.2461,
+            -0.106
+          ],
+          "overnight_swaps": 7
+        },
+        "hfm_transfer_gross": {
+          "n": 92,
+          "wr_pct": 47.83,
+          "mean_R": -0.1406,
+          "median_R": -1.0,
+          "total_R": -12.94,
+          "pf": 0.7308,
+          "max_dd_R": 21.15,
+          "sharpe_daily": -0.07558,
+          "sharpe_ann": -1.2,
+          "ci95_daily": [
+            -0.3422,
+            0.0991
+          ],
+          "ci95_weekly": [
+            -0.3896,
+            0.1503
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 90,
+          "wr_pct": 44.44,
+          "mean_R": -0.1955,
+          "median_R": -1.0043,
+          "total_R": -17.6,
+          "pf": 0.6466,
+          "max_dd_R": 23.52,
+          "sharpe_daily": -0.10429,
+          "sharpe_ann": -1.655,
+          "ci95_daily": [
+            -0.4169,
+            0.0485
+          ],
+          "ci95_weekly": [
+            -0.4512,
+            0.0927
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 829,
+          "wr_pct": 37.15,
+          "mean_R": -0.0395,
+          "median_R": -1.0,
+          "total_R": -32.77,
+          "pf": 0.9308,
+          "max_dd_R": 44.78,
+          "sharpe_daily": -0.02052,
+          "sharpe_ann": -0.326,
+          "ci95_daily": [
+            -0.1278,
+            0.0578
+          ],
+          "ci95_weekly": [
+            -0.1284,
+            0.0548
+          ],
+          "overnight_swaps": 2
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 799,
+          "wr_pct": 34.79,
+          "mean_R": -0.1223,
+          "median_R": -1.0175,
+          "total_R": -97.73,
+          "pf": 0.7981,
+          "max_dd_R": 103.76,
+          "sharpe_daily": -0.06277,
+          "sharpe_ann": -0.997,
+          "ci95_daily": [
+            -0.216,
+            -0.0259
+          ],
+          "ci95_weekly": [
+            -0.2123,
+            -0.0311
+          ],
+          "overnight_swaps": 2
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 830,
+          "wr_pct": 32.41,
+          "mean_R": -0.1915,
+          "median_R": -1.0237,
+          "total_R": -158.95,
+          "pf": 0.7006,
+          "max_dd_R": 166.39,
+          "sharpe_daily": -0.10016,
+          "sharpe_ann": -1.59,
+          "ci95_daily": [
+            -0.2771,
+            -0.101
+          ],
+          "ci95_weekly": [
+            -0.2789,
+            -0.0913
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_gross": {
+          "n": 82,
+          "wr_pct": 35.37,
+          "mean_R": -0.081,
+          "median_R": -1.0,
+          "total_R": -6.64,
+          "pf": 0.8702,
+          "max_dd_R": 16.2,
+          "sharpe_daily": -0.034,
+          "sharpe_ann": -0.54,
+          "ci95_daily": [
+            -0.3625,
+            0.2263
+          ],
+          "ci95_weekly": [
+            -0.3911,
+            0.3205
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 81,
+          "wr_pct": 35.8,
+          "mean_R": -0.1002,
+          "median_R": -1.0121,
+          "total_R": -8.12,
+          "pf": 0.8412,
+          "max_dd_R": 16.83,
+          "sharpe_daily": -0.04261,
+          "sharpe_ann": -0.676,
+          "ci95_daily": [
+            -0.3838,
+            0.1978
+          ],
+          "ci95_weekly": [
+            -0.4235,
+            0.2757
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 780,
+          "wr_pct": 31.92,
+          "mean_R": -0.0422,
+          "median_R": -1.0,
+          "total_R": -32.95,
+          "pf": 0.9349,
+          "max_dd_R": 46.56,
+          "sharpe_daily": -0.01762,
+          "sharpe_ann": -0.28,
+          "ci95_daily": [
+            -0.1559,
+            0.0804
+          ],
+          "ci95_weekly": [
+            -0.1543,
+            0.0836
+          ],
+          "overnight_swaps": 11
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 755,
+          "wr_pct": 29.93,
+          "mean_R": -0.1163,
+          "median_R": -1.0182,
+          "total_R": -87.78,
+          "pf": 0.8287,
+          "max_dd_R": 98.92,
+          "sharpe_daily": -0.04823,
+          "sharpe_ann": -0.766,
+          "ci95_daily": [
+            -0.2283,
+            -0.0
+          ],
+          "ci95_weekly": [
+            -0.2289,
+            0.0043
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 790,
+          "wr_pct": 27.34,
+          "mean_R": -0.2174,
+          "median_R": -1.0295,
+          "total_R": -171.73,
+          "pf": 0.6985,
+          "max_dd_R": 182.79,
+          "sharpe_daily": -0.09445,
+          "sharpe_ann": -1.499,
+          "ci95_daily": [
+            -0.3219,
+            -0.1053
+          ],
+          "ci95_weekly": [
+            -0.3195,
+            -0.0945
+          ],
+          "overnight_swaps": 9
+        },
+        "hfm_transfer_gross": {
+          "n": 77,
+          "wr_pct": 23.38,
+          "mean_R": -0.0957,
+          "median_R": -1.0,
+          "total_R": -7.37,
+          "pf": 0.8706,
+          "max_dd_R": 19.65,
+          "sharpe_daily": -0.03212,
+          "sharpe_ann": -0.51,
+          "ci95_daily": [
+            -0.4461,
+            0.2925
+          ],
+          "ci95_weekly": [
+            -0.4951,
+            0.4082
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 76,
+          "wr_pct": 23.68,
+          "mean_R": -0.1115,
+          "median_R": -1.0132,
+          "total_R": -8.48,
+          "pf": 0.8513,
+          "max_dd_R": 20.84,
+          "sharpe_daily": -0.03759,
+          "sharpe_ann": -0.597,
+          "ci95_daily": [
+            -0.4639,
+            0.2896
+          ],
+          "ci95_weekly": [
+            -0.5058,
+            0.3742
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_04_NYCloseHedgingMom": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 748,
+          "wr_pct": 41.44,
+          "mean_R": -0.0024,
+          "median_R": -0.5123,
+          "total_R": -1.83,
+          "pf": 0.9952,
+          "max_dd_R": 30.2,
+          "sharpe_daily": -0.00142,
+          "sharpe_ann": -0.022,
+          "ci95_daily": [
+            -0.0802,
+            0.0813
+          ],
+          "ci95_weekly": [
+            -0.0887,
+            0.0863
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 735,
+          "wr_pct": 39.59,
+          "mean_R": -0.0583,
+          "median_R": -1.0147,
+          "total_R": -42.83,
+          "pf": 0.8927,
+          "max_dd_R": 63.61,
+          "sharpe_daily": -0.03349,
+          "sharpe_ann": -0.532,
+          "ci95_daily": [
+            -0.1409,
+            0.0259
+          ],
+          "ci95_weekly": [
+            -0.1458,
+            0.0282
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 748,
+          "wr_pct": 34.22,
+          "mean_R": -0.2583,
+          "median_R": -1.0294,
+          "total_R": -193.2,
+          "pf": 0.6053,
+          "max_dd_R": 206.25,
+          "sharpe_daily": -0.15038,
+          "sharpe_ann": -2.387,
+          "ci95_daily": [
+            -0.3318,
+            -0.1803
+          ],
+          "ci95_weekly": [
+            -0.3436,
+            -0.1684
+          ],
+          "overnight_swaps": 3
+        },
+        "hfm_transfer_gross": {
+          "n": 62,
+          "wr_pct": 45.16,
+          "mean_R": 0.0652,
+          "median_R": -0.5772,
+          "total_R": 4.04,
+          "pf": 1.1273,
+          "max_dd_R": 8.69,
+          "sharpe_daily": 0.0278,
+          "sharpe_ann": 0.441,
+          "ci95_daily": [
+            -0.2226,
+            0.3644
+          ],
+          "ci95_weekly": [
+            -0.2119,
+            0.3794
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 62,
+          "wr_pct": 45.16,
+          "mean_R": 0.0292,
+          "median_R": -0.6347,
+          "total_R": 1.81,
+          "pf": 1.0556,
+          "max_dd_R": 10.15,
+          "sharpe_daily": 0.01254,
+          "sharpe_ann": 0.199,
+          "ci95_daily": [
+            -0.256,
+            0.3337
+          ],
+          "ci95_weekly": [
+            -0.2568,
+            0.3415
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 748,
+          "wr_pct": 49.47,
+          "mean_R": 0.0008,
+          "median_R": -0.0066,
+          "total_R": 0.58,
+          "pf": 1.0017,
+          "max_dd_R": 24.13,
+          "sharpe_daily": 0.00046,
+          "sharpe_ann": 0.007,
+          "ci95_daily": [
+            -0.0709,
+            0.0813
+          ],
+          "ci95_weekly": [
+            -0.0854,
+            0.0879
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 735,
+          "wr_pct": 46.39,
+          "mean_R": -0.0644,
+          "median_R": -0.2237,
+          "total_R": -47.33,
+          "pf": 0.8702,
+          "max_dd_R": 48.76,
+          "sharpe_daily": -0.03808,
+          "sharpe_ann": -0.605,
+          "ci95_daily": [
+            -0.1433,
+            0.0182
+          ],
+          "ci95_weekly": [
+            -0.1455,
+            0.0214
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 748,
+          "wr_pct": 38.5,
+          "mean_R": -0.284,
+          "median_R": -1.0217,
+          "total_R": -212.43,
+          "pf": 0.5421,
+          "max_dd_R": 215.09,
+          "sharpe_daily": -0.1722,
+          "sharpe_ann": -2.734,
+          "ci95_daily": [
+            -0.3527,
+            -0.2076
+          ],
+          "ci95_weekly": [
+            -0.3653,
+            -0.195
+          ],
+          "overnight_swaps": 3
+        },
+        "hfm_transfer_gross": {
+          "n": 62,
+          "wr_pct": 50.0,
+          "mean_R": -0.1055,
+          "median_R": -0.1387,
+          "total_R": -6.54,
+          "pf": 0.7824,
+          "max_dd_R": 11.33,
+          "sharpe_daily": -0.0582,
+          "sharpe_ann": -0.924,
+          "ci95_daily": [
+            -0.3319,
+            0.1317
+          ],
+          "ci95_weekly": [
+            -0.3426,
+            0.1614
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 62,
+          "wr_pct": 50.0,
+          "mean_R": -0.1456,
+          "median_R": -0.2087,
+          "total_R": -9.03,
+          "pf": 0.7066,
+          "max_dd_R": 12.99,
+          "sharpe_daily": -0.08158,
+          "sharpe_ann": -1.295,
+          "ci95_daily": [
+            -0.3645,
+            0.0875
+          ],
+          "ci95_weekly": [
+            -0.3814,
+            0.1198
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 748,
+          "wr_pct": 41.31,
+          "mean_R": 0.0499,
+          "median_R": -0.4203,
+          "total_R": 37.31,
+          "pf": 1.0998,
+          "max_dd_R": 26.54,
+          "sharpe_daily": 0.02417,
+          "sharpe_ann": 0.384,
+          "ci95_daily": [
+            -0.0435,
+            0.1528
+          ],
+          "ci95_weekly": [
+            -0.052,
+            0.162
+          ],
+          "overnight_swaps": 6
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 735,
+          "wr_pct": 38.91,
+          "mean_R": -0.0117,
+          "median_R": -0.5574,
+          "total_R": -8.59,
+          "pf": 0.9781,
+          "max_dd_R": 47.54,
+          "sharpe_daily": -0.00566,
+          "sharpe_ann": -0.09,
+          "ci95_daily": [
+            -0.1105,
+            0.0903
+          ],
+          "ci95_weekly": [
+            -0.1163,
+            0.0942
+          ],
+          "overnight_swaps": 6
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 748,
+          "wr_pct": 34.09,
+          "mean_R": -0.2203,
+          "median_R": -1.0263,
+          "total_R": -164.75,
+          "pf": 0.6595,
+          "max_dd_R": 178.61,
+          "sharpe_daily": -0.11006,
+          "sharpe_ann": -1.747,
+          "ci95_daily": [
+            -0.3088,
+            -0.1153
+          ],
+          "ci95_weekly": [
+            -0.3163,
+            -0.1149
+          ],
+          "overnight_swaps": 4
+        },
+        "hfm_transfer_gross": {
+          "n": 62,
+          "wr_pct": 45.16,
+          "mean_R": 0.0525,
+          "median_R": -0.09,
+          "total_R": 3.26,
+          "pf": 1.1097,
+          "max_dd_R": 10.29,
+          "sharpe_daily": 0.02293,
+          "sharpe_ann": 0.364,
+          "ci95_daily": [
+            -0.231,
+            0.3643
+          ],
+          "ci95_weekly": [
+            -0.2354,
+            0.3771
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 62,
+          "wr_pct": 45.16,
+          "mean_R": 0.0084,
+          "median_R": -0.1825,
+          "total_R": 0.52,
+          "pf": 1.0169,
+          "max_dd_R": 12.0,
+          "sharpe_daily": 0.0037,
+          "sharpe_ann": 0.059,
+          "ci95_daily": [
+            -0.2634,
+            0.3152
+          ],
+          "ci95_weekly": [
+            -0.2825,
+            0.3253
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 748,
+          "wr_pct": 40.64,
+          "mean_R": 0.0441,
+          "median_R": -0.579,
+          "total_R": 32.96,
+          "pf": 1.0852,
+          "max_dd_R": 27.62,
+          "sharpe_daily": 0.02045,
+          "sharpe_ann": 0.325,
+          "ci95_daily": [
+            -0.0513,
+            0.1472
+          ],
+          "ci95_weekly": [
+            -0.065,
+            0.1636
+          ],
+          "overnight_swaps": 6
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 735,
+          "wr_pct": 38.91,
+          "mean_R": -0.0146,
+          "median_R": -1.0149,
+          "total_R": -10.72,
+          "pf": 0.9734,
+          "max_dd_R": 48.51,
+          "sharpe_daily": -0.00676,
+          "sharpe_ann": -0.107,
+          "ci95_daily": [
+            -0.1157,
+            0.0921
+          ],
+          "ci95_weekly": [
+            -0.122,
+            0.0977
+          ],
+          "overnight_swaps": 6
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 748,
+          "wr_pct": 33.69,
+          "mean_R": -0.224,
+          "median_R": -1.03,
+          "total_R": -167.55,
+          "pf": 0.6594,
+          "max_dd_R": 182.82,
+          "sharpe_daily": -0.10725,
+          "sharpe_ann": -1.703,
+          "ci95_daily": [
+            -0.3179,
+            -0.1184
+          ],
+          "ci95_weekly": [
+            -0.3291,
+            -0.1065
+          ],
+          "overnight_swaps": 4
+        },
+        "hfm_transfer_gross": {
+          "n": 62,
+          "wr_pct": 41.94,
+          "mean_R": 0.0184,
+          "median_R": -0.7792,
+          "total_R": 1.14,
+          "pf": 1.035,
+          "max_dd_R": 13.09,
+          "sharpe_daily": 0.00725,
+          "sharpe_ann": 0.115,
+          "ci95_daily": [
+            -0.2847,
+            0.3834
+          ],
+          "ci95_weekly": [
+            -0.3222,
+            0.4259
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 62,
+          "wr_pct": 41.94,
+          "mean_R": -0.0249,
+          "median_R": -0.8474,
+          "total_R": -1.54,
+          "pf": 0.9542,
+          "max_dd_R": 14.75,
+          "sharpe_daily": -0.0099,
+          "sharpe_ann": -0.157,
+          "ci95_daily": [
+            -0.3271,
+            0.3246
+          ],
+          "ci95_weekly": [
+            -0.3695,
+            0.3836
+          ],
+          "overnight_swaps": 1
+        }
+      }
+    },
+    "STRAT_05_AsiaNYTugOfWarFade": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 467,
+          "wr_pct": 36.83,
+          "mean_R": -0.029,
+          "median_R": -1.0,
+          "total_R": -13.56,
+          "pf": 0.9549,
+          "max_dd_R": 35.51,
+          "sharpe_daily": -0.01156,
+          "sharpe_ann": -0.184,
+          "ci95_daily": [
+            -0.1507,
+            0.0885
+          ],
+          "ci95_weekly": [
+            -0.1471,
+            0.0843
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 452,
+          "wr_pct": 34.07,
+          "mean_R": -0.1179,
+          "median_R": -1.0191,
+          "total_R": -53.3,
+          "pf": 0.8284,
+          "max_dd_R": 66.28,
+          "sharpe_daily": -0.0465,
+          "sharpe_ann": -0.738,
+          "ci95_daily": [
+            -0.2336,
+            -0.0012
+          ],
+          "ci95_weekly": [
+            -0.2348,
+            -0.0027
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 467,
+          "wr_pct": 31.26,
+          "mean_R": -0.2006,
+          "median_R": -1.0279,
+          "total_R": -93.68,
+          "pf": 0.722,
+          "max_dd_R": 101.6,
+          "sharpe_daily": -0.08219,
+          "sharpe_ann": -1.305,
+          "ci95_daily": [
+            -0.3163,
+            -0.0888
+          ],
+          "ci95_weekly": [
+            -0.3197,
+            -0.0891
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 75,
+          "wr_pct": 34.67,
+          "mean_R": -0.1333,
+          "median_R": -1.0,
+          "total_R": -10.0,
+          "pf": 0.7959,
+          "max_dd_R": 14.0,
+          "sharpe_daily": -0.06277,
+          "sharpe_ann": -0.996,
+          "ci95_daily": [
+            -0.3667,
+            0.1333
+          ],
+          "ci95_weekly": [
+            -0.391,
+            0.0917
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 75,
+          "wr_pct": 30.67,
+          "mean_R": -0.2464,
+          "median_R": -1.0124,
+          "total_R": -18.48,
+          "pf": 0.65,
+          "max_dd_R": 20.93,
+          "sharpe_daily": -0.11806,
+          "sharpe_ann": -1.874,
+          "ci95_daily": [
+            -0.5128,
+            0.0208
+          ],
+          "ci95_weekly": [
+            -0.4809,
+            -0.0182
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 467,
+          "wr_pct": 49.46,
+          "mean_R": 0.0027,
+          "median_R": -0.3438,
+          "total_R": 1.25,
+          "pf": 1.0052,
+          "max_dd_R": 25.16,
+          "sharpe_daily": 0.00117,
+          "sharpe_ann": 0.019,
+          "ci95_daily": [
+            -0.1027,
+            0.1135
+          ],
+          "ci95_weekly": [
+            -0.1001,
+            0.1042
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 452,
+          "wr_pct": 45.35,
+          "mean_R": -0.0696,
+          "median_R": -1.0183,
+          "total_R": -31.46,
+          "pf": 0.8763,
+          "max_dd_R": 42.12,
+          "sharpe_daily": -0.02909,
+          "sharpe_ann": -0.462,
+          "ci95_daily": [
+            -0.181,
+            0.0428
+          ],
+          "ci95_weekly": [
+            -0.1813,
+            0.0365
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 467,
+          "wr_pct": 41.54,
+          "mean_R": -0.1658,
+          "median_R": -1.018,
+          "total_R": -77.44,
+          "pf": 0.7286,
+          "max_dd_R": 84.44,
+          "sharpe_daily": -0.07219,
+          "sharpe_ann": -1.146,
+          "ci95_daily": [
+            -0.2753,
+            -0.0548
+          ],
+          "ci95_weekly": [
+            -0.2781,
+            -0.0504
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 75,
+          "wr_pct": 49.33,
+          "mean_R": -0.046,
+          "median_R": -1.0,
+          "total_R": -3.45,
+          "pf": 0.9092,
+          "max_dd_R": 9.49,
+          "sharpe_daily": -0.0237,
+          "sharpe_ann": -0.376,
+          "ci95_daily": [
+            -0.2741,
+            0.2029
+          ],
+          "ci95_weekly": [
+            -0.2894,
+            0.1721
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 75,
+          "wr_pct": 45.33,
+          "mean_R": -0.1367,
+          "median_R": -1.0087,
+          "total_R": -10.25,
+          "pf": 0.7539,
+          "max_dd_R": 12.32,
+          "sharpe_daily": -0.07079,
+          "sharpe_ann": -1.124,
+          "ci95_daily": [
+            -0.3659,
+            0.1149
+          ],
+          "ci95_weekly": [
+            -0.3811,
+            0.0962
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 467,
+          "wr_pct": 28.91,
+          "mean_R": -0.0601,
+          "median_R": -1.0,
+          "total_R": -28.04,
+          "pf": 0.9159,
+          "max_dd_R": 59.41,
+          "sharpe_daily": -0.01808,
+          "sharpe_ann": -0.287,
+          "ci95_daily": [
+            -0.2177,
+            0.1014
+          ],
+          "ci95_weekly": [
+            -0.208,
+            0.0866
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 452,
+          "wr_pct": 26.99,
+          "mean_R": -0.1579,
+          "median_R": -1.0194,
+          "total_R": -71.37,
+          "pf": 0.7904,
+          "max_dd_R": 84.03,
+          "sharpe_daily": -0.04848,
+          "sharpe_ann": -0.77,
+          "ci95_daily": [
+            -0.3097,
+            0.0031
+          ],
+          "ci95_weekly": [
+            -0.2929,
+            -0.0088
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 467,
+          "wr_pct": 25.27,
+          "mean_R": -0.2312,
+          "median_R": -1.0328,
+          "total_R": -107.98,
+          "pf": 0.7054,
+          "max_dd_R": 114.74,
+          "sharpe_daily": -0.07334,
+          "sharpe_ann": -1.164,
+          "ci95_daily": [
+            -0.3779,
+            -0.0873
+          ],
+          "ci95_weekly": [
+            -0.3697,
+            -0.0816
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 75,
+          "wr_pct": 25.33,
+          "mean_R": -0.0372,
+          "median_R": -1.0,
+          "total_R": -2.79,
+          "pf": 0.9484,
+          "max_dd_R": 19.96,
+          "sharpe_daily": -0.01131,
+          "sharpe_ann": -0.18,
+          "ci95_daily": [
+            -0.4246,
+            0.3956
+          ],
+          "ci95_weekly": [
+            -0.441,
+            0.3511
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 75,
+          "wr_pct": 25.33,
+          "mean_R": -0.0653,
+          "median_R": -1.0125,
+          "total_R": -4.9,
+          "pf": 0.9112,
+          "max_dd_R": 20.43,
+          "sharpe_daily": -0.02001,
+          "sharpe_ann": -0.318,
+          "ci95_daily": [
+            -0.4589,
+            0.3698
+          ],
+          "ci95_weekly": [
+            -0.451,
+            0.3456
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 467,
+          "wr_pct": 25.48,
+          "mean_R": -0.0468,
+          "median_R": -1.0,
+          "total_R": -21.87,
+          "pf": 0.9385,
+          "max_dd_R": 70.13,
+          "sharpe_daily": -0.01242,
+          "sharpe_ann": -0.197,
+          "ci95_daily": [
+            -0.2274,
+            0.1212
+          ],
+          "ci95_weekly": [
+            -0.2105,
+            0.1177
+          ],
+          "overnight_swaps": 3
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 452,
+          "wr_pct": 23.67,
+          "mean_R": -0.1343,
+          "median_R": -1.0197,
+          "total_R": -60.72,
+          "pf": 0.8317,
+          "max_dd_R": 91.0,
+          "sharpe_daily": -0.03598,
+          "sharpe_ann": -0.571,
+          "ci95_daily": [
+            -0.2993,
+            0.0431
+          ],
+          "ci95_weekly": [
+            -0.2905,
+            0.035
+          ],
+          "overnight_swaps": 3
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 467,
+          "wr_pct": 21.63,
+          "mean_R": -0.2297,
+          "median_R": -1.0344,
+          "total_R": -107.29,
+          "pf": 0.7223,
+          "max_dd_R": 121.27,
+          "sharpe_daily": -0.06454,
+          "sharpe_ann": -1.025,
+          "ci95_daily": [
+            -0.3998,
+            -0.0716
+          ],
+          "ci95_weekly": [
+            -0.3807,
+            -0.0665
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_gross": {
+          "n": 75,
+          "wr_pct": 21.33,
+          "mean_R": 0.0534,
+          "median_R": -1.0,
+          "total_R": 4.01,
+          "pf": 1.0684,
+          "max_dd_R": 22.25,
+          "sharpe_daily": 0.01268,
+          "sharpe_ann": 0.201,
+          "ci95_daily": [
+            -0.4579,
+            0.5942
+          ],
+          "ci95_weekly": [
+            -0.4211,
+            0.5339
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 75,
+          "wr_pct": 20.0,
+          "mean_R": -0.0017,
+          "median_R": -1.0127,
+          "total_R": -0.13,
+          "pf": 0.9979,
+          "max_dd_R": 22.75,
+          "sharpe_daily": -0.00041,
+          "sharpe_ann": -0.006,
+          "ci95_daily": [
+            -0.4986,
+            0.5402
+          ],
+          "ci95_weekly": [
+            -0.4592,
+            0.5044
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_06_DiurnalVolCompBrk": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 1035,
+          "wr_pct": 29.37,
+          "mean_R": -0.035,
+          "median_R": -1.0,
+          "total_R": -36.19,
+          "pf": 0.9505,
+          "max_dd_R": 77.07,
+          "sharpe_daily": -0.01815,
+          "sharpe_ann": -0.288,
+          "ci95_daily": [
+            -0.1271,
+            0.0596
+          ],
+          "ci95_weekly": [
+            -0.1218,
+            0.0531
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 981,
+          "wr_pct": 27.93,
+          "mean_R": -0.1039,
+          "median_R": -1.021,
+          "total_R": -101.93,
+          "pf": 0.8588,
+          "max_dd_R": 114.44,
+          "sharpe_daily": -0.0537,
+          "sharpe_ann": -0.852,
+          "ci95_daily": [
+            -0.1978,
+            -0.0114
+          ],
+          "ci95_weekly": [
+            -0.1966,
+            -0.0161
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 977,
+          "wr_pct": 23.13,
+          "mean_R": -0.3093,
+          "median_R": -1.0595,
+          "total_R": -302.21,
+          "pf": 0.6255,
+          "max_dd_R": 309.18,
+          "sharpe_daily": -0.1616,
+          "sharpe_ann": -2.565,
+          "ci95_daily": [
+            -0.4019,
+            -0.2169
+          ],
+          "ci95_weekly": [
+            -0.4086,
+            -0.214
+          ],
+          "overnight_swaps": 5
+        },
+        "hfm_transfer_gross": {
+          "n": 138,
+          "wr_pct": 29.71,
+          "mean_R": -0.1264,
+          "median_R": -1.0,
+          "total_R": -17.44,
+          "pf": 0.8188,
+          "max_dd_R": 27.26,
+          "sharpe_daily": -0.06847,
+          "sharpe_ann": -1.087,
+          "ci95_daily": [
+            -0.3703,
+            0.0995
+          ],
+          "ci95_weekly": [
+            -0.3141,
+            0.0672
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 134,
+          "wr_pct": 28.36,
+          "mean_R": -0.1658,
+          "median_R": -1.0174,
+          "total_R": -22.21,
+          "pf": 0.7695,
+          "max_dd_R": 31.51,
+          "sharpe_daily": -0.09205,
+          "sharpe_ann": -1.461,
+          "ci95_daily": [
+            -0.4044,
+            0.0599
+          ],
+          "ci95_weekly": [
+            -0.3653,
+            0.0403
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 1133,
+          "wr_pct": 48.54,
+          "mean_R": 0.0531,
+          "median_R": -1.0,
+          "total_R": 60.17,
+          "pf": 1.1036,
+          "max_dd_R": 63.59,
+          "sharpe_daily": 0.03175,
+          "sharpe_ann": 0.504,
+          "ci95_daily": [
+            -0.0305,
+            0.134
+          ],
+          "ci95_weekly": [
+            -0.0239,
+            0.1343
+          ],
+          "overnight_swaps": 7
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1090,
+          "wr_pct": 45.78,
+          "mean_R": -0.0465,
+          "median_R": -1.0196,
+          "total_R": -50.73,
+          "pf": 0.9165,
+          "max_dd_R": 73.21,
+          "sharpe_daily": -0.02794,
+          "sharpe_ann": -0.443,
+          "ci95_daily": [
+            -0.1232,
+            0.0334
+          ],
+          "ci95_weekly": [
+            -0.1232,
+            0.0367
+          ],
+          "overnight_swaps": 4
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1064,
+          "wr_pct": 37.5,
+          "mean_R": -0.2514,
+          "median_R": -1.0426,
+          "total_R": -267.46,
+          "pf": 0.6243,
+          "max_dd_R": 274.57,
+          "sharpe_daily": -0.14747,
+          "sharpe_ann": -2.341,
+          "ci95_daily": [
+            -0.332,
+            -0.174
+          ],
+          "ci95_weekly": [
+            -0.3289,
+            -0.1644
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_gross": {
+          "n": 150,
+          "wr_pct": 44.0,
+          "mean_R": -0.036,
+          "median_R": -1.0,
+          "total_R": -5.4,
+          "pf": 0.9358,
+          "max_dd_R": 21.18,
+          "sharpe_daily": -0.02112,
+          "sharpe_ann": -0.335,
+          "ci95_daily": [
+            -0.2478,
+            0.1839
+          ],
+          "ci95_weekly": [
+            -0.2262,
+            0.1976
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 146,
+          "wr_pct": 40.41,
+          "mean_R": -0.1461,
+          "median_R": -1.0145,
+          "total_R": -21.33,
+          "pf": 0.7578,
+          "max_dd_R": 32.22,
+          "sharpe_daily": -0.08959,
+          "sharpe_ann": -1.422,
+          "ci95_daily": [
+            -0.3467,
+            0.063
+          ],
+          "ci95_weekly": [
+            -0.3471,
+            0.095
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 1039,
+          "wr_pct": 29.74,
+          "mean_R": -0.0235,
+          "median_R": -1.0,
+          "total_R": -24.43,
+          "pf": 0.9651,
+          "max_dd_R": 84.34,
+          "sharpe_daily": -0.00988,
+          "sharpe_ann": -0.157,
+          "ci95_daily": [
+            -0.1327,
+            0.0908
+          ],
+          "ci95_weekly": [
+            -0.1295,
+            0.0933
+          ],
+          "overnight_swaps": 2
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 989,
+          "wr_pct": 27.81,
+          "mean_R": -0.1123,
+          "median_R": -1.021,
+          "total_R": -111.05,
+          "pf": 0.8422,
+          "max_dd_R": 128.1,
+          "sharpe_daily": -0.04688,
+          "sharpe_ann": -0.744,
+          "ci95_daily": [
+            -0.2226,
+            0.0071
+          ],
+          "ci95_weekly": [
+            -0.2242,
+            0.0032
+          ],
+          "overnight_swaps": 0
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 979,
+          "wr_pct": 23.39,
+          "mean_R": -0.303,
+          "median_R": -1.0586,
+          "total_R": -296.66,
+          "pf": 0.6228,
+          "max_dd_R": 313.36,
+          "sharpe_daily": -0.13041,
+          "sharpe_ann": -2.07,
+          "ci95_daily": [
+            -0.4064,
+            -0.1972
+          ],
+          "ci95_weekly": [
+            -0.4063,
+            -0.1812
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_gross": {
+          "n": 136,
+          "wr_pct": 30.88,
+          "mean_R": 0.1135,
+          "median_R": -1.0,
+          "total_R": 15.44,
+          "pf": 1.1775,
+          "max_dd_R": 19.17,
+          "sharpe_daily": 0.04343,
+          "sharpe_ann": 0.689,
+          "ci95_daily": [
+            -0.1968,
+            0.427
+          ],
+          "ci95_weekly": [
+            -0.1093,
+            0.3077
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 129,
+          "wr_pct": 28.68,
+          "mean_R": -0.0128,
+          "median_R": -1.0171,
+          "total_R": -1.65,
+          "pf": 0.9811,
+          "max_dd_R": 26.21,
+          "sharpe_daily": -0.00489,
+          "sharpe_ann": -0.078,
+          "ci95_daily": [
+            -0.3387,
+            0.3271
+          ],
+          "ci95_weekly": [
+            -0.2738,
+            0.2223
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 965,
+          "wr_pct": 23.21,
+          "mean_R": -0.0403,
+          "median_R": -1.0,
+          "total_R": -38.9,
+          "pf": 0.9477,
+          "max_dd_R": 85.1,
+          "sharpe_daily": -0.01386,
+          "sharpe_ann": -0.22,
+          "ci95_daily": [
+            -0.1697,
+            0.0959
+          ],
+          "ci95_weekly": [
+            -0.1705,
+            0.1048
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 918,
+          "wr_pct": 21.68,
+          "mean_R": -0.1182,
+          "median_R": -1.0213,
+          "total_R": -108.54,
+          "pf": 0.8525,
+          "max_dd_R": 125.05,
+          "sharpe_daily": -0.04031,
+          "sharpe_ann": -0.64,
+          "ci95_daily": [
+            -0.2506,
+            0.026
+          ],
+          "ci95_weekly": [
+            -0.2552,
+            0.0301
+          ],
+          "overnight_swaps": 6
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 927,
+          "wr_pct": 18.55,
+          "mean_R": -0.3171,
+          "median_R": -1.064,
+          "total_R": -293.97,
+          "pf": 0.6392,
+          "max_dd_R": 304.21,
+          "sharpe_daily": -0.1151,
+          "sharpe_ann": -1.827,
+          "ci95_daily": [
+            -0.4375,
+            -0.1861
+          ],
+          "ci95_weekly": [
+            -0.4426,
+            -0.1693
+          ],
+          "overnight_swaps": 5
+        },
+        "hfm_transfer_gross": {
+          "n": 127,
+          "wr_pct": 21.26,
+          "mean_R": -0.0439,
+          "median_R": -1.0,
+          "total_R": -5.58,
+          "pf": 0.944,
+          "max_dd_R": 26.76,
+          "sharpe_daily": -0.01485,
+          "sharpe_ann": -0.236,
+          "ci95_daily": [
+            -0.4029,
+            0.3448
+          ],
+          "ci95_weekly": [
+            -0.4098,
+            0.3108
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 122,
+          "wr_pct": 20.49,
+          "mean_R": -0.124,
+          "median_R": -1.0185,
+          "total_R": -15.12,
+          "pf": 0.8475,
+          "max_dd_R": 27.92,
+          "sharpe_daily": -0.04208,
+          "sharpe_ann": -0.668,
+          "ci95_daily": [
+            -0.4916,
+            0.2697
+          ],
+          "ci95_weekly": [
+            -0.4669,
+            0.2235
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_07_HARRV_H1Pullback": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 2552,
+          "wr_pct": 35.85,
+          "mean_R": 0.023,
+          "median_R": -1.0,
+          "total_R": 58.68,
+          "pf": 1.0373,
+          "max_dd_R": 83.28,
+          "sharpe_daily": 0.0197,
+          "sharpe_ann": 0.313,
+          "ci95_daily": [
+            -0.0353,
+            0.0752
+          ],
+          "ci95_weekly": [
+            -0.0348,
+            0.081
+          ],
+          "overnight_swaps": 41
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 2366,
+          "wr_pct": 35.12,
+          "mean_R": -0.0088,
+          "median_R": -1.0155,
+          "total_R": -20.9,
+          "pf": 0.9862,
+          "max_dd_R": 131.43,
+          "sharpe_daily": -0.00729,
+          "sharpe_ann": -0.116,
+          "ci95_daily": [
+            -0.0712,
+            0.0494
+          ],
+          "ci95_weekly": [
+            -0.0716,
+            0.054
+          ],
+          "overnight_swaps": 36
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 2412,
+          "wr_pct": 31.59,
+          "mean_R": -0.1238,
+          "median_R": -1.0278,
+          "total_R": -298.59,
+          "pf": 0.8204,
+          "max_dd_R": 350.87,
+          "sharpe_daily": -0.10502,
+          "sharpe_ann": -1.667,
+          "ci95_daily": [
+            -0.1823,
+            -0.0714
+          ],
+          "ci95_weekly": [
+            -0.1857,
+            -0.0637
+          ],
+          "overnight_swaps": 33
+        },
+        "hfm_transfer_gross": {
+          "n": 407,
+          "wr_pct": 33.17,
+          "mean_R": -0.01,
+          "median_R": -1.0,
+          "total_R": -4.05,
+          "pf": 0.9846,
+          "max_dd_R": 31.87,
+          "sharpe_daily": -0.00852,
+          "sharpe_ann": -0.135,
+          "ci95_daily": [
+            -0.1562,
+            0.144
+          ],
+          "ci95_weekly": [
+            -0.1295,
+            0.1239
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_buruk": {
+          "n": 378,
+          "wr_pct": 32.28,
+          "mean_R": -0.0319,
+          "median_R": -1.0097,
+          "total_R": -12.06,
+          "pf": 0.952,
+          "max_dd_R": 39.16,
+          "sharpe_daily": -0.02609,
+          "sharpe_ann": -0.414,
+          "ci95_daily": [
+            -0.182,
+            0.122
+          ],
+          "ci95_weekly": [
+            -0.1618,
+            0.1029
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 3004,
+          "wr_pct": 51.33,
+          "mean_R": 0.0272,
+          "median_R": 0.1648,
+          "total_R": 81.65,
+          "pf": 1.0582,
+          "max_dd_R": 74.01,
+          "sharpe_daily": 0.03223,
+          "sharpe_ann": 0.512,
+          "ci95_daily": [
+            -0.012,
+            0.0666
+          ],
+          "ci95_weekly": [
+            -0.0154,
+            0.0699
+          ],
+          "overnight_swaps": 27
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 2807,
+          "wr_pct": 49.45,
+          "mean_R": -0.0201,
+          "median_R": -0.0798,
+          "total_R": -56.47,
+          "pf": 0.9594,
+          "max_dd_R": 138.79,
+          "sharpe_daily": -0.02295,
+          "sharpe_ann": -0.364,
+          "ci95_daily": [
+            -0.0637,
+            0.0219
+          ],
+          "ci95_weekly": [
+            -0.0644,
+            0.0233
+          ],
+          "overnight_swaps": 24
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 2837,
+          "wr_pct": 44.62,
+          "mean_R": -0.1381,
+          "median_R": -1.0093,
+          "total_R": -391.85,
+          "pf": 0.7508,
+          "max_dd_R": 431.99,
+          "sharpe_daily": -0.16265,
+          "sharpe_ann": -2.582,
+          "ci95_daily": [
+            -0.1775,
+            -0.0982
+          ],
+          "ci95_weekly": [
+            -0.1839,
+            -0.0927
+          ],
+          "overnight_swaps": 22
+        },
+        "hfm_transfer_gross": {
+          "n": 535,
+          "wr_pct": 54.95,
+          "mean_R": 0.0359,
+          "median_R": 0.3556,
+          "total_R": 19.21,
+          "pf": 1.0825,
+          "max_dd_R": 14.34,
+          "sharpe_daily": 0.05194,
+          "sharpe_ann": 0.824,
+          "ci95_daily": [
+            -0.0479,
+            0.1236
+          ],
+          "ci95_weekly": [
+            -0.0448,
+            0.1254
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_buruk": {
+          "n": 501,
+          "wr_pct": 51.1,
+          "mean_R": -0.0161,
+          "median_R": 0.184,
+          "total_R": -8.07,
+          "pf": 0.9661,
+          "max_dd_R": 28.1,
+          "sharpe_daily": -0.02172,
+          "sharpe_ann": -0.345,
+          "ci95_daily": [
+            -0.1063,
+            0.0738
+          ],
+          "ci95_weekly": [
+            -0.109,
+            0.0713
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 2911,
+          "wr_pct": 43.7,
+          "mean_R": 0.0431,
+          "median_R": -0.3328,
+          "total_R": 125.56,
+          "pf": 1.0876,
+          "max_dd_R": 58.28,
+          "sharpe_daily": 0.0426,
+          "sharpe_ann": 0.676,
+          "ci95_daily": [
+            -0.0029,
+            0.0922
+          ],
+          "ci95_weekly": [
+            -0.0038,
+            0.0914
+          ],
+          "overnight_swaps": 13
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 2739,
+          "wr_pct": 41.91,
+          "mean_R": -0.0162,
+          "median_R": -0.4487,
+          "total_R": -44.39,
+          "pf": 0.9687,
+          "max_dd_R": 119.04,
+          "sharpe_daily": -0.01592,
+          "sharpe_ann": -0.253,
+          "ci95_daily": [
+            -0.065,
+            0.0334
+          ],
+          "ci95_weekly": [
+            -0.0625,
+            0.0325
+          ],
+          "overnight_swaps": 12
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 2787,
+          "wr_pct": 37.93,
+          "mean_R": -0.1322,
+          "median_R": -0.8437,
+          "total_R": -368.35,
+          "pf": 0.7673,
+          "max_dd_R": 408.5,
+          "sharpe_daily": -0.13417,
+          "sharpe_ann": -2.13,
+          "ci95_daily": [
+            -0.1783,
+            -0.0859
+          ],
+          "ci95_weekly": [
+            -0.1819,
+            -0.0844
+          ],
+          "overnight_swaps": 11
+        },
+        "hfm_transfer_gross": {
+          "n": 516,
+          "wr_pct": 45.35,
+          "mean_R": 0.094,
+          "median_R": -0.2354,
+          "total_R": 48.53,
+          "pf": 1.2007,
+          "max_dd_R": 19.38,
+          "sharpe_daily": 0.09483,
+          "sharpe_ann": 1.505,
+          "ci95_daily": [
+            -0.0314,
+            0.2287
+          ],
+          "ci95_weekly": [
+            -0.0063,
+            0.2093
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 490,
+          "wr_pct": 44.08,
+          "mean_R": 0.0391,
+          "median_R": -0.3516,
+          "total_R": 19.18,
+          "pf": 1.0792,
+          "max_dd_R": 21.19,
+          "sharpe_daily": 0.03885,
+          "sharpe_ann": 0.617,
+          "ci95_daily": [
+            -0.0804,
+            0.1758
+          ],
+          "ci95_weekly": [
+            -0.0699,
+            0.159
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 2541,
+          "wr_pct": 35.5,
+          "mean_R": 0.039,
+          "median_R": -1.0,
+          "total_R": 99.04,
+          "pf": 1.0646,
+          "max_dd_R": 96.57,
+          "sharpe_daily": 0.02765,
+          "sharpe_ann": 0.439,
+          "ci95_daily": [
+            -0.0284,
+            0.1026
+          ],
+          "ci95_weekly": [
+            -0.0249,
+            0.106
+          ],
+          "overnight_swaps": 37
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 2357,
+          "wr_pct": 34.54,
+          "mean_R": -0.008,
+          "median_R": -1.0155,
+          "total_R": -18.91,
+          "pf": 0.9873,
+          "max_dd_R": 127.49,
+          "sharpe_daily": -0.00552,
+          "sharpe_ann": -0.088,
+          "ci95_daily": [
+            -0.0797,
+            0.0649
+          ],
+          "ci95_weekly": [
+            -0.079,
+            0.0595
+          ],
+          "overnight_swaps": 33
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 2421,
+          "wr_pct": 31.6,
+          "mean_R": -0.1289,
+          "median_R": -1.026,
+          "total_R": -312.14,
+          "pf": 0.8099,
+          "max_dd_R": 350.12,
+          "sharpe_daily": -0.09353,
+          "sharpe_ann": -1.485,
+          "ci95_daily": [
+            -0.1924,
+            -0.0689
+          ],
+          "ci95_weekly": [
+            -0.1926,
+            -0.061
+          ],
+          "overnight_swaps": 28
+        },
+        "hfm_transfer_gross": {
+          "n": 438,
+          "wr_pct": 37.9,
+          "mean_R": 0.0717,
+          "median_R": -1.0,
+          "total_R": 31.38,
+          "pf": 1.1245,
+          "max_dd_R": 18.5,
+          "sharpe_daily": 0.05412,
+          "sharpe_ann": 0.859,
+          "ci95_daily": [
+            -0.0911,
+            0.2468
+          ],
+          "ci95_weekly": [
+            -0.0814,
+            0.2462
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_buruk": {
+          "n": 410,
+          "wr_pct": 35.85,
+          "mean_R": 0.022,
+          "median_R": -1.0077,
+          "total_R": 9.04,
+          "pf": 1.0365,
+          "max_dd_R": 25.46,
+          "sharpe_daily": 0.01648,
+          "sharpe_ann": 0.262,
+          "ci95_daily": [
+            -0.1368,
+            0.204
+          ],
+          "ci95_weekly": [
+            -0.136,
+            0.1972
+          ],
+          "overnight_swaps": 1
+        }
+      }
+    },
+    "STRAT_08_InvLevLongDipBuy": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 1644,
+          "wr_pct": 37.9,
+          "mean_R": 0.0208,
+          "median_R": -1.0,
+          "total_R": 34.26,
+          "pf": 1.0341,
+          "max_dd_R": 64.06,
+          "sharpe_daily": 0.01477,
+          "sharpe_ann": 0.234,
+          "ci95_daily": [
+            -0.0444,
+            0.0851
+          ],
+          "ci95_weekly": [
+            -0.0462,
+            0.0828
+          ],
+          "overnight_swaps": 20
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1563,
+          "wr_pct": 36.08,
+          "mean_R": -0.0346,
+          "median_R": -1.0156,
+          "total_R": -54.11,
+          "pf": 0.946,
+          "max_dd_R": 115.46,
+          "sharpe_daily": -0.02413,
+          "sharpe_ann": -0.383,
+          "ci95_daily": [
+            -0.1048,
+            0.035
+          ],
+          "ci95_weekly": [
+            -0.1021,
+            0.0348
+          ],
+          "overnight_swaps": 19
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1591,
+          "wr_pct": 32.87,
+          "mean_R": -0.1466,
+          "median_R": -1.0289,
+          "total_R": -233.29,
+          "pf": 0.7879,
+          "max_dd_R": 270.52,
+          "sharpe_daily": -0.10616,
+          "sharpe_ann": -1.685,
+          "ci95_daily": [
+            -0.2119,
+            -0.0808
+          ],
+          "ci95_weekly": [
+            -0.2172,
+            -0.0845
+          ],
+          "overnight_swaps": 16
+        },
+        "hfm_transfer_gross": {
+          "n": 167,
+          "wr_pct": 44.91,
+          "mean_R": 0.1533,
+          "median_R": -1.0,
+          "total_R": 25.61,
+          "pf": 1.2837,
+          "max_dd_R": 11.03,
+          "sharpe_daily": 0.1027,
+          "sharpe_ann": 1.63,
+          "ci95_daily": [
+            -0.0262,
+            0.3357
+          ],
+          "ci95_weekly": [
+            -0.0079,
+            0.3061
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_buruk": {
+          "n": 164,
+          "wr_pct": 42.07,
+          "mean_R": 0.0589,
+          "median_R": -1.0076,
+          "total_R": 9.66,
+          "pf": 1.1019,
+          "max_dd_R": 11.79,
+          "sharpe_daily": 0.03901,
+          "sharpe_ann": 0.619,
+          "ci95_daily": [
+            -0.1332,
+            0.2412
+          ],
+          "ci95_weekly": [
+            -0.104,
+            0.2068
+          ],
+          "overnight_swaps": 2
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 1936,
+          "wr_pct": 51.65,
+          "mean_R": 0.0358,
+          "median_R": 0.2595,
+          "total_R": 69.23,
+          "pf": 1.0749,
+          "max_dd_R": 42.28,
+          "sharpe_daily": 0.0321,
+          "sharpe_ann": 0.51,
+          "ci95_daily": [
+            -0.0163,
+            0.0882
+          ],
+          "ci95_weekly": [
+            -0.0156,
+            0.0819
+          ],
+          "overnight_swaps": 11
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1844,
+          "wr_pct": 49.19,
+          "mean_R": -0.0171,
+          "median_R": -0.1407,
+          "total_R": -31.52,
+          "pf": 0.9665,
+          "max_dd_R": 99.21,
+          "sharpe_daily": -0.01487,
+          "sharpe_ann": -0.236,
+          "ci95_daily": [
+            -0.0723,
+            0.0392
+          ],
+          "ci95_weekly": [
+            -0.0689,
+            0.0352
+          ],
+          "overnight_swaps": 11
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1834,
+          "wr_pct": 43.73,
+          "mean_R": -0.1414,
+          "median_R": -1.0143,
+          "total_R": -259.29,
+          "pf": 0.7564,
+          "max_dd_R": 303.81,
+          "sharpe_daily": -0.12253,
+          "sharpe_ann": -1.945,
+          "ci95_daily": [
+            -0.1924,
+            -0.0876
+          ],
+          "ci95_weekly": [
+            -0.1942,
+            -0.0952
+          ],
+          "overnight_swaps": 8
+        },
+        "hfm_transfer_gross": {
+          "n": 191,
+          "wr_pct": 56.54,
+          "mean_R": 0.1131,
+          "median_R": 0.4066,
+          "total_R": 21.61,
+          "pf": 1.2686,
+          "max_dd_R": 5.97,
+          "sharpe_daily": 0.0949,
+          "sharpe_ann": 1.507,
+          "ci95_daily": [
+            -0.0296,
+            0.2578
+          ],
+          "ci95_weekly": [
+            -0.0056,
+            0.2287
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 189,
+          "wr_pct": 54.5,
+          "mean_R": 0.0515,
+          "median_R": 0.3587,
+          "total_R": 9.74,
+          "pf": 1.1148,
+          "max_dd_R": 9.83,
+          "sharpe_daily": 0.04264,
+          "sharpe_ann": 0.677,
+          "ci95_daily": [
+            -0.1017,
+            0.2058
+          ],
+          "ci95_weekly": [
+            -0.0705,
+            0.1729
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 1822,
+          "wr_pct": 43.69,
+          "mean_R": 0.0581,
+          "median_R": -0.3591,
+          "total_R": 105.9,
+          "pf": 1.1151,
+          "max_dd_R": 34.6,
+          "sharpe_daily": 0.04174,
+          "sharpe_ann": 0.663,
+          "ci95_daily": [
+            -0.0065,
+            0.1243
+          ],
+          "ci95_weekly": [
+            -0.0069,
+            0.1178
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1757,
+          "wr_pct": 40.98,
+          "mean_R": -0.0151,
+          "median_R": -0.558,
+          "total_R": -26.5,
+          "pf": 0.972,
+          "max_dd_R": 87.17,
+          "sharpe_daily": -0.01102,
+          "sharpe_ann": -0.175,
+          "ci95_daily": [
+            -0.0798,
+            0.0523
+          ],
+          "ci95_weekly": [
+            -0.0762,
+            0.0458
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1756,
+          "wr_pct": 36.39,
+          "mean_R": -0.1447,
+          "median_R": -1.0147,
+          "total_R": -254.1,
+          "pf": 0.7598,
+          "max_dd_R": 305.1,
+          "sharpe_daily": -0.10786,
+          "sharpe_ann": -1.712,
+          "ci95_daily": [
+            -0.2111,
+            -0.0786
+          ],
+          "ci95_weekly": [
+            -0.2086,
+            -0.0887
+          ],
+          "overnight_swaps": 4
+        },
+        "hfm_transfer_gross": {
+          "n": 175,
+          "wr_pct": 47.43,
+          "mean_R": 0.2116,
+          "median_R": -0.1038,
+          "total_R": 37.03,
+          "pf": 1.4663,
+          "max_dd_R": 5.93,
+          "sharpe_daily": 0.11928,
+          "sharpe_ann": 1.894,
+          "ci95_daily": [
+            -0.0117,
+            0.4321
+          ],
+          "ci95_weekly": [
+            0.0155,
+            0.4277
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 173,
+          "wr_pct": 44.51,
+          "mean_R": 0.1091,
+          "median_R": -0.2437,
+          "total_R": 18.88,
+          "pf": 1.2241,
+          "max_dd_R": 10.74,
+          "sharpe_daily": 0.06357,
+          "sharpe_ann": 1.009,
+          "ci95_daily": [
+            -0.1038,
+            0.3282
+          ],
+          "ci95_weekly": [
+            -0.09,
+            0.3248
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 1526,
+          "wr_pct": 34.8,
+          "mean_R": 0.026,
+          "median_R": -1.0,
+          "total_R": 39.73,
+          "pf": 1.0412,
+          "max_dd_R": 57.61,
+          "sharpe_daily": 0.01363,
+          "sharpe_ann": 0.216,
+          "ci95_daily": [
+            -0.0643,
+            0.1229
+          ],
+          "ci95_weekly": [
+            -0.0621,
+            0.1168
+          ],
+          "overnight_swaps": 15
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1460,
+          "wr_pct": 32.95,
+          "mean_R": -0.0288,
+          "median_R": -1.016,
+          "total_R": -42.02,
+          "pf": 0.9567,
+          "max_dd_R": 110.5,
+          "sharpe_daily": -0.01474,
+          "sharpe_ann": -0.234,
+          "ci95_daily": [
+            -0.1181,
+            0.0696
+          ],
+          "ci95_weekly": [
+            -0.119,
+            0.0707
+          ],
+          "overnight_swaps": 17
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1490,
+          "wr_pct": 29.73,
+          "mean_R": -0.1471,
+          "median_R": -1.0317,
+          "total_R": -219.25,
+          "pf": 0.7944,
+          "max_dd_R": 271.1,
+          "sharpe_daily": -0.07766,
+          "sharpe_ann": -1.233,
+          "ci95_daily": [
+            -0.2309,
+            -0.0497
+          ],
+          "ci95_weekly": [
+            -0.239,
+            -0.0562
+          ],
+          "overnight_swaps": 15
+        },
+        "hfm_transfer_gross": {
+          "n": 150,
+          "wr_pct": 39.33,
+          "mean_R": 0.1779,
+          "median_R": -1.0,
+          "total_R": 26.68,
+          "pf": 1.313,
+          "max_dd_R": 17.95,
+          "sharpe_daily": 0.07581,
+          "sharpe_ann": 1.204,
+          "ci95_daily": [
+            -0.1039,
+            0.4796
+          ],
+          "ci95_weekly": [
+            -0.0742,
+            0.4557
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 149,
+          "wr_pct": 37.58,
+          "mean_R": 0.1097,
+          "median_R": -1.0076,
+          "total_R": 16.35,
+          "pf": 1.1836,
+          "max_dd_R": 20.37,
+          "sharpe_daily": 0.04715,
+          "sharpe_ann": 0.748,
+          "ci95_daily": [
+            -0.1604,
+            0.3984
+          ],
+          "ci95_weekly": [
+            -0.1373,
+            0.3816
+          ],
+          "overnight_swaps": 1
+        }
+      }
+    },
+    "STRAT_09_H1DonchianBrk": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 1680,
+          "wr_pct": 31.55,
+          "mean_R": -0.0361,
+          "median_R": -1.0,
+          "total_R": -60.59,
+          "pf": 0.9453,
+          "max_dd_R": 117.38,
+          "sharpe_daily": -0.02396,
+          "sharpe_ann": -0.38,
+          "ci95_daily": [
+            -0.1084,
+            0.0351
+          ],
+          "ci95_weekly": [
+            -0.112,
+            0.0387
+          ],
+          "overnight_swaps": 16
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1615,
+          "wr_pct": 29.6,
+          "mean_R": -0.1049,
+          "median_R": -1.0147,
+          "total_R": -169.45,
+          "pf": 0.8484,
+          "max_dd_R": 184.49,
+          "sharpe_daily": -0.07007,
+          "sharpe_ann": -1.112,
+          "ci95_daily": [
+            -0.1771,
+            -0.0343
+          ],
+          "ci95_weekly": [
+            -0.1809,
+            -0.0334
+          ],
+          "overnight_swaps": 16
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1654,
+          "wr_pct": 29.26,
+          "mean_R": -0.1498,
+          "median_R": -1.0254,
+          "total_R": -247.74,
+          "pf": 0.7908,
+          "max_dd_R": 265.45,
+          "sharpe_daily": -0.09978,
+          "sharpe_ann": -1.584,
+          "ci95_daily": [
+            -0.2205,
+            -0.0793
+          ],
+          "ci95_weekly": [
+            -0.2205,
+            -0.0754
+          ],
+          "overnight_swaps": 14
+        },
+        "hfm_transfer_gross": {
+          "n": 182,
+          "wr_pct": 31.32,
+          "mean_R": 0.0272,
+          "median_R": -1.0,
+          "total_R": 4.95,
+          "pf": 1.0416,
+          "max_dd_R": 15.67,
+          "sharpe_daily": 0.01478,
+          "sharpe_ann": 0.235,
+          "ci95_daily": [
+            -0.1906,
+            0.2778
+          ],
+          "ci95_weekly": [
+            -0.2069,
+            0.3153
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 179,
+          "wr_pct": 30.73,
+          "mean_R": -0.0105,
+          "median_R": -1.009,
+          "total_R": -1.88,
+          "pf": 0.9844,
+          "max_dd_R": 18.15,
+          "sharpe_daily": -0.00564,
+          "sharpe_ann": -0.09,
+          "ci95_daily": [
+            -0.2467,
+            0.2357
+          ],
+          "ci95_weekly": [
+            -0.2548,
+            0.2555
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 1991,
+          "wr_pct": 48.67,
+          "mean_R": -0.015,
+          "median_R": -0.1458,
+          "total_R": -29.86,
+          "pf": 0.9696,
+          "max_dd_R": 75.79,
+          "sharpe_daily": -0.01489,
+          "sharpe_ann": -0.236,
+          "ci95_daily": [
+            -0.0636,
+            0.0328
+          ],
+          "ci95_weekly": [
+            -0.061,
+            0.0335
+          ],
+          "overnight_swaps": 4
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1906,
+          "wr_pct": 46.69,
+          "mean_R": -0.072,
+          "median_R": -1.0113,
+          "total_R": -137.3,
+          "pf": 0.8627,
+          "max_dd_R": 156.63,
+          "sharpe_daily": -0.07087,
+          "sharpe_ann": -1.125,
+          "ci95_daily": [
+            -0.1236,
+            -0.0221
+          ],
+          "ci95_weekly": [
+            -0.1221,
+            -0.0232
+          ],
+          "overnight_swaps": 3
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1940,
+          "wr_pct": 43.81,
+          "mean_R": -0.1453,
+          "median_R": -1.011,
+          "total_R": -281.94,
+          "pf": 0.7434,
+          "max_dd_R": 299.64,
+          "sharpe_daily": -0.14399,
+          "sharpe_ann": -2.286,
+          "ci95_daily": [
+            -0.1922,
+            -0.0975
+          ],
+          "ci95_weekly": [
+            -0.1896,
+            -0.0979
+          ],
+          "overnight_swaps": 3
+        },
+        "hfm_transfer_gross": {
+          "n": 216,
+          "wr_pct": 50.0,
+          "mean_R": 0.0952,
+          "median_R": 0.0516,
+          "total_R": 20.56,
+          "pf": 1.2005,
+          "max_dd_R": 8.7,
+          "sharpe_daily": 0.07883,
+          "sharpe_ann": 1.251,
+          "ci95_daily": [
+            -0.048,
+            0.2588
+          ],
+          "ci95_weekly": [
+            -0.0519,
+            0.2456
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 213,
+          "wr_pct": 47.89,
+          "mean_R": 0.0362,
+          "median_R": -0.2367,
+          "total_R": 7.7,
+          "pf": 1.0714,
+          "max_dd_R": 13.6,
+          "sharpe_daily": 0.03015,
+          "sharpe_ann": 0.479,
+          "ci95_daily": [
+            -0.1135,
+            0.1961
+          ],
+          "ci95_weekly": [
+            -0.1141,
+            0.1872
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 1822,
+          "wr_pct": 39.35,
+          "mean_R": -0.0094,
+          "median_R": -0.8176,
+          "total_R": -17.17,
+          "pf": 0.9826,
+          "max_dd_R": 65.48,
+          "sharpe_daily": -0.00716,
+          "sharpe_ann": -0.114,
+          "ci95_daily": [
+            -0.0757,
+            0.0514
+          ],
+          "ci95_weekly": [
+            -0.0727,
+            0.0523
+          ],
+          "overnight_swaps": 2
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1753,
+          "wr_pct": 37.88,
+          "mean_R": -0.0514,
+          "median_R": -1.0132,
+          "total_R": -90.1,
+          "pf": 0.9092,
+          "max_dd_R": 122.97,
+          "sharpe_daily": -0.03838,
+          "sharpe_ann": -0.609,
+          "ci95_daily": [
+            -0.1138,
+            0.0134
+          ],
+          "ci95_weekly": [
+            -0.1091,
+            0.0113
+          ],
+          "overnight_swaps": 2
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1797,
+          "wr_pct": 35.17,
+          "mean_R": -0.1349,
+          "median_R": -1.0113,
+          "total_R": -242.42,
+          "pf": 0.7754,
+          "max_dd_R": 256.18,
+          "sharpe_daily": -0.10572,
+          "sharpe_ann": -1.678,
+          "ci95_daily": [
+            -0.1965,
+            -0.0794
+          ],
+          "ci95_weekly": [
+            -0.1924,
+            -0.0752
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_gross": {
+          "n": 206,
+          "wr_pct": 42.23,
+          "mean_R": 0.029,
+          "median_R": -0.3934,
+          "total_R": 5.98,
+          "pf": 1.058,
+          "max_dd_R": 16.81,
+          "sharpe_daily": 0.0224,
+          "sharpe_ann": 0.356,
+          "ci95_daily": [
+            -0.1193,
+            0.2122
+          ],
+          "ci95_weekly": [
+            -0.1607,
+            0.2322
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 203,
+          "wr_pct": 41.87,
+          "mean_R": -0.0061,
+          "median_R": -0.4579,
+          "total_R": -1.23,
+          "pf": 0.9883,
+          "max_dd_R": 17.48,
+          "sharpe_daily": -0.00465,
+          "sharpe_ann": -0.074,
+          "ci95_daily": [
+            -0.1578,
+            0.1629
+          ],
+          "ci95_weekly": [
+            -0.1947,
+            0.1772
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 1615,
+          "wr_pct": 33.07,
+          "mean_R": -0.0426,
+          "median_R": -1.0,
+          "total_R": -68.82,
+          "pf": 0.9334,
+          "max_dd_R": 113.71,
+          "sharpe_daily": -0.02527,
+          "sharpe_ann": -0.401,
+          "ci95_daily": [
+            -0.1227,
+            0.0352
+          ],
+          "ci95_weekly": [
+            -0.1268,
+            0.0392
+          ],
+          "overnight_swaps": 10
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1554,
+          "wr_pct": 31.27,
+          "mean_R": -0.0974,
+          "median_R": -1.0147,
+          "total_R": -151.37,
+          "pf": 0.8541,
+          "max_dd_R": 185.13,
+          "sharpe_daily": -0.05703,
+          "sharpe_ann": -0.905,
+          "ci95_daily": [
+            -0.1795,
+            -0.0145
+          ],
+          "ci95_weekly": [
+            -0.1781,
+            -0.0172
+          ],
+          "overnight_swaps": 10
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1596,
+          "wr_pct": 29.57,
+          "mean_R": -0.1697,
+          "median_R": -1.0245,
+          "total_R": -270.89,
+          "pf": 0.7567,
+          "max_dd_R": 289.55,
+          "sharpe_daily": -0.10267,
+          "sharpe_ann": -1.63,
+          "ci95_daily": [
+            -0.2448,
+            -0.094
+          ],
+          "ci95_weekly": [
+            -0.2491,
+            -0.0915
+          ],
+          "overnight_swaps": 10
+        },
+        "hfm_transfer_gross": {
+          "n": 179,
+          "wr_pct": 37.43,
+          "mean_R": 0.0621,
+          "median_R": -1.0,
+          "total_R": 11.11,
+          "pf": 1.1056,
+          "max_dd_R": 16.51,
+          "sharpe_daily": 0.03461,
+          "sharpe_ann": 0.549,
+          "ci95_daily": [
+            -0.1447,
+            0.3151
+          ],
+          "ci95_weekly": [
+            -0.1943,
+            0.3074
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 176,
+          "wr_pct": 35.23,
+          "mean_R": 0.0304,
+          "median_R": -1.0067,
+          "total_R": 5.35,
+          "pf": 1.0505,
+          "max_dd_R": 19.18,
+          "sharpe_daily": 0.01681,
+          "sharpe_ann": 0.267,
+          "ci95_daily": [
+            -0.1868,
+            0.2668
+          ],
+          "ci95_weekly": [
+            -0.22,
+            0.2745
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_10_MultiBarExhaustWick": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 1006,
+          "wr_pct": 36.38,
+          "mean_R": -0.0399,
+          "median_R": -1.0,
+          "total_R": -40.09,
+          "pf": 0.9368,
+          "max_dd_R": 49.46,
+          "sharpe_daily": -0.02254,
+          "sharpe_ann": -0.358,
+          "ci95_daily": [
+            -0.1277,
+            0.044
+          ],
+          "ci95_weekly": [
+            -0.121,
+            0.0402
+          ],
+          "overnight_swaps": 12
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 971,
+          "wr_pct": 34.29,
+          "mean_R": -0.1001,
+          "median_R": -1.0178,
+          "total_R": -97.24,
+          "pf": 0.8486,
+          "max_dd_R": 107.34,
+          "sharpe_daily": -0.05606,
+          "sharpe_ann": -0.89,
+          "ci95_daily": [
+            -0.1869,
+            -0.0162
+          ],
+          "ci95_weekly": [
+            -0.1821,
+            -0.0179
+          ],
+          "overnight_swaps": 12
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 984,
+          "wr_pct": 31.0,
+          "mean_R": -0.2171,
+          "median_R": -1.0325,
+          "total_R": -213.59,
+          "pf": 0.6968,
+          "max_dd_R": 217.84,
+          "sharpe_daily": -0.12362,
+          "sharpe_ann": -1.962,
+          "ci95_daily": [
+            -0.3033,
+            -0.1366
+          ],
+          "ci95_weekly": [
+            -0.2955,
+            -0.1312
+          ],
+          "overnight_swaps": 13
+        },
+        "hfm_transfer_gross": {
+          "n": 54,
+          "wr_pct": 37.04,
+          "mean_R": 0.0265,
+          "median_R": -1.0,
+          "total_R": 1.43,
+          "pf": 1.0421,
+          "max_dd_R": 5.39,
+          "sharpe_daily": 0.00985,
+          "sharpe_ann": 0.156,
+          "ci95_daily": [
+            -0.2999,
+            0.3803
+          ],
+          "ci95_weekly": [
+            -0.284,
+            0.3649
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 54,
+          "wr_pct": 35.19,
+          "mean_R": -0.0422,
+          "median_R": -1.0081,
+          "total_R": -2.28,
+          "pf": 0.9358,
+          "max_dd_R": 7.39,
+          "sharpe_daily": -0.01589,
+          "sharpe_ann": -0.252,
+          "ci95_daily": [
+            -0.3715,
+            0.3101
+          ],
+          "ci95_weekly": [
+            -0.3796,
+            0.2789
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 1014,
+          "wr_pct": 49.11,
+          "mean_R": -0.0025,
+          "median_R": -0.2294,
+          "total_R": -2.54,
+          "pf": 0.995,
+          "max_dd_R": 35.89,
+          "sharpe_daily": -0.00153,
+          "sharpe_ann": -0.024,
+          "ci95_daily": [
+            -0.0768,
+            0.0708
+          ],
+          "ci95_weekly": [
+            -0.0787,
+            0.077
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 981,
+          "wr_pct": 46.28,
+          "mean_R": -0.0633,
+          "median_R": -1.0128,
+          "total_R": -62.11,
+          "pf": 0.8829,
+          "max_dd_R": 71.18,
+          "sharpe_daily": -0.03821,
+          "sharpe_ann": -0.607,
+          "ci95_daily": [
+            -0.145,
+            0.0136
+          ],
+          "ci95_weekly": [
+            -0.1421,
+            0.017
+          ],
+          "overnight_swaps": 10
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 988,
+          "wr_pct": 41.3,
+          "mean_R": -0.1849,
+          "median_R": -1.0226,
+          "total_R": -182.68,
+          "pf": 0.697,
+          "max_dd_R": 186.54,
+          "sharpe_daily": -0.11085,
+          "sharpe_ann": -1.76,
+          "ci95_daily": [
+            -0.2596,
+            -0.1087
+          ],
+          "ci95_weekly": [
+            -0.2627,
+            -0.1037
+          ],
+          "overnight_swaps": 10
+        },
+        "hfm_transfer_gross": {
+          "n": 54,
+          "wr_pct": 48.15,
+          "mean_R": -0.1434,
+          "median_R": -1.0,
+          "total_R": -7.75,
+          "pf": 0.7233,
+          "max_dd_R": 11.56,
+          "sharpe_daily": -0.07307,
+          "sharpe_ann": -1.16,
+          "ci95_daily": [
+            -0.3677,
+            0.102
+          ],
+          "ci95_weekly": [
+            -0.3873,
+            0.1409
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 54,
+          "wr_pct": 44.44,
+          "mean_R": -0.2235,
+          "median_R": -1.0051,
+          "total_R": -12.07,
+          "pf": 0.603,
+          "max_dd_R": 13.99,
+          "sharpe_daily": -0.11281,
+          "sharpe_ann": -1.791,
+          "ci95_daily": [
+            -0.4589,
+            0.0324
+          ],
+          "ci95_weekly": [
+            -0.4754,
+            0.0654
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 982,
+          "wr_pct": 37.98,
+          "mean_R": -0.02,
+          "median_R": -1.0,
+          "total_R": -19.66,
+          "pf": 0.9653,
+          "max_dd_R": 62.76,
+          "sharpe_daily": -0.01013,
+          "sharpe_ann": -0.161,
+          "ci95_daily": [
+            -0.1105,
+            0.0744
+          ],
+          "ci95_weekly": [
+            -0.1182,
+            0.0796
+          ],
+          "overnight_swaps": 4
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 951,
+          "wr_pct": 35.86,
+          "mean_R": -0.0905,
+          "median_R": -1.0175,
+          "total_R": -86.08,
+          "pf": 0.8516,
+          "max_dd_R": 104.57,
+          "sharpe_daily": -0.04563,
+          "sharpe_ann": -0.724,
+          "ci95_daily": [
+            -0.1883,
+            0.0044
+          ],
+          "ci95_weekly": [
+            -0.1838,
+            0.003
+          ],
+          "overnight_swaps": 4
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 968,
+          "wr_pct": 31.61,
+          "mean_R": -0.2336,
+          "median_R": -1.0288,
+          "total_R": -226.1,
+          "pf": 0.653,
+          "max_dd_R": 231.78,
+          "sharpe_daily": -0.12193,
+          "sharpe_ann": -1.936,
+          "ci95_daily": [
+            -0.3208,
+            -0.1458
+          ],
+          "ci95_weekly": [
+            -0.3221,
+            -0.1398
+          ],
+          "overnight_swaps": 4
+        },
+        "hfm_transfer_gross": {
+          "n": 53,
+          "wr_pct": 35.85,
+          "mean_R": -0.1345,
+          "median_R": -1.0,
+          "total_R": -7.13,
+          "pf": 0.7802,
+          "max_dd_R": 11.38,
+          "sharpe_daily": -0.051,
+          "sharpe_ann": -0.81,
+          "ci95_daily": [
+            -0.4626,
+            0.1954
+          ],
+          "ci95_weekly": [
+            -0.4664,
+            0.216
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 53,
+          "wr_pct": 33.96,
+          "mean_R": -0.2028,
+          "median_R": -1.0074,
+          "total_R": -10.75,
+          "pf": 0.6844,
+          "max_dd_R": 14.71,
+          "sharpe_daily": -0.07768,
+          "sharpe_ann": -1.233,
+          "ci95_daily": [
+            -0.5241,
+            0.1434
+          ],
+          "ci95_weekly": [
+            -0.5497,
+            0.1737
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 934,
+          "wr_pct": 31.48,
+          "mean_R": -0.0726,
+          "median_R": -1.0,
+          "total_R": -67.78,
+          "pf": 0.8923,
+          "max_dd_R": 93.75,
+          "sharpe_daily": -0.03091,
+          "sharpe_ann": -0.491,
+          "ci95_daily": [
+            -0.179,
+            0.0534
+          ],
+          "ci95_weekly": [
+            -0.1829,
+            0.0485
+          ],
+          "overnight_swaps": 14
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 903,
+          "wr_pct": 29.57,
+          "mean_R": -0.1311,
+          "median_R": -1.0182,
+          "total_R": -118.41,
+          "pf": 0.8139,
+          "max_dd_R": 130.49,
+          "sharpe_daily": -0.05515,
+          "sharpe_ann": -0.876,
+          "ci95_daily": [
+            -0.244,
+            -0.0137
+          ],
+          "ci95_weekly": [
+            -0.2409,
+            -0.0099
+          ],
+          "overnight_swaps": 14
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 921,
+          "wr_pct": 26.49,
+          "mean_R": -0.2676,
+          "median_R": -1.0359,
+          "total_R": -246.44,
+          "pf": 0.6475,
+          "max_dd_R": 249.94,
+          "sharpe_daily": -0.12081,
+          "sharpe_ann": -1.918,
+          "ci95_daily": [
+            -0.3711,
+            -0.1523
+          ],
+          "ci95_weekly": [
+            -0.3741,
+            -0.1518
+          ],
+          "overnight_swaps": 11
+        },
+        "hfm_transfer_gross": {
+          "n": 53,
+          "wr_pct": 32.08,
+          "mean_R": -0.1821,
+          "median_R": -1.0,
+          "total_R": -9.65,
+          "pf": 0.7261,
+          "max_dd_R": 12.58,
+          "sharpe_daily": -0.07037,
+          "sharpe_ann": -1.117,
+          "ci95_daily": [
+            -0.4857,
+            0.1315
+          ],
+          "ci95_weekly": [
+            -0.5278,
+            0.157
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 53,
+          "wr_pct": 30.19,
+          "mean_R": -0.2534,
+          "median_R": -1.0088,
+          "total_R": -13.43,
+          "pf": 0.6348,
+          "max_dd_R": 16.07,
+          "sharpe_daily": -0.09967,
+          "sharpe_ann": -1.582,
+          "ci95_daily": [
+            -0.5578,
+            0.087
+          ],
+          "ci95_weekly": [
+            -0.6017,
+            0.1017
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_11_PostShock15m": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 1085,
+          "wr_pct": 37.51,
+          "mean_R": -0.0151,
+          "median_R": -1.0,
+          "total_R": -16.42,
+          "pf": 0.9755,
+          "max_dd_R": 36.36,
+          "sharpe_daily": -0.0092,
+          "sharpe_ann": -0.146,
+          "ci95_daily": [
+            -0.0981,
+            0.0627
+          ],
+          "ci95_weekly": [
+            -0.0983,
+            0.0659
+          ],
+          "overnight_swaps": 15
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1051,
+          "wr_pct": 36.73,
+          "mean_R": -0.0628,
+          "median_R": -1.0176,
+          "total_R": -66.05,
+          "pf": 0.902,
+          "max_dd_R": 68.16,
+          "sharpe_daily": -0.03805,
+          "sharpe_ann": -0.604,
+          "ci95_daily": [
+            -0.1418,
+            0.0155
+          ],
+          "ci95_weekly": [
+            -0.1474,
+            0.0197
+          ],
+          "overnight_swaps": 14
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1079,
+          "wr_pct": 34.2,
+          "mean_R": -0.1498,
+          "median_R": -1.0258,
+          "total_R": -161.6,
+          "pf": 0.7817,
+          "max_dd_R": 165.1,
+          "sharpe_daily": -0.09191,
+          "sharpe_ann": -1.459,
+          "ci95_daily": [
+            -0.2296,
+            -0.0718
+          ],
+          "ci95_weekly": [
+            -0.236,
+            -0.0751
+          ],
+          "overnight_swaps": 11
+        },
+        "hfm_transfer_gross": {
+          "n": 83,
+          "wr_pct": 27.71,
+          "mean_R": -0.1361,
+          "median_R": -1.0,
+          "total_R": -11.3,
+          "pf": 0.8066,
+          "max_dd_R": 13.95,
+          "sharpe_daily": -0.05427,
+          "sharpe_ann": -0.862,
+          "ci95_daily": [
+            -0.4495,
+            0.2099
+          ],
+          "ci95_weekly": [
+            -0.4482,
+            0.1675
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 83,
+          "wr_pct": 26.51,
+          "mean_R": -0.1938,
+          "median_R": -1.009,
+          "total_R": -16.09,
+          "pf": 0.7327,
+          "max_dd_R": 18.23,
+          "sharpe_daily": -0.07863,
+          "sharpe_ann": -1.248,
+          "ci95_daily": [
+            -0.491,
+            0.1333
+          ],
+          "ci95_weekly": [
+            -0.5003,
+            0.1276
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 1130,
+          "wr_pct": 50.88,
+          "mean_R": 0.0474,
+          "median_R": 0.2549,
+          "total_R": 53.59,
+          "pf": 1.0973,
+          "max_dd_R": 30.24,
+          "sharpe_daily": 0.03117,
+          "sharpe_ann": 0.495,
+          "ci95_daily": [
+            -0.019,
+            0.1238
+          ],
+          "ci95_weekly": [
+            -0.027,
+            0.1217
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1091,
+          "wr_pct": 49.04,
+          "mean_R": -0.0032,
+          "median_R": -0.4641,
+          "total_R": -3.5,
+          "pf": 0.9938,
+          "max_dd_R": 52.04,
+          "sharpe_daily": -0.00206,
+          "sharpe_ann": -0.033,
+          "ci95_daily": [
+            -0.0742,
+            0.0727
+          ],
+          "ci95_weekly": [
+            -0.0777,
+            0.0752
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1118,
+          "wr_pct": 45.26,
+          "mean_R": -0.096,
+          "median_R": -1.0141,
+          "total_R": -107.33,
+          "pf": 0.8326,
+          "max_dd_R": 109.73,
+          "sharpe_daily": -0.06182,
+          "sharpe_ann": -0.981,
+          "ci95_daily": [
+            -0.169,
+            -0.0198
+          ],
+          "ci95_weekly": [
+            -0.1753,
+            -0.0187
+          ],
+          "overnight_swaps": 8
+        },
+        "hfm_transfer_gross": {
+          "n": 87,
+          "wr_pct": 43.68,
+          "mean_R": -0.1358,
+          "median_R": -1.0,
+          "total_R": -11.81,
+          "pf": 0.7582,
+          "max_dd_R": 14.49,
+          "sharpe_daily": -0.07566,
+          "sharpe_ann": -1.201,
+          "ci95_daily": [
+            -0.3543,
+            0.0976
+          ],
+          "ci95_weekly": [
+            -0.3769,
+            0.1233
+          ],
+          "overnight_swaps": 1
+        },
+        "hfm_transfer_buruk": {
+          "n": 87,
+          "wr_pct": 42.53,
+          "mean_R": -0.1611,
+          "median_R": -1.0055,
+          "total_R": -14.02,
+          "pf": 0.7219,
+          "max_dd_R": 15.55,
+          "sharpe_daily": -0.08944,
+          "sharpe_ann": -1.42,
+          "ci95_daily": [
+            -0.3761,
+            0.0687
+          ],
+          "ci95_weekly": [
+            -0.3894,
+            0.0872
+          ],
+          "overnight_swaps": 1
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 1036,
+          "wr_pct": 37.16,
+          "mean_R": 0.0501,
+          "median_R": -1.0,
+          "total_R": 51.88,
+          "pf": 1.0845,
+          "max_dd_R": 39.77,
+          "sharpe_daily": 0.02351,
+          "sharpe_ann": 0.373,
+          "ci95_daily": [
+            -0.0514,
+            0.1542
+          ],
+          "ci95_weekly": [
+            -0.0553,
+            0.1494
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 1002,
+          "wr_pct": 35.23,
+          "mean_R": -0.0065,
+          "median_R": -1.0177,
+          "total_R": -6.48,
+          "pf": 0.9896,
+          "max_dd_R": 53.19,
+          "sharpe_daily": -0.00303,
+          "sharpe_ann": -0.048,
+          "ci95_daily": [
+            -0.1058,
+            0.0985
+          ],
+          "ci95_weekly": [
+            -0.1114,
+            0.0951
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1035,
+          "wr_pct": 32.27,
+          "mean_R": -0.1065,
+          "median_R": -1.023,
+          "total_R": -110.28,
+          "pf": 0.8388,
+          "max_dd_R": 111.42,
+          "sharpe_daily": -0.0519,
+          "sharpe_ann": -0.824,
+          "ci95_daily": [
+            -0.2029,
+            -0.0039
+          ],
+          "ci95_weekly": [
+            -0.2112,
+            -0.0125
+          ],
+          "overnight_swaps": 4
+        },
+        "hfm_transfer_gross": {
+          "n": 85,
+          "wr_pct": 29.41,
+          "mean_R": -0.229,
+          "median_R": -1.0,
+          "total_R": -19.46,
+          "pf": 0.6318,
+          "max_dd_R": 20.95,
+          "sharpe_daily": -0.12056,
+          "sharpe_ann": -1.914,
+          "ci95_daily": [
+            -0.4589,
+            0.0156
+          ],
+          "ci95_weekly": [
+            -0.4689,
+            0.0161
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 85,
+          "wr_pct": 28.24,
+          "mean_R": -0.294,
+          "median_R": -1.0074,
+          "total_R": -24.99,
+          "pf": 0.5444,
+          "max_dd_R": 25.59,
+          "sharpe_daily": -0.16085,
+          "sharpe_ann": -2.553,
+          "ci95_daily": [
+            -0.5111,
+            -0.0673
+          ],
+          "ci95_weekly": [
+            -0.5199,
+            -0.0496
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 1007,
+          "wr_pct": 31.08,
+          "mean_R": 0.0659,
+          "median_R": -1.0,
+          "total_R": 66.35,
+          "pf": 1.0988,
+          "max_dd_R": 36.65,
+          "sharpe_daily": 0.02608,
+          "sharpe_ann": 0.414,
+          "ci95_daily": [
+            -0.0579,
+            0.1802
+          ],
+          "ci95_weekly": [
+            -0.0631,
+            0.185
+          ],
+          "overnight_swaps": 20
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 979,
+          "wr_pct": 30.03,
+          "mean_R": 0.0108,
+          "median_R": -1.0182,
+          "total_R": 10.54,
+          "pf": 1.0155,
+          "max_dd_R": 49.04,
+          "sharpe_daily": 0.00426,
+          "sharpe_ann": 0.068,
+          "ci95_daily": [
+            -0.1037,
+            0.132
+          ],
+          "ci95_weekly": [
+            -0.1073,
+            0.1262
+          ],
+          "overnight_swaps": 19
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 1009,
+          "wr_pct": 28.05,
+          "mean_R": -0.0971,
+          "median_R": -1.0288,
+          "total_R": -97.95,
+          "pf": 0.8685,
+          "max_dd_R": 103.05,
+          "sharpe_daily": -0.03972,
+          "sharpe_ann": -0.631,
+          "ci95_daily": [
+            -0.2144,
+            0.0189
+          ],
+          "ci95_weekly": [
+            -0.2186,
+            0.0197
+          ],
+          "overnight_swaps": 16
+        },
+        "hfm_transfer_gross": {
+          "n": 81,
+          "wr_pct": 25.93,
+          "mean_R": -0.3727,
+          "median_R": -1.0,
+          "total_R": -30.19,
+          "pf": 0.4887,
+          "max_dd_R": 30.27,
+          "sharpe_daily": -0.1747,
+          "sharpe_ann": -2.773,
+          "ci95_daily": [
+            -0.6143,
+            -0.1027
+          ],
+          "ci95_weekly": [
+            -0.6099,
+            -0.1186
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 81,
+          "wr_pct": 24.69,
+          "mean_R": -0.41,
+          "median_R": -1.0097,
+          "total_R": -33.21,
+          "pf": 0.4535,
+          "max_dd_R": 33.21,
+          "sharpe_daily": -0.19279,
+          "sharpe_ann": -3.06,
+          "ci95_daily": [
+            -0.6307,
+            -0.1445
+          ],
+          "ci95_weekly": [
+            -0.6589,
+            -0.1527
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    },
+    "STRAT_12_BBBreakoutControl": {
+      "fixed_sltp": {
+        "histdata_oos_gross": {
+          "n": 3615,
+          "wr_pct": 30.18,
+          "mean_R": -0.0261,
+          "median_R": -1.0,
+          "total_R": -94.45,
+          "pf": 0.9625,
+          "max_dd_R": 125.93,
+          "sharpe_daily": -0.02593,
+          "sharpe_ann": -0.412,
+          "ci95_daily": [
+            -0.0754,
+            0.0187
+          ],
+          "ci95_weekly": [
+            -0.0713,
+            0.0194
+          ],
+          "overnight_swaps": 11
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 3251,
+          "wr_pct": 28.3,
+          "mean_R": -0.111,
+          "median_R": -1.0244,
+          "total_R": -360.98,
+          "pf": 0.8486,
+          "max_dd_R": 374.56,
+          "sharpe_daily": -0.10762,
+          "sharpe_ann": -1.708,
+          "ci95_daily": [
+            -0.1621,
+            -0.0629
+          ],
+          "ci95_weekly": [
+            -0.1615,
+            -0.0638
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 3247,
+          "wr_pct": 24.42,
+          "mean_R": -0.2697,
+          "median_R": -1.0511,
+          "total_R": -875.8,
+          "pf": 0.6656,
+          "max_dd_R": 893.33,
+          "sharpe_daily": -0.27463,
+          "sharpe_ann": -4.36,
+          "ci95_daily": [
+            -0.3244,
+            -0.227
+          ],
+          "ci95_weekly": [
+            -0.3198,
+            -0.2212
+          ],
+          "overnight_swaps": 9
+        },
+        "hfm_transfer_gross": {
+          "n": 427,
+          "wr_pct": 32.55,
+          "mean_R": -0.0423,
+          "median_R": -1.0,
+          "total_R": -18.06,
+          "pf": 0.937,
+          "max_dd_R": 40.68,
+          "sharpe_daily": -0.04356,
+          "sharpe_ann": -0.692,
+          "ci95_daily": [
+            -0.168,
+            0.0894
+          ],
+          "ci95_weekly": [
+            -0.1707,
+            0.0872
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 403,
+          "wr_pct": 29.28,
+          "mean_R": -0.1518,
+          "median_R": -1.0156,
+          "total_R": -61.19,
+          "pf": 0.7888,
+          "max_dd_R": 79.36,
+          "sharpe_daily": -0.15317,
+          "sharpe_ann": -2.432,
+          "ci95_daily": [
+            -0.2759,
+            -0.0226
+          ],
+          "ci95_weekly": [
+            -0.2769,
+            -0.0266
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "trailing_stop_1p5atr": {
+        "histdata_oos_gross": {
+          "n": 4178,
+          "wr_pct": 47.99,
+          "mean_R": -0.0058,
+          "median_R": -1.0,
+          "total_R": -24.29,
+          "pf": 0.9886,
+          "max_dd_R": 81.4,
+          "sharpe_daily": -0.00722,
+          "sharpe_ann": -0.115,
+          "ci95_daily": [
+            -0.0439,
+            0.0339
+          ],
+          "ci95_weekly": [
+            -0.0432,
+            0.0311
+          ],
+          "overnight_swaps": 10
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 3822,
+          "wr_pct": 43.93,
+          "mean_R": -0.1065,
+          "median_R": -1.0229,
+          "total_R": -406.86,
+          "pf": 0.8108,
+          "max_dd_R": 422.45,
+          "sharpe_daily": -0.12942,
+          "sharpe_ann": -2.054,
+          "ci95_daily": [
+            -0.1451,
+            -0.0676
+          ],
+          "ci95_weekly": [
+            -0.1449,
+            -0.069
+          ],
+          "overnight_swaps": 9
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 3689,
+          "wr_pct": 36.92,
+          "mean_R": -0.2665,
+          "median_R": -1.035,
+          "total_R": -983.21,
+          "pf": 0.592,
+          "max_dd_R": 1000.19,
+          "sharpe_daily": -0.32433,
+          "sharpe_ann": -5.149,
+          "ci95_daily": [
+            -0.3062,
+            -0.2286
+          ],
+          "ci95_weekly": [
+            -0.3057,
+            -0.2294
+          ],
+          "overnight_swaps": 8
+        },
+        "hfm_transfer_gross": {
+          "n": 454,
+          "wr_pct": 48.46,
+          "mean_R": 0.0202,
+          "median_R": -1.0,
+          "total_R": 9.19,
+          "pf": 1.0401,
+          "max_dd_R": 33.19,
+          "sharpe_daily": 0.02262,
+          "sharpe_ann": 0.359,
+          "ci95_daily": [
+            -0.0873,
+            0.1378
+          ],
+          "ci95_weekly": [
+            -0.0864,
+            0.1286
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 434,
+          "wr_pct": 44.24,
+          "mean_R": -0.079,
+          "median_R": -1.0087,
+          "total_R": -34.29,
+          "pf": 0.8558,
+          "max_dd_R": 51.91,
+          "sharpe_daily": -0.08937,
+          "sharpe_ann": -1.419,
+          "ci95_daily": [
+            -0.1899,
+            0.0369
+          ],
+          "ci95_weekly": [
+            -0.1803,
+            0.0212
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_24bars_2h": {
+        "histdata_oos_gross": {
+          "n": 3504,
+          "wr_pct": 27.94,
+          "mean_R": -0.0077,
+          "median_R": -1.0,
+          "total_R": -27.09,
+          "pf": 0.989,
+          "max_dd_R": 108.33,
+          "sharpe_daily": -0.00564,
+          "sharpe_ann": -0.09,
+          "ci95_daily": [
+            -0.0703,
+            0.0561
+          ],
+          "ci95_weekly": [
+            -0.0744,
+            0.0533
+          ],
+          "overnight_swaps": 5
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 3163,
+          "wr_pct": 25.86,
+          "mean_R": -0.1071,
+          "median_R": -1.0246,
+          "total_R": -338.6,
+          "pf": 0.8562,
+          "max_dd_R": 381.42,
+          "sharpe_daily": -0.07709,
+          "sharpe_ann": -1.224,
+          "ci95_daily": [
+            -0.1751,
+            -0.0423
+          ],
+          "ci95_weekly": [
+            -0.1725,
+            -0.0464
+          ],
+          "overnight_swaps": 2
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 3179,
+          "wr_pct": 22.52,
+          "mean_R": -0.2577,
+          "median_R": -1.0525,
+          "total_R": -819.3,
+          "pf": 0.6827,
+          "max_dd_R": 848.83,
+          "sharpe_daily": -0.19574,
+          "sharpe_ann": -3.107,
+          "ci95_daily": [
+            -0.3177,
+            -0.1984
+          ],
+          "ci95_weekly": [
+            -0.3221,
+            -0.1993
+          ],
+          "overnight_swaps": 2
+        },
+        "hfm_transfer_gross": {
+          "n": 417,
+          "wr_pct": 27.58,
+          "mean_R": 0.0147,
+          "median_R": -1.0,
+          "total_R": 6.13,
+          "pf": 1.0208,
+          "max_dd_R": 40.16,
+          "sharpe_daily": 0.00999,
+          "sharpe_ann": 0.159,
+          "ci95_daily": [
+            -0.1679,
+            0.2124
+          ],
+          "ci95_weekly": [
+            -0.1624,
+            0.1987
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 396,
+          "wr_pct": 27.02,
+          "mean_R": -0.0677,
+          "median_R": -1.0167,
+          "total_R": -26.82,
+          "pf": 0.9076,
+          "max_dd_R": 56.85,
+          "sharpe_daily": -0.04582,
+          "sharpe_ann": -0.727,
+          "ci95_daily": [
+            -0.244,
+            0.1273
+          ],
+          "ci95_weekly": [
+            -0.2615,
+            0.1258
+          ],
+          "overnight_swaps": 0
+        }
+      },
+      "time_stop_48bars_4h": {
+        "histdata_oos_gross": {
+          "n": 3118,
+          "wr_pct": 21.87,
+          "mean_R": 0.0055,
+          "median_R": -1.0,
+          "total_R": 17.19,
+          "pf": 1.0071,
+          "max_dd_R": 87.7,
+          "sharpe_daily": 0.00314,
+          "sharpe_ann": 0.05,
+          "ci95_daily": [
+            -0.0789,
+            0.0887
+          ],
+          "ci95_weekly": [
+            -0.0827,
+            0.0905
+          ],
+          "overnight_swaps": 16
+        },
+        "histdata_oos_prop_buruk": {
+          "n": 2787,
+          "wr_pct": 20.02,
+          "mean_R": -0.0835,
+          "median_R": -1.0248,
+          "total_R": -232.84,
+          "pf": 0.8976,
+          "max_dd_R": 273.28,
+          "sharpe_daily": -0.04572,
+          "sharpe_ann": -0.726,
+          "ci95_daily": [
+            -0.1742,
+            0.0024
+          ],
+          "ci95_weekly": [
+            -0.1714,
+            -0.0006
+          ],
+          "overnight_swaps": 13
+        },
+        "histdata_oos_abs_buruk": {
+          "n": 2832,
+          "wr_pct": 17.51,
+          "mean_R": -0.2488,
+          "median_R": -1.0587,
+          "total_R": -704.69,
+          "pf": 0.7167,
+          "max_dd_R": 730.88,
+          "sharpe_daily": -0.14722,
+          "sharpe_ann": -2.337,
+          "ci95_daily": [
+            -0.3279,
+            -0.1755
+          ],
+          "ci95_weekly": [
+            -0.3376,
+            -0.1661
+          ],
+          "overnight_swaps": 12
+        },
+        "hfm_transfer_gross": {
+          "n": 377,
+          "wr_pct": 20.42,
+          "mean_R": -0.0009,
+          "median_R": -1.0,
+          "total_R": -0.35,
+          "pf": 0.9988,
+          "max_dd_R": 54.83,
+          "sharpe_daily": -0.00049,
+          "sharpe_ann": -0.008,
+          "ci95_daily": [
+            -0.2208,
+            0.2506
+          ],
+          "ci95_weekly": [
+            -0.2385,
+            0.27
+          ],
+          "overnight_swaps": 0
+        },
+        "hfm_transfer_buruk": {
+          "n": 350,
+          "wr_pct": 19.71,
+          "mean_R": -0.0626,
+          "median_R": -1.0193,
+          "total_R": -21.91,
+          "pf": 0.9229,
+          "max_dd_R": 69.85,
+          "sharpe_daily": -0.03218,
+          "sharpe_ann": -0.511,
+          "ci95_daily": [
+            -0.2946,
+            0.1873
+          ],
+          "ci95_weekly": [
+            -0.317,
+            0.2155
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    }
+  },
+  "robustness_top5": {
+    "STRAT_07_HARRV_H1Pullback": {
+      "frozen_transfer_params": {
+        "z_pb": 0.8,
+        "sl_mult": 2.25,
+        "rr": 2.5
+      },
+      "histdata_oos_prop_buruk": {
+        "baseline": {
+          "n": 2366,
+          "wr_pct": 35.12,
+          "mean_R": -0.0088,
+          "median_R": -1.0155,
+          "total_R": -20.9,
+          "pf": 0.9862,
+          "max_dd_R": 131.43,
+          "sharpe_daily": -0.00729,
+          "sharpe_ann": -0.116,
+          "ci95_daily": [
+            -0.0712,
+            0.0494
+          ],
+          "ci95_weekly": [
+            -0.0716,
+            0.054
+          ],
+          "overnight_swaps": 36
+        },
+        "param_minus20pct": {
+          "n": 2970,
+          "wr_pct": 35.76,
+          "mean_R": -0.0642,
+          "median_R": -1.0193,
+          "total_R": -190.64,
+          "pf": 0.9006,
+          "max_dd_R": 265.25,
+          "sharpe_daily": -0.0657,
+          "sharpe_ann": -1.043,
+          "ci95_daily": [
+            -0.1131,
+            -0.0153
+          ],
+          "ci95_weekly": [
+            -0.1106,
+            -0.0135
+          ],
+          "overnight_swaps": 21
+        },
+        "param_plus20pct": {
+          "n": 1953,
+          "wr_pct": 33.64,
+          "mean_R": -0.0297,
+          "median_R": -1.013,
+          "total_R": -57.97,
+          "pf": 0.9535,
+          "max_dd_R": 128.66,
+          "sharpe_daily": -0.02124,
+          "sharpe_ann": -0.337,
+          "ci95_daily": [
+            -0.0935,
+            0.0373
+          ],
+          "ci95_weekly": [
+            -0.0997,
+            0.0378
+          ],
+          "overnight_swaps": 44
+        },
+        "cost_2x_buruk": {
+          "n": 2373,
+          "wr_pct": 34.01,
+          "mean_R": -0.0563,
+          "median_R": -1.0312,
+          "total_R": -133.51,
+          "pf": 0.9148,
+          "max_dd_R": 198.27,
+          "sharpe_daily": -0.04735,
+          "sharpe_ann": -0.752,
+          "ci95_daily": [
+            -0.119,
+            0.0059
+          ],
+          "ci95_weekly": [
+            -0.1181,
+            0.003
+          ],
+          "overnight_swaps": 34
+        },
+        "delay_1bar_open_t2": {
+          "n": 2341,
+          "wr_pct": 35.07,
+          "mean_R": -0.0073,
+          "median_R": -1.0153,
+          "total_R": -17.16,
+          "pf": 0.9885,
+          "max_dd_R": 118.52,
+          "sharpe_daily": -0.00601,
+          "sharpe_ann": -0.095,
+          "ci95_daily": [
+            -0.0725,
+            0.0534
+          ],
+          "ci95_weekly": [
+            -0.0679,
+            0.0529
+          ],
+          "overnight_swaps": 42
+        },
+        "drop_top5_trades": {
+          "n": 2361,
+          "wr_pct": 34.99,
+          "mean_R": -0.0141,
+          "median_R": -1.0155,
+          "total_R": -33.36,
+          "pf": 0.9779,
+          "max_dd_R": 1512.84,
+          "sharpe_daily": -0.01165,
+          "sharpe_ann": -0.185,
+          "ci95_daily": [
+            -0.0693,
+            0.0441
+          ],
+          "ci95_weekly": [
+            -0.0729,
+            0.0475
+          ],
+          "overnight_swaps": 36
+        }
+      },
+      "hfm_transfer_buruk": {
+        "baseline": {
+          "n": 378,
+          "wr_pct": 32.28,
+          "mean_R": -0.0319,
+          "median_R": -1.0097,
+          "total_R": -12.06,
+          "pf": 0.952,
+          "max_dd_R": 39.16,
+          "sharpe_daily": -0.02609,
+          "sharpe_ann": -0.414,
+          "ci95_daily": [
+            -0.182,
+            0.122
+          ],
+          "ci95_weekly": [
+            -0.1618,
+            0.1029
+          ],
+          "overnight_swaps": 1
+        },
+        "param_minus20pct": {
+          "n": 479,
+          "wr_pct": 33.4,
+          "mean_R": -0.0508,
+          "median_R": -1.0121,
+          "total_R": -24.32,
+          "pf": 0.9234,
+          "max_dd_R": 44.56,
+          "sharpe_daily": -0.0522,
+          "sharpe_ann": -0.829,
+          "ci95_daily": [
+            -0.173,
+            0.0679
+          ],
+          "ci95_weekly": [
+            -0.1719,
+            0.0525
+          ],
+          "overnight_swaps": 1
+        },
+        "param_plus20pct": {
+          "n": 323,
+          "wr_pct": 32.51,
+          "mean_R": -0.01,
+          "median_R": -1.0081,
+          "total_R": -3.23,
+          "pf": 0.9848,
+          "max_dd_R": 30.03,
+          "sharpe_daily": -0.00732,
+          "sharpe_ann": -0.116,
+          "ci95_daily": [
+            -0.1799,
+            0.1609
+          ],
+          "ci95_weekly": [
+            -0.1513,
+            0.1573
+          ],
+          "overnight_swaps": 3
+        },
+        "cost_2x_buruk": {
+          "n": 376,
+          "wr_pct": 31.12,
+          "mean_R": -0.0801,
+          "median_R": -1.0196,
+          "total_R": -30.11,
+          "pf": 0.883,
+          "max_dd_R": 50.46,
+          "sharpe_daily": -0.06623,
+          "sharpe_ann": -1.051,
+          "ci95_daily": [
+            -0.2268,
+            0.0827
+          ],
+          "ci95_weekly": [
+            -0.2028,
+            0.0561
+          ],
+          "overnight_swaps": 1
+        },
+        "delay_1bar_open_t2": {
+          "n": 361,
+          "wr_pct": 31.58,
+          "mean_R": -0.0655,
+          "median_R": -1.0098,
+          "total_R": -23.66,
+          "pf": 0.9023,
+          "max_dd_R": 44.63,
+          "sharpe_daily": -0.05276,
+          "sharpe_ann": -0.838,
+          "ci95_daily": [
+            -0.2288,
+            0.0891
+          ],
+          "ci95_weekly": [
+            -0.2275,
+            0.0918
+          ],
+          "overnight_swaps": 3
+        },
+        "drop_top5_trades": {
+          "n": 373,
+          "wr_pct": 31.37,
+          "mean_R": -0.0658,
+          "median_R": -1.0098,
+          "total_R": -24.55,
+          "pf": 0.9023,
+          "max_dd_R": 251.18,
+          "sharpe_daily": -0.05497,
+          "sharpe_ann": -0.873,
+          "ci95_daily": [
+            -0.2191,
+            0.1003
+          ],
+          "ci95_weekly": [
+            -0.2025,
+            0.0693
+          ],
+          "overnight_swaps": 1
+        }
+      }
+    },
+    "STRAT_08_InvLevLongDipBuy": {
+      "frozen_transfer_params": {
+        "k_drop": 2.25,
+        "sl_mult": 2.25,
+        "rr": 1.75
+      },
+      "histdata_oos_prop_buruk": {
+        "baseline": {
+          "n": 1563,
+          "wr_pct": 36.08,
+          "mean_R": -0.0346,
+          "median_R": -1.0156,
+          "total_R": -54.11,
+          "pf": 0.946,
+          "max_dd_R": 115.46,
+          "sharpe_daily": -0.02413,
+          "sharpe_ann": -0.383,
+          "ci95_daily": [
+            -0.1048,
+            0.035
+          ],
+          "ci95_weekly": [
+            -0.1021,
+            0.0348
+          ],
+          "overnight_swaps": 19
+        },
+        "param_minus20pct": {
+          "n": 2153,
+          "wr_pct": 38.55,
+          "mean_R": -0.0518,
+          "median_R": -1.0192,
+          "total_R": -111.43,
+          "pf": 0.9173,
+          "max_dd_R": 176.09,
+          "sharpe_daily": -0.0471,
+          "sharpe_ann": -0.748,
+          "ci95_daily": [
+            -0.102,
+            -0.0002
+          ],
+          "ci95_weekly": [
+            -0.1019,
+            -0.0036
+          ],
+          "overnight_swaps": 12
+        },
+        "param_plus20pct": {
+          "n": 1121,
+          "wr_pct": 34.97,
+          "mean_R": -0.0201,
+          "median_R": -1.0131,
+          "total_R": -22.58,
+          "pf": 0.9681,
+          "max_dd_R": 89.12,
+          "sharpe_daily": -0.01142,
+          "sharpe_ann": -0.181,
+          "ci95_daily": [
+            -0.1015,
+            0.0661
+          ],
+          "ci95_weekly": [
+            -0.0987,
+            0.0573
+          ],
+          "overnight_swaps": 25
+        },
+        "cost_2x_buruk": {
+          "n": 1566,
+          "wr_pct": 34.87,
+          "mean_R": -0.0849,
+          "median_R": -1.0315,
+          "total_R": -132.88,
+          "pf": 0.8724,
+          "max_dd_R": 171.14,
+          "sharpe_daily": -0.0596,
+          "sharpe_ann": -0.946,
+          "ci95_daily": [
+            -0.154,
+            -0.0162
+          ],
+          "ci95_weekly": [
+            -0.1551,
+            -0.0191
+          ],
+          "overnight_swaps": 20
+        },
+        "delay_1bar_open_t2": {
+          "n": 1546,
+          "wr_pct": 35.45,
+          "mean_R": -0.0434,
+          "median_R": -1.0155,
+          "total_R": -67.07,
+          "pf": 0.9323,
+          "max_dd_R": 132.97,
+          "sharpe_daily": -0.02971,
+          "sharpe_ann": -0.472,
+          "ci95_daily": [
+            -0.1132,
+            0.0249
+          ],
+          "ci95_weekly": [
+            -0.1098,
+            0.0253
+          ],
+          "overnight_swaps": 20
+        },
+        "drop_top5_trades": {
+          "n": 1558,
+          "wr_pct": 35.88,
+          "mean_R": -0.0419,
+          "median_R": -1.0156,
+          "total_R": -65.32,
+          "pf": 0.9348,
+          "max_dd_R": 1001.51,
+          "sharpe_daily": -0.0292,
+          "sharpe_ann": -0.463,
+          "ci95_daily": [
+            -0.1115,
+            0.0251
+          ],
+          "ci95_weekly": [
+            -0.1102,
+            0.0252
+          ],
+          "overnight_swaps": 19
+        }
+      },
+      "hfm_transfer_buruk": {
+        "baseline": {
+          "n": 164,
+          "wr_pct": 42.07,
+          "mean_R": 0.0589,
+          "median_R": -1.0076,
+          "total_R": 9.66,
+          "pf": 1.1019,
+          "max_dd_R": 11.79,
+          "sharpe_daily": 0.03901,
+          "sharpe_ann": 0.619,
+          "ci95_daily": [
+            -0.1332,
+            0.2412
+          ],
+          "ci95_weekly": [
+            -0.104,
+            0.2068
+          ],
+          "overnight_swaps": 2
+        },
+        "param_minus20pct": {
+          "n": 278,
+          "wr_pct": 44.96,
+          "mean_R": 0.0603,
+          "median_R": -1.0089,
+          "total_R": 16.76,
+          "pf": 1.1097,
+          "max_dd_R": 12.84,
+          "sharpe_daily": 0.05436,
+          "sharpe_ann": 0.863,
+          "ci95_daily": [
+            -0.0785,
+            0.1938
+          ],
+          "ci95_weekly": [
+            -0.0544,
+            0.1778
+          ],
+          "overnight_swaps": 1
+        },
+        "param_plus20pct": {
+          "n": 93,
+          "wr_pct": 39.78,
+          "mean_R": 0.0972,
+          "median_R": -1.0056,
+          "total_R": 9.04,
+          "pf": 1.1693,
+          "max_dd_R": 9.75,
+          "sharpe_daily": 0.04276,
+          "sharpe_ann": 0.679,
+          "ci95_daily": [
+            -0.1947,
+            0.3846
+          ],
+          "ci95_weekly": [
+            -0.1147,
+            0.2919
+          ],
+          "overnight_swaps": 3
+        },
+        "cost_2x_buruk": {
+          "n": 164,
+          "wr_pct": 41.46,
+          "mean_R": 0.0137,
+          "median_R": -1.0156,
+          "total_R": 2.25,
+          "pf": 1.0231,
+          "max_dd_R": 14.06,
+          "sharpe_daily": 0.00917,
+          "sharpe_ann": 0.146,
+          "ci95_daily": [
+            -0.1651,
+            0.1966
+          ],
+          "ci95_weekly": [
+            -0.1478,
+            0.1602
+          ],
+          "overnight_swaps": 3
+        },
+        "delay_1bar_open_t2": {
+          "n": 157,
+          "wr_pct": 39.49,
+          "mean_R": 0.0096,
+          "median_R": -1.0076,
+          "total_R": 1.51,
+          "pf": 1.0166,
+          "max_dd_R": 16.9,
+          "sharpe_daily": 0.00619,
+          "sharpe_ann": 0.098,
+          "ci95_daily": [
+            -0.1995,
+            0.2065
+          ],
+          "ci95_weekly": [
+            -0.1796,
+            0.2043
+          ],
+          "overnight_swaps": 3
+        },
+        "drop_top5_trades": {
+          "n": 159,
+          "wr_pct": 40.25,
+          "mean_R": 0.0058,
+          "median_R": -1.008,
+          "total_R": 0.93,
+          "pf": 1.0098,
+          "max_dd_R": 94.78,
+          "sharpe_daily": 0.0038,
+          "sharpe_ann": 0.06,
+          "ci95_daily": [
+            -0.1904,
+            0.2074
+          ],
+          "ci95_weekly": [
+            -0.1912,
+            0.1766
+          ],
+          "overnight_swaps": 2
+        }
+      }
+    },
+    "STRAT_04_NYCloseHedgingMom": {
+      "frozen_transfer_params": {
+        "entry_ny_min": 840,
+        "z_thresh": 1.0,
+        "sl_mult": 2.0
+      },
+      "histdata_oos_prop_buruk": {
+        "baseline": {
+          "n": 735,
+          "wr_pct": 39.59,
+          "mean_R": -0.0583,
+          "median_R": -1.0147,
+          "total_R": -42.83,
+          "pf": 0.8927,
+          "max_dd_R": 63.61,
+          "sharpe_daily": -0.03349,
+          "sharpe_ann": -0.532,
+          "ci95_daily": [
+            -0.1409,
+            0.0259
+          ],
+          "ci95_weekly": [
+            -0.1458,
+            0.0282
+          ],
+          "overnight_swaps": 5
+        },
+        "param_minus20pct": {
+          "n": 826,
+          "wr_pct": 38.62,
+          "mean_R": -0.0368,
+          "median_R": -1.0217,
+          "total_R": -30.4,
+          "pf": 0.9386,
+          "max_dd_R": 42.77,
+          "sharpe_daily": -0.02026,
+          "sharpe_ann": -0.322,
+          "ci95_daily": [
+            -0.1227,
+            0.0499
+          ],
+          "ci95_weekly": [
+            -0.1094,
+            0.0443
+          ],
+          "overnight_swaps": 12
+        },
+        "param_plus20pct": {
+          "n": 662,
+          "wr_pct": 43.35,
+          "mean_R": -0.0268,
+          "median_R": -0.212,
+          "total_R": -17.76,
+          "pf": 0.9409,
+          "max_dd_R": 42.1,
+          "sharpe_daily": -0.01633,
+          "sharpe_ann": -0.259,
+          "ci95_daily": [
+            -0.1064,
+            0.0494
+          ],
+          "ci95_weekly": [
+            -0.103,
+            0.0506
+          ],
+          "overnight_swaps": 7
+        },
+        "cost_2x_buruk": {
+          "n": 735,
+          "wr_pct": 38.23,
+          "mean_R": -0.1193,
+          "median_R": -1.0315,
+          "total_R": -87.69,
+          "pf": 0.7918,
+          "max_dd_R": 100.38,
+          "sharpe_daily": -0.06906,
+          "sharpe_ann": -1.096,
+          "ci95_daily": [
+            -0.2007,
+            -0.034
+          ],
+          "ci95_weekly": [
+            -0.2089,
+            -0.0349
+          ],
+          "overnight_swaps": 5
+        },
+        "delay_1bar_open_t2": {
+          "n": 735,
+          "wr_pct": 42.18,
+          "mean_R": -0.0483,
+          "median_R": -0.5413,
+          "total_R": -35.5,
+          "pf": 0.908,
+          "max_dd_R": 58.7,
+          "sharpe_daily": -0.02812,
+          "sharpe_ann": -0.446,
+          "ci95_daily": [
+            -0.1294,
+            0.0294
+          ],
+          "ci95_weekly": [
+            -0.1319,
+            0.0312
+          ],
+          "overnight_swaps": 5
+        },
+        "drop_top5_trades": {
+          "n": 730,
+          "wr_pct": 39.18,
+          "mean_R": -0.0723,
+          "median_R": -1.015,
+          "total_R": -52.79,
+          "pf": 0.8678,
+          "max_dd_R": 399.37,
+          "sharpe_daily": -0.04171,
+          "sharpe_ann": -0.662,
+          "ci95_daily": [
+            -0.1564,
+            0.0092
+          ],
+          "ci95_weekly": [
+            -0.1553,
+            0.0113
+          ],
+          "overnight_swaps": 5
+        }
+      },
+      "hfm_transfer_buruk": {
+        "baseline": {
+          "n": 62,
+          "wr_pct": 45.16,
+          "mean_R": 0.0292,
+          "median_R": -0.6347,
+          "total_R": 1.81,
+          "pf": 1.0556,
+          "max_dd_R": 10.15,
+          "sharpe_daily": 0.01254,
+          "sharpe_ann": 0.199,
+          "ci95_daily": [
+            -0.256,
+            0.3337
+          ],
+          "ci95_weekly": [
+            -0.2568,
+            0.3415
+          ],
+          "overnight_swaps": 1
+        },
+        "param_minus20pct": {
+          "n": 78,
+          "wr_pct": 39.74,
+          "mean_R": -0.0403,
+          "median_R": -1.0083,
+          "total_R": -3.15,
+          "pf": 0.9307,
+          "max_dd_R": 15.1,
+          "sharpe_daily": -0.01849,
+          "sharpe_ann": -0.294,
+          "ci95_daily": [
+            -0.3066,
+            0.231
+          ],
+          "ci95_weekly": [
+            -0.278,
+            0.2333
+          ],
+          "overnight_swaps": 0
+        },
+        "param_plus20pct": {
+          "n": 47,
+          "wr_pct": 48.94,
+          "mean_R": -0.0852,
+          "median_R": -0.2628,
+          "total_R": -4.0,
+          "pf": 0.8161,
+          "max_dd_R": 7.3,
+          "sharpe_daily": -0.03948,
+          "sharpe_ann": -0.627,
+          "ci95_daily": [
+            -0.3728,
+            0.18
+          ],
+          "ci95_weekly": [
+            -0.3628,
+            0.2491
+          ],
+          "overnight_swaps": 0
+        },
+        "cost_2x_buruk": {
+          "n": 62,
+          "wr_pct": 43.55,
+          "mean_R": -0.0068,
+          "median_R": -0.6922,
+          "total_R": -0.42,
+          "pf": 0.9874,
+          "max_dd_R": 11.66,
+          "sharpe_daily": -0.00292,
+          "sharpe_ann": -0.046,
+          "ci95_daily": [
+            -0.2953,
+            0.2906
+          ],
+          "ci95_weekly": [
+            -0.2779,
+            0.3058
+          ],
+          "overnight_swaps": 1
+        },
+        "delay_1bar_open_t2": {
+          "n": 62,
+          "wr_pct": 40.32,
+          "mean_R": -0.0473,
+          "median_R": -0.7616,
+          "total_R": -2.93,
+          "pf": 0.9133,
+          "max_dd_R": 12.69,
+          "sharpe_daily": -0.02093,
+          "sharpe_ann": -0.332,
+          "ci95_daily": [
+            -0.3192,
+            0.2486
+          ],
+          "ci95_weekly": [
+            -0.3284,
+            0.2753
+          ],
+          "overnight_swaps": 1
+        },
+        "drop_top5_trades": {
+          "n": 57,
+          "wr_pct": 40.35,
+          "mean_R": -0.1432,
+          "median_R": -1.0048,
+          "total_R": -8.16,
+          "pf": 0.7494,
+          "max_dd_R": 32.58,
+          "sharpe_daily": -0.06437,
+          "sharpe_ann": -1.022,
+          "ci95_daily": [
+            -0.4118,
+            0.1556
+          ],
+          "ci95_weekly": [
+            -0.4434,
+            0.1823
+          ],
+          "overnight_swaps": 1
+        }
+      }
+    },
+    "STRAT_11_PostShock15m": {
+      "frozen_transfer_params": {
+        "shock_mult": 3.5,
+        "dir_mode": -1,
+        "rr": 2.5
+      },
+      "histdata_oos_prop_buruk": {
+        "baseline": {
+          "n": 1051,
+          "wr_pct": 36.73,
+          "mean_R": -0.0628,
+          "median_R": -1.0176,
+          "total_R": -66.05,
+          "pf": 0.902,
+          "max_dd_R": 68.16,
+          "sharpe_daily": -0.03805,
+          "sharpe_ann": -0.604,
+          "ci95_daily": [
+            -0.1418,
+            0.0155
+          ],
+          "ci95_weekly": [
+            -0.1474,
+            0.0197
+          ],
+          "overnight_swaps": 14
+        },
+        "param_minus20pct": {
+          "n": 2058,
+          "wr_pct": 40.28,
+          "mean_R": -0.0779,
+          "median_R": -1.0171,
+          "total_R": -160.37,
+          "pf": 0.8725,
+          "max_dd_R": 161.73,
+          "sharpe_daily": -0.06927,
+          "sharpe_ann": -1.1,
+          "ci95_daily": [
+            -0.1312,
+            -0.0222
+          ],
+          "ci95_weekly": [
+            -0.1342,
+            -0.0253
+          ],
+          "overnight_swaps": 12
+        },
+        "param_plus20pct": {
+          "n": 555,
+          "wr_pct": 34.05,
+          "mean_R": -0.0514,
+          "median_R": -1.0179,
+          "total_R": -28.51,
+          "pf": 0.9219,
+          "max_dd_R": 38.75,
+          "sharpe_daily": -0.02162,
+          "sharpe_ann": -0.343,
+          "ci95_daily": [
+            -0.1706,
+            0.0699
+          ],
+          "ci95_weekly": [
+            -0.1642,
+            0.0678
+          ],
+          "overnight_swaps": 7
+        },
+        "cost_2x_buruk": {
+          "n": 1046,
+          "wr_pct": 34.89,
+          "mean_R": -0.1291,
+          "median_R": -1.0357,
+          "total_R": -135.07,
+          "pf": 0.8084,
+          "max_dd_R": 136.77,
+          "sharpe_daily": -0.07852,
+          "sharpe_ann": -1.246,
+          "ci95_daily": [
+            -0.2112,
+            -0.0525
+          ],
+          "ci95_weekly": [
+            -0.2134,
+            -0.051
+          ],
+          "overnight_swaps": 14
+        },
+        "delay_1bar_open_t2": {
+          "n": 1037,
+          "wr_pct": 35.68,
+          "mean_R": -0.1013,
+          "median_R": -1.0177,
+          "total_R": -105.09,
+          "pf": 0.8455,
+          "max_dd_R": 111.46,
+          "sharpe_daily": -0.06242,
+          "sharpe_ann": -0.991,
+          "ci95_daily": [
+            -0.1811,
+            -0.025
+          ],
+          "ci95_weekly": [
+            -0.1747,
+            -0.0309
+          ],
+          "overnight_swaps": 14
+        },
+        "drop_top5_trades": {
+          "n": 1046,
+          "wr_pct": 36.42,
+          "mean_R": -0.0751,
+          "median_R": -1.0176,
+          "total_R": -78.51,
+          "pf": 0.8836,
+          "max_dd_R": 674.29,
+          "sharpe_daily": -0.04551,
+          "sharpe_ann": -0.722,
+          "ci95_daily": [
+            -0.1561,
+            0.0012
+          ],
+          "ci95_weekly": [
+            -0.1594,
+            0.0074
+          ],
+          "overnight_swaps": 14
+        }
+      },
+      "hfm_transfer_buruk": {
+        "baseline": {
+          "n": 83,
+          "wr_pct": 26.51,
+          "mean_R": -0.1938,
+          "median_R": -1.009,
+          "total_R": -16.09,
+          "pf": 0.7327,
+          "max_dd_R": 18.23,
+          "sharpe_daily": -0.07863,
+          "sharpe_ann": -1.248,
+          "ci95_daily": [
+            -0.491,
+            0.1333
+          ],
+          "ci95_weekly": [
+            -0.5003,
+            0.1276
+          ],
+          "overnight_swaps": 1
+        },
+        "param_minus20pct": {
+          "n": 186,
+          "wr_pct": 30.65,
+          "mean_R": -0.1575,
+          "median_R": -1.009,
+          "total_R": -29.3,
+          "pf": 0.7715,
+          "max_dd_R": 29.67,
+          "sharpe_daily": -0.09961,
+          "sharpe_ann": -1.581,
+          "ci95_daily": [
+            -0.3586,
+            0.0618
+          ],
+          "ci95_weekly": [
+            -0.335,
+            0.0296
+          ],
+          "overnight_swaps": 1
+        },
+        "param_plus20pct": {
+          "n": 40,
+          "wr_pct": 25.0,
+          "mean_R": -0.1855,
+          "median_R": -1.0083,
+          "total_R": -7.42,
+          "pf": 0.7552,
+          "max_dd_R": 8.46,
+          "sharpe_daily": -0.04874,
+          "sharpe_ann": -0.774,
+          "ci95_daily": [
+            -0.6754,
+            0.3108
+          ],
+          "ci95_weekly": [
+            -0.6489,
+            0.3502
+          ],
+          "overnight_swaps": 0
+        },
+        "cost_2x_buruk": {
+          "n": 83,
+          "wr_pct": 25.3,
+          "mean_R": -0.2516,
+          "median_R": -1.018,
+          "total_R": -20.88,
+          "pf": 0.6629,
+          "max_dd_R": 22.75,
+          "sharpe_daily": -0.10396,
+          "sharpe_ann": -1.65,
+          "ci95_daily": [
+            -0.5471,
+            0.0618
+          ],
+          "ci95_weekly": [
+            -0.5334,
+            0.044
+          ],
+          "overnight_swaps": 1
+        },
+        "delay_1bar_open_t2": {
+          "n": 84,
+          "wr_pct": 23.81,
+          "mean_R": -0.2705,
+          "median_R": -1.0092,
+          "total_R": -22.72,
+          "pf": 0.6432,
+          "max_dd_R": 27.06,
+          "sharpe_daily": -0.1159,
+          "sharpe_ann": -1.84,
+          "ci95_daily": [
+            -0.5543,
+            0.0325
+          ],
+          "ci95_weekly": [
+            -0.5471,
+            0.0016
+          ],
+          "overnight_swaps": 1
+        },
+        "drop_top5_trades": {
+          "n": 78,
+          "wr_pct": 21.79,
+          "mean_R": -0.3662,
+          "median_R": -1.0095,
+          "total_R": -28.57,
+          "pf": 0.5253,
+          "max_dd_R": 60.17,
+          "sharpe_daily": -0.15514,
+          "sharpe_ann": -2.463,
+          "ci95_daily": [
+            -0.6392,
+            -0.0596
+          ],
+          "ci95_weekly": [
+            -0.6551,
+            -0.046
+          ],
+          "overnight_swaps": 1
+        }
+      }
+    },
+    "STRAT_03_COMEXOverlapCont": {
+      "frozen_transfer_params": {
+        "min_drift": 1.2,
+        "sl_mult": 1.5,
+        "rr": 2.5
+      },
+      "histdata_oos_prop_buruk": {
+        "baseline": {
+          "n": 796,
+          "wr_pct": 33.42,
+          "mean_R": -0.0707,
+          "median_R": -1.0179,
+          "total_R": -56.25,
+          "pf": 0.8922,
+          "max_dd_R": 71.79,
+          "sharpe_daily": -0.03419,
+          "sharpe_ann": -0.543,
+          "ci95_daily": [
+            -0.1756,
+            0.0245
+          ],
+          "ci95_weekly": [
+            -0.1645,
+            0.0242
+          ],
+          "overnight_swaps": 10
+        },
+        "param_minus20pct": {
+          "n": 1082,
+          "wr_pct": 32.99,
+          "mean_R": -0.096,
+          "median_R": -1.0225,
+          "total_R": -103.9,
+          "pf": 0.8583,
+          "max_dd_R": 118.48,
+          "sharpe_daily": -0.0568,
+          "sharpe_ann": -0.902,
+          "ci95_daily": [
+            -0.1762,
+            -0.0105
+          ],
+          "ci95_weekly": [
+            -0.1806,
+            -0.0171
+          ],
+          "overnight_swaps": 6
+        },
+        "param_plus20pct": {
+          "n": 616,
+          "wr_pct": 33.12,
+          "mean_R": -0.1548,
+          "median_R": -1.0146,
+          "total_R": -95.38,
+          "pf": 0.7596,
+          "max_dd_R": 100.26,
+          "sharpe_daily": -0.06985,
+          "sharpe_ann": -1.109,
+          "ci95_daily": [
+            -0.2526,
+            -0.0515
+          ],
+          "ci95_weekly": [
+            -0.2524,
+            -0.0515
+          ],
+          "overnight_swaps": 20
+        },
+        "cost_2x_buruk": {
+          "n": 806,
+          "wr_pct": 31.39,
+          "mean_R": -0.146,
+          "median_R": -1.0362,
+          "total_R": -117.66,
+          "pf": 0.789,
+          "max_dd_R": 125.84,
+          "sharpe_daily": -0.07145,
+          "sharpe_ann": -1.134,
+          "ci95_daily": [
+            -0.2483,
+            -0.0463
+          ],
+          "ci95_weekly": [
+            -0.2344,
+            -0.0535
+          ],
+          "overnight_swaps": 9
+        },
+        "delay_1bar_open_t2": {
+          "n": 789,
+          "wr_pct": 32.19,
+          "mean_R": -0.1511,
+          "median_R": -1.0181,
+          "total_R": -119.2,
+          "pf": 0.7755,
+          "max_dd_R": 124.13,
+          "sharpe_daily": -0.07678,
+          "sharpe_ann": -1.219,
+          "ci95_daily": [
+            -0.2456,
+            -0.0564
+          ],
+          "ci95_weekly": [
+            -0.248,
+            -0.0598
+          ],
+          "overnight_swaps": 12
+        },
+        "drop_top5_trades": {
+          "n": 791,
+          "wr_pct": 33.0,
+          "mean_R": -0.0869,
+          "median_R": -1.0179,
+          "total_R": -68.71,
+          "pf": 0.8683,
+          "max_dd_R": 521.86,
+          "sharpe_daily": -0.04191,
+          "sharpe_ann": -0.665,
+          "ci95_daily": [
+            -0.1807,
+            0.0136
+          ],
+          "ci95_weekly": [
+            -0.1832,
+            0.0151
+          ],
+          "overnight_swaps": 10
+        }
+      },
+      "hfm_transfer_buruk": {
+        "baseline": {
+          "n": 80,
+          "wr_pct": 32.5,
+          "mean_R": 0.0649,
+          "median_R": -1.0126,
+          "total_R": 5.2,
+          "pf": 1.0946,
+          "max_dd_R": 17.58,
+          "sharpe_daily": 0.02344,
+          "sharpe_ann": 0.372,
+          "ci95_daily": [
+            -0.2723,
+            0.4196
+          ],
+          "ci95_weekly": [
+            -0.3203,
+            0.5209
+          ],
+          "overnight_swaps": 0
+        },
+        "param_minus20pct": {
+          "n": 131,
+          "wr_pct": 31.3,
+          "mean_R": -0.0779,
+          "median_R": -1.0146,
+          "total_R": -10.2,
+          "pf": 0.8888,
+          "max_dd_R": 25.38,
+          "sharpe_daily": -0.04069,
+          "sharpe_ann": -0.646,
+          "ci95_daily": [
+            -0.307,
+            0.1577
+          ],
+          "ci95_weekly": [
+            -0.326,
+            0.2064
+          ],
+          "overnight_swaps": 0
+        },
+        "param_plus20pct": {
+          "n": 52,
+          "wr_pct": 25.0,
+          "mean_R": -0.2236,
+          "median_R": -1.0119,
+          "total_R": -11.63,
+          "pf": 0.6994,
+          "max_dd_R": 17.61,
+          "sharpe_daily": -0.06885,
+          "sharpe_ann": -1.093,
+          "ci95_daily": [
+            -0.5937,
+            0.2157
+          ],
+          "ci95_weekly": [
+            -0.5681,
+            0.1796
+          ],
+          "overnight_swaps": 0
+        },
+        "cost_2x_buruk": {
+          "n": 82,
+          "wr_pct": 31.71,
+          "mean_R": 0.0189,
+          "median_R": -1.0252,
+          "total_R": 1.55,
+          "pf": 1.0268,
+          "max_dd_R": 19.47,
+          "sharpe_daily": 0.00687,
+          "sharpe_ann": 0.109,
+          "ci95_daily": [
+            -0.3179,
+            0.3636
+          ],
+          "ci95_weekly": [
+            -0.3843,
+            0.4861
+          ],
+          "overnight_swaps": 0
+        },
+        "delay_1bar_open_t2": {
+          "n": 80,
+          "wr_pct": 25.0,
+          "mean_R": -0.2435,
+          "median_R": -1.0143,
+          "total_R": -19.48,
+          "pf": 0.6807,
+          "max_dd_R": 26.86,
+          "sharpe_daily": -0.09507,
+          "sharpe_ann": -1.509,
+          "ci95_daily": [
+            -0.5353,
+            0.0718
+          ],
+          "ci95_weekly": [
+            -0.6293,
+            0.1843
+          ],
+          "overnight_swaps": 0
+        },
+        "drop_top5_trades": {
+          "n": 75,
+          "wr_pct": 28.0,
+          "mean_R": -0.0972,
+          "median_R": -1.0131,
+          "total_R": -7.29,
+          "pf": 0.8672,
+          "max_dd_R": 54.9,
+          "sharpe_daily": -0.03594,
+          "sharpe_ann": -0.571,
+          "ci95_daily": [
+            -0.4543,
+            0.2526
+          ],
+          "ci95_weekly": [
+            -0.4684,
+            0.3368
+          ],
+          "overnight_swaps": 0
+        }
+      }
+    }
+  },
+  "gate_audit_all_12": {
+    "STRAT_01_AsiaSweepFade": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 57.1,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0848,
+      "best_exit_ext_ci95_lo": -0.1626,
+      "best_exit_hfm_buruk_R": -0.1028,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_02_LondonORB": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 117.4,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0992,
+      "best_exit_ext_ci95_lo": -0.16,
+      "best_exit_hfm_buruk_R": -0.096,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_03_COMEXOverlapCont": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 51.9,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "fixed_sltp",
+      "best_exit_ext_prop_buruk_R": -0.0707,
+      "best_exit_ext_ci95_lo": -0.1756,
+      "best_exit_hfm_buruk_R": 0.0649,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_04_NYCloseHedgingMom": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 40.2,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_24bars_2h",
+      "best_exit_ext_prop_buruk_R": -0.0117,
+      "best_exit_ext_ci95_lo": -0.1105,
+      "best_exit_hfm_buruk_R": 0.0084,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_05_AsiaNYTugOfWarFade": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 48.6,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0696,
+      "best_exit_ext_ci95_lo": -0.181,
+      "best_exit_hfm_buruk_R": -0.1367,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_06_DiurnalVolCompBrk": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 86.9,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0465,
+      "best_exit_ext_ci95_lo": -0.1232,
+      "best_exit_hfm_buruk_R": -0.1461,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_07_HARRV_H1Pullback": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": true,
+      "proj_6m_trades": 245.2,
+      "pass_n_ge_200_proj": true,
+      "best_exit_mode_ext": "time_stop_48bars_4h",
+      "best_exit_ext_prop_buruk_R": -0.008,
+      "best_exit_ext_ci95_lo": -0.0797,
+      "best_exit_hfm_buruk_R": 0.022,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_08_InvLevLongDipBuy": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 106.4,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_24bars_2h",
+      "best_exit_ext_prop_buruk_R": -0.0151,
+      "best_exit_ext_ci95_lo": -0.0798,
+      "best_exit_hfm_buruk_R": 0.1091,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_09_H1DonchianBrk": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 116.1,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_24bars_2h",
+      "best_exit_ext_prop_buruk_R": -0.0514,
+      "best_exit_ext_ci95_lo": -0.1138,
+      "best_exit_hfm_buruk_R": -0.0061,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_10_MultiBarExhaustWick": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 35.0,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0633,
+      "best_exit_ext_ci95_lo": -0.145,
+      "best_exit_hfm_buruk_R": -0.2235,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_11_PostShock15m": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 53.8,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_48bars_4h",
+      "best_exit_ext_prop_buruk_R": 0.0108,
+      "best_exit_ext_ci95_lo": -0.1037,
+      "best_exit_hfm_buruk_R": -0.41,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_12_BBBreakoutControl": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 261.4,
+      "pass_n_ge_200_proj": true,
+      "best_exit_mode_ext": "time_stop_48bars_4h",
+      "best_exit_ext_prop_buruk_R": -0.0835,
+      "best_exit_ext_ci95_lo": -0.1742,
+      "best_exit_hfm_buruk_R": -0.0626,
+      "PASSED_ALL_PHASE5_GATES": false
+    }
+  }
+}

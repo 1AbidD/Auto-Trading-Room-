@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-29",
+  "holdout_lock_cutoff_utc": "2026-06-07T00:00:00+00:00",
+  "holdout_touched": false,
+  "M_total_trials_tested": 96,
+  "n_strategies_preregistered": 12,
+  "n_candidates_passed_phase5_gates": 0,
+  "phase5_verdict": "ZERO_CANDIDATES_PASSED_PHASE5_NO_PROVEN_EDGE",
+  "passing_candidates": [],
+  "phase7_pass_criteria_frozen_from_BRIEF": {
+    "cost_scenario": "buruk",
+    "min_trades_in_6m_holdout": 200,
+    "require_ci95_lower_gt_0": true,
+    "require_beat_random_entry": true,
+    "require_not_dependent_on_single_month": true,
+    "if_n_lt_200_label": "BELUM TERBUKTI"
+  },
+  "frozen_reference_specs_top3_for_optional_phase7_null_confirmation": [
+    {
+      "rank_by_histdata_5p4y_oos": 1,
+      "strategy": "STRAT_07_HARRV_H1Pullback",
+      "phase5_status": "TERBANTAH",
+      "frozen_params_from_pre_20250820_histdata": {
+        "z_pb": 0.8,
+        "sl_mult": 2.25,
+        "rr": 2.5
+      },
+      "exit_mode": "fixed_sltp",
+      "flat_ny_min": 1000,
+      "live_constraints": {
+        "max_positions": 1,
+        "max_entries_per_day_utc": 5,
+        "meeting_cooldown_s": 900,
+        "loss_cooldown_s": 1800,
+        "max_spread_pts": 80.0,
+        "daily_loss_halt_r": 2.0
+      },
+      "phase5_histdata_oos_prop_buruk_R": -0.0088,
+      "phase5_hfm_transfer_buruk_R": -0.0319,
+      "phase5_dsr_M96_ext": 0.0003,
+      "note": "TIDAK lolos syarat Fase 5; dibekukan semata jika Koordinator memutuskan uji konfirmasi nol sekali jalan di Fase 7 bersama baseline run_desk_quant."
+    },
+    {
+      "rank_by_histdata_5p4y_oos": 2,
+      "strategy": "STRAT_08_InvLevLongDipBuy",
+      "phase5_status": "TERBANTAH",
+      "frozen_params_from_pre_20250820_histdata": {
+        "k_drop": 2.25,
+        "sl_mult": 2.25,
+        "rr": 1.75
+      },
+      "exit_mode": "fixed_sltp",
+      "flat_ny_min": 1000,
+      "live_constraints": {
+        "max_positions": 1,
+        "max_entries_per_day_utc": 5,
+        "meeting_cooldown_s": 900,
+        "loss_cooldown_s": 1800,
+        "max_spread_pts": 80.0,
+        "daily_loss_halt_r": 2.0
+      },
+      "phase5_histdata_oos_prop_buruk_R": -0.0346,
+      "phase5_hfm_transfer_buruk_R": 0.0589,
+      "phase5_dsr_M96_ext": 0.0,
+      "note": "TIDAK lolos syarat Fase 5; dibekukan semata jika Koordinator memutuskan uji konfirmasi nol sekali jalan di Fase 7 bersama baseline run_desk_quant."
+    },
+    {
+      "rank_by_histdata_5p4y_oos": 3,
+      "strategy": "STRAT_04_NYCloseHedgingMom",
+      "phase5_status": "TERBANTAH",
+      "frozen_params_from_pre_20250820_histdata": {
+        "entry_ny_min": 840,
+        "z_thresh": 1.0,
+        "sl_mult": 2.0
+      },
+      "exit_mode": "fixed_sltp",
+      "flat_ny_min": 995,
+      "live_constraints": {
+        "max_positions": 1,
+        "max_entries_per_day_utc": 5,
+        "meeting_cooldown_s": 900,
+        "loss_cooldown_s": 1800,
+        "max_spread_pts": 80.0,
+        "daily_loss_halt_r": 2.0
+      },
+      "phase5_histdata_oos_prop_buruk_R": -0.0583,
+      "phase5_hfm_transfer_buruk_R": 0.0292,
+      "phase5_dsr_M96_ext": 0.0,
+      "note": "TIDAK lolos syarat Fase 5; dibekukan semata jika Koordinator memutuskan uji konfirmasi nol sekali jalan di Fase 7 bersama baseline run_desk_quant."
+    }
+  ],
+  "gate_audit_all_12": {
+    "STRAT_01_AsiaSweepFade": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 57.1,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0848,
+      "best_exit_ext_ci95_lo": -0.1626,
+      "best_exit_hfm_buruk_R": -0.1028,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_02_LondonORB": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 117.4,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0992,
+      "best_exit_ext_ci95_lo": -0.16,
+      "best_exit_hfm_buruk_R": -0.096,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_03_COMEXOverlapCont": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 51.9,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "fixed_sltp",
+      "best_exit_ext_prop_buruk_R": -0.0707,
+      "best_exit_ext_ci95_lo": -0.1756,
+      "best_exit_hfm_buruk_R": 0.0649,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_04_NYCloseHedgingMom": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 40.2,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_24bars_2h",
+      "best_exit_ext_prop_buruk_R": -0.0117,
+      "best_exit_ext_ci95_lo": -0.1105,
+      "best_exit_hfm_buruk_R": 0.0084,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_05_AsiaNYTugOfWarFade": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 48.6,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0696,
+      "best_exit_ext_ci95_lo": -0.181,
+      "best_exit_hfm_buruk_R": -0.1367,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_06_DiurnalVolCompBrk": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 86.9,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0465,
+      "best_exit_ext_ci95_lo": -0.1232,
+      "best_exit_hfm_buruk_R": -0.1461,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_07_HARRV_H1Pullback": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": true,
+      "proj_6m_trades": 245.2,
+      "pass_n_ge_200_proj": true,
+      "best_exit_mode_ext": "time_stop_48bars_4h",
+      "best_exit_ext_prop_buruk_R": -0.008,
+      "best_exit_ext_ci95_lo": -0.0797,
+      "best_exit_hfm_buruk_R": 0.022,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_08_InvLevLongDipBuy": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 106.4,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_24bars_2h",
+      "best_exit_ext_prop_buruk_R": -0.0151,
+      "best_exit_ext_ci95_lo": -0.0798,
+      "best_exit_hfm_buruk_R": 0.1091,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_09_H1DonchianBrk": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 116.1,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_24bars_2h",
+      "best_exit_ext_prop_buruk_R": -0.0514,
+      "best_exit_ext_ci95_lo": -0.1138,
+      "best_exit_hfm_buruk_R": -0.0061,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_10_MultiBarExhaustWick": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 35.0,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "trailing_stop_1p5atr",
+      "best_exit_ext_prop_buruk_R": -0.0633,
+      "best_exit_ext_ci95_lo": -0.145,
+      "best_exit_hfm_buruk_R": -0.2235,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_11_PostShock15m": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 53.8,
+      "pass_n_ge_200_proj": false,
+      "best_exit_mode_ext": "time_stop_48bars_4h",
+      "best_exit_ext_prop_buruk_R": 0.0108,
+      "best_exit_ext_ci95_lo": -0.1037,
+      "best_exit_hfm_buruk_R": -0.41,
+      "PASSED_ALL_PHASE5_GATES": false
+    },
+    "STRAT_12_BBBreakoutControl": {
+      "pass_ci95_ext": false,
+      "pass_ci95_hfm": false,
+      "pass_dsr_ge_095": false,
+      "pass_pbo_and_loss": false,
+      "proj_6m_trades": 261.4,
+      "pass_n_ge_200_proj": true,
+      "best_exit_mode_ext": "time_stop_48bars_4h",
+      "best_exit_ext_prop_buruk_R": -0.0835,
+      "best_exit_ext_ci95_lo": -0.1742,
+      "best_exit_hfm_buruk_R": -0.0626,
+      "PASSED_ALL_PHASE5_GATES": false
+    }
+  }
+}

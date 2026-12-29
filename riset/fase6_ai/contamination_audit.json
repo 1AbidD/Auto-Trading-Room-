@@ -1,0 +1,244 @@
+{
+  "generated_utc": "2026-12-29T11:28:57.596246+00:00",
+  "holdout_lock_respected": true,
+  "holdout_ohlc_touched": false,
+  "xauusd_10y_rl_audit": {
+    "file": "hfm_trading_bot\\ml_pipeline\\data\\XAUUSD_10Y_RL.csv.gz",
+    "sha256": "c4254838041f7cbf65e2840d18391c2678b6de39f8aa082c858bef569dc4d035",
+    "mtime_utc": "2026-12-08T07:43:44.328020+00:00",
+    "total_rows": 254508,
+    "per_timeframe": {
+      "D1": {
+        "total_bars": 604,
+        "stride": 1,
+        "split_i_85pct": 513,
+        "n_train_states": 303,
+        "n_oos_states": 66,
+        "min_true_utc": "2016-01-04T00:00:00+00:00",
+        "max_true_utc": "2018-05-31T00:00:00+00:00",
+        "first_train_state_idx": 210,
+        "first_train_state_utc": "2016-11-02T00:00:00+00:00",
+        "last_train_state_idx": 512,
+        "last_train_state_raw_server": "2018-01-18T00:00:00+00:00",
+        "last_train_state_true_utc": "2018-01-18T00:00:00+00:00",
+        "last_lookahead_bar_idx": 536,
+        "last_lookahead_bar_raw_server": "2018-02-23T00:00:00+00:00",
+        "last_lookahead_bar_true_utc": "2018-02-23T00:00:00+00:00",
+        "purge_leak_bars_past_split": 24,
+        "first_oos_state_idx": 513,
+        "first_oos_state_true_utc": "2018-01-19T00:00:00+00:00",
+        "oos_end_true_utc": "2018-04-25T00:00:00+00:00"
+      },
+      "H1": {
+        "total_bars": 53906,
+        "stride": 6,
+        "split_i_85pct": 45820,
+        "n_train_states": 7602,
+        "n_oos_states": 1344,
+        "min_true_utc": "2017-10-11T05:00:00+00:00",
+        "max_true_utc": "2026-12-08T07:00:00+00:00",
+        "first_train_state_idx": 210,
+        "first_train_state_utc": "2017-10-24T08:00:00+00:00",
+        "last_train_state_idx": 45816,
+        "last_train_state_raw_server": "2025-07-25T14:00:00+00:00",
+        "last_train_state_true_utc": "2025-07-25T11:00:00+00:00",
+        "last_lookahead_bar_idx": 45840,
+        "last_lookahead_bar_raw_server": "2025-07-28T15:00:00+00:00",
+        "last_lookahead_bar_true_utc": "2025-07-28T12:00:00+00:00",
+        "purge_leak_bars_past_split": 21,
+        "first_oos_state_idx": 45822,
+        "first_oos_state_true_utc": "2025-07-25T17:00:00+00:00",
+        "oos_end_true_utc": "2026-12-07T05:00:00+00:00"
+      },
+      "M15": {
+        "total_bars": 99999,
+        "stride": 14,
+        "split_i_85pct": 84999,
+        "n_train_states": 6057,
+        "n_oos_states": 1069,
+        "min_true_utc": "2022-09-08T05:15:00+00:00",
+        "max_true_utc": "2026-12-08T07:30:00+00:00",
+        "first_train_state_idx": 210,
+        "first_train_state_utc": "2022-09-12T12:00:00+00:00",
+        "last_train_state_idx": 84994,
+        "last_train_state_raw_server": "2026-04-22T14:00:00+00:00",
+        "last_train_state_true_utc": "2026-04-22T11:00:00+00:00",
+        "last_lookahead_bar_idx": 85018,
+        "last_lookahead_bar_raw_server": "2026-04-22T20:00:00+00:00",
+        "last_lookahead_bar_true_utc": "2026-04-22T17:00:00+00:00",
+        "purge_leak_bars_past_split": 20,
+        "first_oos_state_idx": 85008,
+        "first_oos_state_true_utc": "2026-04-22T14:30:00+00:00",
+        "oos_end_true_utc": "2026-12-07T21:00:00+00:00"
+      },
+      "M5": {
+        "total_bars": 99999,
+        "stride": 18,
+        "split_i_85pct": 84999,
+        "n_train_states": 4711,
+        "n_oos_states": 832,
+        "min_true_utc": "2025-07-10T12:30:00+00:00",
+        "max_true_utc": "2026-12-08T07:40:00+00:00",
+        "first_train_state_idx": 210,
+        "first_train_state_utc": "2025-07-11T07:00:00+00:00",
+        "last_train_state_idx": 84990,
+        "last_train_state_raw_server": "2026-09-22T19:20:00+00:00",
+        "last_train_state_true_utc": "2026-09-22T16:20:00+00:00",
+        "last_lookahead_bar_idx": 85014,
+        "last_lookahead_bar_raw_server": "2026-09-22T21:20:00+00:00",
+        "last_lookahead_bar_true_utc": "2026-09-22T18:20:00+00:00",
+        "purge_leak_bars_past_split": 16,
+        "first_oos_state_idx": 85008,
+        "first_oos_state_true_utc": "2026-09-22T17:50:00+00:00",
+        "oos_end_true_utc": "2026-12-08T05:00:00+00:00"
+      }
+    },
+    "global_contamination_cutoff_utc": "2026-09-22T18:20:00+00:00",
+    "m5_contamination_cutoff_utc": "2026-09-22T18:20:00+00:00",
+    "m15_contamination_cutoff_utc": "2026-04-22T17:00:00+00:00",
+    "h1_contamination_cutoff_utc": "2025-07-28T12:00:00+00:00",
+    "cross_tf_oos_leakage_inside_notebook": {
+      "D1": {
+        "n_oos_states": 66,
+        "pct_covered_by_other_tf_train": 100.0,
+        "pct_by_other_tf": {
+          "H1": 100.0,
+          "M15": 0.0,
+          "M5": 0.0
+        },
+        "n_self_purge_overlap": 24
+      },
+      "H1": {
+        "n_oos_states": 1344,
+        "pct_covered_by_other_tf_train": 84.82,
+        "pct_by_other_tf": {
+          "D1": 0.0,
+          "M15": 53.79,
+          "M5": 84.82
+        },
+        "n_self_purge_overlap": 4
+      },
+      "M15": {
+        "n_oos_states": 1069,
+        "pct_covered_by_other_tf_train": 66.79,
+        "pct_by_other_tf": {
+          "D1": 0.0,
+          "H1": 0.0,
+          "M5": 66.79
+        },
+        "n_self_purge_overlap": 1
+      },
+      "M5": {
+        "n_oos_states": 832,
+        "pct_covered_by_other_tf_train": 0.0,
+        "pct_by_other_tf": {
+          "D1": 0.0,
+          "H1": 0.0,
+          "M15": 0.0
+        },
+        "n_self_purge_overlap": 1
+      }
+    }
+  },
+  "contamination_matrix": {
+    "hfm_pre_holdout": {
+      "range_utc": [
+        "2025-08-28T10:50:00+00:00",
+        "2026-06-05T20:55:00+00:00"
+      ],
+      "total_bars": 54277,
+      "pct_in_m5_train": 100.0,
+      "status": "TERCEMAR_100PCT_IN_TRAINING_M5",
+      "implication": "Zero validity as positive OOS evidence. However, if hfm-trader:3b fails even on data it trained on, that is strong evidence of failure/skew."
+    },
+    "histdata_pre_hfm_2020_202508": {
+      "range_utc": [
+        "2020-01-01T23:00:00+00:00",
+        "2025-08-28T10:45:00+00:00"
+      ],
+      "total_bars": 392033,
+      "pct_in_m5_train": 2.46,
+      "pct_in_m15_train": 51.46,
+      "pct_in_h1_train": 98.38,
+      "pct_covered_by_any_tf_train": 100.0,
+      "status": "TERCEMAR_LINTAS_TIMEFRAME_H1_M15",
+      "implication": "M5 candles were mostly absent (except 2025-07-10..08-28), BUT H1 (2017-10..2025-07-25) & M15 (2022-09..2026-04-22) cover 100.0% of dates with identical underlying gold trajectory, volatility shocks, and DXY/US10Y/VIX regimes. NOT clean OOS."
+    },
+    "hfm_holdout_contaminated_subblock": {
+      "range_utc": [
+        "2026-06-07T22:00:00+00:00",
+        "2026-09-22T18:20:00+00:00"
+      ],
+      "total_bars": 21098,
+      "pct_of_holdout": 59.06,
+      "calendar_days": 106.85,
+      "status": "TERCEMAR_IN_TRAINING_M5_DISQUALIFIED_FOR_AI",
+      "implication": "First ~3.5 months of the 6-month locked holdout are inside hfm-trader:3b M5 training + 24-bar lookahead. MUST be disqualified from clean AI OOS evaluation in Phase 7."
+    },
+    "hfm_holdout_truly_clean_subblock": {
+      "range_utc": [
+        "2026-09-22T18:25:00+00:00",
+        "2026-12-07T00:40:00+00:00"
+      ],
+      "total_bars": 14624,
+      "pct_of_holdout": 40.94,
+      "calendar_days": 75.26,
+      "status": "BERSIH_SEJATI_LOCKED_FOR_PHASE_7",
+      "implication": "ONLY truly uncontaminated period for hfm-trader:3b (strictly > 2026-09-22T18:20:00+00:00). Locked until Phase 7 single-shot evaluation."
+    }
+  },
+  "notebooks_and_skew": {
+    "gguf_file": {
+      "path": "hfm_trading_bot\\ai_engine\\models\\hfm_ollama\\Qwen2.5-3B-Instruct.Q4_K_M.gguf",
+      "size_bytes": 1929902688,
+      "mtime_utc": "2026-12-09T10:20:27.217041+00:00",
+      "modelfile_text": "FROM ./Qwen2.5-3B-Instruct.Q4_K_M.gguf\nPARAMETER temperature 0.15\nPARAMETER num_ctx 4096\nSYSTEM \"\"\"You are an elite HFM TradingAgents analyst & profit-maximizing two-way trader trained via 10-year Reinforcement Learning on XAUUSD technicals and macro/news catalysts (DXY, US10Y, VIX, NFP/FOMC). Execute decisive BUY or SELL setups with asymmetric 1:2+ edge, selectively HOLD during high-impact whipsaw or conflicted chop, and return strictly valid JSON.\"\"\""
+    },
+    "ollama_live": {
+      "reachable": true,
+      "parameters": "temperature                    0.15\nnum_ctx                        4096",
+      "details": {
+        "parent_model": "Qwen2.5-3B-Instruct.Q4_K_M.gguf",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "system_prompt_matches_modelfile": true
+    },
+    "notebook_provenance": {
+      "active_model_notebook": "hfm_trading_bot/ml_pipeline/colab_rl_grpo_qwen25_3b.ipynb",
+      "proof": "Modelfile SYSTEM prompt matches Cell 7 DEFAULT_SYS byte-for-byte; GGUF mtime (2026-12-09) follows XAUUSD_10Y_RL.csv.gz mtime (2026-12-08).",
+      "v1_legacy_notebook": "hfm_trading_bot/ml_pipeline/colab_finetune_ollama_qwen.ipynb (SFT on XAUUSD_M5.csv, 85/15 split, RR 1:3, different JSON schema)",
+      "onnx_notebook": "hfm_trading_bot/ml_pipeline/colab_train_hfm_ai.ipynb (XGB/PyTorch ONNX on XAUUSD_M5.csv, 70/10/20 split, ENFORCE_GATE=False, OOS threshold tuning leakage)"
+    },
+    "train_serving_skew": {
+      "modelfile_system_claims_macro_dxy_us10y_vix": true,
+      "grpo_trains_with_synthetic_macro_news": true,
+      "live_agents_has_macro_hallucination_regex_bandaid": true,
+      "grpo_uses_chg_1d_pct_key": true,
+      "live_run_desk_renames_d_pct_to_bar_pct": true,
+      "grpo_includes_8_forex_legends": false,
+      "grpo_includes_mtf_context": false,
+      "grpo_includes_recent_10_candles": false,
+      "grpo_hold_penalty_exceeds_losing_trade_penalty": true,
+      "grpo_feature_sniper_55pct_hindsight_cherrypick": true,
+      "grpo_risk_manager_sft_only_vetoes_buy": true,
+      "grpo_spread_pct_0_010_vs_hfm_actual": {
+        "training_spread_pct": 0.01,
+        "training_cost_usd_at_3500": 0.35,
+        "training_half_cost_on_entry_only": true,
+        "hfm_normal_rt_usd": 0.4038,
+        "hfm_buruk_rt_usd": 0.6247,
+        "hfm_sangat_buruk_rt_usd": 1.078
+      },
+      "modelfile_temp_0_15_overridden_by_ollama_client_0_2": true,
+      "v1_sft_notebook_uses_different_schema": true,
+      "onnx_notebook_has_test_set_threshold_leakage_and_gate_disabled": true
+    }
+  }
+}

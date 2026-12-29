@@ -1,0 +1,152 @@
+{
+  "status": "connected",
+  "utc_now": "2026-12-29T10:59:39.868623+00:00",
+  "terminal": {
+    "connected": true,
+    "community_account": false,
+    "trade_allowed": true,
+    "company": "MetaQuotes Ltd.",
+    "name": "MetaTrader 5",
+    "build": 6410
+  },
+  "account_public": {
+    "server": "HFMarketsGlobal-Demo4",
+    "company": "HF Markets (SV) Ltd.",
+    "trade_mode": 0,
+    "currency": "IDR"
+  },
+  "xau_symbols_found": [
+    "XAUEUR",
+    "XAUUSD",
+    "XAUUSD247",
+    "#BTCXAU"
+  ],
+  "selected_symbol": "XAUUSD",
+  "symbol_specs": {
+    "name": "XAUUSD",
+    "digits": 2,
+    "point": 0.01,
+    "spread_current_pts": 33,
+    "spread_float": true,
+    "trade_contract_size": 100.0,
+    "trade_stops_level": 0,
+    "trade_freeze_level": 8,
+    "swap_long": -65.66,
+    "swap_short": 0.0,
+    "swap_rollover3days": 3
+  },
+  "clock_check": {
+    "local_utc_epoch": 1798541979.9,
+    "local_utc_iso": "2026-12-29T10:59:39.902159+00:00",
+    "mt5_tick_epoch": 1798549178,
+    "mt5_tick_as_utc_iso": "2026-12-29T12:59:38+00:00",
+    "mt5_minus_utc_sec": 7198.1,
+    "mt5_minus_utc_hours": 1.999,
+    "bid": 3594.58,
+    "ask": 3594.91
+  },
+  "mt5_history_spans": {
+    "M1": {
+      "rows": 50000,
+      "min_epoch": 1793917380,
+      "max_epoch": 1798549140,
+      "min_raw_ts": "2026-11-05T22:23:00+00:00",
+      "max_raw_ts": "2026-12-29T12:59:00+00:00",
+      "span_days": 53.61,
+      "span_years": 0.15
+    },
+    "M5": {
+      "rows": 50000,
+      "min_epoch": 1776340200,
+      "max_epoch": 1798548900,
+      "min_raw_ts": "2026-04-16T11:50:00+00:00",
+      "max_raw_ts": "2026-12-29T12:55:00+00:00",
+      "span_days": 257.05,
+      "span_years": 0.7
+    },
+    "M15": {
+      "rows": 50000,
+      "min_epoch": 1731440700,
+      "max_epoch": 1798548300,
+      "min_raw_ts": "2024-11-12T19:45:00+00:00",
+      "max_raw_ts": "2026-12-29T12:45:00+00:00",
+      "span_days": 776.71,
+      "span_years": 2.13
+    },
+    "H1": {
+      "rows": 50000,
+      "min_epoch": 1530572400,
+      "max_epoch": 1798545600,
+      "min_raw_ts": "2018-07-02T23:00:00+00:00",
+      "max_raw_ts": "2026-12-29T12:00:00+00:00",
+      "span_days": 3101.54,
+      "span_years": 8.49
+    },
+    "D1": {
+      "rows": 2379,
+      "min_epoch": 1507680000,
+      "max_epoch": 1798502400,
+      "min_raw_ts": "2017-10-11T00:00:00+00:00",
+      "max_raw_ts": "2026-12-29T00:00:00+00:00",
+      "span_days": 3366.0,
+      "span_years": 9.22
+    }
+  },
+  "compare_mt5_vs_csv_m5": {
+    "csv_rows": 90000,
+    "mt5_rows": 50000,
+    "in_both": 45776,
+    "only_in_csv": 44224,
+    "only_in_mt5": 4224,
+    "open_max_abs_diff": 0.0,
+    "open_exact_match_pct": 100.0,
+    "high_max_abs_diff": 0.0,
+    "high_exact_match_pct": 100.0,
+    "low_max_abs_diff": 0.35,
+    "low_exact_match_pct": 99.9978,
+    "close_max_abs_diff": 0.6,
+    "close_exact_match_pct": 99.9978,
+    "spread_exact_match_pct": 100.0,
+    "mt5_bars_before_csv": 0,
+    "mt5_bars_after_csv": 4224,
+    "mt5_after_csv_max": "2026-12-29T12:55:00+00:00"
+  },
+  "mt5_m5_rollover_by_month": {
+    "2026-04": {
+      "n": 9,
+      "mode": "23:55->01:00"
+    },
+    "2026-05": {
+      "n": 15,
+      "mode": "23:55->01:00"
+    },
+    "2026-06": {
+      "n": 18,
+      "mode": "23:55->01:00"
+    },
+    "2026-07": {
+      "n": 18,
+      "mode": "23:55->01:00"
+    },
+    "2026-08": {
+      "n": 17,
+      "mode": "23:55->01:00"
+    },
+    "2026-09": {
+      "n": 17,
+      "mode": "23:55->01:00"
+    },
+    "2026-10": {
+      "n": 17,
+      "mode": "23:55->01:00"
+    },
+    "2026-11": {
+      "n": 16,
+      "mode": "23:55->01:00"
+    },
+    "2026-12": {
+      "n": 15,
+      "mode": "23:55->01:00"
+    }
+  }
+}

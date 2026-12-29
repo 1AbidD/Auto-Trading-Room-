@@ -1,0 +1,227 @@
+{
+  "hfm_core_repro": "PASS",
+  "trade_outcomes_repro": {
+    "total_rows": 456,
+    "desk_quant_rows": 0,
+    "cohort_a_n": 434,
+    "cohort_a_wr_pct": 54.38,
+    "cohort_a_mean_R": -0.0896,
+    "cohort_a_pf_idr": 0.767,
+    "cohort_a_total_idr": -4318163.95,
+    "ai_ml_n": 35,
+    "ai_ml_fallback_n": 35,
+    "manual_n": 12,
+    "manual_idr": -66713457.06,
+    "magic99001_n": 10,
+    "magic99001_idr": -218140.79,
+    "usd_idr_ref": 18461.32
+  },
+  "bug_A_pre_entry_open_on_conservative_stop": {
+    "HFM_buruk": {
+      "ROUTER_OCO_CHOSEN": {
+        "n_filled": 2498,
+        "pre_entry_open_bug_count": 530,
+        "pre_entry_open_bug_pct": 21.22,
+        "sim_core_buggy_mean_R": -0.4105,
+        "corrected_sl_first_mean_R": -0.4105,
+        "bias_shift_R": 0.0,
+        "max_single_trade_err_R": 0.0
+      },
+      "FORCED_STOP_BREAKOUT": {
+        "n_filled": 26132,
+        "pre_entry_open_bug_count": 5941,
+        "pre_entry_open_bug_pct": 22.73,
+        "sim_core_buggy_mean_R": -0.4711,
+        "corrected_sl_first_mean_R": -0.4711,
+        "bias_shift_R": 0.0,
+        "max_single_trade_err_R": 0.0
+      },
+      "FORCED_OCO_BRACKET_2WAY": {
+        "n_filled": 34907,
+        "pre_entry_open_bug_count": 8379,
+        "pre_entry_open_bug_pct": 24.0,
+        "sim_core_buggy_mean_R": -0.4925,
+        "corrected_sl_first_mean_R": -0.4925,
+        "bias_shift_R": 0.0,
+        "max_single_trade_err_R": 0.0
+      }
+    },
+    "HistData_buruk_step4": {
+      "ROUTER_OCO_CHOSEN": {
+        "n_filled": 5245,
+        "pre_entry_open_bug_count": 1973,
+        "pre_entry_open_bug_pct": 37.62,
+        "sim_core_buggy_mean_R": -0.7863,
+        "corrected_sl_first_mean_R": -0.7863,
+        "bias_shift_R": 0.0,
+        "max_single_trade_err_R": 0.0
+      },
+      "FORCED_STOP_BREAKOUT": {
+        "n_filled": 51485,
+        "pre_entry_open_bug_count": 19158,
+        "pre_entry_open_bug_pct": 37.21,
+        "sim_core_buggy_mean_R": -0.7821,
+        "corrected_sl_first_mean_R": -0.7821,
+        "bias_shift_R": 0.0,
+        "max_single_trade_err_R": 0.0
+      },
+      "FORCED_OCO_BRACKET_2WAY": {
+        "n_filled": 69518,
+        "pre_entry_open_bug_count": 26528,
+        "pre_entry_open_bug_pct": 38.16,
+        "sim_core_buggy_mean_R": -0.7932,
+        "corrected_sl_first_mean_R": -0.7932,
+        "bias_shift_R": 0.0,
+        "max_single_trade_err_R": 0.0
+      }
+    }
+  },
+  "stat_check_B_overlap_preserving_mc": {
+    "HFM_gross": {
+      "label": "HFM_gross",
+      "n_sig": 38713,
+      "avg_same_direction_run_bars": 13.32,
+      "real_mean_R": -0.0181,
+      "circular_shift_exact_null": {
+        "n_shifts": 53500,
+        "null_mean_R": -0.0134,
+        "null_std_R": 0.0188,
+        "null_p5_p50_p95": [
+          -0.044,
+          -0.0135,
+          0.0174
+        ],
+        "real_percentile": 40.43,
+        "p_two_sided": 0.8085
+      },
+      "daily_block_signflip_null": {
+        "n_iter": 2000,
+        "null_mean_R": -0.0119,
+        "null_std_R": 0.0208,
+        "null_p5_p50_p95": [
+          -0.0461,
+          -0.0122,
+          0.0222
+        ],
+        "real_percentile": 38.45,
+        "p_two_sided": 0.7696
+      }
+    },
+    "HFM_buruk": {
+      "label": "HFM_buruk",
+      "n_sig": 38713,
+      "avg_same_direction_run_bars": 13.32,
+      "real_mean_R": -0.1117,
+      "circular_shift_exact_null": {
+        "n_shifts": 53500,
+        "null_mean_R": -0.1086,
+        "null_std_R": 0.0181,
+        "null_p5_p50_p95": [
+          -0.138,
+          -0.1086,
+          -0.0786
+        ],
+        "real_percentile": 43.31,
+        "p_two_sided": 0.8662
+      },
+      "daily_block_signflip_null": {
+        "n_iter": 2000,
+        "null_mean_R": -0.1073,
+        "null_std_R": 0.0197,
+        "null_p5_p50_p95": [
+          -0.1396,
+          -0.1076,
+          -0.0744
+        ],
+        "real_percentile": 41.5,
+        "p_two_sided": 0.8306
+      }
+    },
+    "HistData_gross": {
+      "label": "HistData_gross",
+      "n_sig": 318329,
+      "avg_same_direction_run_bars": 13.55,
+      "real_mean_R": -0.0149,
+      "circular_shift_exact_null": {
+        "n_shifts": 444389,
+        "null_mean_R": -0.0095,
+        "null_std_R": 0.0068,
+        "null_p5_p50_p95": [
+          -0.0207,
+          -0.0095,
+          0.0016
+        ],
+        "real_percentile": 21.05,
+        "p_two_sided": 0.4209
+      },
+      "daily_block_signflip_null": {
+        "n_iter": 2000,
+        "null_mean_R": -0.0082,
+        "null_std_R": 0.0072,
+        "null_p5_p50_p95": [
+          -0.0203,
+          -0.0082,
+          0.0035
+        ],
+        "real_percentile": 17.5,
+        "p_two_sided": 0.3508
+      }
+    },
+    "HistData_buruk": {
+      "label": "HistData_buruk",
+      "n_sig": 318329,
+      "avg_same_direction_run_bars": 13.55,
+      "real_mean_R": -0.3505,
+      "circular_shift_exact_null": {
+        "n_shifts": 444389,
+        "null_mean_R": -0.3467,
+        "null_std_R": 0.0058,
+        "null_p5_p50_p95": [
+          -0.3563,
+          -0.3467,
+          -0.3372
+        ],
+        "real_percentile": 25.66,
+        "p_two_sided": 0.5132
+      },
+      "daily_block_signflip_null": {
+        "n_iter": 2000,
+        "null_mean_R": -0.3443,
+        "null_std_R": 0.0059,
+        "null_p5_p50_p95": [
+          -0.354,
+          -0.3442,
+          -0.335
+        ],
+        "real_percentile": 14.85,
+        "p_two_sided": 0.2979
+      }
+    },
+    "fase3_reported_circ_shift": {
+      "HFM_gross_sd": 0.0191,
+      "HFM_buruk_sd": 0.0184,
+      "HFM_buruk_p2s": 0.87856,
+      "HistData_gross_sd": 0.0067,
+      "HistData_gross_p2s": 0.42179,
+      "HistData_buruk_sd": 0.0058,
+      "HistData_buruk_p2s": 0.51674
+    }
+  },
+  "bug_C_srv_date_ord_dst": {
+    "HFM": {
+      "label": "HFM",
+      "transition_mismatches_on_actual_bars": 0,
+      "examples": [],
+      "affected_buy_signals": 0,
+      "mean_R_shift_on_BUY": 0.0
+    },
+    "HistData": {
+      "label": "HistData",
+      "transition_mismatches_on_actual_bars": 0,
+      "examples": [],
+      "affected_buy_signals": 0,
+      "mean_R_shift_on_BUY": 0.0
+    }
+  },
+  "percobaan_fase3_rows": 24
+}

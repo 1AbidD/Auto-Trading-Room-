@@ -1,0 +1,50 @@
+{
+  "trade_outcomes_csv_timestamp_audit": {
+    "rows": 456,
+    "min_entry_raw": "2026-08-19 03:00:00+00:00",
+    "max_entry_raw": "2026-12-23 16:52:57+00:00",
+    "all_rows_inside_or_after_holdout_2026_06_07": true,
+    "negative_holding_seconds": 0,
+    "holding_sec_min": 0.0,
+    "holding_sec_median": 407.0,
+    "holding_sec_max": 34793.0,
+    "holding_equals_exit_minus_entry_pct": 99.56,
+    "price_match_if_entry_time_is_mt5_server_median_usd_err": 2.335,
+    "price_match_if_entry_time_is_mt5_server_n": 446,
+    "price_match_if_entry_time_is_true_utc_median_usd_err": 18.22,
+    "price_match_if_entry_time_is_true_utc_n": 446
+  },
+  "trade_outcomes_backtest.csv": {
+    "rows": 43734,
+    "min_entry_raw": "2026-05-22 09:35:00+00:00",
+    "max_entry_raw": "2026-09-02 03:05:00+00:00",
+    "rows_overlapping_holdout_zone": 37331,
+    "pct_overlapping_holdout_zone": 85.36,
+    "negative_duration_rows": 0,
+    "median_duration_sec": 600.0,
+    "sample_err_if_mt5_server_usd": 0.0,
+    "sample_err_if_true_utc_usd": 7.93
+  },
+  "trade_outcomes_backtest_XAUUSD_M15.csv": {
+    "rows": 52750,
+    "min_entry_raw": "2025-10-27 09:15:00+00:00",
+    "max_entry_raw": "2026-09-02 03:30:00+00:00",
+    "rows_overlapping_holdout_zone": 14138,
+    "pct_overlapping_holdout_zone": 26.8,
+    "negative_duration_rows": 0,
+    "median_duration_sec": 1800.0,
+    "sample_err_if_mt5_server_usd": 3.28,
+    "sample_err_if_true_utc_usd": 15.3
+  },
+  "trade_outcomes_backtest_XAUUSD_H1.csv": {
+    "rows": 49465,
+    "min_entry_raw": "2023-04-14 16:00:00+00:00",
+    "max_entry_raw": "2026-09-02 02:00:00+00:00",
+    "rows_overlapping_holdout_zone": 3993,
+    "pct_overlapping_holdout_zone": 8.07,
+    "negative_duration_rows": 0,
+    "median_duration_sec": 7200.0,
+    "sample_err_if_mt5_server_usd": null,
+    "sample_err_if_true_utc_usd": null
+  }
+}

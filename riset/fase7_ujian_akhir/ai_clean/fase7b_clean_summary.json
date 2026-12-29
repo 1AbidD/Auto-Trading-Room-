@@ -1,0 +1,2305 @@
+{
+  "generated_utc": "2026-12-29T16:17:49.646259+00:00",
+  "frozen_script_sha256": "fdc40cce1efdab476cc5e8755c0abc84f335a51d2b00d07a789ed3acfcfceb93",
+  "clean_cutoff_utc": "2026-09-22T18:20:00+00:00",
+  "clean_window_context": {
+    "clean_window_start_utc": "2026-09-22T18:25:00+00:00",
+    "clean_window_end_utc": "2026-12-07T00:40:00+00:00",
+    "clean_window_bars": 14624,
+    "clean_window_calendar_days": 75.26,
+    "clean_window_open_usd": 4355.35,
+    "clean_window_close_usd": 3808.22,
+    "clean_window_bh_pct": -12.56,
+    "evaluated_moments_n": 30,
+    "evaluated_range_utc": [
+      "2026-09-22T18:30:00+00:00",
+      "2026-12-04T15:55:00+00:00"
+    ],
+    "quant_buy_vs_sell": {
+      "BUY": 13,
+      "SELL": 17
+    }
+  },
+  "structural_pathologies_clean": {
+    "n_moments": 30,
+    "total_legend_votes": 240,
+    "overall_vote_dist": {
+      "BUY": {
+        "count": 168,
+        "pct": 70.0
+      },
+      "HOLD": {
+        "count": 7,
+        "pct": 2.92
+      },
+      "SELL": {
+        "count": 65,
+        "pct": 27.08
+      }
+    },
+    "buy_vote_ci95": [
+      0.6392,
+      0.7545
+    ],
+    "hold_vote_ci95": [
+      0.0142,
+      0.059
+    ],
+    "unanimous_8of8": {
+      "count": 11,
+      "pct": 36.67,
+      "ci95": [
+        0.2187,
+        0.5449
+      ]
+    },
+    "strong_majority_7plus_pct": 40.0,
+    "fleiss_kappa": 0.1859,
+    "fleiss_kappa_ci95": [
+      0.0832,
+      0.2769
+    ],
+    "two_block_echo_chamber": {
+      "block1_perma_bull": {
+        "legends": [
+          "lipschutz",
+          "krieger",
+          "kovner",
+          "marcus"
+        ],
+        "buy_rate_pct": 95.0,
+        "fleiss_kappa": 0.0173,
+        "mean_pairwise_agree_pct": 90.56,
+        "mean_pairwise_cohens_kappa": 0.1845
+      },
+      "block2_tech_followers": {
+        "legends": [
+          "soros",
+          "druckenmiller",
+          "ptj",
+          "lien"
+        ],
+        "buy_rate_pct": 45.0,
+        "fleiss_kappa": 0.7975,
+        "mean_pairwise_agree_pct": 89.44,
+        "mean_pairwise_cohens_kappa": 0.8022
+      }
+    },
+    "per_legend_dist": {
+      "soros": {
+        "BUY": 14,
+        "SELL": 13,
+        "HOLD": 3,
+        "buy_pct": 46.7,
+        "sell_pct": 43.3,
+        "hold_pct": 10.0
+      },
+      "druckenmiller": {
+        "BUY": 12,
+        "SELL": 18,
+        "HOLD": 0,
+        "buy_pct": 40.0,
+        "sell_pct": 60.0,
+        "hold_pct": 0.0
+      },
+      "kovner": {
+        "BUY": 27,
+        "SELL": 2,
+        "HOLD": 1,
+        "buy_pct": 90.0,
+        "sell_pct": 6.7,
+        "hold_pct": 3.3
+      },
+      "ptj": {
+        "BUY": 15,
+        "SELL": 15,
+        "HOLD": 0,
+        "buy_pct": 50.0,
+        "sell_pct": 50.0,
+        "hold_pct": 0.0
+      },
+      "lipschutz": {
+        "BUY": 30,
+        "SELL": 0,
+        "HOLD": 0,
+        "buy_pct": 100.0,
+        "sell_pct": 0.0,
+        "hold_pct": 0.0
+      },
+      "krieger": {
+        "BUY": 27,
+        "SELL": 0,
+        "HOLD": 3,
+        "buy_pct": 90.0,
+        "sell_pct": 0.0,
+        "hold_pct": 10.0
+      },
+      "marcus": {
+        "BUY": 30,
+        "SELL": 0,
+        "HOLD": 0,
+        "buy_pct": 100.0,
+        "sell_pct": 0.0,
+        "hold_pct": 0.0
+      },
+      "lien": {
+        "BUY": 13,
+        "SELL": 17,
+        "HOLD": 0,
+        "buy_pct": 43.3,
+        "sell_pct": 56.7,
+        "hold_pct": 0.0
+      }
+    },
+    "risk_manager_ptj_veto": {
+      "single_ai": "0/30 (0.00%)",
+      "council": "0/30 (0.00%)",
+      "combined": "0/60 (0.00%)",
+      "combined_ci95": [
+        0.0,
+        0.0602
+      ]
+    },
+    "latency": {
+      "single_ai": {
+        "mean_s": 19.84,
+        "median_s": 12.8,
+        "p95_s": 51.42,
+        "ci95_mean": [
+          14.815,
+          25.6264
+        ]
+      },
+      "council": {
+        "mean_s": 98.38,
+        "median_s": 60.94,
+        "p95_s": 254.67,
+        "ci95_mean": [
+          76.4979,
+          123.1042
+        ],
+        "pct_of_5min_bar": 32.79
+      }
+    },
+    "macro_hallucination_telemetry": {
+      "available": true,
+      "total_http_calls": 390,
+      "exact_13_calls_per_moment": true,
+      "total_hallucinated_calls": 49,
+      "overall_hallucinated_calls_pct": 12.56,
+      "macro_token_mentions": {
+        "DXY": 41,
+        "VIX": 36,
+        "US10Y": 10
+      },
+      "council_calls": 330,
+      "council_hallucinated_calls": 48,
+      "council_hallucinated_calls_pct": 14.55,
+      "council_runs_with_halluc": "24/30",
+      "council_runs_with_halluc_pct": 80.0,
+      "council_runs_with_halluc_ci95": [
+        0.6269,
+        0.9049
+      ],
+      "single_calls": 60,
+      "single_hallucinated_calls": 1,
+      "single_runs_with_halluc": "1/30",
+      "single_runs_with_halluc_pct": 3.33
+    }
+  },
+  "scorecard_walkforward_diag": {
+    "n_meetings_scored": 30,
+    "active_post_min20_meetings": 10,
+    "blocked_by_weighted_tally": 7,
+    "blocked_by_setup_refused": 0,
+    "decisions_changed_vs_equal_weight": 4,
+    "final_agent_weights": {
+      "bos": {
+        "n": 30,
+        "avg_r": 0.17,
+        "weight": 1.12,
+        "accuracy_pct": 40.0
+      },
+      "druckenmiller": {
+        "n": 30,
+        "avg_r": 0.35,
+        "weight": 1.27,
+        "accuracy_pct": 46.7
+      },
+      "kovner": {
+        "n": 30,
+        "avg_r": 0.13,
+        "weight": 1.1,
+        "accuracy_pct": 40.0
+      },
+      "krieger": {
+        "n": 30,
+        "avg_r": 0.1,
+        "weight": 1.07,
+        "accuracy_pct": 36.7
+      },
+      "lien": {
+        "n": 30,
+        "avg_r": 0.45,
+        "weight": 1.34,
+        "accuracy_pct": 50.0
+      },
+      "lipschutz": {
+        "n": 30,
+        "avg_r": 0.1,
+        "weight": 1.07,
+        "accuracy_pct": 36.7
+      },
+      "marcus": {
+        "n": 30,
+        "avg_r": 0.1,
+        "weight": 1.07,
+        "accuracy_pct": 36.7
+      },
+      "pemantau": {
+        "n": 30,
+        "avg_r": 0.25,
+        "weight": 1.19,
+        "accuracy_pct": 43.3
+      },
+      "ptj": {
+        "n": 30,
+        "avg_r": 0.45,
+        "weight": 1.34,
+        "accuracy_pct": 50.0
+      },
+      "risk": {
+        "n": 30,
+        "avg_r": 0.33,
+        "weight": 1.25,
+        "accuracy_pct": 43.3
+      },
+      "soros": {
+        "n": 30,
+        "avg_r": 0.3,
+        "weight": 1.23,
+        "accuracy_pct": 43.3
+      },
+      "trader": {
+        "n": 30,
+        "avg_r": 0.33,
+        "weight": 1.25,
+        "accuracy_pct": 43.3
+      }
+    }
+  },
+  "ablation_simcore_exact": {
+    "gross": {
+      "conditions": {
+        "a_quant_only": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 13,
+          "sells": 17,
+          "holds": 0,
+          "agrees_quant": 30,
+          "flips_quant": 0,
+          "win_rate_pct": 43.33,
+          "mean_r_per_trade": 0.2598,
+          "ci95_mean_r_per_trade": [
+            -0.2427,
+            0.7744
+          ],
+          "total_r": 7.795,
+          "profit_factor": 1.461,
+          "mean_r_unconditional": 0.2598,
+          "ci95_mean_r_unconditional": [
+            -0.2427,
+            0.7744
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 0.5,
+              "total_r": 2.0
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.3504,
+              "total_r": -4.205
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.75,
+              "total_r": 9.0
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 0.5,
+              "total_r": 1.0
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": -0.0669,
+            "total_r": -1.205
+          }
+        },
+        "c_single_ai": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 14,
+          "sells": 16,
+          "holds": 0,
+          "agrees_quant": 21,
+          "flips_quant": 9,
+          "win_rate_pct": 46.67,
+          "mean_r_per_trade": 0.3598,
+          "ci95_mean_r_per_trade": [
+            -0.1829,
+            0.9
+          ],
+          "total_r": 10.795,
+          "profit_factor": 1.678,
+          "mean_r_unconditional": 0.3598,
+          "ci95_mean_r_unconditional": [
+            -0.1829,
+            0.9
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.25,
+              "total_r": 5.0
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.3504,
+              "total_r": -4.205
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.5,
+              "total_r": 6.0
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 2.0,
+              "total_r": 4.0
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": 0.2664,
+            "total_r": 4.795
+          }
+        },
+        "d_council_raw_no_votegate": {
+          "n_moments": 30,
+          "n_trades": 29,
+          "pass_rate_pct": 96.67,
+          "buys": 14,
+          "sells": 15,
+          "holds": 1,
+          "agrees_quant": 20,
+          "flips_quant": 9,
+          "win_rate_pct": 44.83,
+          "mean_r_per_trade": 0.3475,
+          "ci95_mean_r_per_trade": [
+            -0.1698,
+            0.8647
+          ],
+          "total_r": 10.077,
+          "profit_factor": 1.633,
+          "mean_r_unconditional": 0.3359,
+          "ci95_mean_r_unconditional": [
+            -0.1949,
+            0.8667
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.25,
+              "total_r": 5.0
+            },
+            "2026-10": {
+              "n": 11,
+              "mean_r": -0.4476,
+              "total_r": -4.923
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.5,
+              "total_r": 6.0
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 2.0,
+              "total_r": 4.0
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 17,
+            "mean_r": 0.2398,
+            "total_r": 4.077
+          }
+        },
+        "d_council_equal_weight": {
+          "n_moments": 30,
+          "n_trades": 26,
+          "pass_rate_pct": 86.67,
+          "buys": 14,
+          "sells": 12,
+          "holds": 4,
+          "agrees_quant": 19,
+          "flips_quant": 7,
+          "win_rate_pct": 46.15,
+          "mean_r_per_trade": 0.3876,
+          "ci95_mean_r_per_trade": [
+            -0.1894,
+            0.9615
+          ],
+          "total_r": 10.077,
+          "profit_factor": 1.724,
+          "mean_r_unconditional": 0.3359,
+          "ci95_mean_r_unconditional": [
+            -0.1641,
+            0.8359
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.25,
+              "total_r": 5.0
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.6923,
+              "total_r": -6.923
+            },
+            "2026-11": {
+              "n": 10,
+              "mean_r": 0.8,
+              "total_r": 8.0
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 2.0,
+              "total_r": 4.0
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 16,
+            "mean_r": 0.1298,
+            "total_r": 2.077
+          }
+        },
+        "e_council_scorecard_walkforward": {
+          "n_moments": 30,
+          "n_trades": 22,
+          "pass_rate_pct": 73.33,
+          "buys": 14,
+          "sells": 8,
+          "holds": 8,
+          "agrees_quant": 16,
+          "flips_quant": 6,
+          "win_rate_pct": 40.91,
+          "mean_r_per_trade": 0.2308,
+          "ci95_mean_r_per_trade": [
+            -0.3182,
+            0.9091
+          ],
+          "total_r": 5.077,
+          "profit_factor": 1.393,
+          "mean_r_unconditional": 0.1692,
+          "ci95_mean_r_unconditional": [
+            -0.2667,
+            0.6359
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.25,
+              "total_r": 5.0
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.6923,
+              "total_r": -6.923
+            },
+            "2026-11": {
+              "n": 6,
+              "mean_r": 0.5,
+              "total_r": 3.0
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 2.0,
+              "total_r": 4.0
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 18,
+            "mean_r": 0.0043,
+            "total_r": 0.077
+          }
+        }
+      },
+      "b_random_nulls": {
+        "c_single_ai": {
+          "k_trades": 30,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2598,
+          "pass_filter_null_ci95": [
+            0.2598,
+            0.2598
+          ],
+          "p_beats_pass_filter_1s": null,
+          "dir_matched_null_mean_r": 0.0609,
+          "dir_matched_null_ci95": [
+            -0.3974,
+            0.5214
+          ],
+          "p_beats_dir_matched_1s": 0.1148
+        },
+        "d_council_raw_no_votegate": {
+          "k_trades": 29,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2596,
+          "pass_filter_null_ci95": [
+            0.1998,
+            0.3033
+          ],
+          "p_beats_pass_filter_1s": 0.0,
+          "dir_matched_null_mean_r": 0.0618,
+          "dir_matched_null_ci95": [
+            -0.3767,
+            0.5146
+          ],
+          "p_beats_dir_matched_1s": 0.1134
+        },
+        "d_council_equal_weight": {
+          "k_trades": 26,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2583,
+          "pass_filter_null_ci95": [
+            0.0414,
+            0.4537
+          ],
+          "p_beats_pass_filter_1s": 0.0822,
+          "dir_matched_null_mean_r": 0.067,
+          "dir_matched_null_ci95": [
+            -0.4201,
+            0.569
+          ],
+          "p_beats_dir_matched_1s": 0.0944
+        },
+        "e_council_scorecard_walkforward": {
+          "k_trades": 22,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2588,
+          "pass_filter_null_ci95": [
+            -0.0455,
+            0.5816
+          ],
+          "p_beats_pass_filter_1s": 0.5112,
+          "dir_matched_null_mean_r": 0.0717,
+          "dir_matched_null_ci95": [
+            -0.4511,
+            0.5886
+          ],
+          "p_beats_dir_matched_1s": 0.237
+        }
+      },
+      "passive_and_blocked": {
+        "always_buy_mean_r": 0.1026,
+        "always_buy_total_r": 3.077,
+        "always_sell_mean_r": 0.0214,
+        "always_sell_total_r": 0.641,
+        "blocked_count": 3,
+        "blocked_sides": {
+          "SELL": 3
+        },
+        "blocked_mean_r": 0.0,
+        "blocked_total_r": 0.0,
+        "blocked_details": [
+          {
+            "idx": 80361,
+            "ts_utc": "2026-10-16T19:55:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": 2.0
+          },
+          {
+            "idx": 84344,
+            "ts_utc": "2026-11-06T07:50:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": -1.0
+          },
+          {
+            "idx": 84840,
+            "ts_utc": "2026-11-10T03:10:00+00:00",
+            "quant": "SELL",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 5,
+              "SELL": 3,
+              "HOLD": 0
+            },
+            "r_simcore": -1.0
+          }
+        ]
+      }
+    },
+    "normal": {
+      "conditions": {
+        "a_quant_only": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 13,
+          "sells": 17,
+          "holds": 0,
+          "agrees_quant": 30,
+          "flips_quant": 0,
+          "win_rate_pct": 43.33,
+          "mean_r_per_trade": 0.2428,
+          "ci95_mean_r_per_trade": [
+            -0.2721,
+            0.7619
+          ],
+          "total_r": 7.283,
+          "profit_factor": 1.42,
+          "mean_r_unconditional": 0.2428,
+          "ci95_mean_r_unconditional": [
+            -0.2721,
+            0.7619
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 0.4956,
+              "total_r": 1.982
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.3871,
+              "total_r": -4.645
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.7461,
+              "total_r": 8.953
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 0.4966,
+              "total_r": 0.993
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": -0.0928,
+            "total_r": -1.67
+          }
+        },
+        "c_single_ai": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 14,
+          "sells": 16,
+          "holds": 0,
+          "agrees_quant": 21,
+          "flips_quant": 9,
+          "win_rate_pct": 46.67,
+          "mean_r_per_trade": 0.3475,
+          "ci95_mean_r_per_trade": [
+            -0.1975,
+            0.8922
+          ],
+          "total_r": 10.424,
+          "profit_factor": 1.643,
+          "mean_r_unconditional": 0.3475,
+          "ci95_mean_r_unconditional": [
+            -0.1975,
+            0.8922
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2465,
+              "total_r": 4.986
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.3756,
+              "total_r": -4.507
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.4958,
+              "total_r": 5.949
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9979,
+              "total_r": 3.996
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": 0.2486,
+            "total_r": 4.475
+          }
+        },
+        "d_council_raw_no_votegate": {
+          "n_moments": 30,
+          "n_trades": 29,
+          "pass_rate_pct": 96.67,
+          "buys": 14,
+          "sells": 15,
+          "holds": 1,
+          "agrees_quant": 20,
+          "flips_quant": 9,
+          "win_rate_pct": 44.83,
+          "mean_r_per_trade": 0.3363,
+          "ci95_mean_r_per_trade": [
+            -0.1842,
+            0.8577
+          ],
+          "total_r": 9.754,
+          "profit_factor": 1.602,
+          "mean_r_unconditional": 0.3251,
+          "ci95_mean_r_unconditional": [
+            -0.208,
+            0.8593
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2465,
+              "total_r": 4.986
+            },
+            "2026-10": {
+              "n": 11,
+              "mean_r": -0.4707,
+              "total_r": -5.177
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.4958,
+              "total_r": 5.949
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9979,
+              "total_r": 3.996
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 17,
+            "mean_r": 0.2238,
+            "total_r": 3.804
+          }
+        },
+        "d_council_equal_weight": {
+          "n_moments": 30,
+          "n_trades": 26,
+          "pass_rate_pct": 86.67,
+          "buys": 14,
+          "sells": 12,
+          "holds": 4,
+          "agrees_quant": 19,
+          "flips_quant": 7,
+          "win_rate_pct": 46.15,
+          "mean_r_per_trade": 0.3757,
+          "ci95_mean_r_per_trade": [
+            -0.2026,
+            0.9566
+          ],
+          "total_r": 9.769,
+          "profit_factor": 1.688,
+          "mean_r_unconditional": 0.3256,
+          "ci95_mean_r_unconditional": [
+            -0.1745,
+            0.8291
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2465,
+              "total_r": 4.986
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7173,
+              "total_r": -7.173
+            },
+            "2026-11": {
+              "n": 10,
+              "mean_r": 0.796,
+              "total_r": 7.96
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9979,
+              "total_r": 3.996
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 16,
+            "mean_r": 0.113,
+            "total_r": 1.809
+          }
+        },
+        "e_council_scorecard_walkforward": {
+          "n_moments": 30,
+          "n_trades": 22,
+          "pass_rate_pct": 73.33,
+          "buys": 14,
+          "sells": 8,
+          "holds": 8,
+          "agrees_quant": 16,
+          "flips_quant": 6,
+          "win_rate_pct": 40.91,
+          "mean_r_per_trade": 0.2174,
+          "ci95_mean_r_per_trade": [
+            -0.3365,
+            0.8971
+          ],
+          "total_r": 4.783,
+          "profit_factor": 1.363,
+          "mean_r_unconditional": 0.1594,
+          "ci95_mean_r_unconditional": [
+            -0.2792,
+            0.6288
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2465,
+              "total_r": 4.986
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7173,
+              "total_r": -7.173
+            },
+            "2026-11": {
+              "n": 6,
+              "mean_r": 0.4958,
+              "total_r": 2.975
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9979,
+              "total_r": 3.996
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 18,
+            "mean_r": -0.0113,
+            "total_r": -0.203
+          }
+        }
+      },
+      "b_random_nulls": {
+        "c_single_ai": {
+          "k_trades": 30,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2428,
+          "pass_filter_null_ci95": [
+            0.2428,
+            0.2428
+          ],
+          "p_beats_pass_filter_1s": null,
+          "dir_matched_null_mean_r": 0.0094,
+          "dir_matched_null_ci95": [
+            -0.4236,
+            0.4433
+          ],
+          "p_beats_dir_matched_1s": 0.061
+        },
+        "d_council_raw_no_votegate": {
+          "k_trades": 29,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2425,
+          "pass_filter_null_ci95": [
+            0.1822,
+            0.2906
+          ],
+          "p_beats_pass_filter_1s": 0.0,
+          "dir_matched_null_mean_r": 0.0098,
+          "dir_matched_null_ci95": [
+            -0.4346,
+            0.4781
+          ],
+          "p_beats_dir_matched_1s": 0.08
+        },
+        "d_council_equal_weight": {
+          "k_trades": 26,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2412,
+          "pass_filter_null_ci95": [
+            0.0239,
+            0.4386
+          ],
+          "p_beats_pass_filter_1s": 0.0854,
+          "dir_matched_null_mean_r": 0.0183,
+          "dir_matched_null_ci95": [
+            -0.4464,
+            0.4912
+          ],
+          "p_beats_dir_matched_1s": 0.0708
+        },
+        "e_council_scorecard_walkforward": {
+          "k_trades": 22,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2418,
+          "pass_filter_null_ci95": [
+            -0.062,
+            0.5651
+          ],
+          "p_beats_pass_filter_1s": 0.5302,
+          "dir_matched_null_mean_r": 0.0262,
+          "dir_matched_null_ci95": [
+            -0.4812,
+            0.5676
+          ],
+          "p_beats_dir_matched_1s": 0.2194
+        }
+      },
+      "passive_and_blocked": {
+        "always_buy_mean_r": 0.0721,
+        "always_buy_total_r": 2.164,
+        "always_sell_mean_r": -0.0498,
+        "always_sell_total_r": -1.495,
+        "blocked_count": 3,
+        "blocked_sides": {
+          "SELL": 3
+        },
+        "blocked_mean_r": -0.005,
+        "blocked_total_r": -0.015,
+        "blocked_details": [
+          {
+            "idx": 80361,
+            "ts_utc": "2026-10-16T19:55:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": 1.99586
+          },
+          {
+            "idx": 84344,
+            "ts_utc": "2026-11-06T07:50:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": -1.00523
+          },
+          {
+            "idx": 84840,
+            "ts_utc": "2026-11-10T03:10:00+00:00",
+            "quant": "SELL",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 5,
+              "SELL": 3,
+              "HOLD": 0
+            },
+            "r_simcore": -1.00572
+          }
+        ]
+      }
+    },
+    "buruk": {
+      "conditions": {
+        "a_quant_only": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 13,
+          "sells": 17,
+          "holds": 0,
+          "agrees_quant": 30,
+          "flips_quant": 0,
+          "win_rate_pct": 43.33,
+          "mean_r_per_trade": 0.2258,
+          "ci95_mean_r_per_trade": [
+            -0.2898,
+            0.7454
+          ],
+          "total_r": 6.774,
+          "profit_factor": 1.382,
+          "mean_r_unconditional": 0.2258,
+          "ci95_mean_r_unconditional": [
+            -0.2898,
+            0.7454
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 0.4811,
+              "total_r": 1.924
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.4096,
+              "total_r": -4.916
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.7329,
+              "total_r": 8.795
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 0.4851,
+              "total_r": 0.97
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": -0.1123,
+            "total_r": -2.021
+          }
+        },
+        "c_single_ai": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 14,
+          "sells": 16,
+          "holds": 0,
+          "agrees_quant": 21,
+          "flips_quant": 9,
+          "win_rate_pct": 46.67,
+          "mean_r_per_trade": 0.331,
+          "ci95_mean_r_per_trade": [
+            -0.216,
+            0.8774
+          ],
+          "total_r": 9.929,
+          "profit_factor": 1.6,
+          "mean_r_unconditional": 0.331,
+          "ci95_mean_r_unconditional": [
+            -0.216,
+            0.8774
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.3978,
+              "total_r": -4.774
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.4817,
+              "total_r": 5.78
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": 0.2305,
+            "total_r": 4.149
+          }
+        },
+        "d_council_raw_no_votegate": {
+          "n_moments": 30,
+          "n_trades": 29,
+          "pass_rate_pct": 96.67,
+          "buys": 14,
+          "sells": 15,
+          "holds": 1,
+          "agrees_quant": 20,
+          "flips_quant": 9,
+          "win_rate_pct": 44.83,
+          "mean_r_per_trade": 0.3199,
+          "ci95_mean_r_per_trade": [
+            -0.2025,
+            0.8436
+          ],
+          "total_r": 9.278,
+          "profit_factor": 1.56,
+          "mean_r_unconditional": 0.3093,
+          "ci95_mean_r_unconditional": [
+            -0.226,
+            0.8455
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 11,
+              "mean_r": -0.4932,
+              "total_r": -5.426
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.4817,
+              "total_r": 5.78
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 17,
+            "mean_r": 0.2057,
+            "total_r": 3.497
+          }
+        },
+        "d_council_equal_weight": {
+          "n_moments": 30,
+          "n_trades": 26,
+          "pass_rate_pct": 86.67,
+          "buys": 14,
+          "sells": 12,
+          "holds": 4,
+          "agrees_quant": 19,
+          "flips_quant": 7,
+          "win_rate_pct": 46.15,
+          "mean_r_per_trade": 0.3593,
+          "ci95_mean_r_per_trade": [
+            -0.2218,
+            0.942
+          ],
+          "total_r": 9.343,
+          "profit_factor": 1.644,
+          "mean_r_unconditional": 0.3114,
+          "ci95_mean_r_unconditional": [
+            -0.1909,
+            0.8164
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7407,
+              "total_r": -7.407
+            },
+            "2026-11": {
+              "n": 10,
+              "mean_r": 0.7827,
+              "total_r": 7.827
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 16,
+            "mean_r": 0.0947,
+            "total_r": 1.516
+          }
+        },
+        "e_council_scorecard_walkforward": {
+          "n_moments": 30,
+          "n_trades": 22,
+          "pass_rate_pct": 73.33,
+          "buys": 14,
+          "sells": 8,
+          "holds": 8,
+          "agrees_quant": 16,
+          "flips_quant": 6,
+          "win_rate_pct": 40.91,
+          "mean_r_per_trade": 0.2003,
+          "ci95_mean_r_per_trade": [
+            -0.3561,
+            0.8833
+          ],
+          "total_r": 4.407,
+          "profit_factor": 1.327,
+          "mean_r_unconditional": 0.1469,
+          "ci95_mean_r_unconditional": [
+            -0.2946,
+            0.6176
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7407,
+              "total_r": -7.407
+            },
+            "2026-11": {
+              "n": 6,
+              "mean_r": 0.4819,
+              "total_r": 2.892
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 18,
+            "mean_r": -0.0296,
+            "total_r": -0.533
+          }
+        }
+      },
+      "b_random_nulls": {
+        "c_single_ai": {
+          "k_trades": 30,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2258,
+          "pass_filter_null_ci95": [
+            0.2258,
+            0.2258
+          ],
+          "p_beats_pass_filter_1s": null,
+          "dir_matched_null_mean_r": -0.0078,
+          "dir_matched_null_ci95": [
+            -0.4418,
+            0.4274
+          ],
+          "p_beats_dir_matched_1s": 0.061
+        },
+        "d_council_raw_no_votegate": {
+          "k_trades": 29,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2255,
+          "pass_filter_null_ci95": [
+            0.1648,
+            0.2741
+          ],
+          "p_beats_pass_filter_1s": 0.0,
+          "dir_matched_null_mean_r": -0.0074,
+          "dir_matched_null_ci95": [
+            -0.4542,
+            0.4626
+          ],
+          "p_beats_dir_matched_1s": 0.0796
+        },
+        "d_council_equal_weight": {
+          "k_trades": 26,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2243,
+          "pass_filter_null_ci95": [
+            0.0062,
+            0.4225
+          ],
+          "p_beats_pass_filter_1s": 0.0854,
+          "dir_matched_null_mean_r": 0.0011,
+          "dir_matched_null_ci95": [
+            -0.4654,
+            0.475
+          ],
+          "p_beats_dir_matched_1s": 0.071
+        },
+        "e_council_scorecard_walkforward": {
+          "k_trades": 22,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.2249,
+          "pass_filter_null_ci95": [
+            -0.0809,
+            0.5494
+          ],
+          "p_beats_pass_filter_1s": 0.5294,
+          "dir_matched_null_mean_r": 0.009,
+          "dir_matched_null_ci95": [
+            -0.5007,
+            0.5525
+          ],
+          "p_beats_dir_matched_1s": 0.2218
+        }
+      },
+      "passive_and_blocked": {
+        "always_buy_mean_r": 0.0551,
+        "always_buy_total_r": 1.653,
+        "always_sell_mean_r": -0.0674,
+        "always_sell_total_r": -2.022,
+        "blocked_count": 3,
+        "blocked_sides": {
+          "SELL": 3
+        },
+        "blocked_mean_r": -0.0218,
+        "blocked_total_r": -0.065,
+        "blocked_details": [
+          {
+            "idx": 80361,
+            "ts_utc": "2026-10-16T19:55:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": 1.98137
+          },
+          {
+            "idx": 84344,
+            "ts_utc": "2026-11-06T07:50:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": -1.02092
+          },
+          {
+            "idx": 84840,
+            "ts_utc": "2026-11-10T03:10:00+00:00",
+            "quant": "SELL",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 5,
+              "SELL": 3,
+              "HOLD": 0
+            },
+            "r_simcore": -1.02575
+          }
+        ]
+      }
+    },
+    "sangat_buruk": {
+      "conditions": {
+        "a_quant_only": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 13,
+          "sells": 17,
+          "holds": 0,
+          "agrees_quant": 30,
+          "flips_quant": 0,
+          "win_rate_pct": 43.33,
+          "mean_r_per_trade": 0.1492,
+          "ci95_mean_r_per_trade": [
+            -0.3637,
+            0.6661
+          ],
+          "total_r": 4.476,
+          "profit_factor": 1.242,
+          "mean_r_unconditional": 0.1492,
+          "ci95_mean_r_unconditional": [
+            -0.3637,
+            0.6661
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 0.4516,
+              "total_r": 1.806
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.4558,
+              "total_r": -5.469
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.601,
+              "total_r": 7.212
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 0.4635,
+              "total_r": 0.927
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": -0.152,
+            "total_r": -2.736
+          }
+        },
+        "c_single_ai": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 14,
+          "sells": 16,
+          "holds": 0,
+          "agrees_quant": 21,
+          "flips_quant": 9,
+          "win_rate_pct": 46.67,
+          "mean_r_per_trade": 0.2553,
+          "ci95_mean_r_per_trade": [
+            -0.2657,
+            0.7711
+          ],
+          "total_r": 7.66,
+          "profit_factor": 1.444,
+          "mean_r_unconditional": 0.2553,
+          "ci95_mean_r_unconditional": [
+            -0.2657,
+            0.7711
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2124,
+              "total_r": 4.849
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.4434,
+              "total_r": -5.321
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.348,
+              "total_r": 4.176
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9782,
+              "total_r": 3.956
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 26,
+            "mean_r": 0.1081,
+            "total_r": 2.811
+          }
+        },
+        "d_council_raw_no_votegate": {
+          "n_moments": 30,
+          "n_trades": 29,
+          "pass_rate_pct": 96.67,
+          "buys": 14,
+          "sells": 15,
+          "holds": 1,
+          "agrees_quant": 20,
+          "flips_quant": 9,
+          "win_rate_pct": 44.83,
+          "mean_r_per_trade": 0.2432,
+          "ci95_mean_r_per_trade": [
+            -0.2825,
+            0.7742
+          ],
+          "total_r": 7.051,
+          "profit_factor": 1.409,
+          "mean_r_unconditional": 0.235,
+          "ci95_mean_r_unconditional": [
+            -0.2759,
+            0.7542
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2124,
+              "total_r": 4.849
+            },
+            "2026-10": {
+              "n": 11,
+              "mean_r": -0.5391,
+              "total_r": -5.93
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.348,
+              "total_r": 4.176
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9782,
+              "total_r": 3.956
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 25,
+            "mean_r": 0.0881,
+            "total_r": 2.202
+          }
+        },
+        "d_council_equal_weight": {
+          "n_moments": 30,
+          "n_trades": 26,
+          "pass_rate_pct": 86.67,
+          "buys": 14,
+          "sells": 12,
+          "holds": 4,
+          "agrees_quant": 19,
+          "flips_quant": 7,
+          "win_rate_pct": 46.15,
+          "mean_r_per_trade": 0.2776,
+          "ci95_mean_r_per_trade": [
+            -0.2693,
+            0.8608
+          ],
+          "total_r": 7.218,
+          "profit_factor": 1.477,
+          "mean_r_unconditional": 0.2406,
+          "ci95_mean_r_unconditional": [
+            -0.2524,
+            0.7474
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2124,
+              "total_r": 4.849
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7884,
+              "total_r": -7.884
+            },
+            "2026-11": {
+              "n": 10,
+              "mean_r": 0.6297,
+              "total_r": 6.297
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9782,
+              "total_r": 3.956
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 16,
+            "mean_r": 0.0576,
+            "total_r": 0.921
+          }
+        },
+        "e_council_scorecard_walkforward": {
+          "n_moments": 30,
+          "n_trades": 22,
+          "pass_rate_pct": 73.33,
+          "buys": 14,
+          "sells": 8,
+          "holds": 8,
+          "agrees_quant": 16,
+          "flips_quant": 6,
+          "win_rate_pct": 40.91,
+          "mean_r_per_trade": 0.1657,
+          "ci95_mean_r_per_trade": [
+            -0.3978,
+            0.8533
+          ],
+          "total_r": 3.646,
+          "profit_factor": 1.259,
+          "mean_r_unconditional": 0.1215,
+          "ci95_mean_r_unconditional": [
+            -0.3269,
+            0.5953
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2124,
+              "total_r": 4.849
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7884,
+              "total_r": -7.884
+            },
+            "2026-11": {
+              "n": 6,
+              "mean_r": 0.4541,
+              "total_r": 2.725
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9782,
+              "total_r": 3.956
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 18,
+            "mean_r": -0.0669,
+            "total_r": -1.204
+          }
+        }
+      },
+      "b_random_nulls": {
+        "c_single_ai": {
+          "k_trades": 30,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.1492,
+          "pass_filter_null_ci95": [
+            0.1492,
+            0.1492
+          ],
+          "p_beats_pass_filter_1s": null,
+          "dir_matched_null_mean_r": -0.0652,
+          "dir_matched_null_ci95": [
+            -0.509,
+            0.3806
+          ],
+          "p_beats_dir_matched_1s": 0.0764
+        },
+        "d_council_raw_no_votegate": {
+          "k_trades": 29,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.1489,
+          "pass_filter_null_ci95": [
+            0.0859,
+            0.1969
+          ],
+          "p_beats_pass_filter_1s": 0.0,
+          "dir_matched_null_mean_r": -0.0644,
+          "dir_matched_null_ci95": [
+            -0.4999,
+            0.391
+          ],
+          "p_beats_dir_matched_1s": 0.088
+        },
+        "d_council_equal_weight": {
+          "k_trades": 26,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.1478,
+          "pass_filter_null_ci95": [
+            -0.0781,
+            0.3415
+          ],
+          "p_beats_pass_filter_1s": 0.087,
+          "dir_matched_null_mean_r": -0.0534,
+          "dir_matched_null_ci95": [
+            -0.5375,
+            0.4307
+          ],
+          "p_beats_dir_matched_1s": 0.0874
+        },
+        "e_council_scorecard_walkforward": {
+          "k_trades": 22,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.148,
+          "pass_filter_null_ci95": [
+            -0.1753,
+            0.4608
+          ],
+          "p_beats_pass_filter_1s": 0.5158,
+          "dir_matched_null_mean_r": -0.0415,
+          "dir_matched_null_ci95": [
+            -0.5407,
+            0.5036
+          ],
+          "p_beats_dir_matched_1s": 0.2104
+        }
+      },
+      "passive_and_blocked": {
+        "always_buy_mean_r": 0.0206,
+        "always_buy_total_r": 0.618,
+        "always_sell_mean_r": -0.1451,
+        "always_sell_total_r": -4.352,
+        "blocked_count": 3,
+        "blocked_sides": {
+          "SELL": 3
+        },
+        "blocked_mean_r": -0.0555,
+        "blocked_total_r": -0.167,
+        "blocked_details": [
+          {
+            "idx": 80361,
+            "ts_utc": "2026-10-16T19:55:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": 1.95445
+          },
+          {
+            "idx": 84344,
+            "ts_utc": "2026-11-06T07:50:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": -1.05229
+          },
+          {
+            "idx": 84840,
+            "ts_utc": "2026-11-10T03:10:00+00:00",
+            "quant": "SELL",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 5,
+              "SELL": 3,
+              "HOLD": 0
+            },
+            "r_simcore": -1.06867
+          }
+        ]
+      }
+    },
+    "buruk_delay1": {
+      "conditions": {
+        "a_quant_only": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 13,
+          "sells": 17,
+          "holds": 0,
+          "agrees_quant": 30,
+          "flips_quant": 0,
+          "win_rate_pct": 40.0,
+          "mean_r_per_trade": 0.1185,
+          "ci95_mean_r_per_trade": [
+            -0.3923,
+            0.6637
+          ],
+          "total_r": 3.555,
+          "profit_factor": 1.187,
+          "mean_r_unconditional": 0.1185,
+          "ci95_mean_r_unconditional": [
+            -0.3923,
+            0.6637
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 0.4811,
+              "total_r": 1.924
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.4212,
+              "total_r": -5.054
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": 0.4762,
+              "total_r": 5.714
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 0.4851,
+              "total_r": 0.97
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-11",
+            "remaining_n": 18,
+            "mean_r": -0.12,
+            "total_r": -2.159
+          }
+        },
+        "c_single_ai": {
+          "n_moments": 30,
+          "n_trades": 30,
+          "pass_rate_pct": 100.0,
+          "buys": 14,
+          "sells": 16,
+          "holds": 0,
+          "agrees_quant": 21,
+          "flips_quant": 9,
+          "win_rate_pct": 40.0,
+          "mean_r_per_trade": 0.1279,
+          "ci95_mean_r_per_trade": [
+            -0.3759,
+            0.6691
+          ],
+          "total_r": 3.838,
+          "profit_factor": 1.206,
+          "mean_r_unconditional": 0.1279,
+          "ci95_mean_r_unconditional": [
+            -0.3759,
+            0.6691
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 12,
+              "mean_r": -0.398,
+              "total_r": -4.777
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": -0.0257,
+              "total_r": -0.308
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 26,
+            "mean_r": -0.0424,
+            "total_r": -1.103
+          }
+        },
+        "d_council_raw_no_votegate": {
+          "n_moments": 30,
+          "n_trades": 29,
+          "pass_rate_pct": 96.67,
+          "buys": 14,
+          "sells": 15,
+          "holds": 1,
+          "agrees_quant": 20,
+          "flips_quant": 9,
+          "win_rate_pct": 37.93,
+          "mean_r_per_trade": 0.11,
+          "ci95_mean_r_per_trade": [
+            -0.4116,
+            0.6336
+          ],
+          "total_r": 3.189,
+          "profit_factor": 1.171,
+          "mean_r_unconditional": 0.1063,
+          "ci95_mean_r_unconditional": [
+            -0.3995,
+            0.6148
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 11,
+              "mean_r": -0.4932,
+              "total_r": -5.426
+            },
+            "2026-11": {
+              "n": 12,
+              "mean_r": -0.0257,
+              "total_r": -0.308
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 25,
+            "mean_r": -0.0701,
+            "total_r": -1.752
+          }
+        },
+        "d_council_equal_weight": {
+          "n_moments": 30,
+          "n_trades": 26,
+          "pass_rate_pct": 86.67,
+          "buys": 14,
+          "sells": 12,
+          "holds": 4,
+          "agrees_quant": 19,
+          "flips_quant": 7,
+          "win_rate_pct": 38.46,
+          "mean_r_per_trade": 0.1252,
+          "ci95_mean_r_per_trade": [
+            -0.4541,
+            0.7073
+          ],
+          "total_r": 3.254,
+          "profit_factor": 1.196,
+          "mean_r_unconditional": 0.1085,
+          "ci95_mean_r_unconditional": [
+            -0.3681,
+            0.6123
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7407,
+              "total_r": -7.407
+            },
+            "2026-11": {
+              "n": 10,
+              "mean_r": 0.1738,
+              "total_r": 1.738
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 22,
+            "mean_r": -0.0767,
+            "total_r": -1.686
+          }
+        },
+        "e_council_scorecard_walkforward": {
+          "n_moments": 30,
+          "n_trades": 22,
+          "pass_rate_pct": 73.33,
+          "buys": 14,
+          "sells": 8,
+          "holds": 8,
+          "agrees_quant": 16,
+          "flips_quant": 6,
+          "win_rate_pct": 36.36,
+          "mean_r_per_trade": 0.0636,
+          "ci95_mean_r_per_trade": [
+            -0.49,
+            0.7439
+          ],
+          "total_r": 1.399,
+          "profit_factor": 1.096,
+          "mean_r_unconditional": 0.0466,
+          "ci95_mean_r_unconditional": [
+            -0.3896,
+            0.5149
+          ],
+          "by_month": {
+            "2026-09": {
+              "n": 4,
+              "mean_r": 1.2351,
+              "total_r": 4.941
+            },
+            "2026-10": {
+              "n": 10,
+              "mean_r": -0.7407,
+              "total_r": -7.407
+            },
+            "2026-11": {
+              "n": 6,
+              "mean_r": -0.0194,
+              "total_r": -0.117
+            },
+            "2026-12": {
+              "n": 2,
+              "mean_r": 1.9911,
+              "total_r": 3.982
+            }
+          },
+          "leave_best_month_out": {
+            "dropped_month": "2026-09",
+            "remaining_n": 18,
+            "mean_r": -0.1967,
+            "total_r": -3.541
+          }
+        }
+      },
+      "b_random_nulls": {
+        "c_single_ai": {
+          "k_trades": 30,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.1185,
+          "pass_filter_null_ci95": [
+            0.1185,
+            0.1185
+          ],
+          "p_beats_pass_filter_1s": null,
+          "dir_matched_null_mean_r": -0.055,
+          "dir_matched_null_ci95": [
+            -0.4798,
+            0.3767
+          ],
+          "p_beats_dir_matched_1s": 0.2114
+        },
+        "d_council_raw_no_votegate": {
+          "k_trades": 29,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.1183,
+          "pass_filter_null_ci95": [
+            0.0538,
+            0.1635
+          ],
+          "p_beats_pass_filter_1s": 0.597,
+          "dir_matched_null_mean_r": -0.0538,
+          "dir_matched_null_ci95": [
+            -0.4826,
+            0.3799
+          ],
+          "p_beats_dir_matched_1s": 0.238
+        },
+        "d_council_equal_weight": {
+          "k_trades": 26,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.1177,
+          "pass_filter_null_ci95": [
+            -0.0536,
+            0.3017
+          ],
+          "p_beats_pass_filter_1s": 0.4584,
+          "dir_matched_null_mean_r": -0.0455,
+          "dir_matched_null_ci95": [
+            -0.52,
+            0.4232
+          ],
+          "p_beats_dir_matched_1s": 0.2438
+        },
+        "e_council_scorecard_walkforward": {
+          "k_trades": 22,
+          "mc_iters": 5000,
+          "pass_filter_null_mean_r": 0.118,
+          "pass_filter_null_ci95": [
+            -0.2219,
+            0.4101
+          ],
+          "p_beats_pass_filter_1s": 0.607,
+          "dir_matched_null_mean_r": -0.0426,
+          "dir_matched_null_ci95": [
+            -0.5196,
+            0.5026
+          ],
+          "p_beats_dir_matched_1s": 0.3276
+        }
+      },
+      "passive_and_blocked": {
+        "always_buy_mean_r": -0.0059,
+        "always_buy_total_r": -0.176,
+        "always_sell_mean_r": -0.0994,
+        "always_sell_total_r": -2.983,
+        "blocked_count": 3,
+        "blocked_sides": {
+          "SELL": 3
+        },
+        "blocked_mean_r": -0.0218,
+        "blocked_total_r": -0.065,
+        "blocked_details": [
+          {
+            "idx": 80361,
+            "ts_utc": "2026-10-16T19:55:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": 1.98137
+          },
+          {
+            "idx": 84344,
+            "ts_utc": "2026-11-06T07:50:00+00:00",
+            "quant": "BUY",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 4,
+              "SELL": 3,
+              "HOLD": 1
+            },
+            "r_simcore": -1.02092
+          },
+          {
+            "idx": 84840,
+            "ts_utc": "2026-11-10T03:10:00+00:00",
+            "quant": "SELL",
+            "blocked_act": "SELL",
+            "votes": {
+              "BUY": 5,
+              "SELL": 3,
+              "HOLD": 0
+            },
+            "r_simcore": -1.02575
+          }
+        ]
+      }
+    }
+  },
+  "ablation_evalutils_comparison": {
+    "gross": {
+      "a_quant_only": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.2598,
+        "total_r": 7.795
+      },
+      "c_single_ai": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.3598,
+        "total_r": 10.795
+      },
+      "d_council_raw_no_votegate": {
+        "n_trades": 29,
+        "mean_r_per_trade": 0.3475,
+        "total_r": 10.077
+      },
+      "d_council_equal_weight": {
+        "n_trades": 26,
+        "mean_r_per_trade": 0.3876,
+        "total_r": 10.077
+      },
+      "e_council_scorecard_walkforward": {
+        "n_trades": 22,
+        "mean_r_per_trade": 0.2308,
+        "total_r": 5.077
+      }
+    },
+    "normal": {
+      "a_quant_only": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.2463,
+        "total_r": 7.39
+      },
+      "c_single_ai": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.351,
+        "total_r": 10.531
+      },
+      "d_council_raw_no_votegate": {
+        "n_trades": 29,
+        "mean_r_per_trade": 0.34,
+        "total_r": 9.861
+      },
+      "d_council_equal_weight": {
+        "n_trades": 26,
+        "mean_r_per_trade": 0.3795,
+        "total_r": 9.866
+      },
+      "e_council_scorecard_walkforward": {
+        "n_trades": 22,
+        "mean_r_per_trade": 0.2213,
+        "total_r": 4.869
+      }
+    },
+    "buruk": {
+      "a_quant_only": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.2398,
+        "total_r": 7.194
+      },
+      "c_single_ai": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.345,
+        "total_r": 10.35
+      },
+      "d_council_raw_no_votegate": {
+        "n_trades": 29,
+        "mean_r_per_trade": 0.3344,
+        "total_r": 9.697
+      },
+      "d_council_equal_weight": {
+        "n_trades": 26,
+        "mean_r_per_trade": 0.3739,
+        "total_r": 9.72
+      },
+      "e_council_scorecard_walkforward": {
+        "n_trades": 22,
+        "mean_r_per_trade": 0.2151,
+        "total_r": 4.732
+      }
+    },
+    "sangat_buruk": {
+      "a_quant_only": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.1836,
+        "total_r": 5.508
+      },
+      "c_single_ai": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.2896,
+        "total_r": 8.688
+      },
+      "d_council_raw_no_votegate": {
+        "n_trades": 29,
+        "mean_r_per_trade": 0.2783,
+        "total_r": 8.071
+      },
+      "d_council_equal_weight": {
+        "n_trades": 26,
+        "mean_r_per_trade": 0.3127,
+        "total_r": 8.131
+      },
+      "e_council_scorecard_walkforward": {
+        "n_trades": 22,
+        "mean_r_per_trade": 0.2026,
+        "total_r": 4.457
+      }
+    },
+    "buruk_delay1": {
+      "a_quant_only": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.1257,
+        "total_r": 3.77
+      },
+      "c_single_ai": {
+        "n_trades": 30,
+        "mean_r_per_trade": 0.1442,
+        "total_r": 4.325
+      },
+      "d_council_raw_no_votegate": {
+        "n_trades": 29,
+        "mean_r_per_trade": 0.1267,
+        "total_r": 3.674
+      },
+      "d_council_equal_weight": {
+        "n_trades": 26,
+        "mean_r_per_trade": 0.1422,
+        "total_r": 3.698
+      },
+      "e_council_scorecard_walkforward": {
+        "n_trades": 22,
+        "mean_r_per_trade": 0.0784,
+        "total_r": 1.724
+      }
+    }
+  }
+}

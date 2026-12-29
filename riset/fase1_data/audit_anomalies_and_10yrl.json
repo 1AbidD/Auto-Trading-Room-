@@ -1,0 +1,225 @@
+{
+  "m5_extreme_range_gt_2pct": {
+    "total_count": 9,
+    "pre_holdout_count": 8,
+    "holdout_count": 1,
+    "events_integrity_metadata": [
+      {
+        "true_utc": "2026-01-29 15:25:00+00:00",
+        "in_holdout": false,
+        "range_pct": 3.4692,
+        "tick_volume": 1505,
+        "spread": 42,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-01-29 15:30:00+00:00",
+        "in_holdout": false,
+        "range_pct": 2.4391,
+        "tick_volume": 2374,
+        "spread": 42,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-01-29 15:35:00+00:00",
+        "in_holdout": false,
+        "range_pct": 2.4921,
+        "tick_volume": 2666,
+        "spread": 41,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-02-01 23:00:00+00:00",
+        "in_holdout": false,
+        "range_pct": 2.0816,
+        "tick_volume": 806,
+        "spread": 45,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-02-01 23:10:00+00:00",
+        "in_holdout": false,
+        "range_pct": 2.2526,
+        "tick_volume": 1361,
+        "spread": 45,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-02-02 01:05:00+00:00",
+        "in_holdout": false,
+        "range_pct": 2.4877,
+        "tick_volume": 2294,
+        "spread": 42,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-02-12 16:10:00+00:00",
+        "in_holdout": false,
+        "range_pct": 2.0423,
+        "tick_volume": 2706,
+        "spread": 36,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-03-23 11:05:00+00:00",
+        "in_holdout": false,
+        "range_pct": 3.2502,
+        "tick_volume": 2499,
+        "spread": 36,
+        "ohlc_valid": true
+      },
+      {
+        "true_utc": "2026-09-04 12:30:00+00:00",
+        "in_holdout": true,
+        "range_pct": 2.159,
+        "tick_volume": 2888,
+        "spread": 43,
+        "ohlc_valid": true
+      }
+    ]
+  },
+  "m5_zero_range_bars": {
+    "count": 8,
+    "events": [
+      {
+        "true_utc": "2025-11-27 19:30:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 36
+      },
+      {
+        "true_utc": "2025-12-24 18:45:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 34
+      },
+      {
+        "true_utc": "2026-01-01 13:25:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 63
+      },
+      {
+        "true_utc": "2026-01-01 13:30:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 34
+      },
+      {
+        "true_utc": "2026-01-01 15:25:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 63
+      },
+      {
+        "true_utc": "2026-01-01 15:30:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 34
+      },
+      {
+        "true_utc": "2026-05-25 18:30:00+00:00",
+        "in_holdout": false,
+        "tick_volume": 1,
+        "spread": 36
+      },
+      {
+        "true_utc": "2026-06-19 17:00:00+00:00",
+        "in_holdout": true,
+        "tick_volume": 1,
+        "spread": 35
+      }
+    ]
+  },
+  "m5_jan1_2026_anomaly": [
+    {
+      "raw_dt": "2026-01-01 15:25:00+00:00",
+      "true_utc": "2026-01-01 13:25:00+00:00",
+      "range_usd": 0.0,
+      "tick_volume": 1,
+      "spread": 63
+    },
+    {
+      "raw_dt": "2026-01-01 15:30:00+00:00",
+      "true_utc": "2026-01-01 13:30:00+00:00",
+      "range_usd": 0.0,
+      "tick_volume": 1,
+      "spread": 34
+    },
+    {
+      "raw_dt": "2026-01-01 17:25:00+00:00",
+      "true_utc": "2026-01-01 15:25:00+00:00",
+      "range_usd": 0.0,
+      "tick_volume": 1,
+      "spread": 63
+    },
+    {
+      "raw_dt": "2026-01-01 17:30:00+00:00",
+      "true_utc": "2026-01-01 15:30:00+00:00",
+      "range_usd": 0.0,
+      "tick_volume": 1,
+      "spread": 34
+    }
+  ],
+  "m15_csv_vs_10yrl_diff_bars": {
+    "n_diff_bars": 1,
+    "total_overlap": 60000,
+    "diff_timestamps": [
+      "2026-12-07 02:45:00+00:00"
+    ],
+    "csv_max_ts": "2026-12-07 02:45:00+00:00"
+  },
+  "rl_10y_mixed_composition": {
+    "per_timeframe": {
+      "D1": {
+        "rows": 604,
+        "pct_of_file": 0.24,
+        "min_raw_ts": "2016-01-04 00:00:00+00:00",
+        "max_raw_ts": "2018-05-31 00:00:00+00:00",
+        "non_2decimal_close_rows": 489,
+        "likely_source": "Yahoo GC=F (COMEX Gold Futures, UTC midnight, float32)"
+      },
+      "H1": {
+        "rows": 53906,
+        "pct_of_file": 21.18,
+        "min_raw_ts": "2017-10-11 08:00:00+00:00",
+        "max_raw_ts": "2026-12-08 09:00:00+00:00",
+        "non_2decimal_close_rows": 0,
+        "likely_source": "MT5 HFM Spot XAUUSD (Europe/Athens EET/EEST)"
+      },
+      "M15": {
+        "rows": 99999,
+        "pct_of_file": 39.29,
+        "min_raw_ts": "2022-09-08 08:15:00+00:00",
+        "max_raw_ts": "2026-12-08 09:30:00+00:00",
+        "non_2decimal_close_rows": 0,
+        "likely_source": "MT5 HFM Spot XAUUSD (Europe/Athens EET/EEST)"
+      },
+      "M5": {
+        "rows": 99999,
+        "pct_of_file": 39.29,
+        "min_raw_ts": "2025-07-10 15:30:00+00:00",
+        "max_raw_ts": "2026-12-08 09:40:00+00:00",
+        "non_2decimal_close_rows": 0,
+        "likely_source": "MT5 HFM Spot XAUUSD (Europe/Athens EET/EEST)"
+      }
+    },
+    "overlap_d1_vs_h1_days": 159,
+    "d1_minus_h1_close_usd": {
+      "median": -0.76,
+      "mean": -0.715,
+      "min": -13.79,
+      "max": 14.37,
+      "p95_abs": 5.743
+    },
+    "overlap_h1_vs_m15_span": "2022-09-08 08:15:00+00:00 .. 2026-12-08 09:00:00+00:00",
+    "overlap_m15_vs_m5_span": "2025-07-10 15:30:00+00:00 .. 2026-12-08 09:30:00+00:00",
+    "mixed_timezone_warning": "D1 rows use UTC midnight (Yahoo GC=F), while H1/M15/M5 rows use HFM MT5 server time (Europe/Athens UTC+2/+3) stored in the same `time` column without timezone indicator!"
+  },
+  "m15_extreme_range_gt_2pct": {
+    "total_count": 29,
+    "pre_holdout_count": 26,
+    "holdout_count": 3,
+    "max_range_pct": 4.8245
+  }
+}

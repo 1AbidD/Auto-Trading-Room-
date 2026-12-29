@@ -1,0 +1,2277 @@
+{
+  "data_dir": "d:\\trading + github\\hfm_trading_bot\\ml_pipeline\\data",
+  "ohlc_files": {
+    "XAUUSD_M5.csv": {
+      "name": "XAUUSD_M5.csv",
+      "rows": 90000,
+      "columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "tick_volume",
+        "spread",
+        "real_volume"
+      ],
+      "null_time": 0,
+      "min_epoch": 1756389000,
+      "max_epoch": 1796611500,
+      "min_raw_ts": "2025-08-28T13:50:00+00:00",
+      "max_raw_ts": "2026-12-07T02:45:00+00:00",
+      "span_days": 465.54,
+      "span_months_approx": 15.29,
+      "is_strictly_increasing": true,
+      "non_monotonic_steps": 0,
+      "duplicate_timestamps": 0,
+      "top_delta_seconds": {
+        "300": 89668,
+        "3900": 237,
+        "176700": 56,
+        "7500": 16,
+        "12600": 7,
+        "180300": 5,
+        "184800": 2,
+        "190800": 2,
+        "101700": 1,
+        "69900": 1,
+        "6900": 1,
+        "27000": 1,
+        "263100": 1,
+        "173100": 1
+      },
+      "median_delta_sec": 300,
+      "gap_summary": {
+        "expected_sec": 300,
+        "total_gaps_gt_expected": 331,
+        "weekend_gaps": 66,
+        "daily_rollover_gaps": 237,
+        "holiday_or_long_closure_gaps": 28,
+        "intraday_market_gaps_count": 0,
+        "intraday_missing_bars_est": 0
+      },
+      "rollover_prev_hm_top": {
+        "23:55": 233,
+        "22:55": 4
+      },
+      "rollover_curr_hm_top": {
+        "01:00": 233,
+        "00:00": 4
+      },
+      "rollover_by_month_raw_ts": {
+        "2025-08": {
+          "n": 1,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-09": {
+          "n": 17,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-10": {
+          "n": 14,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-11": {
+          "n": 15,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-12": {
+          "n": 16,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-01": {
+          "n": 15,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-02": {
+          "n": 15,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-03": {
+          "n": 6,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-04": {
+          "n": 17,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-05": {
+          "n": 15,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-06": {
+          "n": 18,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-07": {
+          "n": 18,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-08": {
+          "n": 17,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-09": {
+          "n": 17,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-10": {
+          "n": 17,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-11": {
+          "n": 16,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-12": {
+          "n": 3,
+          "mode_prev_hm": "23:55",
+          "mode_curr_hm": "01:00"
+        }
+      },
+      "weekend_fri_last_hm_top": {
+        "23:55": 57,
+        "22:55": 5,
+        "21:40": 2,
+        "20:00": 2
+      },
+      "weekend_open_wd_hm_top": {
+        "Mon 01:00": 65,
+        "Mon 00:00": 1
+      },
+      "largest_long_closures": [
+        {
+          "prev": "2026-04-02 23:55:00",
+          "curr": "2026-04-06 01:00:00",
+          "delta_hours": 73.08
+        },
+        {
+          "prev": "2025-12-24 20:45:00",
+          "curr": "2025-12-26 01:00:00",
+          "delta_hours": 28.25
+        },
+        {
+          "prev": "2025-12-31 20:00:00",
+          "curr": "2026-01-01 15:25:00",
+          "delta_hours": 19.42
+        },
+        {
+          "prev": "2026-01-01 17:30:00",
+          "curr": "2026-01-02 01:00:00",
+          "delta_hours": 7.5
+        },
+        {
+          "prev": "2026-02-16 21:30:00",
+          "curr": "2026-02-17 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2026-01-19 21:30:00",
+          "curr": "2026-01-20 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2025-11-27 21:30:00",
+          "curr": "2025-11-28 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2025-09-01 21:30:00",
+          "curr": "2025-09-02 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2026-05-25 21:30:00",
+          "curr": "2026-05-26 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2026-11-26 21:30:00",
+          "curr": "2026-11-27 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2026-09-07 21:30:00",
+          "curr": "2026-09-08 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2025-10-27 22:55:00",
+          "curr": "2025-10-28 01:00:00",
+          "delta_hours": 2.08
+        },
+        {
+          "prev": "2026-03-19 22:55:00",
+          "curr": "2026-03-20 01:00:00",
+          "delta_hours": 2.08
+        },
+        {
+          "prev": "2025-10-30 22:55:00",
+          "curr": "2025-10-31 01:00:00",
+          "delta_hours": 2.08
+        },
+        {
+          "prev": "2025-10-28 22:55:00",
+          "curr": "2025-10-29 01:00:00",
+          "delta_hours": 2.08
+        }
+      ],
+      "ohlc_integrity": {
+        "nan_ohlc": 0,
+        "price_le_zero": 0,
+        "high_lt_low": 0,
+        "high_lt_max_oc": 0,
+        "low_gt_min_oc": 0,
+        "zero_range_bars": 8,
+        "min_price": 3394.14,
+        "max_price": 5598.56,
+        "bar_range_pct_p99": 0.5503,
+        "bar_range_pct_max": 3.4692,
+        "extreme_range_threshold_pct": 2.0,
+        "extreme_range_bars": 9,
+        "continuous_open_gap_pct_max": 0.3361,
+        "extreme_cont_gap_threshold_pct": 2.0,
+        "extreme_cont_gap_bars": 0
+      },
+      "spread_col_integrity": {
+        "nulls": 0,
+        "negative": 0,
+        "zero_count": 55,
+        "min": 0.0,
+        "median": 34.0,
+        "p95": 40.0,
+        "max": 65.0
+      },
+      "volume_col_integrity": {
+        "col": "tick_volume",
+        "nulls": 0,
+        "zero_or_neg": 0,
+        "min": 1.0,
+        "median": 1056.0,
+        "max": 5510.0
+      },
+      "bar_count_by_raw_hour": {
+        "0": 60,
+        "1": 3948,
+        "2": 3946,
+        "3": 3936,
+        "4": 3936,
+        "5": 3936,
+        "6": 3936,
+        "7": 3936,
+        "8": 3936,
+        "9": 3936,
+        "10": 3936,
+        "11": 3936,
+        "12": 3936,
+        "13": 3938,
+        "14": 3948,
+        "15": 3950,
+        "16": 3948,
+        "17": 3950,
+        "18": 3948,
+        "19": 3948,
+        "20": 3913,
+        "21": 3859,
+        "22": 3792,
+        "23": 3492
+      },
+      "size_bytes": 4782523,
+      "sha256": "9810a0f400ef1c80e9e9f763bb619b50c121f042238bbaac712ee6daed09ef6e",
+      "dst_rollover_transitions": [
+        {
+          "date": "2026-10-26",
+          "prev_dt": "2026-10-26 22:55:00",
+          "curr_dt": "2026-10-27 00:00:00",
+          "from_pattern": "23:55->01:00",
+          "to_pattern": "22:55->00:00",
+          "delta_min": 65.0
+        },
+        {
+          "date": "2026-11-02",
+          "prev_dt": "2026-11-02 23:55:00",
+          "curr_dt": "2026-11-03 01:00:00",
+          "from_pattern": "22:55->00:00",
+          "to_pattern": "23:55->01:00",
+          "delta_min": 65.0
+        }
+      ]
+    },
+    "XAUUSD_M15.csv": {
+      "name": "XAUUSD_M15.csv",
+      "rows": 60000,
+      "columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "tick_volume",
+        "spread",
+        "real_volume"
+      ],
+      "null_time": 0,
+      "min_epoch": 1716341400,
+      "max_epoch": 1796611500,
+      "min_raw_ts": "2024-05-22T01:30:00+00:00",
+      "max_raw_ts": "2026-12-07T02:45:00+00:00",
+      "span_days": 929.05,
+      "span_months_approx": 30.52,
+      "is_strictly_increasing": true,
+      "non_monotonic_steps": 0,
+      "duplicate_timestamps": 0,
+      "top_delta_seconds": {
+        "900": 59340,
+        "4500": 472,
+        "177300": 115,
+        "8100": 32,
+        "12600": 11,
+        "180900": 9,
+        "17100": 4,
+        "263700": 2,
+        "185400": 2,
+        "190800": 2,
+        "14400": 1,
+        "189000": 1,
+        "102600": 1,
+        "100800": 1,
+        "191700": 1
+      },
+      "median_delta_sec": 900,
+      "gap_summary": {
+        "expected_sec": 900,
+        "total_gaps_gt_expected": 659,
+        "weekend_gaps": 131,
+        "daily_rollover_gaps": 472,
+        "holiday_or_long_closure_gaps": 56,
+        "intraday_market_gaps_count": 0,
+        "intraday_missing_bars_est": 0
+      },
+      "rollover_prev_hm_top": {
+        "23:45": 468,
+        "22:45": 4
+      },
+      "rollover_curr_hm_top": {
+        "01:00": 468,
+        "00:00": 4
+      },
+      "rollover_by_month_raw_ts": {
+        "2024-05": {
+          "n": 5,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-06": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-07": {
+          "n": 18,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-08": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-09": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-10": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-11": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2024-12": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-01": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-02": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-03": {
+          "n": 5,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-04": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-05": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-06": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-07": {
+          "n": 19,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-08": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-09": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-10": {
+          "n": 14,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-11": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2025-12": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-01": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-02": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-03": {
+          "n": 6,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-04": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-05": {
+          "n": 15,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-06": {
+          "n": 18,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-07": {
+          "n": 18,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-08": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-09": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-10": {
+          "n": 17,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-11": {
+          "n": 16,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        },
+        "2026-12": {
+          "n": 3,
+          "mode_prev_hm": "23:45",
+          "mode_curr_hm": "01:00"
+        }
+      },
+      "weekend_fri_last_hm_top": {
+        "23:45": 116,
+        "22:45": 9,
+        "21:30": 2,
+        "20:00": 2,
+        "20:30": 1,
+        "19:45": 1
+      },
+      "weekend_open_wd_hm_top": {
+        "Mon 01:00": 130,
+        "Mon 00:00": 1
+      },
+      "largest_long_closures": [
+        {
+          "prev": "2026-04-02 23:45:00",
+          "curr": "2026-04-06 01:00:00",
+          "delta_hours": 73.25
+        },
+        {
+          "prev": "2025-04-17 23:45:00",
+          "curr": "2025-04-21 01:00:00",
+          "delta_hours": 73.25
+        },
+        {
+          "prev": "2024-12-24 20:30:00",
+          "curr": "2024-12-26 01:00:00",
+          "delta_hours": 28.5
+        },
+        {
+          "prev": "2025-12-24 20:45:00",
+          "curr": "2025-12-26 01:00:00",
+          "delta_hours": 28.25
+        },
+        {
+          "prev": "2024-12-31 21:00:00",
+          "curr": "2025-01-02 01:00:00",
+          "delta_hours": 28.0
+        },
+        {
+          "prev": "2025-12-31 20:00:00",
+          "curr": "2026-01-01 15:15:00",
+          "delta_hours": 19.25
+        },
+        {
+          "prev": "2026-01-01 17:30:00",
+          "curr": "2026-01-02 01:00:00",
+          "delta_hours": 7.5
+        },
+        {
+          "prev": "2024-05-27 20:15:00",
+          "curr": "2024-05-28 01:00:00",
+          "delta_hours": 4.75
+        },
+        {
+          "prev": "2024-07-04 20:15:00",
+          "curr": "2024-07-05 01:00:00",
+          "delta_hours": 4.75
+        },
+        {
+          "prev": "2024-11-28 20:15:00",
+          "curr": "2024-11-29 01:00:00",
+          "delta_hours": 4.75
+        },
+        {
+          "prev": "2024-06-19 20:15:00",
+          "curr": "2024-06-20 01:00:00",
+          "delta_hours": 4.75
+        },
+        {
+          "prev": "2024-09-02 21:00:00",
+          "curr": "2024-09-03 01:00:00",
+          "delta_hours": 4.0
+        },
+        {
+          "prev": "2025-02-17 21:30:00",
+          "curr": "2025-02-18 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2025-06-19 21:30:00",
+          "curr": "2025-06-20 01:00:00",
+          "delta_hours": 3.5
+        },
+        {
+          "prev": "2026-11-26 21:30:00",
+          "curr": "2026-11-27 01:00:00",
+          "delta_hours": 3.5
+        }
+      ],
+      "ohlc_integrity": {
+        "nan_ohlc": 0,
+        "price_le_zero": 0,
+        "high_lt_low": 0,
+        "high_lt_max_oc": 0,
+        "low_gt_min_oc": 0,
+        "zero_range_bars": 12,
+        "min_price": 2286.7,
+        "max_price": 5598.56,
+        "bar_range_pct_p99": 0.7852,
+        "bar_range_pct_max": 4.8245,
+        "extreme_range_threshold_pct": 2.0,
+        "extreme_range_bars": 29,
+        "continuous_open_gap_pct_max": 0.2151,
+        "extreme_cont_gap_threshold_pct": 2.0,
+        "extreme_cont_gap_bars": 0
+      },
+      "spread_col_integrity": {
+        "nulls": 0,
+        "negative": 0,
+        "zero_count": 24,
+        "min": 0.0,
+        "median": 33.0,
+        "p95": 36.0,
+        "max": 65.0
+      },
+      "volume_col_integrity": {
+        "col": "tick_volume",
+        "nulls": 0,
+        "zero_or_neg": 0,
+        "min": 1.0,
+        "median": 2477.0,
+        "max": 15339.0
+      },
+      "bar_count_by_raw_hour": {
+        "0": 20,
+        "1": 2630,
+        "2": 2632,
+        "3": 2628,
+        "4": 2628,
+        "5": 2628,
+        "6": 2628,
+        "7": 2628,
+        "8": 2628,
+        "9": 2628,
+        "10": 2628,
+        "11": 2628,
+        "12": 2628,
+        "13": 2628,
+        "14": 2628,
+        "15": 2630,
+        "16": 2628,
+        "17": 2630,
+        "18": 2628,
+        "19": 2628,
+        "20": 2605,
+        "21": 2565,
+        "22": 2524,
+        "23": 2344
+      },
+      "size_bytes": 3209721,
+      "sha256": "8381ad9463e9d490f63ca90302ec73d4d811974016dc9e3ad514316010f05aed",
+      "dst_rollover_transitions": [
+        {
+          "date": "2026-10-26",
+          "prev_dt": "2026-10-26 22:45:00",
+          "curr_dt": "2026-10-27 00:00:00",
+          "from_pattern": "23:45->01:00",
+          "to_pattern": "22:45->00:00",
+          "delta_min": 75.0
+        },
+        {
+          "date": "2026-11-02",
+          "prev_dt": "2026-11-02 23:45:00",
+          "curr_dt": "2026-11-03 01:00:00",
+          "from_pattern": "22:45->00:00",
+          "to_pattern": "23:45->01:00",
+          "delta_min": 75.0
+        }
+      ]
+    },
+    "XAUUSD_10Y_RL.csv.gz": {
+      "file": "XAUUSD_10Y_RL.csv.gz",
+      "size_bytes": 4510369,
+      "sha256": "c4254838041f7cbf65e2840d18391c2678b6de39f8aa082c858bef569dc4d035",
+      "total_rows": 254508,
+      "columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "timeframe",
+        "dxy_close",
+        "dxy_chg1",
+        "dxy_chg5",
+        "us10y",
+        "us10y_chg_bps",
+        "vix",
+        "vix_chg1"
+      ],
+      "timeframe_counts": {
+        "M15": 99999,
+        "M5": 99999,
+        "H1": 53906,
+        "D1": 604
+      },
+      "overall_duplicate_timestamps_across_tf": 58374,
+      "per_timeframe": {
+        "D1": {
+          "name": "XAUUSD_10Y_RL[D1]",
+          "rows": 604,
+          "columns": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "timeframe",
+            "dxy_close",
+            "dxy_chg1",
+            "dxy_chg5",
+            "us10y",
+            "us10y_chg_bps",
+            "vix",
+            "vix_chg1"
+          ],
+          "null_time": 0,
+          "min_epoch": 1451865600,
+          "max_epoch": 1527724800,
+          "min_raw_ts": "2016-01-04T00:00:00+00:00",
+          "max_raw_ts": "2018-05-31T00:00:00+00:00",
+          "span_days": 878.0,
+          "span_months_approx": 28.85,
+          "is_strictly_increasing": true,
+          "non_monotonic_steps": 0,
+          "duplicate_timestamps": 0,
+          "top_delta_seconds": {
+            "86400": 475,
+            "259200": 103,
+            "345600": 22,
+            "172800": 3
+          },
+          "median_delta_sec": 86400,
+          "ohlc_integrity": {
+            "nan_ohlc": 0,
+            "price_le_zero": 0,
+            "high_lt_low": 0,
+            "high_lt_max_oc": 0,
+            "low_gt_min_oc": 0,
+            "zero_range_bars": 31,
+            "min_price": 1063.2,
+            "max_price": 1374.9,
+            "bar_range_pct_p99": 3.1057,
+            "bar_range_pct_max": 8.1279,
+            "extreme_range_threshold_pct": 5.0,
+            "extreme_range_bars": 1,
+            "continuous_open_gap_pct_max": 2.6194,
+            "extreme_cont_gap_threshold_pct": 5.0,
+            "extreme_cont_gap_bars": 0
+          },
+          "volume_col_integrity": {
+            "col": "volume",
+            "nulls": 0,
+            "zero_or_neg": 6,
+            "min": 0.0,
+            "median": 129.0,
+            "max": 386334.0
+          },
+          "bar_count_by_raw_hour": {
+            "0": 604
+          }
+        },
+        "H1": {
+          "name": "XAUUSD_10Y_RL[H1]",
+          "rows": 53906,
+          "columns": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "timeframe",
+            "dxy_close",
+            "dxy_chg1",
+            "dxy_chg5",
+            "us10y",
+            "us10y_chg_bps",
+            "vix",
+            "vix_chg1"
+          ],
+          "null_time": 0,
+          "min_epoch": 1507708800,
+          "max_epoch": 1796720400,
+          "min_raw_ts": "2017-10-11T08:00:00+00:00",
+          "max_raw_ts": "2026-12-08T09:00:00+00:00",
+          "span_days": 3345.04,
+          "span_months_approx": 109.9,
+          "is_strictly_increasing": true,
+          "non_monotonic_steps": 0,
+          "duplicate_timestamps": 0,
+          "top_delta_seconds": {
+            "3600": 51539,
+            "7200": 1696,
+            "180000": 411,
+            "10800": 128,
+            "183600": 32,
+            "21600": 21,
+            "14400": 19,
+            "18000": 15,
+            "266400": 13,
+            "190800": 10,
+            "104400": 3,
+            "194400": 3,
+            "284400": 2,
+            "187200": 2,
+            "295200": 1
+          },
+          "median_delta_sec": 3600,
+          "gap_summary": {
+            "expected_sec": 3600,
+            "total_gaps_gt_expected": 2366,
+            "weekend_gaps": 460,
+            "daily_rollover_gaps": 0,
+            "holiday_or_long_closure_gaps": 1906,
+            "intraday_market_gaps_count": 0,
+            "intraday_missing_bars_est": 0
+          },
+          "weekend_fri_last_hm_top": {
+            "23:00": 412,
+            "22:00": 32,
+            "20:00": 10,
+            "19:00": 3,
+            "21:00": 2,
+            "01:00": 1
+          },
+          "weekend_open_wd_hm_top": {
+            "Mon 01:00": 459,
+            "Mon 00:00": 1
+          },
+          "largest_long_closures": [
+            {
+              "prev": "2017-12-22 23:00:00",
+              "curr": "2017-12-26 09:00:00",
+              "delta_hours": 82.0
+            },
+            {
+              "prev": "2023-12-22 23:00:00",
+              "curr": "2023-12-26 06:00:00",
+              "delta_hours": 79.0
+            },
+            {
+              "prev": "2020-12-31 18:00:00",
+              "curr": "2021-01-04 01:00:00",
+              "delta_hours": 79.0
+            },
+            {
+              "prev": "2020-12-24 19:00:00",
+              "curr": "2020-12-28 01:00:00",
+              "delta_hours": 78.0
+            },
+            {
+              "prev": "2024-03-28 22:00:00",
+              "curr": "2024-04-01 01:00:00",
+              "delta_hours": 75.0
+            },
+            {
+              "prev": "2021-12-23 23:00:00",
+              "curr": "2021-12-27 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2025-04-17 23:00:00",
+              "curr": "2025-04-21 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2021-09-30 23:00:00",
+              "curr": "2021-10-04 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2017-12-29 23:00:00",
+              "curr": "2018-01-02 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2023-12-29 23:00:00",
+              "curr": "2024-01-02 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2022-12-30 23:00:00",
+              "curr": "2023-01-03 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2022-12-23 23:00:00",
+              "curr": "2022-12-27 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2018-03-29 23:00:00",
+              "curr": "2018-04-02 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2026-04-02 23:00:00",
+              "curr": "2026-04-06 01:00:00",
+              "delta_hours": 74.0
+            },
+            {
+              "prev": "2022-04-14 23:00:00",
+              "curr": "2022-04-18 01:00:00",
+              "delta_hours": 74.0
+            }
+          ],
+          "ohlc_integrity": {
+            "nan_ohlc": 0,
+            "price_le_zero": 0,
+            "high_lt_low": 0,
+            "high_lt_max_oc": 0,
+            "low_gt_min_oc": 0,
+            "zero_range_bars": 5,
+            "min_price": 1160.22,
+            "max_price": 5598.56,
+            "bar_range_pct_p99": 1.2146,
+            "bar_range_pct_max": 7.1246,
+            "extreme_range_threshold_pct": 5.0,
+            "extreme_range_bars": 2,
+            "continuous_open_gap_pct_max": 0.599,
+            "extreme_cont_gap_threshold_pct": 5.0,
+            "extreme_cont_gap_bars": 0
+          },
+          "volume_col_integrity": {
+            "col": "volume",
+            "nulls": 0,
+            "zero_or_neg": 0,
+            "min": 1.0,
+            "median": 5290.0,
+            "max": 55049.0
+          },
+          "bar_count_by_raw_hour": {
+            "0": 5,
+            "1": 2360,
+            "2": 2360,
+            "3": 2360,
+            "4": 2360,
+            "5": 2360,
+            "6": 2361,
+            "7": 2361,
+            "8": 2362,
+            "9": 2363,
+            "10": 2362,
+            "11": 2362,
+            "12": 2362,
+            "13": 2362,
+            "14": 2362,
+            "15": 2363,
+            "16": 2362,
+            "17": 2363,
+            "18": 2361,
+            "19": 2360,
+            "20": 2333,
+            "21": 2303,
+            "22": 2281,
+            "23": 2118
+          }
+        },
+        "M15": {
+          "name": "XAUUSD_10Y_RL[M15]",
+          "rows": 99999,
+          "columns": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "timeframe",
+            "dxy_close",
+            "dxy_chg1",
+            "dxy_chg5",
+            "us10y",
+            "us10y_chg_bps",
+            "vix",
+            "vix_chg1"
+          ],
+          "null_time": 0,
+          "min_epoch": 1662624900,
+          "max_epoch": 1796722200,
+          "min_raw_ts": "2022-09-08T08:15:00+00:00",
+          "max_raw_ts": "2026-12-08T09:30:00+00:00",
+          "span_days": 1552.05,
+          "span_months_approx": 50.99,
+          "is_strictly_increasing": true,
+          "non_monotonic_steps": 0,
+          "duplicate_timestamps": 0,
+          "top_delta_seconds": {
+            "900": 98899,
+            "4500": 785,
+            "177300": 125,
+            "178200": 65,
+            "8100": 55,
+            "180900": 11,
+            "12600": 11,
+            "17100": 6,
+            "9000": 4,
+            "181800": 4,
+            "18000": 3,
+            "189000": 3,
+            "264600": 3,
+            "14400": 3,
+            "263700": 3
+          },
+          "median_delta_sec": 900,
+          "gap_summary": {
+            "expected_sec": 900,
+            "total_gaps_gt_expected": 1099,
+            "weekend_gaps": 214,
+            "daily_rollover_gaps": 786,
+            "holiday_or_long_closure_gaps": 99,
+            "intraday_market_gaps_count": 0,
+            "intraday_missing_bars_est": 0
+          },
+          "rollover_prev_hm_top": {
+            "23:45": 781,
+            "22:45": 4,
+            "13:15": 1
+          },
+          "rollover_curr_hm_top": {
+            "01:00": 780,
+            "00:00": 4,
+            "14:30": 1,
+            "01:15": 1
+          },
+          "rollover_by_month_raw_ts": {
+            "2022-09": {
+              "n": 13,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2022-10": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2022-11": {
+              "n": 14,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2022-12": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-01": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-02": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-03": {
+              "n": 10,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-04": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-05": {
+              "n": 18,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-06": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-07": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-08": {
+              "n": 19,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-09": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-10": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-11": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2023-12": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-01": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-02": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-03": {
+              "n": 4,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-04": {
+              "n": 18,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-05": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-06": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-07": {
+              "n": 18,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-08": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-09": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-10": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-11": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2024-12": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-01": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-02": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-03": {
+              "n": 5,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-04": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-05": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-06": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-07": {
+              "n": 19,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-08": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-09": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-10": {
+              "n": 14,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-11": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-12": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-01": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-02": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-03": {
+              "n": 6,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-04": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-05": {
+              "n": 15,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-06": {
+              "n": 18,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-07": {
+              "n": 18,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-08": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-09": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-10": {
+              "n": 17,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-11": {
+              "n": 16,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-12": {
+              "n": 4,
+              "mode_prev_hm": "23:45",
+              "mode_curr_hm": "01:00"
+            }
+          },
+          "weekend_fri_last_hm_top": {
+            "23:45": 126,
+            "23:30": 65,
+            "22:45": 11,
+            "22:30": 4,
+            "20:30": 3,
+            "21:30": 2,
+            "20:00": 2,
+            "19:45": 1
+          },
+          "weekend_open_wd_hm_top": {
+            "Mon 01:00": 213,
+            "Mon 00:00": 1
+          },
+          "largest_long_closures": [
+            {
+              "prev": "2023-12-22 23:30:00",
+              "curr": "2023-12-26 06:00:00",
+              "delta_hours": 78.5
+            },
+            {
+              "prev": "2024-03-28 22:45:00",
+              "curr": "2024-04-01 01:00:00",
+              "delta_hours": 74.25
+            },
+            {
+              "prev": "2022-12-30 23:30:00",
+              "curr": "2023-01-03 01:00:00",
+              "delta_hours": 73.5
+            },
+            {
+              "prev": "2022-12-23 23:30:00",
+              "curr": "2022-12-27 01:00:00",
+              "delta_hours": 73.5
+            },
+            {
+              "prev": "2023-12-29 23:30:00",
+              "curr": "2024-01-02 01:00:00",
+              "delta_hours": 73.5
+            },
+            {
+              "prev": "2025-04-17 23:45:00",
+              "curr": "2025-04-21 01:00:00",
+              "delta_hours": 73.25
+            },
+            {
+              "prev": "2023-04-06 23:45:00",
+              "curr": "2023-04-10 01:00:00",
+              "delta_hours": 73.25
+            },
+            {
+              "prev": "2026-04-02 23:45:00",
+              "curr": "2026-04-06 01:00:00",
+              "delta_hours": 73.25
+            },
+            {
+              "prev": "2024-12-24 20:30:00",
+              "curr": "2024-12-26 01:00:00",
+              "delta_hours": 28.5
+            },
+            {
+              "prev": "2025-12-24 20:45:00",
+              "curr": "2025-12-26 01:00:00",
+              "delta_hours": 28.25
+            },
+            {
+              "prev": "2024-12-31 21:00:00",
+              "curr": "2025-01-02 01:00:00",
+              "delta_hours": 28.0
+            },
+            {
+              "prev": "2025-12-31 20:00:00",
+              "curr": "2026-01-01 15:15:00",
+              "delta_hours": 19.25
+            },
+            {
+              "prev": "2026-01-01 17:30:00",
+              "curr": "2026-01-02 01:00:00",
+              "delta_hours": 7.5
+            },
+            {
+              "prev": "2023-05-29 20:00:00",
+              "curr": "2023-05-30 01:00:00",
+              "delta_hours": 5.0
+            },
+            {
+              "prev": "2023-06-19 20:00:00",
+              "curr": "2023-06-20 01:00:00",
+              "delta_hours": 5.0
+            }
+          ],
+          "ohlc_integrity": {
+            "nan_ohlc": 0,
+            "price_le_zero": 0,
+            "high_lt_low": 0,
+            "high_lt_max_oc": 0,
+            "low_gt_min_oc": 0,
+            "zero_range_bars": 17,
+            "min_price": 1614.7,
+            "max_price": 5598.56,
+            "bar_range_pct_p99": 0.6786,
+            "bar_range_pct_max": 4.8245,
+            "extreme_range_threshold_pct": 2.0,
+            "extreme_range_bars": 30,
+            "continuous_open_gap_pct_max": 0.4704,
+            "extreme_cont_gap_threshold_pct": 2.0,
+            "extreme_cont_gap_bars": 0
+          },
+          "volume_col_integrity": {
+            "col": "volume",
+            "nulls": 0,
+            "zero_or_neg": 0,
+            "min": 1.0,
+            "median": 1865.0,
+            "max": 15339.0
+          },
+          "bar_count_by_raw_hour": {
+            "0": 20,
+            "1": 4379,
+            "2": 4380,
+            "3": 4380,
+            "4": 4380,
+            "5": 4380,
+            "6": 4384,
+            "7": 4384,
+            "8": 4387,
+            "9": 4387,
+            "10": 4384,
+            "11": 4384,
+            "12": 4384,
+            "13": 4382,
+            "14": 4382,
+            "15": 4386,
+            "16": 4384,
+            "17": 4386,
+            "18": 4384,
+            "19": 4384,
+            "20": 4346,
+            "21": 4281,
+            "22": 4224,
+            "23": 3847
+          },
+          "dst_rollover_transitions": [
+            {
+              "date": "2023-11-27",
+              "prev_dt": "2023-11-27 13:15:00",
+              "curr_dt": "2023-11-27 14:30:00",
+              "from_pattern": "23:45->01:00",
+              "to_pattern": "13:15->14:30",
+              "delta_min": 75.0
+            },
+            {
+              "date": "2023-11-27",
+              "prev_dt": "2023-11-27 23:45:00",
+              "curr_dt": "2023-11-28 01:00:00",
+              "from_pattern": "13:15->14:30",
+              "to_pattern": "23:45->01:00",
+              "delta_min": 75.0
+            },
+            {
+              "date": "2024-02-28",
+              "prev_dt": "2024-02-28 23:45:00",
+              "curr_dt": "2024-02-29 01:15:00",
+              "from_pattern": "23:45->01:00",
+              "to_pattern": "23:45->01:15",
+              "delta_min": 90.0
+            },
+            {
+              "date": "2024-02-29",
+              "prev_dt": "2024-02-29 23:45:00",
+              "curr_dt": "2024-03-01 01:00:00",
+              "from_pattern": "23:45->01:15",
+              "to_pattern": "23:45->01:00",
+              "delta_min": 75.0
+            },
+            {
+              "date": "2026-10-26",
+              "prev_dt": "2026-10-26 22:45:00",
+              "curr_dt": "2026-10-27 00:00:00",
+              "from_pattern": "23:45->01:00",
+              "to_pattern": "22:45->00:00",
+              "delta_min": 75.0
+            },
+            {
+              "date": "2026-11-02",
+              "prev_dt": "2026-11-02 23:45:00",
+              "curr_dt": "2026-11-03 01:00:00",
+              "from_pattern": "22:45->00:00",
+              "to_pattern": "23:45->01:00",
+              "delta_min": 75.0
+            }
+          ]
+        },
+        "M5": {
+          "name": "XAUUSD_10Y_RL[M5]",
+          "rows": 99999,
+          "columns": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "timeframe",
+            "dxy_close",
+            "dxy_chg1",
+            "dxy_chg5",
+            "us10y",
+            "us10y_chg_bps",
+            "vix",
+            "vix_chg1"
+          ],
+          "null_time": 0,
+          "min_epoch": 1752161400,
+          "max_epoch": 1796722800,
+          "min_raw_ts": "2025-07-10T15:30:00+00:00",
+          "max_raw_ts": "2026-12-08T09:40:00+00:00",
+          "span_days": 515.76,
+          "span_months_approx": 16.94,
+          "is_strictly_increasing": true,
+          "non_monotonic_steps": 0,
+          "duplicate_timestamps": 0,
+          "top_delta_seconds": {
+            "300": 99631,
+            "3900": 266,
+            "176700": 63,
+            "7500": 16,
+            "12600": 7,
+            "180300": 5,
+            "184800": 2,
+            "190800": 2,
+            "101700": 1,
+            "69900": 1,
+            "6900": 1,
+            "27000": 1,
+            "263100": 1,
+            "173100": 1
+          },
+          "median_delta_sec": 300,
+          "gap_summary": {
+            "expected_sec": 300,
+            "total_gaps_gt_expected": 367,
+            "weekend_gaps": 73,
+            "daily_rollover_gaps": 266,
+            "holiday_or_long_closure_gaps": 28,
+            "intraday_market_gaps_count": 0,
+            "intraday_missing_bars_est": 0
+          },
+          "rollover_prev_hm_top": {
+            "23:55": 262,
+            "22:55": 4
+          },
+          "rollover_curr_hm_top": {
+            "01:00": 262,
+            "00:00": 4
+          },
+          "rollover_by_month_raw_ts": {
+            "2025-07": {
+              "n": 13,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-08": {
+              "n": 16,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-09": {
+              "n": 17,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-10": {
+              "n": 14,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-11": {
+              "n": 15,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2025-12": {
+              "n": 16,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-01": {
+              "n": 15,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-02": {
+              "n": 15,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-03": {
+              "n": 6,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-04": {
+              "n": 17,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-05": {
+              "n": 15,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-06": {
+              "n": 18,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-07": {
+              "n": 18,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-08": {
+              "n": 17,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-09": {
+              "n": 17,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-10": {
+              "n": 17,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-11": {
+              "n": 16,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            },
+            "2026-12": {
+              "n": 4,
+              "mode_prev_hm": "23:55",
+              "mode_curr_hm": "01:00"
+            }
+          },
+          "weekend_fri_last_hm_top": {
+            "23:55": 64,
+            "22:55": 5,
+            "21:40": 2,
+            "20:00": 2
+          },
+          "weekend_open_wd_hm_top": {
+            "Mon 01:00": 72,
+            "Mon 00:00": 1
+          },
+          "largest_long_closures": [
+            {
+              "prev": "2026-04-02 23:55:00",
+              "curr": "2026-04-06 01:00:00",
+              "delta_hours": 73.08
+            },
+            {
+              "prev": "2025-12-24 20:45:00",
+              "curr": "2025-12-26 01:00:00",
+              "delta_hours": 28.25
+            },
+            {
+              "prev": "2025-12-31 20:00:00",
+              "curr": "2026-01-01 15:25:00",
+              "delta_hours": 19.42
+            },
+            {
+              "prev": "2026-01-01 17:30:00",
+              "curr": "2026-01-02 01:00:00",
+              "delta_hours": 7.5
+            },
+            {
+              "prev": "2026-02-16 21:30:00",
+              "curr": "2026-02-17 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2026-01-19 21:30:00",
+              "curr": "2026-01-20 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2025-11-27 21:30:00",
+              "curr": "2025-11-28 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2025-09-01 21:30:00",
+              "curr": "2025-09-02 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2026-05-25 21:30:00",
+              "curr": "2026-05-26 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2026-11-26 21:30:00",
+              "curr": "2026-11-27 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2026-09-07 21:30:00",
+              "curr": "2026-09-08 01:00:00",
+              "delta_hours": 3.5
+            },
+            {
+              "prev": "2025-10-27 22:55:00",
+              "curr": "2025-10-28 01:00:00",
+              "delta_hours": 2.08
+            },
+            {
+              "prev": "2026-03-19 22:55:00",
+              "curr": "2026-03-20 01:00:00",
+              "delta_hours": 2.08
+            },
+            {
+              "prev": "2025-10-30 22:55:00",
+              "curr": "2025-10-31 01:00:00",
+              "delta_hours": 2.08
+            },
+            {
+              "prev": "2025-10-28 22:55:00",
+              "curr": "2025-10-29 01:00:00",
+              "delta_hours": 2.08
+            }
+          ],
+          "ohlc_integrity": {
+            "nan_ohlc": 0,
+            "price_le_zero": 0,
+            "high_lt_low": 0,
+            "high_lt_max_oc": 0,
+            "low_gt_min_oc": 0,
+            "zero_range_bars": 8,
+            "min_price": 3267.98,
+            "max_price": 5598.56,
+            "bar_range_pct_p99": 0.5338,
+            "bar_range_pct_max": 3.4692,
+            "extreme_range_threshold_pct": 2.0,
+            "extreme_range_bars": 9,
+            "continuous_open_gap_pct_max": 0.3361,
+            "extreme_cont_gap_threshold_pct": 2.0,
+            "extreme_cont_gap_bars": 0
+          },
+          "volume_col_integrity": {
+            "col": "volume",
+            "nulls": 0,
+            "zero_or_neg": 0,
+            "min": 1.0,
+            "median": 1002.0,
+            "max": 5510.0
+          },
+          "bar_count_by_raw_hour": {
+            "0": 60,
+            "1": 4380,
+            "2": 4380,
+            "3": 4380,
+            "4": 4380,
+            "5": 4380,
+            "6": 4380,
+            "7": 4380,
+            "8": 4380,
+            "9": 4377,
+            "10": 4368,
+            "11": 4368,
+            "12": 4368,
+            "13": 4368,
+            "14": 4368,
+            "15": 4376,
+            "16": 4380,
+            "17": 4382,
+            "18": 4380,
+            "19": 4380,
+            "20": 4345,
+            "21": 4291,
+            "22": 4224,
+            "23": 3924
+          },
+          "dst_rollover_transitions": [
+            {
+              "date": "2026-10-26",
+              "prev_dt": "2026-10-26 22:55:00",
+              "curr_dt": "2026-10-27 00:00:00",
+              "from_pattern": "23:55->01:00",
+              "to_pattern": "22:55->00:00",
+              "delta_min": 65.0
+            },
+            {
+              "date": "2026-11-02",
+              "prev_dt": "2026-11-02 23:55:00",
+              "curr_dt": "2026-11-03 01:00:00",
+              "from_pattern": "22:55->00:00",
+              "to_pattern": "23:55->01:00",
+              "delta_min": 65.0
+            }
+          ]
+        }
+      },
+      "compare_m5_vs_XAUUSD_M5_csv": {
+        "only_in_XAUUSD_M5_csv": 0,
+        "only_in_10Y_RL_M5": 9999,
+        "in_both": 90000,
+        "max_abs_ohlc_diff": 0.6000000000003638
+      },
+      "compare_m15_vs_XAUUSD_M15_csv": {
+        "only_in_XAUUSD_M15_csv": 0,
+        "only_in_10Y_RL_M15": 39999,
+        "in_both": 60000,
+        "max_abs_ohlc_diff": 15.220000000000255
+      }
+    }
+  },
+  "trade_and_other_files": {
+    "master_strategy_outcomes.csv": {
+      "file": "master_strategy_outcomes.csv",
+      "size_bytes": 51738665,
+      "sha256": "15c9365c58ac20ca07ed8d39644db1b3135b1834a19ed7c9d78c98ce2eb1ebf9",
+      "rows": 311071,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend",
+        "regime"
+      ],
+      "symbols": {
+        "BTCUSD": 165122,
+        "XAUUSD": 145949
+      },
+      "entry_time_min_raw": "2023-04-14T16:00:00+00:00",
+      "entry_time_max_raw": "2026-09-02T03:30:00+00:00",
+      "exit_time_min_raw": "2023-04-14T18:00:00+00:00",
+      "exit_time_max_raw": "2026-09-02T04:00:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "PREMIUM_DISCOUNT": 47586,
+        "ICHIMOKU_CLOUD": 42783,
+        "CANDLE_PATTERN": 36879,
+        "SNR": 30300,
+        "DXY_CORRELATION": 27667,
+        "FVG": 21784,
+        "LIQUIDITY": 20661,
+        "FIBONACCI_RETRACE": 16034,
+        "DIVERGENCE": 15635,
+        "BB_MEAN_REVERSION": 14229
+      },
+      "duplicate_tickets": 255689
+    },
+    "strategy_signals.csv": {
+      "file": "strategy_signals.csv",
+      "size_bytes": 2484,
+      "sha256": "c95f637df4e97dc3fc1beebc633d49e7ae6037027b934fba2490fa2e675b9178",
+      "rows": 14,
+      "columns": [
+        "time",
+        "symbol",
+        "strategy_name",
+        "direction",
+        "confidence",
+        "reason",
+        "trend_regime",
+        "volatility_regime",
+        "session_regime",
+        "close",
+        "atr"
+      ],
+      "symbols": {
+        "XAUUSD": 14
+      },
+      "time_min": "2026-08-21T03:00:01.336340+00:00",
+      "time_max": "2026-08-21T12:30:06.325494+00:00",
+      "n_strategies": 2,
+      "top_strategies": {
+        "SNR": 7,
+        "FVG": 7
+      }
+    },
+    "trade_outcomes.csv": {
+      "file": "trade_outcomes.csv",
+      "size_bytes": 230788,
+      "sha256": "b989d5bb0011c6648855bd9beea3efa506f4383f7833dc64667643d14fe3a06d",
+      "rows": 456,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "sl",
+        "tp",
+        "volume",
+        "ml_confidence",
+        "signal_reason",
+        "feature_snapshot_json",
+        "status",
+        "exit_time",
+        "exit_price",
+        "profit",
+        "outcome",
+        "holding_seconds",
+        "strategy_name",
+        "magic_number"
+      ],
+      "symbols": {
+        "XAUUSD": 456
+      },
+      "entry_time_min_raw": "2026-08-19T03:00:00+00:00",
+      "entry_time_max_raw": "2026-12-23T16:52:57+00:00",
+      "exit_time_min_raw": "2026-08-19T03:12:27+00:00",
+      "exit_time_max_raw": "2026-12-23T19:00:54+00:00",
+      "n_strategies": 26,
+      "top_strategies": {
+        "ICHIMOKU_CLOUD": 92,
+        "PREMIUM_DISCOUNT": 74,
+        "DXY_CORRELATION": 64,
+        "DIVERGENCE": 47,
+        "AI_ML": 35,
+        "FVG": 25,
+        "SNR": 21,
+        "FIBONACCI_RETRACE": 20,
+        "BB_MEAN_REVERSION": 20,
+        "ELLIOTT_WAVE": 16
+      },
+      "duplicate_tickets": 0,
+      "status_counts": {
+        "CLOSED": 456
+      }
+    },
+    "trade_outcomes_backtest.csv": {
+      "file": "trade_outcomes_backtest.csv",
+      "size_bytes": 6902529,
+      "sha256": "cb181307025662b5f7b3a4b1e2aca04a8c7cc357265c6431f1bc3a0508318ad8",
+      "rows": 43734,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend"
+      ],
+      "symbols": {
+        "XAUUSD": 43734
+      },
+      "entry_time_min_raw": "2026-05-22T09:35:00+00:00",
+      "entry_time_max_raw": "2026-09-02T03:05:00+00:00",
+      "exit_time_min_raw": "2026-05-22T09:45:00+00:00",
+      "exit_time_max_raw": "2026-09-02T03:15:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "ICHIMOKU_CLOUD": 6385,
+        "PREMIUM_DISCOUNT": 6171,
+        "CANDLE_PATTERN": 5109,
+        "SNR": 4195,
+        "DXY_CORRELATION": 4061,
+        "LIQUIDITY": 2829,
+        "FVG": 2721,
+        "FIBONACCI_RETRACE": 2293,
+        "DIVERGENCE": 2255,
+        "BB_MEAN_REVERSION": 2080
+      },
+      "duplicate_tickets": 0
+    },
+    "trade_outcomes_backtest_BTCUSD_H1.csv": {
+      "file": "trade_outcomes_backtest_BTCUSD_H1.csv",
+      "size_bytes": 9372684,
+      "sha256": "f9e59891d8c9aeb97b1a05c992e7689976ea9e0e54d8dbba63e849b347b50ecb",
+      "rows": 55382,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend"
+      ],
+      "symbols": {
+        "BTCUSD": 55382
+      },
+      "entry_time_min_raw": "2024-05-23T11:00:00+00:00",
+      "entry_time_max_raw": "2026-09-02T02:00:00+00:00",
+      "exit_time_min_raw": "2024-05-23T13:00:00+00:00",
+      "exit_time_max_raw": "2026-09-02T04:00:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "PREMIUM_DISCOUNT": 8836,
+        "ICHIMOKU_CLOUD": 7477,
+        "CANDLE_PATTERN": 6681,
+        "SNR": 5307,
+        "DXY_CORRELATION": 5128,
+        "LIQUIDITY": 3827,
+        "FVG": 3446,
+        "DIVERGENCE": 2781,
+        "FIBONACCI_RETRACE": 2763,
+        "BB_MEAN_REVERSION": 2642
+      },
+      "duplicate_tickets": 0
+    },
+    "trade_outcomes_backtest_BTCUSD_M15.csv": {
+      "file": "trade_outcomes_backtest_BTCUSD_M15.csv",
+      "size_bytes": 9152651,
+      "sha256": "0b856049f91b88661604bd9b4e5475237121c42c8262f26cf4fbc0cf2a7a062d",
+      "rows": 54755,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend"
+      ],
+      "symbols": {
+        "BTCUSD": 54755
+      },
+      "entry_time_min_raw": "2026-02-06T08:00:00+00:00",
+      "entry_time_max_raw": "2026-09-02T03:30:00+00:00",
+      "exit_time_min_raw": "2026-02-06T08:30:00+00:00",
+      "exit_time_max_raw": "2026-09-02T04:00:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "PREMIUM_DISCOUNT": 8704,
+        "ICHIMOKU_CLOUD": 7416,
+        "CANDLE_PATTERN": 6649,
+        "SNR": 4881,
+        "DXY_CORRELATION": 4864,
+        "FVG": 4145,
+        "LIQUIDITY": 3753,
+        "FIBONACCI_RETRACE": 3029,
+        "DIVERGENCE": 2614,
+        "BB_MEAN_REVERSION": 2479
+      },
+      "duplicate_tickets": 0
+    },
+    "trade_outcomes_backtest_BTCUSD_M5.csv": {
+      "file": "trade_outcomes_backtest_BTCUSD_M5.csv",
+      "size_bytes": 9145250,
+      "sha256": "e13c0db546bb25204c932e97919fa416b325851e9895789b3b0684099c2e2023",
+      "rows": 54985,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend"
+      ],
+      "symbols": {
+        "BTCUSD": 54985
+      },
+      "entry_time_min_raw": "2026-06-24T02:20:00+00:00",
+      "entry_time_max_raw": "2026-09-01T08:35:00+00:00",
+      "exit_time_min_raw": "2026-06-24T02:30:00+00:00",
+      "exit_time_max_raw": "2026-09-01T08:45:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "PREMIUM_DISCOUNT": 8391,
+        "ICHIMOKU_CLOUD": 7359,
+        "CANDLE_PATTERN": 6818,
+        "SNR": 5471,
+        "FVG": 4870,
+        "DXY_CORRELATION": 4353,
+        "LIQUIDITY": 3676,
+        "FIBONACCI_RETRACE": 2753,
+        "DIVERGENCE": 2656,
+        "BB_MEAN_REVERSION": 2411
+      },
+      "duplicate_tickets": 0
+    },
+    "trade_outcomes_backtest_XAUUSD_H1.csv": {
+      "file": "trade_outcomes_backtest_XAUUSD_H1.csv",
+      "size_bytes": 7833924,
+      "sha256": "ab5e5f30cfa61319396f69103dcfa3e1f6ab1ab6ac493a93281d38cacf0a95f0",
+      "rows": 49465,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend"
+      ],
+      "symbols": {
+        "XAUUSD": 49465
+      },
+      "entry_time_min_raw": "2023-04-14T16:00:00+00:00",
+      "entry_time_max_raw": "2026-09-02T02:00:00+00:00",
+      "exit_time_min_raw": "2023-04-14T18:00:00+00:00",
+      "exit_time_max_raw": "2026-09-02T04:00:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "PREMIUM_DISCOUNT": 7087,
+        "ICHIMOKU_CLOUD": 6819,
+        "SNR": 5704,
+        "CANDLE_PATTERN": 5542,
+        "DXY_CORRELATION": 4491,
+        "LIQUIDITY": 3100,
+        "FVG": 3040,
+        "DIVERGENCE": 2433,
+        "FIBONACCI_RETRACE": 2318,
+        "BB_MEAN_REVERSION": 2164
+      },
+      "duplicate_tickets": 0
+    },
+    "trade_outcomes_backtest_XAUUSD_M15.csv": {
+      "file": "trade_outcomes_backtest_XAUUSD_M15.csv",
+      "size_bytes": 8367813,
+      "sha256": "20eaf0d99498d90c9fc4d927fd435a2d7a9be90be3d0ead1bf12305763420735",
+      "rows": 52750,
+      "columns": [
+        "ticket",
+        "symbol",
+        "direction",
+        "entry_time",
+        "entry_price",
+        "exit_time",
+        "exit_price",
+        "sl",
+        "tp",
+        "outcome",
+        "profit_points",
+        "profit_money",
+        "strategy_name",
+        "rsi",
+        "atr",
+        "ema_fast",
+        "ema_slow",
+        "ema_trend"
+      ],
+      "symbols": {
+        "XAUUSD": 52750
+      },
+      "entry_time_min_raw": "2025-10-27T09:15:00+00:00",
+      "entry_time_max_raw": "2026-09-02T03:30:00+00:00",
+      "exit_time_min_raw": "2025-10-27T09:45:00+00:00",
+      "exit_time_max_raw": "2026-09-02T04:00:00+00:00",
+      "n_strategies": 16,
+      "top_strategies": {
+        "PREMIUM_DISCOUNT": 8397,
+        "ICHIMOKU_CLOUD": 7327,
+        "CANDLE_PATTERN": 6080,
+        "DXY_CORRELATION": 4770,
+        "SNR": 4742,
+        "FVG": 3562,
+        "LIQUIDITY": 3476,
+        "DIVERGENCE": 2896,
+        "FIBONACCI_RETRACE": 2878,
+        "BB_MEAN_REVERSION": 2453
+      },
+      "duplicate_tickets": 0
+    }
+  },
+  "json_inventory": {
+    "llm_survival_stats.json": {
+      "size_bytes": 359,
+      "sha256": "c5ead4c4f0ea18bc5e7064122f839fa1dd11807e66958ed6ea374293d5595b8f"
+    },
+    "strategy_presets.json": {
+      "size_bytes": 683,
+      "sha256": "f7ce2eebbc54874b08a413e5539ca0a6e8c6eb8dab936e8bdfce624ffb6f60da"
+    },
+    "strategy_regime_matrix.json": {
+      "size_bytes": 16218,
+      "sha256": "661fd4fd09b5658db611e13d37d7aed4336c3245b4ef04bbf9852a1dde2d4384"
+    },
+    "strategy_trust_scores.json": {
+      "size_bytes": 9987,
+      "sha256": "21dc73c994c1a7e432014d17f9449dd1fae98741d50308135b829318c0d0dc25"
+    }
+  }
+}

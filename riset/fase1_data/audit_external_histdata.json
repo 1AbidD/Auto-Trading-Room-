@@ -1,0 +1,460 @@
+{
+  "source": "HistData.com (Generic ASCII XAUUSD M1 + 2025-10 Tick Sample)",
+  "terms_verified_urls": [
+    "https://www.histdata.com/f-a-q/",
+    "https://www.histdata.com/about-us/",
+    "https://www.histdata.com/data-files-detailed-specification/",
+    "https://www.histdata.com/robots.txt"
+  ],
+  "downloaded_m1_zips": [
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_2020.zip",
+      "size_bytes": 4317930,
+      "sha256": "4942ba4cc97b85b8fa3ec62a6a35925632722910eeb5478b1a87d728d62a3d11"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_2021.zip",
+      "size_bytes": 4252073,
+      "sha256": "312229c9db5b39138c41b1e488d00ed32e158a0d1fc3f23a225b223c3271c0a4"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_2022.zip",
+      "size_bytes": 4364035,
+      "sha256": "e752b9d83a14b934099de372c1419ab476278e7cd949c313c3af06207960b1d8"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_2023.zip",
+      "size_bytes": 3629564,
+      "sha256": "89a4f3f7ec2a52b29fbce8d4ca2ab650971817ae371b332f5fe471a488bcffc2"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_2024.zip",
+      "size_bytes": 4358732,
+      "sha256": "6d47f5cb269e0c4f35c63c7532713aae7dcf98901f605458b00dd6a69e7105de"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_2025.zip",
+      "size_bytes": 4561311,
+      "sha256": "dd0b4dc6983c07fafd89ba83b0c7f514aa16977654eaeb4c9fc8884ed359d98e"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_202601.zip",
+      "size_bytes": 398755,
+      "sha256": "496bbc7d723f67876bc0f35b96ceedaa7b20ec034167e17ebc223816bea70182"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_202602.zip",
+      "size_bytes": 390184,
+      "sha256": "422e89f5f611712e6eb5e5e9920d50a5caaba83c13e5bdf0798c816ceb84513a"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_202603.zip",
+      "size_bytes": 438413,
+      "sha256": "24e4bd74637e3daa39467302ce788a50678f9bdd66d9603a94d16bb76fc26aca"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_202604.zip",
+      "size_bytes": 399055,
+      "sha256": "57389fc67b3797ec4c5523e1cb682c1bd6949ebc9cab81fbec4ed14d6bb6c203"
+    },
+    {
+      "file": "HISTDATA_ASCII_XAUUSD_M1_202605.zip",
+      "size_bytes": 391663,
+      "sha256": "994a47c7e0a25a3ad3ade007c00aa08baa9bab5eeb5ec9ad23ea769d25891828"
+    }
+  ],
+  "external_m5_integrity": {
+    "file": "riset\\fase1_data\\external\\XAUUSD_M5_histdata_2020_202605_utc.csv.gz",
+    "sha256": "da9d20f0f92f38e19a5824d90111e00ef8c0993895449c9e3420651edb87a6b0",
+    "m1_source_rows": 2225189,
+    "m5_rows": 445166,
+    "min_utc": "2020-01-01T23:00:00+00:00",
+    "max_utc": "2026-06-01T03:55:00+00:00",
+    "span_days": 2342.2,
+    "span_years": 6.41,
+    "duplicate_timestamps": 0,
+    "nan_ohlc": 0,
+    "price_le_zero": 0,
+    "high_lt_low": 0,
+    "high_lt_max_oc": 0,
+    "low_gt_min_oc": 0,
+    "intraday_gaps_300s_to_3000s_count": 9,
+    "intraday_missing_m5_bars_est": 13,
+    "incomplete_m5_bins_lt5_m1": 492,
+    "incomplete_m5_bins_pct": 0.111,
+    "m5_bars_per_year": {
+      "2020": 70878,
+      "2021": 70686,
+      "2022": 70928,
+      "2023": 61794,
+      "2024": 71133,
+      "2025": 70810,
+      "2026": 28937
+    },
+    "gaps_gt_300s_lt_14400s_per_year": {
+      "2020": 202,
+      "2021": 201,
+      "2022": 207,
+      "2023": 745,
+      "2024": 208,
+      "2025": 209,
+      "2026": 85
+    },
+    "data_quality_note": "2023 has ~9,000 fewer M5 bars (61,794 vs ~70,900/yr) due to intermittent 1-2h intraday dropouts in HistData 2023 archive (verified in 05e_check_histdata_dst_years.py). Years 2020, 2021, 2022, 2024, 2025, 2026-01..05 have full annual counts (~70.7k-71.1k M5 bars/yr)."
+  },
+  "timezone_dst_offset_proof": {
+    "summer_eest_2025": {
+      "window_utc": "2025-09-01 .. 2025-10-24",
+      "raw_hfm_vs_histdata_utc": {
+        "best_lag_bars": 36,
+        "best_lag_hours": 3.0,
+        "best_pearson_r": 0.997892,
+        "best_n": 10973,
+        "lag0_pearson_r": 0.000955,
+        "lag0_n": 10277,
+        "top3_lags": [
+          {
+            "lag_bars": 36,
+            "lag_hours": 3.0,
+            "r": 0.99789,
+            "n": 10973
+          },
+          {
+            "lag_bars": 4,
+            "lag_hours": 0.333,
+            "r": 0.03596,
+            "n": 10313
+          },
+          {
+            "lag_bars": 6,
+            "lag_hours": 0.5,
+            "r": 0.03458,
+            "n": 10331
+          }
+        ]
+      },
+      "corrected_hfm_utc_vs_histdata_utc": {
+        "best_lag_bars": 0,
+        "best_lag_hours": 0.0,
+        "best_pearson_r": 0.997892,
+        "best_n": 10973,
+        "lag0_pearson_r": 0.997892,
+        "lag0_n": 10973,
+        "top3_lags": [
+          {
+            "lag_bars": 0,
+            "lag_hours": 0.0,
+            "r": 0.99789,
+            "n": 10973
+          },
+          {
+            "lag_bars": -12,
+            "lag_hours": -1.0,
+            "r": 0.01793,
+            "n": 10505
+          },
+          {
+            "lag_bars": -7,
+            "lag_hours": -0.583,
+            "r": 0.01779,
+            "n": 10700
+          }
+        ]
+      }
+    },
+    "dst_gap_oct_2025": {
+      "window_utc": "2025-10-26 .. 2025-11-01",
+      "raw_hfm_vs_histdata_utc": {
+        "best_lag_bars": 24,
+        "best_lag_hours": 2.0,
+        "best_pearson_r": 0.982639,
+        "best_n": 1319,
+        "lag0_pearson_r": -0.026868,
+        "lag0_n": 1247,
+        "top3_lags": [
+          {
+            "lag_bars": 24,
+            "lag_hours": 2.0,
+            "r": 0.98264,
+            "n": 1319
+          },
+          {
+            "lag_bars": -37,
+            "lag_hours": -3.083,
+            "r": 0.06644,
+            "n": 1210
+          },
+          {
+            "lag_bars": 27,
+            "lag_hours": 2.25,
+            "r": 0.05242,
+            "n": 1319
+          }
+        ]
+      },
+      "corrected_hfm_utc_vs_histdata_utc": {
+        "best_lag_bars": 0,
+        "best_lag_hours": 0.0,
+        "best_pearson_r": 0.982639,
+        "best_n": 1319,
+        "lag0_pearson_r": 0.982639,
+        "lag0_n": 1319,
+        "top3_lags": [
+          {
+            "lag_bars": 0,
+            "lag_hours": 0.0,
+            "r": 0.98264,
+            "n": 1319
+          },
+          {
+            "lag_bars": 3,
+            "lag_hours": 0.25,
+            "r": 0.05242,
+            "n": 1319
+          },
+          {
+            "lag_bars": 12,
+            "lag_hours": 1.0,
+            "r": 0.04954,
+            "n": 1319
+          }
+        ]
+      }
+    },
+    "winter_eet_2025_2026": {
+      "window_utc": "2025-11-05 .. 2026-03-06",
+      "raw_hfm_vs_histdata_utc": {
+        "best_lag_bars": 24,
+        "best_lag_hours": 2.0,
+        "best_pearson_r": 0.993383,
+        "best_n": 23443,
+        "lag0_pearson_r": -0.000516,
+        "lag0_n": 22163,
+        "top3_lags": [
+          {
+            "lag_bars": 24,
+            "lag_hours": 2.0,
+            "r": 0.99338,
+            "n": 23443
+          },
+          {
+            "lag_bars": -39,
+            "lag_hours": -3.25,
+            "r": 0.03095,
+            "n": 21355
+          },
+          {
+            "lag_bars": 44,
+            "lag_hours": 3.667,
+            "r": 0.02315,
+            "n": 22251
+          }
+        ]
+      },
+      "corrected_hfm_utc_vs_histdata_utc": {
+        "best_lag_bars": 0,
+        "best_lag_hours": 0.0,
+        "best_pearson_r": 0.993383,
+        "best_n": 23443,
+        "lag0_pearson_r": 0.993383,
+        "lag0_n": 23443,
+        "top3_lags": [
+          {
+            "lag_bars": 0,
+            "lag_hours": 0.0,
+            "r": 0.99338,
+            "n": 23443
+          },
+          {
+            "lag_bars": -3,
+            "lag_hours": -0.25,
+            "r": 0.02285,
+            "n": 23189
+          },
+          {
+            "lag_bars": 3,
+            "lag_hours": 0.25,
+            "r": 0.02082,
+            "n": 23192
+          }
+        ]
+      }
+    },
+    "dst_gap_mar_2026": {
+      "window_utc": "2026-03-09 .. 2026-03-27",
+      "raw_hfm_vs_histdata_utc": {
+        "best_lag_bars": 24,
+        "best_lag_hours": 2.0,
+        "best_pearson_r": 0.990222,
+        "best_n": 3935,
+        "lag0_pearson_r": -0.021321,
+        "lag0_n": 3731,
+        "top3_lags": [
+          {
+            "lag_bars": 24,
+            "lag_hours": 2.0,
+            "r": 0.99022,
+            "n": 3935
+          },
+          {
+            "lag_bars": -5,
+            "lag_hours": -0.417,
+            "r": 0.06559,
+            "n": 3711
+          },
+          {
+            "lag_bars": -19,
+            "lag_hours": -1.583,
+            "r": 0.05629,
+            "n": 3662
+          }
+        ]
+      },
+      "corrected_hfm_utc_vs_histdata_utc": {
+        "best_lag_bars": 0,
+        "best_lag_hours": 0.0,
+        "best_pearson_r": 0.990222,
+        "best_n": 3935,
+        "lag0_pearson_r": 0.990222,
+        "lag0_n": 3935,
+        "top3_lags": [
+          {
+            "lag_bars": 0,
+            "lag_hours": 0.0,
+            "r": 0.99022,
+            "n": 3935
+          },
+          {
+            "lag_bars": 1,
+            "lag_hours": 0.083,
+            "r": 0.05549,
+            "n": 3934
+          },
+          {
+            "lag_bars": -1,
+            "lag_hours": -0.083,
+            "r": 0.05276,
+            "n": 3921
+          }
+        ]
+      }
+    },
+    "summer_eest_2026": {
+      "window_utc": "2026-03-30 .. 2026-05-31",
+      "raw_hfm_vs_histdata_utc": {
+        "best_lag_bars": 36,
+        "best_lag_hours": 3.0,
+        "best_pearson_r": 0.998207,
+        "best_n": 12113,
+        "lag0_pearson_r": -0.005078,
+        "lag0_n": 11321,
+        "top3_lags": [
+          {
+            "lag_bars": 36,
+            "lag_hours": 3.0,
+            "r": 0.99821,
+            "n": 12113
+          },
+          {
+            "lag_bars": 31,
+            "lag_hours": 2.583,
+            "r": 0.02464,
+            "n": 11888
+          },
+          {
+            "lag_bars": -18,
+            "lag_hours": -1.5,
+            "r": 0.02396,
+            "n": 11154
+          }
+        ]
+      },
+      "corrected_hfm_utc_vs_histdata_utc": {
+        "best_lag_bars": 0,
+        "best_lag_hours": 0.0,
+        "best_pearson_r": 0.998207,
+        "best_n": 12113,
+        "lag0_pearson_r": 0.998207,
+        "lag0_n": 12113,
+        "top3_lags": [
+          {
+            "lag_bars": 0,
+            "lag_hours": 0.0,
+            "r": 0.99821,
+            "n": 12113
+          },
+          {
+            "lag_bars": -5,
+            "lag_hours": -0.417,
+            "r": 0.02464,
+            "n": 11888
+          },
+          {
+            "lag_bars": 5,
+            "lag_hours": 0.417,
+            "r": 0.02396,
+            "n": 11889
+          }
+        ]
+      }
+    }
+  },
+  "overlap_cross_validation": {
+    "overlap_window_utc": "2025-08-28T10:50:00+00:00 .. 2026-06-01T03:55:00+00:00",
+    "hfm_bars_in_window": 52969,
+    "histdata_bars_in_window": 53133,
+    "matched_bars": 52846,
+    "only_in_hfm": 123,
+    "only_in_histdata": 287,
+    "match_rate_vs_hfm_pct": 99.768,
+    "continuous_return_pairs": 52648,
+    "return_pearson_r": 0.997878,
+    "return_r_squared": 0.99576,
+    "return_spearman_rho": 0.99731,
+    "return_sign_agreement_pct": 98.464,
+    "return_diff_bps_p95": 0.845,
+    "price_basis_hfm_minus_ext_usd": {
+      "mean": 0.1902,
+      "median": 0.165,
+      "std": 0.2868,
+      "p05": -0.018,
+      "p25": 0.085,
+      "p75": 0.255,
+      "p95": 0.475,
+      "p95_abs": 0.482,
+      "p99_abs": 0.935,
+      "max_abs": 22.302,
+      "median_bps": 0.369,
+      "p95_abs_bps": 1.063
+    },
+    "bar_range_comparison": {
+      "hfm_median_range_usd": 4.45,
+      "ext_median_range_usd": 4.52,
+      "range_pearson_r": 0.997475,
+      "hfm_to_ext_range_ratio_median": 0.9873
+    },
+    "hfm_spread_in_overlap_usd": {
+      "median": 0.34,
+      "p75": 0.36,
+      "p95": 0.4
+    }
+  },
+  "tick_spread_comparison": {
+    "file": "HISTDATA_ASCII_XAUUSD_T_202510.zip",
+    "size_bytes": 69758517,
+    "sha256": "9ec95dac974956eb1913d0093dd4ae958691d2df02bc6abe8429f9da38f34094",
+    "analysis_2025_10": {
+      "total_ticks": 9259985,
+      "overlap_m5_bars": 6204,
+      "histdata_tick_spread_usd_median": 0.677,
+      "histdata_tick_spread_usd_p75": 0.78,
+      "histdata_tick_spread_usd_p95": 1.08,
+      "histdata_m5_min_spread_median_usd": 0.297,
+      "histdata_m5_med_spread_median_usd": 0.667,
+      "hfm_m5_spread_median_usd": 0.32,
+      "hfm_m5_spread_p95_usd": 0.39,
+      "hfm_minus_histdata_med_spread_usd": -0.36,
+      "spread_bar_pearson_r": 0.3261
+    }
+  }
+}

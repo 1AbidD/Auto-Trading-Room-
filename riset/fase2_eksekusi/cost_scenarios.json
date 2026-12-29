@@ -1,0 +1,1009 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "riset/fase2_eksekusi/04_build_cost_scenarios_and_breakeven.py",
+  "instrument": "XAUUSD",
+  "broker": "HF Markets (SV) Ltd (HFM MT5)",
+  "calibration_period_utc": [
+    "2025-07-27T22:45:00+00:00",
+    "2026-06-05T20:55:00+00:00"
+  ],
+  "pre_holdout_cutoff_utc": "2026-06-07T00:00:00+00:00",
+  "holdout_lock_sha256": "31ada2aeadd2590c6036f27a38989ae28628a004ff2b3ec42532e2cc022ce036",
+  "holdout_touched": false,
+  "contract_specs": {
+    "point": 0.01,
+    "digits": 2,
+    "contract_size_oz": 100.0,
+    "lot_reference": 0.01,
+    "oz_per_001_lot": 1.0,
+    "usd_per_point_1lot": 1.0,
+    "usd_per_point_001lot": 0.01,
+    "mt5_trade_tick_value_1lot_idr": 18461.32261,
+    "implied_usd_idr_rate": 18461.32,
+    "idr_per_point_001lot": 184.6132,
+    "trade_stops_level_pts": 0,
+    "trade_freeze_level_pts": 8,
+    "trade_exemode": "SYMBOL_TRADE_EXECUTION_MARKET",
+    "swap_mode": "SYMBOL_SWAP_MODE_POINTS",
+    "swap_long_pts_per_night": -65.66,
+    "swap_short_pts_per_night": -0.0,
+    "swap_triple_day": "Wednesday",
+    "server_timezone_iana": "Europe/Athens",
+    "rollover_server_time": "00:00"
+  },
+  "swap_schedule": {
+    "long_1night": {
+      "pts": 65.66,
+      "usd_per_oz": 0.6566,
+      "usd_per_001_lot": 0.6566,
+      "idr_per_001_lot": 12121.7
+    },
+    "long_wednesday_3x": {
+      "pts": 196.98,
+      "usd_per_oz": 1.9698,
+      "usd_per_001_lot": 1.9698,
+      "idr_per_001_lot": 36365.11
+    },
+    "short_1night": {
+      "pts": 0.0,
+      "usd_per_oz": 0.0,
+      "usd_per_001_lot": 0.0,
+      "idr_per_001_lot": 0.0
+    },
+    "rule_for_backtests": "Charge swap_long_pts whenever a LONG position stays open across 00:00 Europe/Athens server time (21:00 UTC in EEST / 22:00 UTC in EET); multiply by 3x on Wednesday rollover."
+  },
+  "caveats": [
+    "MT5 historical MqlRates.spread records the MINIMUM spread per 5-minute bar (proven 100.0% across M15/H1). Raw bar spread therefore understates true executable spread, especially during spikes/news.",
+    "USD/IDR rate (18,461.32) is derived directly from MT5 live trade_tick_value on 2026-12-29; HFM Account Opening Agreement Clause 12.3 also permits a currency conversion mark-up on non-USD base currency accounts.",
+    "MT5 ticks only begin 2026-07-03 (inside the 6-month locked holdout) and were intentionally excluded to prevent any holdout contamination."
+  ],
+  "scenarios": {
+    "normal": {
+      "label": "Normal (Median Spread + Konservatif Sub-Bar Uplift + Slippage Minimal)",
+      "description": "Skenario dasar realistis untuk akun HFM Premium (0 komisi): basis spread median M5 (MqlRates minimum-per-bar) ditambah koreksi sub-bar +2..5 pts dan slippage market konservatif (2 pts/sisi di sesi aktif = median contiguous bar-gap 4 pts RT).",
+      "order_type_slippage_model": {
+        "limit_entry_extra_slip_pts": 0.0,
+        "stop_entry_base_slip_pts": 4.0,
+        "stop_entry_vol_slope_k": 0.015
+      },
+      "sessions": {
+        "asia_session": {
+          "n_bars_pre_holdout": 22449,
+          "atr14_m5_median_usd": 4.2785,
+          "atr14_m5_p25_usd": 2.8784,
+          "spread_bar_min_pts": 34.0,
+          "subbar_and_vol_uplift_pts": 3.0,
+          "spread_effective_pts": 37.0,
+          "slippage_entry_market_pts": 2.0,
+          "slippage_exit_sl_pts": 2.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 41.0,
+            "usd_per_oz": 0.41,
+            "usd_per_001_lot": 0.41,
+            "idr_per_001_lot": 7569.14,
+            "pct_of_atr14_m5_median": 9.58,
+            "pct_of_atr14_m5_p25_lowvol": 14.24
+          },
+          "overnight_1d_long_market": {
+            "pts": 106.66,
+            "usd_per_oz": 1.0666,
+            "usd_per_001_lot": 1.0666,
+            "idr_per_001_lot": 19690.85,
+            "pct_of_atr14_m5_median": 24.93,
+            "pct_of_atr14_m5_p25_lowvol": 37.06
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 237.98,
+            "usd_per_oz": 2.3798,
+            "usd_per_001_lot": 2.3798,
+            "idr_per_001_lot": 43934.26,
+            "pct_of_atr14_m5_median": 55.62,
+            "pct_of_atr14_m5_p25_lowvol": 82.68
+          },
+          "overnight_1d_short_market": {
+            "pts": 41.0,
+            "usd_per_oz": 0.41,
+            "usd_per_001_lot": 0.41,
+            "idr_per_001_lot": 7569.14,
+            "pct_of_atr14_m5_median": 9.58,
+            "pct_of_atr14_m5_p25_lowvol": 14.24
+          }
+        },
+        "london_core": {
+          "n_bars_pre_holdout": 13320,
+          "atr14_m5_median_usd": 4.2517,
+          "atr14_m5_p25_usd": 2.9828,
+          "spread_bar_min_pts": 34.0,
+          "subbar_and_vol_uplift_pts": 2.0,
+          "spread_effective_pts": 36.0,
+          "slippage_entry_market_pts": 2.0,
+          "slippage_exit_sl_pts": 2.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 40.0,
+            "usd_per_oz": 0.4,
+            "usd_per_001_lot": 0.4,
+            "idr_per_001_lot": 7384.53,
+            "pct_of_atr14_m5_median": 9.41,
+            "pct_of_atr14_m5_p25_lowvol": 13.41
+          },
+          "overnight_1d_long_market": {
+            "pts": 105.66,
+            "usd_per_oz": 1.0566,
+            "usd_per_001_lot": 1.0566,
+            "idr_per_001_lot": 19506.23,
+            "pct_of_atr14_m5_median": 24.85,
+            "pct_of_atr14_m5_p25_lowvol": 35.42
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 236.98,
+            "usd_per_oz": 2.3698,
+            "usd_per_001_lot": 2.3698,
+            "idr_per_001_lot": 43749.64,
+            "pct_of_atr14_m5_median": 55.74,
+            "pct_of_atr14_m5_p25_lowvol": 79.45
+          },
+          "overnight_1d_short_market": {
+            "pts": 40.0,
+            "usd_per_oz": 0.4,
+            "usd_per_001_lot": 0.4,
+            "idr_per_001_lot": 7384.53,
+            "pct_of_atr14_m5_median": 9.41,
+            "pct_of_atr14_m5_p25_lowvol": 13.41
+          }
+        },
+        "london_ny_overlap": {
+          "n_bars_pre_holdout": 11992,
+          "atr14_m5_median_usd": 5.8462,
+          "atr14_m5_p25_usd": 3.919,
+          "spread_bar_min_pts": 34.0,
+          "subbar_and_vol_uplift_pts": 2.0,
+          "spread_effective_pts": 36.0,
+          "slippage_entry_market_pts": 2.0,
+          "slippage_exit_sl_pts": 2.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 40.0,
+            "usd_per_oz": 0.4,
+            "usd_per_001_lot": 0.4,
+            "idr_per_001_lot": 7384.53,
+            "pct_of_atr14_m5_median": 6.84,
+            "pct_of_atr14_m5_p25_lowvol": 10.21
+          },
+          "overnight_1d_long_market": {
+            "pts": 105.66,
+            "usd_per_oz": 1.0566,
+            "usd_per_001_lot": 1.0566,
+            "idr_per_001_lot": 19506.23,
+            "pct_of_atr14_m5_median": 18.07,
+            "pct_of_atr14_m5_p25_lowvol": 26.96
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 236.98,
+            "usd_per_oz": 2.3698,
+            "usd_per_001_lot": 2.3698,
+            "idr_per_001_lot": 43749.64,
+            "pct_of_atr14_m5_median": 40.54,
+            "pct_of_atr14_m5_p25_lowvol": 60.47
+          },
+          "overnight_1d_short_market": {
+            "pts": 40.0,
+            "usd_per_oz": 0.4,
+            "usd_per_001_lot": 0.4,
+            "idr_per_001_lot": 7384.53,
+            "pct_of_atr14_m5_median": 6.84,
+            "pct_of_atr14_m5_p25_lowvol": 10.21
+          }
+        },
+        "ny_afternoon": {
+          "n_bars_pre_holdout": 11161,
+          "atr14_m5_median_usd": 4.7927,
+          "atr14_m5_p25_usd": 3.1406,
+          "spread_bar_min_pts": 34.0,
+          "subbar_and_vol_uplift_pts": 2.0,
+          "spread_effective_pts": 36.0,
+          "slippage_entry_market_pts": 2.0,
+          "slippage_exit_sl_pts": 2.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 40.0,
+            "usd_per_oz": 0.4,
+            "usd_per_001_lot": 0.4,
+            "idr_per_001_lot": 7384.53,
+            "pct_of_atr14_m5_median": 8.35,
+            "pct_of_atr14_m5_p25_lowvol": 12.74
+          },
+          "overnight_1d_long_market": {
+            "pts": 105.66,
+            "usd_per_oz": 1.0566,
+            "usd_per_001_lot": 1.0566,
+            "idr_per_001_lot": 19506.23,
+            "pct_of_atr14_m5_median": 22.05,
+            "pct_of_atr14_m5_p25_lowvol": 33.64
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 236.98,
+            "usd_per_oz": 2.3698,
+            "usd_per_001_lot": 2.3698,
+            "idr_per_001_lot": 43749.64,
+            "pct_of_atr14_m5_median": 49.45,
+            "pct_of_atr14_m5_p25_lowvol": 75.46
+          },
+          "overnight_1d_short_market": {
+            "pts": 40.0,
+            "usd_per_oz": 0.4,
+            "usd_per_001_lot": 0.4,
+            "idr_per_001_lot": 7384.53,
+            "pct_of_atr14_m5_median": 8.35,
+            "pct_of_atr14_m5_p25_lowvol": 12.74
+          }
+        },
+        "rollover_dead": {
+          "n_bars_pre_holdout": 1848,
+          "atr14_m5_median_usd": 3.4714,
+          "atr14_m5_p25_usd": 2.4103,
+          "spread_bar_min_pts": 40.0,
+          "subbar_and_vol_uplift_pts": 5.0,
+          "spread_effective_pts": 45.0,
+          "slippage_entry_market_pts": 5.0,
+          "slippage_exit_sl_pts": 5.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 55.0,
+            "usd_per_oz": 0.55,
+            "usd_per_001_lot": 0.55,
+            "idr_per_001_lot": 10153.73,
+            "pct_of_atr14_m5_median": 15.84,
+            "pct_of_atr14_m5_p25_lowvol": 22.82
+          },
+          "overnight_1d_long_market": {
+            "pts": 120.66,
+            "usd_per_oz": 1.2066,
+            "usd_per_001_lot": 1.2066,
+            "idr_per_001_lot": 22275.43,
+            "pct_of_atr14_m5_median": 34.76,
+            "pct_of_atr14_m5_p25_lowvol": 50.06
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 251.98,
+            "usd_per_oz": 2.5198,
+            "usd_per_001_lot": 2.5198,
+            "idr_per_001_lot": 46518.84,
+            "pct_of_atr14_m5_median": 72.59,
+            "pct_of_atr14_m5_p25_lowvol": 104.54
+          },
+          "overnight_1d_short_market": {
+            "pts": 55.0,
+            "usd_per_oz": 0.55,
+            "usd_per_001_lot": 0.55,
+            "idr_per_001_lot": 10153.73,
+            "pct_of_atr14_m5_median": 15.84,
+            "pct_of_atr14_m5_p25_lowvol": 22.82
+          }
+        },
+        "all_active_sessions_weighted": {
+          "n_bars_pre_holdout": 58922,
+          "atr14_m5_median_usd": 4.6889,
+          "atr14_m5_p25_usd": 3.1635,
+          "spread_effective_pts": 36.38,
+          "slippage_rt_market_pts": 4.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 40.38,
+            "usd_per_oz": 0.4038,
+            "usd_per_001_lot": 0.4038,
+            "idr_per_001_lot": 7454.87,
+            "pct_of_atr14_m5_median": 8.61,
+            "pct_of_atr14_m5_p25_lowvol": 12.76
+          },
+          "overnight_1d_long_market": {
+            "pts": 106.04,
+            "usd_per_oz": 1.0604,
+            "usd_per_001_lot": 1.0604,
+            "idr_per_001_lot": 19576.57,
+            "pct_of_atr14_m5_median": 22.62,
+            "pct_of_atr14_m5_p25_lowvol": 33.52
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 237.36,
+            "usd_per_oz": 2.3736,
+            "usd_per_001_lot": 2.3736,
+            "idr_per_001_lot": 43819.98,
+            "pct_of_atr14_m5_median": 50.62,
+            "pct_of_atr14_m5_p25_lowvol": 75.03
+          },
+          "overnight_1d_short_market": {
+            "pts": 40.38,
+            "usd_per_oz": 0.4038,
+            "usd_per_001_lot": 0.4038,
+            "idr_per_001_lot": 7454.87,
+            "pct_of_atr14_m5_median": 8.61,
+            "pct_of_atr14_m5_p25_lowvol": 12.76
+          }
+        }
+      },
+      "news_window_pm5m": {
+        "spread_effective_pts": 50.0,
+        "slippage_rt_pts": 30.0,
+        "rationale": "Pelebaran spread singkat + gap p90 rilis CPI/NFP (30-32 pts).",
+        "intraday_rt_market": {
+          "pts": 80.0,
+          "usd_per_oz": 0.8,
+          "usd_per_001_lot": 0.8,
+          "idr_per_001_lot": 14769.06,
+          "pct_of_atr14_m5_median": 13.68,
+          "pct_of_atr14_m5_p25_lowvol": 20.41
+        }
+      }
+    },
+    "buruk": {
+      "label": "Buruk / Adverse Retail (Spread p75-p90 + Volatilitas + Slippage Realistis \u2014 Gate Fase 7)",
+      "description": "Skenario wajib lulus Fase 7 (BRIEF.md): spread p90 M5 ditambah pelebaran volatilitas intraday (+8..20 pts, masih di bawah batas bot max_spread=80 pts) dan slippage market 8-10 pts/sisi (setara p75-p90 contiguous bar gap 8-18 pts).",
+      "order_type_slippage_model": {
+        "limit_entry_extra_slip_pts": 2.0,
+        "stop_entry_base_slip_pts": 12.0,
+        "stop_entry_vol_slope_k": 0.035
+      },
+      "sessions": {
+        "asia_session": {
+          "n_bars_pre_holdout": 22449,
+          "atr14_m5_median_usd": 4.2785,
+          "atr14_m5_p25_usd": 2.8784,
+          "spread_bar_min_pts": 37.0,
+          "subbar_and_vol_uplift_pts": 10.0,
+          "spread_effective_pts": 47.0,
+          "slippage_entry_market_pts": 9.0,
+          "slippage_exit_sl_pts": 9.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 65.0,
+            "usd_per_oz": 0.65,
+            "usd_per_001_lot": 0.65,
+            "idr_per_001_lot": 11999.86,
+            "pct_of_atr14_m5_median": 15.19,
+            "pct_of_atr14_m5_p25_lowvol": 22.58
+          },
+          "overnight_1d_long_market": {
+            "pts": 130.66,
+            "usd_per_oz": 1.3066,
+            "usd_per_001_lot": 1.3066,
+            "idr_per_001_lot": 24121.56,
+            "pct_of_atr14_m5_median": 30.54,
+            "pct_of_atr14_m5_p25_lowvol": 45.39
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 261.98,
+            "usd_per_oz": 2.6198,
+            "usd_per_001_lot": 2.6198,
+            "idr_per_001_lot": 48364.97,
+            "pct_of_atr14_m5_median": 61.23,
+            "pct_of_atr14_m5_p25_lowvol": 91.02
+          },
+          "overnight_1d_short_market": {
+            "pts": 65.0,
+            "usd_per_oz": 0.65,
+            "usd_per_001_lot": 0.65,
+            "idr_per_001_lot": 11999.86,
+            "pct_of_atr14_m5_median": 15.19,
+            "pct_of_atr14_m5_p25_lowvol": 22.58
+          }
+        },
+        "london_core": {
+          "n_bars_pre_holdout": 13320,
+          "atr14_m5_median_usd": 4.2517,
+          "atr14_m5_p25_usd": 2.9828,
+          "spread_bar_min_pts": 36.0,
+          "subbar_and_vol_uplift_pts": 8.0,
+          "spread_effective_pts": 44.0,
+          "slippage_entry_market_pts": 8.0,
+          "slippage_exit_sl_pts": 8.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 60.0,
+            "usd_per_oz": 0.6,
+            "usd_per_001_lot": 0.6,
+            "idr_per_001_lot": 11076.79,
+            "pct_of_atr14_m5_median": 14.11,
+            "pct_of_atr14_m5_p25_lowvol": 20.12
+          },
+          "overnight_1d_long_market": {
+            "pts": 125.66,
+            "usd_per_oz": 1.2566,
+            "usd_per_001_lot": 1.2566,
+            "idr_per_001_lot": 23198.5,
+            "pct_of_atr14_m5_median": 29.56,
+            "pct_of_atr14_m5_p25_lowvol": 42.13
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 256.98,
+            "usd_per_oz": 2.5698,
+            "usd_per_001_lot": 2.5698,
+            "idr_per_001_lot": 47441.91,
+            "pct_of_atr14_m5_median": 60.44,
+            "pct_of_atr14_m5_p25_lowvol": 86.15
+          },
+          "overnight_1d_short_market": {
+            "pts": 60.0,
+            "usd_per_oz": 0.6,
+            "usd_per_001_lot": 0.6,
+            "idr_per_001_lot": 11076.79,
+            "pct_of_atr14_m5_median": 14.11,
+            "pct_of_atr14_m5_p25_lowvol": 20.12
+          }
+        },
+        "london_ny_overlap": {
+          "n_bars_pre_holdout": 11992,
+          "atr14_m5_median_usd": 5.8462,
+          "atr14_m5_p25_usd": 3.919,
+          "spread_bar_min_pts": 36.0,
+          "subbar_and_vol_uplift_pts": 8.0,
+          "spread_effective_pts": 44.0,
+          "slippage_entry_market_pts": 8.0,
+          "slippage_exit_sl_pts": 8.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 60.0,
+            "usd_per_oz": 0.6,
+            "usd_per_001_lot": 0.6,
+            "idr_per_001_lot": 11076.79,
+            "pct_of_atr14_m5_median": 10.26,
+            "pct_of_atr14_m5_p25_lowvol": 15.31
+          },
+          "overnight_1d_long_market": {
+            "pts": 125.66,
+            "usd_per_oz": 1.2566,
+            "usd_per_001_lot": 1.2566,
+            "idr_per_001_lot": 23198.5,
+            "pct_of_atr14_m5_median": 21.49,
+            "pct_of_atr14_m5_p25_lowvol": 32.06
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 256.98,
+            "usd_per_oz": 2.5698,
+            "usd_per_001_lot": 2.5698,
+            "idr_per_001_lot": 47441.91,
+            "pct_of_atr14_m5_median": 43.96,
+            "pct_of_atr14_m5_p25_lowvol": 65.57
+          },
+          "overnight_1d_short_market": {
+            "pts": 60.0,
+            "usd_per_oz": 0.6,
+            "usd_per_001_lot": 0.6,
+            "idr_per_001_lot": 11076.79,
+            "pct_of_atr14_m5_median": 10.26,
+            "pct_of_atr14_m5_p25_lowvol": 15.31
+          }
+        },
+        "ny_afternoon": {
+          "n_bars_pre_holdout": 11161,
+          "atr14_m5_median_usd": 4.7927,
+          "atr14_m5_p25_usd": 3.1406,
+          "spread_bar_min_pts": 36.0,
+          "subbar_and_vol_uplift_pts": 9.0,
+          "spread_effective_pts": 45.0,
+          "slippage_entry_market_pts": 9.0,
+          "slippage_exit_sl_pts": 9.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 63.0,
+            "usd_per_oz": 0.63,
+            "usd_per_001_lot": 0.63,
+            "idr_per_001_lot": 11630.63,
+            "pct_of_atr14_m5_median": 13.14,
+            "pct_of_atr14_m5_p25_lowvol": 20.06
+          },
+          "overnight_1d_long_market": {
+            "pts": 128.66,
+            "usd_per_oz": 1.2866,
+            "usd_per_001_lot": 1.2866,
+            "idr_per_001_lot": 23752.34,
+            "pct_of_atr14_m5_median": 26.84,
+            "pct_of_atr14_m5_p25_lowvol": 40.97
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 259.98,
+            "usd_per_oz": 2.5998,
+            "usd_per_001_lot": 2.5998,
+            "idr_per_001_lot": 47995.75,
+            "pct_of_atr14_m5_median": 54.24,
+            "pct_of_atr14_m5_p25_lowvol": 82.78
+          },
+          "overnight_1d_short_market": {
+            "pts": 63.0,
+            "usd_per_oz": 0.63,
+            "usd_per_001_lot": 0.63,
+            "idr_per_001_lot": 11630.63,
+            "pct_of_atr14_m5_median": 13.14,
+            "pct_of_atr14_m5_p25_lowvol": 20.06
+          }
+        },
+        "rollover_dead": {
+          "n_bars_pre_holdout": 1848,
+          "atr14_m5_median_usd": 3.4714,
+          "atr14_m5_p25_usd": 2.4103,
+          "spread_bar_min_pts": 45.0,
+          "subbar_and_vol_uplift_pts": 20.0,
+          "spread_effective_pts": 65.0,
+          "slippage_entry_market_pts": 15.0,
+          "slippage_exit_sl_pts": 15.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 95.0,
+            "usd_per_oz": 0.95,
+            "usd_per_001_lot": 0.95,
+            "idr_per_001_lot": 17538.26,
+            "pct_of_atr14_m5_median": 27.37,
+            "pct_of_atr14_m5_p25_lowvol": 39.41
+          },
+          "overnight_1d_long_market": {
+            "pts": 160.66,
+            "usd_per_oz": 1.6066,
+            "usd_per_001_lot": 1.6066,
+            "idr_per_001_lot": 29659.96,
+            "pct_of_atr14_m5_median": 46.28,
+            "pct_of_atr14_m5_p25_lowvol": 66.66
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 291.98,
+            "usd_per_oz": 2.9198,
+            "usd_per_001_lot": 2.9198,
+            "idr_per_001_lot": 53903.37,
+            "pct_of_atr14_m5_median": 84.11,
+            "pct_of_atr14_m5_p25_lowvol": 121.14
+          },
+          "overnight_1d_short_market": {
+            "pts": 95.0,
+            "usd_per_oz": 0.95,
+            "usd_per_001_lot": 0.95,
+            "idr_per_001_lot": 17538.26,
+            "pct_of_atr14_m5_median": 27.37,
+            "pct_of_atr14_m5_p25_lowvol": 39.41
+          }
+        },
+        "all_active_sessions_weighted": {
+          "n_bars_pre_holdout": 58922,
+          "atr14_m5_median_usd": 4.6889,
+          "atr14_m5_p25_usd": 3.1635,
+          "spread_effective_pts": 45.33,
+          "slippage_rt_market_pts": 17.14,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 62.47,
+            "usd_per_oz": 0.6247,
+            "usd_per_001_lot": 0.6247,
+            "idr_per_001_lot": 11533.39,
+            "pct_of_atr14_m5_median": 13.32,
+            "pct_of_atr14_m5_p25_lowvol": 19.75
+          },
+          "overnight_1d_long_market": {
+            "pts": 128.13,
+            "usd_per_oz": 1.2813,
+            "usd_per_001_lot": 1.2813,
+            "idr_per_001_lot": 23655.09,
+            "pct_of_atr14_m5_median": 27.33,
+            "pct_of_atr14_m5_p25_lowvol": 40.5
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 259.45,
+            "usd_per_oz": 2.5945,
+            "usd_per_001_lot": 2.5945,
+            "idr_per_001_lot": 47898.5,
+            "pct_of_atr14_m5_median": 55.33,
+            "pct_of_atr14_m5_p25_lowvol": 82.01
+          },
+          "overnight_1d_short_market": {
+            "pts": 62.47,
+            "usd_per_oz": 0.6247,
+            "usd_per_001_lot": 0.6247,
+            "idr_per_001_lot": 11533.39,
+            "pct_of_atr14_m5_median": 13.32,
+            "pct_of_atr14_m5_p25_lowvol": 19.75
+          }
+        }
+      },
+      "news_window_pm5m": {
+        "spread_effective_pts": 80.0,
+        "slippage_rt_pts": 70.0,
+        "rationale": "Spread menyentuh plafon bot 80 pts + slippage gap/wick NFP/FOMC p90-p95.",
+        "intraday_rt_market": {
+          "pts": 150.0,
+          "usd_per_oz": 1.5,
+          "usd_per_001_lot": 1.5,
+          "idr_per_001_lot": 27691.98,
+          "pct_of_atr14_m5_median": 25.66,
+          "pct_of_atr14_m5_p25_lowvol": 38.28
+        }
+      }
+    },
+    "sangat_buruk": {
+      "label": "Sangat Buruk / Stres (Spread p95 + Pelebaran Stres/Fast-Market + Slippage Ekstrem)",
+      "description": "Skenario stres likuiditas tipis / fast market / pasca-berita: spread p95 M5 + pelebaran stres (+24..45 pts -> 60-90 pts efektif) dan slippage 20-35 pts/sisi (setara p95-p99 contiguous bar gap 28-61 pts).",
+      "order_type_slippage_model": {
+        "limit_entry_extra_slip_pts": 6.0,
+        "stop_entry_base_slip_pts": 28.0,
+        "stop_entry_vol_slope_k": 0.065
+      },
+      "sessions": {
+        "asia_session": {
+          "n_bars_pre_holdout": 22449,
+          "atr14_m5_median_usd": 4.2785,
+          "atr14_m5_p25_usd": 2.8784,
+          "spread_bar_min_pts": 39.0,
+          "subbar_and_vol_uplift_pts": 28.0,
+          "spread_effective_pts": 67.0,
+          "slippage_entry_market_pts": 24.0,
+          "slippage_exit_sl_pts": 24.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 115.0,
+            "usd_per_oz": 1.15,
+            "usd_per_001_lot": 1.15,
+            "idr_per_001_lot": 21230.52,
+            "pct_of_atr14_m5_median": 26.88,
+            "pct_of_atr14_m5_p25_lowvol": 39.95
+          },
+          "overnight_1d_long_market": {
+            "pts": 180.66,
+            "usd_per_oz": 1.8066,
+            "usd_per_001_lot": 1.8066,
+            "idr_per_001_lot": 33352.23,
+            "pct_of_atr14_m5_median": 42.23,
+            "pct_of_atr14_m5_p25_lowvol": 62.76
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 311.98,
+            "usd_per_oz": 3.1198,
+            "usd_per_001_lot": 3.1198,
+            "idr_per_001_lot": 57595.63,
+            "pct_of_atr14_m5_median": 72.92,
+            "pct_of_atr14_m5_p25_lowvol": 108.39
+          },
+          "overnight_1d_short_market": {
+            "pts": 115.0,
+            "usd_per_oz": 1.15,
+            "usd_per_001_lot": 1.15,
+            "idr_per_001_lot": 21230.52,
+            "pct_of_atr14_m5_median": 26.88,
+            "pct_of_atr14_m5_p25_lowvol": 39.95
+          }
+        },
+        "london_core": {
+          "n_bars_pre_holdout": 13320,
+          "atr14_m5_median_usd": 4.2517,
+          "atr14_m5_p25_usd": 2.9828,
+          "spread_bar_min_pts": 36.0,
+          "subbar_and_vol_uplift_pts": 24.0,
+          "spread_effective_pts": 60.0,
+          "slippage_entry_market_pts": 20.0,
+          "slippage_exit_sl_pts": 20.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 100.0,
+            "usd_per_oz": 1.0,
+            "usd_per_001_lot": 1.0,
+            "idr_per_001_lot": 18461.32,
+            "pct_of_atr14_m5_median": 23.52,
+            "pct_of_atr14_m5_p25_lowvol": 33.53
+          },
+          "overnight_1d_long_market": {
+            "pts": 165.66,
+            "usd_per_oz": 1.6566,
+            "usd_per_001_lot": 1.6566,
+            "idr_per_001_lot": 30583.03,
+            "pct_of_atr14_m5_median": 38.96,
+            "pct_of_atr14_m5_p25_lowvol": 55.54
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 296.98,
+            "usd_per_oz": 2.9698,
+            "usd_per_001_lot": 2.9698,
+            "idr_per_001_lot": 54826.44,
+            "pct_of_atr14_m5_median": 69.85,
+            "pct_of_atr14_m5_p25_lowvol": 99.56
+          },
+          "overnight_1d_short_market": {
+            "pts": 100.0,
+            "usd_per_oz": 1.0,
+            "usd_per_001_lot": 1.0,
+            "idr_per_001_lot": 18461.32,
+            "pct_of_atr14_m5_median": 23.52,
+            "pct_of_atr14_m5_p25_lowvol": 33.53
+          }
+        },
+        "london_ny_overlap": {
+          "n_bars_pre_holdout": 11992,
+          "atr14_m5_median_usd": 5.8462,
+          "atr14_m5_p25_usd": 3.919,
+          "spread_bar_min_pts": 36.0,
+          "subbar_and_vol_uplift_pts": 24.0,
+          "spread_effective_pts": 60.0,
+          "slippage_entry_market_pts": 20.0,
+          "slippage_exit_sl_pts": 20.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 100.0,
+            "usd_per_oz": 1.0,
+            "usd_per_001_lot": 1.0,
+            "idr_per_001_lot": 18461.32,
+            "pct_of_atr14_m5_median": 17.11,
+            "pct_of_atr14_m5_p25_lowvol": 25.52
+          },
+          "overnight_1d_long_market": {
+            "pts": 165.66,
+            "usd_per_oz": 1.6566,
+            "usd_per_001_lot": 1.6566,
+            "idr_per_001_lot": 30583.03,
+            "pct_of_atr14_m5_median": 28.34,
+            "pct_of_atr14_m5_p25_lowvol": 42.27
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 296.98,
+            "usd_per_oz": 2.9698,
+            "usd_per_001_lot": 2.9698,
+            "idr_per_001_lot": 54826.44,
+            "pct_of_atr14_m5_median": 50.8,
+            "pct_of_atr14_m5_p25_lowvol": 75.78
+          },
+          "overnight_1d_short_market": {
+            "pts": 100.0,
+            "usd_per_oz": 1.0,
+            "usd_per_001_lot": 1.0,
+            "idr_per_001_lot": 18461.32,
+            "pct_of_atr14_m5_median": 17.11,
+            "pct_of_atr14_m5_p25_lowvol": 25.52
+          }
+        },
+        "ny_afternoon": {
+          "n_bars_pre_holdout": 11161,
+          "atr14_m5_median_usd": 4.7927,
+          "atr14_m5_p25_usd": 3.1406,
+          "spread_bar_min_pts": 41.0,
+          "subbar_and_vol_uplift_pts": 26.0,
+          "spread_effective_pts": 67.0,
+          "slippage_entry_market_pts": 22.0,
+          "slippage_exit_sl_pts": 22.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 111.0,
+            "usd_per_oz": 1.11,
+            "usd_per_001_lot": 1.11,
+            "idr_per_001_lot": 20492.07,
+            "pct_of_atr14_m5_median": 23.16,
+            "pct_of_atr14_m5_p25_lowvol": 35.34
+          },
+          "overnight_1d_long_market": {
+            "pts": 176.66,
+            "usd_per_oz": 1.7666,
+            "usd_per_001_lot": 1.7666,
+            "idr_per_001_lot": 32613.77,
+            "pct_of_atr14_m5_median": 36.86,
+            "pct_of_atr14_m5_p25_lowvol": 56.25
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 307.98,
+            "usd_per_oz": 3.0798,
+            "usd_per_001_lot": 3.0798,
+            "idr_per_001_lot": 56857.18,
+            "pct_of_atr14_m5_median": 64.26,
+            "pct_of_atr14_m5_p25_lowvol": 98.06
+          },
+          "overnight_1d_short_market": {
+            "pts": 111.0,
+            "usd_per_oz": 1.11,
+            "usd_per_001_lot": 1.11,
+            "idr_per_001_lot": 20492.07,
+            "pct_of_atr14_m5_median": 23.16,
+            "pct_of_atr14_m5_p25_lowvol": 35.34
+          }
+        },
+        "rollover_dead": {
+          "n_bars_pre_holdout": 1848,
+          "atr14_m5_median_usd": 3.4714,
+          "atr14_m5_p25_usd": 2.4103,
+          "spread_bar_min_pts": 45.0,
+          "subbar_and_vol_uplift_pts": 45.0,
+          "spread_effective_pts": 90.0,
+          "slippage_entry_market_pts": 35.0,
+          "slippage_exit_sl_pts": 35.0,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 160.0,
+            "usd_per_oz": 1.6,
+            "usd_per_001_lot": 1.6,
+            "idr_per_001_lot": 29538.12,
+            "pct_of_atr14_m5_median": 46.09,
+            "pct_of_atr14_m5_p25_lowvol": 66.38
+          },
+          "overnight_1d_long_market": {
+            "pts": 225.66,
+            "usd_per_oz": 2.2566,
+            "usd_per_001_lot": 2.2566,
+            "idr_per_001_lot": 41659.82,
+            "pct_of_atr14_m5_median": 65.01,
+            "pct_of_atr14_m5_p25_lowvol": 93.62
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 356.98,
+            "usd_per_oz": 3.5698,
+            "usd_per_001_lot": 3.5698,
+            "idr_per_001_lot": 65903.23,
+            "pct_of_atr14_m5_median": 102.83,
+            "pct_of_atr14_m5_p25_lowvol": 148.11
+          },
+          "overnight_1d_short_market": {
+            "pts": 160.0,
+            "usd_per_oz": 1.6,
+            "usd_per_001_lot": 1.6,
+            "idr_per_001_lot": 29538.12,
+            "pct_of_atr14_m5_median": 46.09,
+            "pct_of_atr14_m5_p25_lowvol": 66.38
+          }
+        },
+        "all_active_sessions_weighted": {
+          "n_bars_pre_holdout": 58922,
+          "atr14_m5_median_usd": 4.6889,
+          "atr14_m5_p25_usd": 3.1635,
+          "spread_effective_pts": 63.99,
+          "slippage_rt_market_pts": 43.81,
+          "commission_rt_pts": 0.0,
+          "intraday_rt_market": {
+            "pts": 107.8,
+            "usd_per_oz": 1.078,
+            "usd_per_001_lot": 1.078,
+            "idr_per_001_lot": 19901.04,
+            "pct_of_atr14_m5_median": 22.99,
+            "pct_of_atr14_m5_p25_lowvol": 34.08
+          },
+          "overnight_1d_long_market": {
+            "pts": 173.46,
+            "usd_per_oz": 1.7346,
+            "usd_per_001_lot": 1.7346,
+            "idr_per_001_lot": 32022.74,
+            "pct_of_atr14_m5_median": 36.99,
+            "pct_of_atr14_m5_p25_lowvol": 54.83
+          },
+          "overnight_wed3x_long_market": {
+            "pts": 304.78,
+            "usd_per_oz": 3.0478,
+            "usd_per_001_lot": 3.0478,
+            "idr_per_001_lot": 56266.15,
+            "pct_of_atr14_m5_median": 65.0,
+            "pct_of_atr14_m5_p25_lowvol": 96.34
+          },
+          "overnight_1d_short_market": {
+            "pts": 107.8,
+            "usd_per_oz": 1.078,
+            "usd_per_001_lot": 1.078,
+            "idr_per_001_lot": 19901.04,
+            "pct_of_atr14_m5_median": 22.99,
+            "pct_of_atr14_m5_p25_lowvol": 34.08
+          }
+        }
+      },
+      "news_window_pm5m": {
+        "spread_effective_pts": 120.0,
+        "slippage_rt_pts": 150.0,
+        "rationale": "Stres rilis NFP/FOMC (bar-to-bar gap 94-793 pts, range 44-65 USD).",
+        "intraday_rt_market": {
+          "pts": 270.0,
+          "usd_per_oz": 2.7,
+          "usd_per_001_lot": 2.7,
+          "idr_per_001_lot": 49845.57,
+          "pct_of_atr14_m5_median": 46.18,
+          "pct_of_atr14_m5_p25_lowvol": 68.9
+        }
+      }
+    }
+  },
+  "jensen_inequality_check": {
+    "n_active_bars_with_atr": 58909,
+    "pooled_active_median_atr14_usd": 4.6267,
+    "weighted_session_median_atr14_usd": 4.6889,
+    "by_scenario": {
+      "normal": {
+        "sl_1.0atr": {
+          "weighted_median_atr_R_min": 0.0861,
+          "pooled_bar_median_R_min": 0.0873,
+          "pooled_bar_mean_R_min_jensen": 0.1047,
+          "jensen_uplift_vs_weighted_med_pct": 21.55
+        },
+        "sl_1.5atr": {
+          "weighted_median_atr_R_min": 0.0574,
+          "pooled_bar_median_R_min": 0.0582,
+          "pooled_bar_mean_R_min_jensen": 0.0698,
+          "jensen_uplift_vs_weighted_med_pct": 21.55
+        },
+        "sl_2.0atr": {
+          "weighted_median_atr_R_min": 0.0431,
+          "pooled_bar_median_R_min": 0.0437,
+          "pooled_bar_mean_R_min_jensen": 0.0523,
+          "jensen_uplift_vs_weighted_med_pct": 21.55
+        }
+      },
+      "buruk": {
+        "sl_1.0atr": {
+          "weighted_median_atr_R_min": 0.1332,
+          "pooled_bar_median_R_min": 0.1354,
+          "pooled_bar_mean_R_min_jensen": 0.1623,
+          "jensen_uplift_vs_weighted_med_pct": 21.81
+        },
+        "sl_1.5atr": {
+          "weighted_median_atr_R_min": 0.0888,
+          "pooled_bar_median_R_min": 0.0903,
+          "pooled_bar_mean_R_min_jensen": 0.1082,
+          "jensen_uplift_vs_weighted_med_pct": 21.81
+        },
+        "sl_2.0atr": {
+          "weighted_median_atr_R_min": 0.0666,
+          "pooled_bar_median_R_min": 0.0677,
+          "pooled_bar_mean_R_min_jensen": 0.0811,
+          "jensen_uplift_vs_weighted_med_pct": 21.81
+        }
+      },
+      "sangat_buruk": {
+        "sl_1.0atr": {
+          "weighted_median_atr_R_min": 0.2299,
+          "pooled_bar_median_R_min": 0.2335,
+          "pooled_bar_mean_R_min_jensen": 0.2807,
+          "jensen_uplift_vs_weighted_med_pct": 22.09
+        },
+        "sl_1.5atr": {
+          "weighted_median_atr_R_min": 0.1533,
+          "pooled_bar_median_R_min": 0.1557,
+          "pooled_bar_mean_R_min_jensen": 0.1871,
+          "jensen_uplift_vs_weighted_med_pct": 22.09
+        },
+        "sl_2.0atr": {
+          "weighted_median_atr_R_min": 0.115,
+          "pooled_bar_median_R_min": 0.1168,
+          "pooled_bar_mean_R_min_jensen": 0.1403,
+          "jensen_uplift_vs_weighted_med_pct": 22.09
+        }
+      }
+    }
+  },
+  "account_type_comparison": {
+    "Premium_current_bot": {
+      "contract_size_oz": 100.0,
+      "min_lot": 0.01,
+      "commission_rt_usd_per_lot": 0.0,
+      "commission_rt_pts": 0.0,
+      "published_spread_from_pts": 32.0,
+      "observed_m5_median_pts": 34.0,
+      "normal_rt_active_pts": 40.38,
+      "buruk_rt_active_pts": 62.47
+    },
+    "Pro": {
+      "contract_size_oz": 100.0,
+      "min_lot": 0.01,
+      "commission_rt_usd_per_lot": 0.0,
+      "commission_rt_pts": 0.0,
+      "published_spread_from_pts": 16.0,
+      "est_normal_spread_eff_pts": 20.0,
+      "est_normal_rt_active_pts": 24.0,
+      "est_buruk_rt_active_pts": 44.0,
+      "note": "Estimasi berbasis rasio published min spread HFM Pro (16 pts) vs Premium (32 pts); perlu verifikasi feed MT5 Pro nyata."
+    },
+    "Zero": {
+      "contract_size_oz": 100.0,
+      "min_lot": 0.01,
+      "commission_rt_usd_per_lot": 10.0,
+      "commission_rt_pts": 10.0,
+      "published_spread_from_pts": 6.0,
+      "est_normal_spread_eff_pts": 10.0,
+      "est_normal_rt_active_pts": 24.0,
+      "est_buruk_rt_active_pts": 42.0,
+      "note": "Raw spread HFM Zero (dari 6 pts) + komisi resmi $5/lot/sisi ($10 RT = 10 pts); perlu verifikasi feed MT5 Zero nyata."
+    },
+    "Cent": {
+      "contract_size_oz": 1.0,
+      "min_lot": 0.01,
+      "commission_rt_usd_per_lot": 0.0,
+      "commission_rt_pts": 0.0,
+      "published_spread_from_pts": 32.0,
+      "est_normal_rt_active_pts": 40.38,
+      "note": "Biaya dalam points identik Premium; hanya ukuran kontrak 1 oz/lot (1/100 standar)."
+    }
+  }
+}

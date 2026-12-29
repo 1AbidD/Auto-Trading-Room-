@@ -1,0 +1,126 @@
+{
+  "oco_and_router_consSL_buruk": {
+    "hfm_pre_holdout": {
+      "router_all_filled_consSL_buruk_n": 27688,
+      "router_all_filled_consSL_buruk_mean_R": -0.1246,
+      "router_all_filled_consSL_buruk_ci95": [
+        -0.1719,
+        -0.0706
+      ],
+      "oco_chosen_filled_n": 2498,
+      "oco_chosen_ivt_buruk_mean_R": -0.0346,
+      "oco_chosen_consSL_buruk_mean_R": -0.4105,
+      "oco_chosen_consSL_buruk_ci95": [
+        -0.5019,
+        -0.3049
+      ]
+    },
+    "histdata_6y_pre_holdout": {
+      "router_all_filled_consSL_buruk_n": 54649,
+      "router_all_filled_consSL_buruk_mean_R": -0.3359,
+      "router_all_filled_consSL_buruk_ci95": [
+        -0.355,
+        -0.3151
+      ],
+      "oco_chosen_filled_n": 5245,
+      "oco_chosen_ivt_buruk_mean_R": -0.4042,
+      "oco_chosen_consSL_buruk_mean_R": -0.7863,
+      "oco_chosen_consSL_buruk_ci95": [
+        -0.8234,
+        -0.7496
+      ]
+    }
+  },
+  "histdata_live_year_hour_mc": {
+    "n_trades": 5897,
+    "real_live_buruk_mean_R": -0.3792,
+    "mc_year_hour_50_50_buruk": {
+      "mc_mean_R": -0.3942,
+      "mc_std_R": 0.0168,
+      "real_percentile": 82.4,
+      "emp_pval_greater": 0.17682
+    },
+    "mc_year_hour_side_matched_buruk": {
+      "mc_mean_R": -0.3953,
+      "mc_std_R": 0.0167,
+      "real_percentile": 83.5,
+      "emp_pval_greater": 0.16583
+    },
+    "year_share_in_live_buruk": {
+      "2020": 15.91,
+      "2021": 14.55,
+      "2022": 15.36,
+      "2023": 14.01,
+      "2024": 15.69,
+      "2025": 17.31,
+      "2026": 7.17
+    }
+  },
+  "histdata_atr_proportional_buruk_sensitivity": {
+    "note": "Sensitivity applying 2026 HFM buruk cost-to-ATR ratio (13.32% of ATR14 RT, zero swap) proportionally across 2020-2026",
+    "all_6y_n": 318329,
+    "all_6y_mean_R": -0.0983,
+    "all_6y_ci95": [
+      -0.1142,
+      -0.0814
+    ],
+    "by_year": {
+      "2020": {
+        "n": 50793,
+        "mean_R": -0.1468,
+        "ci95": [
+          -0.188,
+          -0.1069
+        ]
+      },
+      "2021": {
+        "n": 50457,
+        "mean_R": -0.0817,
+        "ci95": [
+          -0.1217,
+          -0.0377
+        ]
+      },
+      "2022": {
+        "n": 50805,
+        "mean_R": -0.0764,
+        "ci95": [
+          -0.1139,
+          -0.0445
+        ]
+      },
+      "2023": {
+        "n": 44120,
+        "mean_R": -0.1298,
+        "ci95": [
+          -0.1728,
+          -0.0909
+        ]
+      },
+      "2024": {
+        "n": 50824,
+        "mean_R": -0.0843,
+        "ci95": [
+          -0.1227,
+          -0.0482
+        ]
+      },
+      "2025": {
+        "n": 50556,
+        "mean_R": -0.0745,
+        "ci95": [
+          -0.1117,
+          -0.0343
+        ]
+      },
+      "2026": {
+        "n": 20774,
+        "mean_R": -0.0994,
+        "ci95": [
+          -0.1643,
+          -0.0325
+        ]
+      }
+    }
+  }
+}
