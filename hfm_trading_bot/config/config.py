@@ -40,11 +40,11 @@ class ConfigError(Exception):
 # --------------------------------------------------------------------------- #
 @dataclass(frozen=True)
 class AccountCredentials:
-    """Kredensial satu akun MT5 (DEMO atau REAL)."""
+    """Kredensial akun MT5 DEMO."""
     login: int
     password: str
     server: str
-    label: str  # "DEMO" atau "REAL", dipakai untuk logging/banner
+    label: str  # dipakai untuk logging/banner
 
 
 @dataclass(frozen=True)
@@ -93,24 +93,15 @@ class TradingConfig:
 @dataclass(frozen=True)
 class AppConfig:
     """Konfigurasi aplikasi lengkap, hasil agregasi semua sub-config."""
-    account_mode: str  # "DEMO" atau "REAL"
+    account_mode: str  # selalu "DEMO"
     demo_credentials: AccountCredentials
     mt5_terminal: MT5TerminalConfig
     risk: RiskConfig
     trading: TradingConfig
-    real_credentials: Optional[AccountCredentials] = None
     log_dir: Path = field(default_factory=lambda: Path("logs"))
 
     def get_active_credentials(self) -> AccountCredentials:
-        """Kembalikan kredensial sesuai account_mode yang aktif."""
-        if self.account_mode == "DEMO":
-            return self.demo_credentials
-        if self.real_credentials is None:
-            raise ConfigError(
-                "Kredensial akun REAL belum diisi di .env (REAL_LOGIN/REAL_PASSWORD/REAL_SERVER "
-                "masih kosong). Isi dulu sebelum menjalankan bot dengan --mode REAL."
-            )
-        return self.real_credentials
+        return self.demo_credentials
 
 
 # --------------------------------------------------------------------------- #
@@ -186,43 +177,15 @@ def load_config(env_path: Optional[str] = None, force_reload: bool = False) -> A
 
     # --- Account mode ---
     account_mode = os.getenv("ACCOUNT_MODE", "DEMO").strip().upper()
-    if account_mode not in ("DEMO", "REAL"):
-        raise ConfigError(
-            f"ACCOUNT_MODE harus 'DEMO' atau 'REAL', dapat: '{account_mode}'"
-        )
+    if account_mode != "DEMO":
+        raise ConfigError(f"ACCOUNT_MODE harus 'DEMO' (akun REAL tidak didukung), dapat: '{account_mode}'")
 
-    # --- Credentials (WAJIB dua-duanya ada, terlepas dari mode aktif,
-    #     supaya validasi konsisten & switching tidak butuh restart env) ---
     demo_creds = AccountCredentials(
         login=int(_require_env("DEMO_LOGIN")),
         password=_require_env("DEMO_PASSWORD"),
         server=_require_env("DEMO_SERVER"),
         label="DEMO",
     )
-
-    # --- Kredensial REAL bersifat OPSIONAL. Kalau kamu belum punya akun REAL
-    #     aktif, biarkan REAL_LOGIN/REAL_PASSWORD/REAL_SERVER kosong di .env --
-    #     bot tetap bisa jalan penuh di mode DEMO. Validasi ketat baru berlaku
-    #     kalau kamu benar-benar coba connect dengan mode REAL (lihat
-    #     AppConfig.get_active_credentials() dan AccountManager._get_credentials()). ---
-    real_login_raw = os.getenv("REAL_LOGIN", "").strip()
-    real_password_raw = os.getenv("REAL_PASSWORD", "").strip()
-    real_server_raw = os.getenv("REAL_SERVER", "").strip()
-
-    if real_login_raw and real_password_raw and real_server_raw:
-        real_creds: Optional[AccountCredentials] = AccountCredentials(
-            login=int(real_login_raw), password=real_password_raw, server=real_server_raw, label="REAL",
-        )
-    else:
-        real_creds = None
-        if account_mode == "REAL":
-            raise ConfigError(
-                "ACCOUNT_MODE=REAL tapi REAL_LOGIN/REAL_PASSWORD/REAL_SERVER belum lengkap diisi di .env."
-            )
-        print(
-            "INFO: Kredensial REAL belum diisi di .env -- ini TIDAK MASALAH kalau kamu baru pakai DEMO. "
-            "Isi nanti kalau sudah siap live trading."
-        )
 
     # --- MT5 terminal ---
     mt5_terminal = MT5TerminalConfig(
@@ -281,7 +244,6 @@ def load_config(env_path: Optional[str] = None, force_reload: bool = False) -> A
     cfg = AppConfig(
         account_mode=account_mode,
         demo_credentials=demo_creds,
-        real_credentials=real_creds,
         mt5_terminal=mt5_terminal,
         risk=risk,
         trading=trading,

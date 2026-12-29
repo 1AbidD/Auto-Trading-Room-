@@ -143,6 +143,10 @@ class ExecutionEngine:
     def _log(self, message: str, level: int = logging.INFO) -> None:
         self.account_manager.log(message, level=level)
 
+    def _order_send(self, request: dict) -> Any:
+        self.account_manager.ensure_demo()
+        return self.mt5.order_send(request)
+
     # ------------------------------------------------------------------ #
     def get_open_positions(self, symbol: str) -> List[OpenPosition]:
         """Ambil posisi terbuka untuk symbol tertentu, dikonversi ke OpenPosition (risk_manager)."""
@@ -249,6 +253,13 @@ class ExecutionEngine:
 
         try:
             volume = self.risk_manager.calculate_position_size(equity, sl_distance, resolution)
+        except TradeBlockedError as e:
+            self._log(f"ORDER DIBLOKIR [{e.reason.value}]: {e}", level=logging.WARNING)
+            self.compliance_guard.audit_log(
+                "ORDER_BLOCKED",
+                {"symbol": resolved_symbol, "direction": direction.value, "reason": e.reason.value, "message": str(e)},
+            )
+            raise
         except RiskManagementError as e:
             self._log(
                 f"Gagal hitung position size untuk {resolved_symbol} -- symbol_info dari broker "
@@ -360,7 +371,7 @@ class ExecutionEngine:
                 "type_filling": filling_mode,
             }
 
-            send_result = self.mt5.order_send(request)
+            send_result = self._order_send(request)
             last_result = send_result
 
             if send_result is None:
@@ -455,7 +466,7 @@ class ExecutionEngine:
                 "tp": pos.tp,
                 "magic": self.magic_number,
             }
-            send_result = self.mt5.order_send(request)
+            send_result = self._order_send(request)
             retcode_done = getattr(self.mt5, "TRADE_RETCODE_DONE", 10009)
 
             success = send_result is not None and send_result.retcode == retcode_done
@@ -530,7 +541,7 @@ class ExecutionEngine:
             "type_filling": filling_mode,
         }
 
-        send_result = self.mt5.order_send(request)
+        send_result = self._order_send(request)
         success = send_result is not None and getattr(send_result, "retcode", None) == retcode_done
 
         result = OrderResult(
@@ -593,7 +604,6 @@ if __name__ == "__main__":
     mock_config = _AppConfig(
         account_mode="DEMO",
         demo_credentials=_Creds(login=111, password="x", server="HFMarkets-Demo", label="DEMO"),
-        real_credentials=_Creds(login=222, password="y", server="HFMarkets-Live", label="REAL"),
         mt5_terminal=_MT5Cfg(terminal_path="/fake/terminal64.exe"),
         risk=_RiskCfg(),
         trading=_TradingCfg(),
@@ -629,7 +639,7 @@ if __name__ == "__main__":
         if name == "XAUUSD.m":
             return SimpleNamespace(
                 name="XAUUSD.m", visible=True, point=0.01,
-                trade_tick_value=1.0, trade_contract_size=100.0,
+                trade_tick_value=1.0, trade_tick_size=0.01, trade_contract_size=100.0,
                 volume_min=0.01, volume_max=50.0, volume_step=0.01,
                 filling_mode=2,
             )
@@ -645,9 +655,9 @@ if __name__ == "__main__":
     from core.risk_manager import ComplianceGuard, RiskConfig, RiskManager
 
     account_manager = AccountManager(mock_config, mt5_module=mock_mt5)
-    account_manager.connect(mode="DEMO", require_interactive_confirm=False)
+    account_manager.connect(mode="DEMO")
     connector = HFM_MT5_Connector(account_manager)
-    connector.connect(mode="DEMO", require_interactive_confirm=False)
+    connector.connect(mode="DEMO")
 
     risk_config = RiskConfig(audit_log_path="/tmp/audit_trail_test.log")
     risk_manager = RiskManager(risk_config)

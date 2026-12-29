@@ -4,6 +4,8 @@ import asyncio
 import copy
 import io
 import json
+import os
+import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -180,10 +182,12 @@ def test_agents_downgrade_and_prompt_injection_fence():
     assert res["action"] == "HOLD"  # downgraded by risk manager
     assert "news" in res["reports"]
 
-    # SELL is never downgraded to HOLD
+    # SELL opens a short, so the veto applies to it too
     res_sell = agents.run_desk(script_llm(action="SELL", verdict="downgrade_to_hold"),
                                "AAPL", "2026-04-20", snap, None, rounds=1)
-    assert res_sell["action"] == "SELL"
+    assert res_sell["trader_action"] == "SELL"
+    assert res_sell["action"] == "HOLD"
+    assert res_sell["portfolio_decision"]["rating"] == "Hold"
 
 
 def test_analyzer_cache_validation_and_invalid_output(tmp_path):
@@ -409,6 +413,22 @@ def test_executor_rejects_real_account_and_latches_halt(tmp_path):
     assert out["outcome"] == "halted"
     assert "trade_mode=2 is not DEMO" in out["reasons"][0]
     assert st.halt_reason() is not None
+    assert f_mt5.sent_orders == []
+
+
+@pytest.mark.parametrize("action", ["BUY", "SELL", "HOLD"])
+def test_executor_refuses_vetoed_decision(tmp_path, action):
+    cfg = ready_auto_cfg(tmp_path)
+    now = datetime.fromtimestamp(1_777_000_010.0, tz=timezone.utc)
+    f_mt5 = FakeMT5(equity=50_000.0)
+    brk = broker.MT5Broker(f_mt5, 12345, "HFMarkets-Demo", "C:/MT5/terminal64.exe", 0)
+    smap = {"AAPL": {"hfm_symbol": "XAUUSD", "verified": True, "auto_eligible": True}}
+    ex = executor.Executor(cfg, store.Store(cfg["_runtime"]), brk, smap, dry_run=False, now=lambda: now)
+
+    # A manual tactic must not get around the veto either
+    out = ex.handle({**valid_decision(now, action), "risk_verdict": "downgrade_to_hold"},
+                    override_tactic="OCO_BRACKET_2WAY")
+    assert out["outcome"] == "skipped" and "veto" in out["reasons"][0]
     assert f_mt5.sent_orders == []
 
 
@@ -759,6 +779,57 @@ def test_rl_actual_risk_amt_and_winning_tactic_not_punished(tmp_path):
     with st._c() as c:
         row = c.execute("SELECT r_mult FROM rl_deals_seen WHERE deal_ticket=102").fetchone()
     assert abs(row["r_mult"] - 2.0) < 1e-6
+
+
+def _write_calendar(path, event_time, age_h):
+    path.write_text(json.dumps([{"name": "NFP", "time_utc": event_time.isoformat(),
+                                 "impact": "high", "symbols": ["XAUUSD"]}]), encoding="utf-8")
+    ts = datetime.now(timezone.utc).timestamp() - age_h * 3600
+    os.utime(path, (ts, ts))
+
+
+def test_check_news_needs_a_calendar_synced_today(tmp_path):
+    from desk import office_workflow
+    now, cal = datetime.now(timezone.utc), tmp_path / "cal.json"
+
+    def rss_down(_):
+        raise OSError("rss down")
+
+    # Synced 2 days ago: headlines alone cannot prove that no release is near
+    _write_calendar(cal, now + timedelta(days=3), age_h=48)
+    stale = office_workflow.check_news("XAUUSD", now, cal, rss_fetcher=lambda t: ["Gold steady"])
+    assert stale["ok"] is False and "kedaluwarsa" in stale["error"]
+
+    _write_calendar(cal, now + timedelta(days=3), age_h=1)
+    fresh = office_workflow.check_news("XAUUSD", now, cal, rss_fetcher=rss_down)
+    assert fresh["ok"] is True and fresh["high_impact_near"] is False
+
+    _write_calendar(cal, now + timedelta(minutes=5), age_h=1)
+    assert office_workflow.check_news("XAUUSD", now, cal, rss_fetcher=rss_down)["high_impact_near"] is True
+
+
+def test_check_news_syncs_a_stale_calendar_and_fails_closed_when_sync_fails(tmp_path, monkeypatch):
+    from desk import office_workflow
+    now, cal, runs = datetime.now(timezone.utc), tmp_path / "config" / "news_calendar.json", []
+    cal.parent.mkdir()
+    monkeypatch.setattr(office_workflow, "ROOT", tmp_path / "agent_desk")
+
+    def offline(cmd, **kw):
+        runs.append(cmd)
+        raise subprocess.TimeoutExpired(cmd, 30)
+
+    monkeypatch.setattr(subprocess, "run", offline)
+    assert office_workflow.check_news("XAUUSD", now, rss_fetcher=lambda t: ["Gold"])["ok"] is False
+
+    def online(cmd, **kw):
+        runs.append(cmd)
+        _write_calendar(cal, now + timedelta(minutes=5), age_h=0)
+
+    monkeypatch.setattr(subprocess, "run", online)
+    res = office_workflow.check_news("XAUUSD", now, rss_fetcher=lambda t: ["Gold"])
+    assert res["ok"] is True and res["high_impact_near"] is True
+    office_workflow.check_news("XAUUSD", now, rss_fetcher=lambda t: ["Gold"])
+    assert len(runs) == 2  # one failed, one good; a fresh calendar is not fetched again
 
 
 def test_office_workflow_signal_hold_no_order_and_never_imports_broker(tmp_path, monkeypatch):
@@ -1155,6 +1226,9 @@ def test_office_state_api_is_read_only_sanitized_and_serves_office_html(tmp_path
     assert "/api/desk/office-runner/stop" in html
     assert "https://cdn.jsdelivr.net/npm/three@" in html
     assert "—" not in html
+    assert 'id="agentSelect"' in html
+    # Drawn first, so the report card stays readable on devices without WebGL.
+    assert html.index('id="webglFallback"') < html.index('id="agentCard"')
     for bad_endpoint in ("/api/desk/execute-demo", "/api/desk/halt", "/api/desk/resume", "/api/positions/close"):
         assert bad_endpoint not in html
 

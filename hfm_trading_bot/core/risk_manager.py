@@ -29,6 +29,8 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
+from agent_desk.desk.executor import size_volume
+
 
 # --------------------------------------------------------------------------- #
 # Logging setup
@@ -60,6 +62,7 @@ class BlockReason(str, Enum):
     OPPOSITE_POSITION = "OPPOSITE_POSITION_DETECTED"
     GAP_ANOMALY = "PRICE_GAP_ANOMALY_DETECTED"
     INVALID_SL_DISTANCE = "INVALID_SL_DISTANCE"
+    MIN_LOT_EXCEEDS_RISK = "MIN_LOT_EXCEEDS_RISK"
 
 
 @dataclass
@@ -93,6 +96,7 @@ class SymbolInfoLite:
     name: str
     point: float
     trade_tick_value: float
+    trade_tick_size: float
     trade_contract_size: float
     volume_min: float
     volume_max: float
@@ -200,7 +204,10 @@ class RiskManager:
             symbol_info: info simbol (tick value, contract size, dsb) dari mt5.symbol_info().
 
         Returns:
-            Volume lot yang sudah dibulatkan ke volume_step broker.
+            Volume lot, dibulatkan TURUN ke volume_step broker.
+
+        Raises:
+            TradeBlockedError: kalau lot minimum broker saja sudah melebihi batas risiko.
         """
         if sl_distance_price <= 0:
             raise TradeBlockedError(
@@ -210,40 +217,32 @@ class RiskManager:
 
         risk_amount = equity * (self.config.risk_percent_per_trade / 100.0)
 
-        # value per point per 1.0 lot
-        value_per_point = (
-            symbol_info.trade_tick_value / symbol_info.point
-            if symbol_info.point > 0
-            else 0.0
-        )
-        if value_per_point <= 0:
+        if min(symbol_info.trade_tick_value, symbol_info.trade_tick_size) <= 0:
             raise RiskManagementError(
-                f"trade_tick_value/point tidak valid untuk symbol {symbol_info.name}"
+                f"trade_tick_value/trade_tick_size tidak valid untuk symbol {symbol_info.name}"
             )
 
-        sl_distance_points = sl_distance_price / symbol_info.point
-        loss_per_lot = sl_distance_points * value_per_point
-
-        if loss_per_lot <= 0:
-            raise RiskManagementError("Kalkulasi loss_per_lot menghasilkan nilai <= 0.")
-
-        raw_volume = risk_amount / loss_per_lot
-
-        # Bulatkan ke volume_step & clamp ke volume_min/volume_max broker
-        step = symbol_info.volume_step
-        volume = max(
-            symbol_info.volume_min,
-            min(
-                symbol_info.volume_max,
-                round(raw_volume / step) * step,
-            ),
+        volume = size_volume(
+            equity, self.config.risk_percent_per_trade, sl_distance_price,
+            {
+                "tick_size": symbol_info.trade_tick_size,
+                "tick_value_loss": symbol_info.trade_tick_value,
+                "volume_min": symbol_info.volume_min,
+                "volume_max": symbol_info.volume_max,
+                "volume_step": symbol_info.volume_step,
+            },
+            lot_cap=symbol_info.volume_max,
         )
-        volume = round(volume, 2)
+        if volume is None:
+            raise TradeBlockedError(
+                BlockReason.MIN_LOT_EXCEEDS_RISK,
+                f"Lot minimum {symbol_info.volume_min} {symbol_info.name} dengan SL {sl_distance_price} "
+                f"melebihi batas risiko {risk_amount:.2f}.",
+            )
 
         logger.info(
             f"[{symbol_info.name}] Position sizing: equity={equity:.2f}, "
-            f"risk={risk_amount:.2f}, sl_points={sl_distance_points:.1f}, "
-            f"raw_volume={raw_volume:.4f} -> final_volume={volume}"
+            f"risk={risk_amount:.2f}, sl_distance={sl_distance_price} -> volume={volume}"
         )
         return volume
 
@@ -552,6 +551,7 @@ if __name__ == "__main__":
         name="XAUUSD",
         point=0.01,
         trade_tick_value=1.0,     # contoh nilai, ambil dari mt5.symbol_info() asli
+        trade_tick_size=0.01,
         trade_contract_size=100.0,
         volume_min=0.01,
         volume_max=50.0,

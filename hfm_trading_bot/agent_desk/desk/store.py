@@ -60,7 +60,11 @@ CREATE TABLE IF NOT EXISTS office_lessons(
   boss_mood TEXT NOT NULL,
   team_defense TEXT NOT NULL,
   boss_reply TEXT NOT NULL,
-  created_at REAL NOT NULL);
+  created_at REAL NOT NULL,
+  ctx TEXT);
+CREATE TABLE IF NOT EXISTS meeting_scores(
+  meeting_id INTEGER PRIMARY KEY, ctx TEXT NOT NULL, proposed TEXT NOT NULL,
+  r_buy REAL NOT NULL, r_sell REAL NOT NULL, calls TEXT NOT NULL, scored_at REAL NOT NULL);
 """
 
 
@@ -72,6 +76,8 @@ class Store:
         self.halt_file = self.dir / "HALT"
         with self._c() as c:
             c.executescript(SCHEMA)
+            if "ctx" not in {r["name"] for r in c.execute("PRAGMA table_info(office_lessons)")}:
+                c.execute("ALTER TABLE office_lessons ADD COLUMN ctx TEXT")
 
     @contextmanager
     def _c(self):
@@ -321,7 +327,7 @@ class Store:
                              net_pnl: float, pips: float, entry_reason: str,
                              what_happened: str, verdict: str, lesson: str,
                              boss_mood: str, team_defense: str, boss_reply: str,
-                             created_at: float | None = None) -> bool:
+                             created_at: float | None = None, ctx: str | None = None) -> bool:
         """Atomically record exactly one loss evaluation per deal_ticket."""
         now_ts = created_at if created_at is not None else time.time()
         with self._c() as c:
@@ -332,18 +338,52 @@ class Store:
                 return False
             c.execute(
                 "INSERT INTO office_lessons(deal_ticket,symbol,closed_at,net_pnl,pips,"
-                "entry_reason,what_happened,verdict,lesson,boss_mood,team_defense,boss_reply,created_at) "
-                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "entry_reason,what_happened,verdict,lesson,boss_mood,team_defense,boss_reply,created_at,ctx) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (int(deal_ticket), symbol, float(closed_at), float(net_pnl), float(pips),
-                 entry_reason, what_happened, verdict, lesson, boss_mood, team_defense, boss_reply, float(now_ts)),
+                 entry_reason, what_happened, verdict, lesson, boss_mood, team_defense, boss_reply, float(now_ts), ctx),
             )
             c.execute("COMMIT")
             return True
 
-    def recent_office_lessons(self, limit: int = 5) -> list[dict]:
+    def recent_office_lessons(self, limit: int = 5, ctx: str | None = None) -> list[dict]:
+        """Newest first; lessons from the same situation as `ctx` come before the rest."""
         with self._c() as c:
-            rows = c.execute("SELECT * FROM office_lessons ORDER BY id DESC LIMIT ?", (int(limit),)).fetchall()
+            rows = c.execute("SELECT * FROM office_lessons ORDER BY (ctx = ?) DESC, id DESC LIMIT ?",
+                             (ctx, int(limit))).fetchall()
         return [dict(r) for r in rows]
+
+    def office_lesson_count(self) -> int:
+        with self._c() as c:
+            return c.execute("SELECT COUNT(*) FROM office_lessons").fetchone()[0]
+
+    def meeting_for_ticket(self, ticket: int) -> dict | None:
+        """The meeting whose order opened this position."""
+        with self._c() as c:
+            r = c.execute("SELECT detail_json FROM office_meetings WHERE EXISTS "
+                          "(SELECT 1 FROM json_each(detail_json, '$.tickets') WHERE value = ?) ORDER BY id DESC LIMIT 1",
+                          (int(ticket),)).fetchone()
+        return json.loads(r["detail_json"]) if r else None
+
+    def unscored_meetings(self, symbol: str, since_ts: float) -> list[dict]:
+        with self._c() as c:
+            rows = c.execute("SELECT id, bar_ts, detail_json FROM office_meetings WHERE symbol=? AND started_at>=? "
+                             "AND json_extract(detail_json, '$.score_plan') IS NOT NULL "
+                             "AND id NOT IN (SELECT meeting_id FROM meeting_scores) ORDER BY id",
+                             (symbol, float(since_ts))).fetchall()
+        return [dict(r) for r in rows]
+
+    def record_meeting_score(self, meeting_id: int, ctx: str, proposed: str, r_buy: float, r_sell: float,
+                             calls: dict, scored_at: float) -> None:
+        with self._c() as c:
+            c.execute("INSERT OR IGNORE INTO meeting_scores VALUES(?,?,?,?,?,?,?)",
+                      (int(meeting_id), ctx, proposed, float(r_buy), float(r_sell), json.dumps(calls), float(scored_at)))
+
+    def meeting_scores(self, limit: int = 500) -> list[dict]:
+        """Latest scores, oldest first; the window lets records follow a changing market."""
+        with self._c() as c:
+            rows = c.execute("SELECT * FROM meeting_scores ORDER BY meeting_id DESC LIMIT ?", (int(limit),)).fetchall()
+        return [{**dict(r), "calls": json.loads(r["calls"])} for r in reversed(rows)]
 
     def set_office_state(self, payload: dict) -> None:
         self.set_kv("office:live_state", json.dumps(payload, default=str))

@@ -144,7 +144,7 @@ class Analyzer:
                     out["deep_model"] = res["local_onnx"]["arch"]
             else:
                 run_cfg = self.cfg
-                if debate_mode == "council" and self.cfg["llm"]["max_calls_per_run"] < 16:
+                if debate_mode == "council" and 0 < self.cfg["llm"]["max_calls_per_run"] < 16:
                     run_cfg = {**self.cfg, "llm": {**self.cfg["llm"], "max_calls_per_run": 16}}
                 factory = self._factory or (lambda: make_llm(run_cfg, self.store, provider_override=prov_override))
                 llm = factory()

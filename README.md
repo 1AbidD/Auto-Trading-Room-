@@ -21,7 +21,8 @@ Repo ini juga menyertakan **14 definisi sub-agent trading** di `.agents/agents/`
 ## Fitur Utama
 
 - **Workflow Kantor Otomatis (`hfm_trading_bot/agent_desk/desk/office_workflow.py`):** memantau candle M5 tertutup, memeriksa spread/berita ±30 menit/jeda/HALT, menjalankan debat multi-tokoh (8 Legenda Forex + Trader + Veto Risiko Paul Tudor Jones), mengeksekusi order DEMO terjaga lewat `Executor`, dan membatalkan order lawan otomatis pada plan 2-arah OCO (`OCO_BRACKET_2WAY`).
-- **Ruangan AI 3D (`/office`):** grafik live M15, tombol kontrol runner (`Jalankan Runner` / `Hentikan Runner`) + log terminal, **Debat Tim Live** (buka posisi, tunggu plan pending, OCO, tutup posisi), **Arsip Hasil Rapat** yang bisa dibuka detailnya, catatan **Pelajar** (profit & rugi) + **Contextual Bandit RL** (`tactics_rl.py`), dan 15 karakter chibi di 5 ruangan (tanpa tombol order, nomor akun, saldo, atau kredensial).
+- **Ruangan AI 3D (`/office`):** grafik live M15, tombol kontrol runner (`Jalankan Runner` / `Hentikan Runner`) + log terminal, **Debat Tim Live** (buka posisi, tunggu plan pending, OCO, tutup posisi), **Arsip Hasil Rapat** yang bisa dibuka detailnya, catatan **Pelajar** (profit & rugi) + **Contextual Bandit RL** (`tactics_rl.py`), dan 15 karakter chibi di 6 ruangan (tanpa tombol order, nomor akun, saldo, atau kredensial). Pilih karakternya untuk melihat rapornya.
+- **Rapor & Belajar (`hfm_trading_bot/agent_desk/desk/scorecard.py`):** setiap rapat, termasuk HOLD dan veto, dinilai dari harga sesudahnya. 8 legenda punya suara yang sama sampai 20 rapat dinilai, lalu bobotnya mengikuti rapor. Hasil belajar hanya memilih taktik atau menahan entry, tidak pernah menaikkan lot atau melewati guard.
 - **Meja Analisis & Kontrol (`/`):** dashboard lengkap 5 tahap analisis, kalender histori trade, backtest lab, ledger eksekusi, pengaturan, dan tombol darurat **HALT** (`hfm_trading_bot/Dashboard.py`).
 
 ---

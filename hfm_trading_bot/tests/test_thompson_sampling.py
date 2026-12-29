@@ -14,7 +14,7 @@ from strategies.base import StrategySignal
 
 @pytest.fixture
 def trust_manager(tmp_path):
-    tm = StrategyTrustManager(vault_path=tmp_path / "vault")
+    tm = StrategyTrustManager(state_path=tmp_path / "trust.json", vault_path=tmp_path / "vault")
     return tm
 
 

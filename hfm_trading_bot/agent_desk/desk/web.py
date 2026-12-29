@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import agents, backtest, local_onnx, market, tactics_rl
+from . import agents, backtest, local_onnx, market, scorecard, tactics_rl
 from .analysis import AnalysisError, Analyzer, TICKER_RE, make_llm
 from .config import ConfigError, LLM_PROVIDERS, ROOT, auto_demo_blockers, load_config, load_env, validate
 from .store import Store
@@ -930,7 +930,21 @@ def api_office_state(body: dict | None = None) -> dict:
             }
             for a in (rl_sum.get("top_arms") or [])[:3]
         ],
-        "lessons_count": len(lessons_rows),
+        "lessons_count": st.office_lesson_count(),
+    }
+    scores = st.meeting_scores()
+    report_cards = scorecard.report_cards(scores)
+    curve: dict[str, list[float]] = {"bos": [], "pemantau": []}
+    for row in scores[-100:]:
+        for who, points in curve.items():
+            r = {"BUY": row["r_buy"], "SELL": row["r_sell"]}.get(row["calls"].get(who), 0.0)
+            points.append(round((points[-1] if points else 0.0) + r, 2))
+    learning = {
+        "scored": len(scores),
+        "pending": len(st.unscored_meetings(symbol, now_utc.timestamp() - 14 * 86400)),
+        "needed": scorecard.MIN_SCORES,
+        "books": len(scores) + pelajar["lessons_count"],
+        "curve": curve,
     }
     planner = {
         "mode": mode,
@@ -1089,6 +1103,16 @@ def api_office_state(body: dict | None = None) -> dict:
         lat = st.latest_analysis(symbol)
         if isinstance(lat, dict) and isinstance(lat.get("persona_debate"), dict):
             pd_meta = lat["persona_debate"]
+    council = None
+    if pd_meta.get("council"):
+        council = {
+            "votes": [{
+                "id": str(c.get("id") or ""), "name": str(c.get("name") or ""), "action": str(c.get("action") or "HOLD"),
+                "weight": report_cards.get(c.get("id"), {}).get("weight", 1.0),
+                "reason": str(c.get("rationale") or "").split(" -> ")[-1].replace("—", ":")[:300],
+            } for c in pd_meta["council"]],
+            "tally": last_m_raw.get("council_tally") if isinstance(last_m_raw, dict) else None,
+        }
     legends = {
         "roster": agents.list_personas(),
         "mode": str(pd_meta.get("mode") or "duel"),
@@ -1110,7 +1134,7 @@ def api_office_state(body: dict | None = None) -> dict:
     raw_debate = live.get("debate_feed")
     debate_feed: list[dict] = []
     if isinstance(raw_debate, list):
-        for item in raw_debate[:10]:
+        for item in raw_debate[:16]:
             if isinstance(item, dict) and item.get("text"):
                 debate_feed.append({
                     "role": str(item.get("role") or "analis"),
@@ -1169,6 +1193,7 @@ def api_office_state(body: dict | None = None) -> dict:
             "bear_summary": str(dj.get("bear_summary") or "").replace("—", ":")[:200],
             "debate_summary": str(dj.get("debate_summary") or "").replace("—", ":")[:220],
             "lessons_used": int(dj.get("lessons_used") or 0),
+            "votes": " · ".join(f"{c.get('name')} {c.get('action')}" for c in pd_m.get("council") or []),
         })
 
     return {
@@ -1202,6 +1227,9 @@ def api_office_state(body: dict | None = None) -> dict:
         "last_meeting": last_meeting,
         "last_evaluation": last_evaluation,
         "recent_lessons": recent_lessons,
+        "learning": learning,
+        "report_cards": report_cards,
+        "council": council,
         "meetings_archive": meetings_archive,
         "debate_feed": debate_feed,
         "pelajar_broadcast": pelajar_broadcast,

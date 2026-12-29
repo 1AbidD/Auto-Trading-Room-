@@ -41,7 +41,6 @@ def mock_app_config(tmp_path) -> AppConfig:
     return AppConfig(
         account_mode="DEMO",
         demo_credentials=AccountCredentials(login=111, password="demo_pass", server="HFMarkets-Demo", label="DEMO"),
-        real_credentials=AccountCredentials(login=222, password="real_pass", server="HFMarkets-Live", label="REAL"),
         mt5_terminal=MT5TerminalConfig(terminal_path=str(fake_terminal)),
         risk=AppRiskConfig(),
         trading=TradingConfig(),
@@ -93,7 +92,7 @@ def mock_mt5() -> MagicMock:
     )
     m.symbol_info.return_value = SimpleNamespace(
         name="XAUUSD.m", visible=True, point=0.01,
-        trade_tick_value=1.0, trade_contract_size=100.0,
+        trade_tick_value=1.0, trade_tick_size=0.01, trade_contract_size=100.0,
         volume_min=0.01, volume_max=50.0, volume_step=0.01, filling_mode=2,
     )
     m.symbol_select.return_value = True
@@ -122,7 +121,7 @@ def connected_account_manager(mock_app_config, mock_mt5):
     from core.account_manager import AccountManager
 
     am = AccountManager(mock_app_config, mt5_module=mock_mt5)
-    am.connect(mode="DEMO", require_interactive_confirm=False)
+    am.connect(mode="DEMO")
     yield am
     am.shutdown()
 
@@ -133,5 +132,5 @@ def connected_connector(connected_account_manager, mock_mt5):
     from core.mt5_connector import HFM_MT5_Connector
 
     connector = HFM_MT5_Connector(connected_account_manager)
-    connector.connect(mode="DEMO", require_interactive_confirm=False)
+    connector.connect(mode="DEMO")
     return connector

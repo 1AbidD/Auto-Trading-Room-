@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -15,7 +17,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
-from . import agents, market
+import pandas as pd
+
+from . import agents, market, scorecard, tactics_rl
 from .analysis import Analyzer, make_llm
 from .config import ROOT, load_env
 
@@ -23,8 +27,10 @@ DEFAULT_SYMBOL = "XAUUSD"
 MEETING_COOLDOWN_S = 15 * 60
 LOSS_COOLDOWN_S = 30 * 60
 NEWS_BLACKOUT_S = 30 * 60
+CALENDAR_MAX_AGE_S = 24 * 3600
 MAX_M5_BAR_AGE_S = 20 * 60
 WIB = timezone(timedelta(hours=7))
+STANCE_CALL = {"bullish": "BUY", "bearish": "SELL", "neutral": "HOLD"}
 
 INITIAL_BOSS_ANGRY_LINE = (
     "Posisi kena rugi! Hentikan dulu, semua kumpul di meja rapat — kita bedah trade ini."
@@ -76,14 +82,28 @@ def _fetch_rss(ticker: str) -> list[str]:
     return items
 
 
+def _calendar_fresh(cal_file: Path, now_utc: datetime) -> bool:
+    return cal_file.exists() and now_utc.timestamp() - cal_file.stat().st_mtime < CALENDAR_MAX_AGE_S
+
+
+def _sync_calendar() -> None:
+    """Refresh the shared calendar; on failure the old file stays and check_news rejects it."""
+    try:
+        subprocess.run([sys.executable, "-m", "scripts.sync_news_calendar"],
+                       cwd=ROOT.parent, capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
 def check_news(ticker: str, now_utc: datetime, calendar_path: Path | None = None,
                rss_fetcher: Callable[[str], list[str]] | None = None) -> dict:
     """Check local high-impact calendar (+/-30m blackout) and live RSS headlines."""
     cal_file = calendar_path or (ROOT.parent / "config" / "news_calendar.json")
+    if calendar_path is None and not _calendar_fresh(cal_file, now_utc):
+        _sync_calendar()
     items: list[str] = []
     near_events: list[str] = []
     high_impact_near = False
-    has_fresh_calendar = False
     cal_ok = False
     cal_err: str | None = None
 
@@ -93,7 +113,7 @@ def check_news(ticker: str, now_utc: datetime, calendar_path: Path | None = None
             if not isinstance(events, list):
                 raise ValueError("news_calendar.json must be a list")
             cal_ok = True
-            for ev in events[:50]:
+            for ev in events:
                 syms = [str(s).upper() for s in (ev.get("symbols") or [])]
                 t_up = ticker.upper()
                 match = (not syms) or (t_up in syms) or ("XAU" in t_up and "USD" in syms)
@@ -108,8 +128,6 @@ def check_news(ticker: str, now_utc: datetime, calendar_path: Path | None = None
                         ev_dt = ev_dt.replace(tzinfo=timezone.utc)
                     delta_s = (ev_dt - now_utc).total_seconds()
                     mins = int(delta_s / 60)
-                    if abs(delta_s) <= 7 * 86400:
-                        has_fresh_calendar = True
                     if impact == "high" and abs(delta_s) <= NEWS_BLACKOUT_S:
                         high_impact_near = True
                         near_events.append(f"{name} ({mins:+d}m)")
@@ -122,23 +140,15 @@ def check_news(ticker: str, now_utc: datetime, calendar_path: Path | None = None
     else:
         cal_err = "news_calendar.json missing"
 
-    rss_ok = False
-    rss_err: str | None = None
     fn_rss = rss_fetcher or _fetch_rss
     try:
         rss_items = fn_rss(ticker) or []
         items.extend(str(x) for x in rss_items[:5] if str(x).strip())
-        rss_ok = True
-    except Exception as e:
-        rss_err = f"rss fetch failed: {type(e).__name__}"
+    except Exception:
+        pass  # headlines are context for the analysts; only the calendar proves no release is near
 
-    ok = cal_ok and (rss_ok or has_fresh_calendar)
-    error = None
-    if not ok:
-        parts = [p for p in (cal_err, rss_err if not rss_ok else None) if p]
-        if cal_ok and not has_fresh_calendar and not rss_ok:
-            parts.append("kalender berita kedaluwarsa dan RSS gagal diakses")
-        error = "; ".join(parts) or "berita gagal dicek"
+    ok = cal_ok and _calendar_fresh(cal_file, now_utc)
+    error = None if ok else (cal_err or "kalender berita kedaluwarsa (sync gagal)")
 
     return {
         "ok": ok,
@@ -149,6 +159,22 @@ def check_news(ticker: str, now_utc: datetime, calendar_path: Path | None = None
     }
 
 
+def _decision_faults(side: str, md: dict) -> list[str]:
+    """What the team could already see at entry and ignored."""
+    faults = []
+    quant = md.get("quant_action")
+    if quant in ("BUY", "SELL") and quant != side:
+        faults.append(f"{side} melawan sinyal quant {quant}")
+    if ("bearish" if side == "BUY" else "bullish") in str(md.get("mtf_alignment") or ""):
+        faults.append(f"{side} melawan tren timeframe besar")
+    regime = (str(md.get("ctx") or "").split("|") + [""])[1]
+    if regime == "bad_timing_chop":
+        faults.append("masuk saat waktunya buruk")
+    if regime == "trend_overextended" and str(md.get("tactic") or "").startswith("MARKET"):
+        faults.append("mengejar harga yang sudah jauh, bukan menunggu pullback")
+    return faults
+
+
 def _heuristic_loss_eval(trade: dict, meeting_detail: dict | None) -> dict:
     md = meeting_detail or {}
     net_pnl = float(trade.get("net_pnl") or 0.0)
@@ -157,7 +183,9 @@ def _heuristic_loss_eval(trade: dict, meeting_detail: dict | None) -> dict:
     entry_reason = str(md.get("debate_summary") or md.get("entry_reason") or f"Sinyal {side} berdasarkan analisa desk.")
     blocked = str(md.get("blocked_reason") or "")
     risk_verdict = str(md.get("risk_verdict") or "approve")
-    violated = (risk_verdict != "approve") or any(
+    faults = _decision_faults(side, md)
+    situation = scorecard.ctx_label(md.get("ctx"))
+    violated = bool(faults) or (risk_verdict != "approve") or any(
         k in blocked.lower() for k in ("stale", "spread", "news", "rilis", "invalid", "berita")
     )
     what_happened = f"Posisi {side} ditutup rugi ({net_pnl:,.2f}, {pips:+.1f} pips) setelah biaya."
@@ -172,14 +200,15 @@ def _heuristic_loss_eval(trade: dict, meeting_detail: dict | None) -> dict:
             "Pertahankan proses, jangan ubah aturan atau naikkan lot."
         )
         lesson = (
-            "Tetap disiplin pada proses yang valid; satu loss akibat varians market "
-            "bukan alasan mengubah aturan atau membalas dendam."
+            f"{side} di {situation} rugi {pips:+.1f} pips padahal prosesnya benar: varians market. "
+            "Jangan ubah aturan atau balas dendam karena satu loss."
         )
     else:
         verdict = "decision_error"
-        team_defense = "Siap Bos, memang ada celah pada keputusan masuk kali ini dan kami catat sebagai evaluasi."
-        boss_reply = "Perbaiki titik masuk di rapat berikutnya. Patuhi jeda 30 menit dan jangan naikkan lot."
-        lesson = f"Evaluasi disiplin filter sebelum entry ({blocked or risk_verdict}); jangan paksakan order saat syarat belum bersih."
+        why = "; ".join(faults) or blocked or risk_verdict
+        team_defense = f"Siap Bos, ini salah kita: {why}."
+        boss_reply = "Ini salah keputusan, bukan salah market. Perbaiki di rapat berikutnya, patuhi jeda 30 menit, jangan naikkan lot."
+        lesson = f"{side} di {situation} rugi {pips:+.1f} pips karena {why}. Lain kali tahan dulu sampai syarat ini bersih."
 
     return {
         "initial_boss_line": INITIAL_BOSS_ANGRY_LINE,
@@ -223,6 +252,8 @@ def evaluate_loss(trade: dict, meeting_detail: dict | None, llm=None) -> dict:
         try:
             r = llm(sys_p, fenced, LOSS_REVIEW_SCHEMA, "quick")
             verdict = r.get("verdict")
+            if verdict == "market_variance" and _decision_faults(str(trade.get("direction") or "-"), meeting_detail or {}):
+                raise ValueError("model excused a decision the recorded facts condemn")
             if verdict in ("decision_error", "market_variance") and all(
                 isinstance(r.get(k), str) and r[k].strip()
                 for k in ("entry_reason", "what_happened", "lesson", "team_defense", "boss_reply")
@@ -501,12 +532,18 @@ class OfficeWorkflow:
             if effective_action != "HOLD"
             else f"Tahan posisi (HOLD). Jaga modal dulu."
         )
+        council = [
+            (c["id"], f"{c['action']}: {str(c.get('rationale') or '').split(' -> ')[-1]}")
+            for c in pd_meta.get("council") or [] if c["id"] != "ptj"  # PTJ sits in the risk chair
+        ]
         turns = [
             ("pemantau", f"Setup quant {q_res.get('action')} terdeteksi pada candle M5 tertutup."),
             ("berita", news_msg),
             ("analis", f"Arah analisis {a_res.get('action') or 'HOLD'} (status {a_res.get('status')})."),
-            (bull_id, f"BULL: {a_res.get('bull_summary') or 'Struktur mendukung sisi naik.'}"),
-            (bear_id, f"BEAR: {a_res.get('bear_summary') or 'Waspada pembalikan di area resistensi/support.'}"),
+            *(council or [
+                (bull_id, f"BULL: {a_res.get('bull_summary') or 'Struktur mendukung sisi naik.'}"),
+                (bear_id, f"BEAR: {a_res.get('bear_summary') or 'Waspada pembalikan di area resistensi/support.'}"),
+            ]),
             ("trader", f"Proposal {a_res.get('trader_action') or '-'}: {a_res.get('debate_summary') or 'Ikuti konfirmasi harga.'}"),
             ("pelajar", f"Pengingat buat semua: {last_note}"),
             ("risk", risk_msg),
@@ -572,6 +609,37 @@ class OfficeWorkflow:
             for rid, txt in turns
         ]
 
+    def _score_meetings(self, closed_bars, now_utc: datetime) -> None:
+        """Grade past meetings once the market has answered them; unanswered ones wait for later candles."""
+        pending = self.store.unscored_meetings(self.symbol, now_utc.timestamp() - 14 * 86400)
+        if not pending:
+            return
+        if self._bar_fetcher is None and pd.Timestamp(pending[0]["bar_ts"]) < closed_bars.index[0]:
+            closed_bars = market.fetch_mt5_bars(self.symbol, timeframe="M5", count=5000).iloc[:-1]
+        for m in pending:
+            bar_ts, d = pd.Timestamp(m["bar_ts"]), json.loads(m["detail_json"])
+            if bar_ts < closed_bars.index[0]:
+                continue
+            res = scorecard.side_results(closed_bars[closed_bars.index > bar_ts], **d["score_plan"])
+            if res is None:
+                continue
+            self.store.record_meeting_score(m["id"], d["ctx"], d["quant_action"], *res, d["calls"], now_utc.timestamp())
+            self._record_heartbeat(
+                now_utc, "BELAJAR", "meeting_scored",
+                f"Rapat #{m['id']} dinilai: BUY {res[0]:+.1f}R, SELL {res[1]:+.1f}R; Bos memutuskan {d['calls']['bos']}",
+            )
+
+    def _lessons_for(self, ctx: str, side: str) -> list[str]:
+        """What the desk knows about this situation: measured results first, then notes from similar trades."""
+        rows = self.store.meeting_scores()
+        facts = []
+        for s in (side, "SELL" if side == "BUY" else "BUY"):
+            n, avg_r = scorecard.setup_record(rows, ctx, s)
+            if n >= 3:
+                facts.append(f"Rapor: {s} di {scorecard.ctx_label(ctx)} sudah {n}x dinilai, rata-rata {avg_r:+.2f}R.")
+        notes = [str(r["lesson"]) for r in self.store.recent_office_lessons(5, ctx) if r.get("lesson")]
+        return (facts + notes)[:5]
+
     def _latest_meeting_detail(self) -> dict | None:
         rows = self.store.office_meetings(1)
         if not rows or not rows[0].get("detail_json"):
@@ -611,8 +679,11 @@ class OfficeWorkflow:
             closed_at = float(_get(d, "closed_at", _get(d, "time", now_utc.timestamp())) or now_utc.timestamp())
             cur = str(_get(d, "currency", stats.get("currency") or "") or "")
             is_sl = "[sl]" in str(_get(d, "comment", "") or "").lower() or net_pnl < 0
+            md = self.store.meeting_for_ticket(int(_get(d, "position_id", 0) or 0)) or self._latest_meeting_detail() or {}
 
-            if deal_tkt not in seen_set:
+            # The reader returns the last 24 hours, so yesterday's deals show up again after midnight WIB.
+            closed_today = self._wib_day_key(datetime.fromtimestamp(closed_at, timezone.utc)) == self._wib_day_key(now_utc)
+            if deal_tkt not in seen_set and closed_today:
                 stats["trades"] = int(stats.get("trades", 0)) + 1
                 if is_sl:
                     stats["sl_count"] = int(stats.get("sl_count", 0)) + 1
@@ -637,7 +708,7 @@ class OfficeWorkflow:
                 ev = evaluate_loss(
                     {"symbol": sym, "direction": direction, "net_pnl": net_pnl,
                      "pips": pips, "comment": str(_get(d, "comment", "") or "")},
-                    self._latest_meeting_detail(),
+                    md,
                     llm=llm_client,
                 )
                 inserted = self.store.record_office_lesson(
@@ -654,6 +725,7 @@ class OfficeWorkflow:
                     team_defense=ev["team_defense"],
                     boss_reply=ev["boss_reply"],
                     created_at=now_utc.timestamp(),
+                    ctx=md.get("ctx"),
                 )
                 if inserted:
                     cd_until = closed_at + LOSS_COOLDOWN_S
@@ -667,7 +739,7 @@ class OfficeWorkflow:
                         headline=(
                             "Bos marah sebentar, tapi melihat alasan tim masuk akal (varians market)."
                             if ev["boss_mood"] == "calmed"
-                            else "Bos marah & minta evaluasi disiplin sebelum entry berikutnya."
+                            else "Bos marah: kali ini keputusannya yang salah, bukan market."
                         ),
                         last_eval=ev_out,
                         pelajar_broadcast=b_msg,
@@ -680,12 +752,14 @@ class OfficeWorkflow:
                 existing_tickets = {int(r["deal_ticket"]) for r in self.store.recent_office_lessons(50)}
                 if deal_tkt in existing_tickets:
                     continue
-                md = self._latest_meeting_detail() or {}
                 verdict = "good_win" if net_pnl > 0 else "breakeven"
                 entry_reason = str(md.get("debate_summary") or md.get("entry_reason") or f"Sinyal {direction} sesuai aturan desk.")[:400]
                 what_happened = f"Posisi {direction} ditutup {'untung' if net_pnl > 0 else 'impas'} ({net_pnl:+,.2f} {cur}, {pips:+.1f} pips) setelah biaya."[:400]
+                faults = _decision_faults(direction, md)
+                situation = scorecard.ctx_label(md.get("ctx"))
                 lesson = (
-                    f"Setup {direction} ({pips:+.1f} pips) berhasil karena patuh aturan risiko dan tunggu konfirmasi; pertahankan disiplin."
+                    (f"{direction} di {situation} untung {pips:+.1f} pips, tapi {'; '.join(faults)}: ini keberuntungan, jangan ditiru."
+                     if faults else f"{direction} di {situation} untung {pips:+.1f} pips dengan proses yang benar; setup ini layak diulang.")
                     if net_pnl > 0
                     else f"Posisi {direction} berakhir impas ({pips:+.1f} pips); risiko terkendali tanpa melanggar batas."
                 )[:300]
@@ -703,6 +777,7 @@ class OfficeWorkflow:
                     team_defense="Pelajar catat buat semua: disiplin setup & risiko kali ini berhasil.",
                     boss_reply="Bagus, prosesnya benar. Pertahankan disiplin, jangan overconfident.",
                     created_at=now_utc.timestamp(),
+                    ctx=md.get("ctx"),
                 )
                 if inserted:
                     b_msg = f"Pelajar catat buat semua ({'BENAR' if net_pnl > 0 else 'IMPAS'} #{deal_tkt}): {lesson[:130]}"
@@ -832,6 +907,11 @@ class OfficeWorkflow:
             self._record_heartbeat(now_utc, "PANTAU", "insufficient_bars", msg, is_error=True)
             return {"stage": "PANTAU", "outcome": "insufficient_bars", "evaluations": evals}
 
+        try:
+            self._score_meetings(closed_bars, now_utc)
+        except Exception as e:  # learning must never stop the desk
+            self._record_heartbeat(now_utc, "BELAJAR", "scoring_error", f"Penilaian rapat dilewati: {type(e).__name__}", is_error=True)
+
         bar_ts_raw = closed_bars.index[-1]
         bar_ts = str(bar_ts_raw)
         bar_dt_utc = _bar_to_utc(bar_ts_raw, self.cfg, has_live_attr)
@@ -959,8 +1039,10 @@ class OfficeWorkflow:
 
         news_fn = self._news_checker or check_news
         news_res = news_fn(self.symbol, now_utc)
-        lessons_rows = self.store.recent_office_lessons(5)
-        lessons = [str(r["lesson"]) for r in lessons_rows if r.get("lesson")]
+        session = tactics_rl.classify_session(now_utc)[0]
+        regime = tactics_rl.classify_regime(snap, q_res["action"], None, session, max_spread)[0]
+        ctx = f"{session}|{regime}|{q_res['action']}"
+        lessons = self._lessons_for(ctx, q_res["action"])
 
         self._save_live_state(
             now_utc, "RAPAT", f"Rapat dimulai untuk {self.symbol} ({bar_ts})",
@@ -984,7 +1066,7 @@ class OfficeWorkflow:
             news=news_res.get("items") or None,
             force=True,
             engine=engine,
-            debate_mode="duel",
+            debate_mode="council",
             lessons=lessons or None,
         )
 
@@ -1003,6 +1085,17 @@ class OfficeWorkflow:
             blocked_reason = f"rilis penting dalam ±30 menit ({', '.join(news_res.get('near_events') or [])})"
         elif self.store.halt_reason():
             blocked_reason = f"HALT aktif ({self.store.halt_reason()})"
+
+        # What the desk has learned may only turn a trade into HOLD, never create or enlarge one.
+        scores = self.store.meeting_scores()
+        council = (a_res.get("persona_debate") or {}).get("council") or []
+        votes = scorecard.tally(council, scorecard.report_cards(scores)) if council else None
+        if blocked_reason is None and raw_action in ("BUY", "SELL"):
+            n, avg_r = scorecard.setup_record(scores, ctx, raw_action)
+            if votes and votes[raw_action] < max(votes.values()):
+                blocked_reason = "suara dewan tidak mendukung ({})".format(", ".join(f"{k} {v:g}" for k, v in votes.items()))
+            elif scorecard.setup_refused(n, avg_r):
+                blocked_reason = f"{raw_action} di {scorecard.ctx_label(ctx)} sudah {n}x dinilai, rata-rata {avg_r:+.2f}R"
 
         effective_action = "HOLD" if (blocked_reason or raw_action not in ("BUY", "SELL")) else raw_action
 
@@ -1066,10 +1159,33 @@ class OfficeWorkflow:
             "persona_debate": pd_meta,
             "blocked_reason": blocked_reason,
             "lessons_used": len(lessons),
+            "lessons": lessons,
+            "ctx": ctx,
+            "council_tally": votes,
+            "mtf_alignment": ((a_res.get("technical") or {}).get("mtf_context") or {}).get("alignment"),
+            "tactic": ((ex_res or {}).get("tactical_plan") or a_res.get("tactical_plan") or {}).get("tactic"),
+            "tickets": (ex_res or {}).get("tickets") or [],
             "news_ok": bool(news_res.get("ok")),
             "news_high_impact_near": bool(news_res.get("high_impact_near")),
             "rl_unavailable": any("tactics_rl unavailable" in str(w) for w in (a_res.get("warnings") or [])),
         }
+        if a_res.get("status") == "ok":
+            reports = a_res.get("reports") or {}
+            leg = next(iter((a_res.get("tactical_plan") or {}).get("legs") or []), None)
+            detail["score_plan"] = {
+                "entry": snap["close"],
+                "sl_dist": abs(leg["entry_price"] - leg["sl"]) if leg else snap["atr14"] * float(self.cfg["risk"]["sl_atr_mult"]),
+                "rr": float(leg["tp_rr"] if leg else self.cfg["risk"]["tp_rr"]),
+                "spread": max(0.0, snap["ask"] - snap["bid"]),
+            }
+            detail["calls"] = {
+                "pemantau": q_res["action"],
+                **{agent: STANCE_CALL[reports[k]["stance"]] for agent, k in (("analis", "technical"), ("berita", "news")) if k in reports},
+                **{c["id"]: c["action"] for c in council},
+                "trader": a_res["trader_action"],
+                "risk": "HOLD" if a_res["risk_verdict"] == "downgrade_to_hold" else a_res["trader_action"],
+                "bos": effective_action,
+            }
         self.store.update_office_meeting(
             mid,
             finished_at=time.time(),
@@ -1119,6 +1235,9 @@ class OfficeWorkflow:
             bubbles[bull_id] = f"BULL: {str(a_res.get('bull_summary') or '')[:140]}"
         if bear_id in bubbles:
             bubbles[bear_id] = f"BEAR: {str(a_res.get('bear_summary') or '')[:140]}"
+        for turn in open_debate:
+            if turn["role"] in {c["id"] for c in council}:
+                bubbles[turn["role"]] = turn["text"]
         bubbles["pelajar"] = p_bcast
         self._save_live_state(
             now_utc, "PANTAU", headline,

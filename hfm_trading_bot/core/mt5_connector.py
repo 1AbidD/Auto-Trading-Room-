@@ -78,6 +78,7 @@ class SymbolResolution:
     resolved: str            # symbol asli di broker, mis. "EURUSD.m"
     point: float
     trade_tick_value: float
+    trade_tick_size: float
     trade_contract_size: float
     volume_min: float
     volume_max: float
@@ -128,11 +129,9 @@ class HFM_MT5_Connector:
         self._active_mode: Optional[str] = None
 
     # ------------------------------------------------------------------ #
-    def connect(self, mode: Optional[str] = None, require_interactive_confirm: bool = True) -> ConnectionResult:
+    def connect(self, mode: Optional[str] = None) -> ConnectionResult:
         """Delegasikan koneksi ke AccountManager (yang sudah handle safety guard)."""
-        result = self.account_manager.connect(
-            mode=mode, require_interactive_confirm=require_interactive_confirm
-        )
+        result = self.account_manager.connect(mode=mode)
         self._connection_result = result
         self._active_mode = result.mode
         self.mt5 = self.account_manager.mt5
@@ -165,7 +164,7 @@ class HFM_MT5_Connector:
                         f"(tunggu {wait_time:.1f}s)...")
             time.sleep(wait_time)
             try:
-                self.connect(mode=self._active_mode, require_interactive_confirm=False)
+                self.connect(mode=self._active_mode)
                 logger.info("Auto-reconnect BERHASIL.")
                 return
             except AccountManagerError as exc:
@@ -236,6 +235,7 @@ class HFM_MT5_Connector:
                 resolved=candidate,
                 point=info.point,
                 trade_tick_value=info.trade_tick_value,
+                trade_tick_size=info.trade_tick_size,
                 trade_contract_size=info.trade_contract_size,
                 volume_min=info.volume_min,
                 volume_max=info.volume_max,
@@ -382,7 +382,6 @@ if __name__ == "__main__":
     mock_config = _AppConfig(
         account_mode="DEMO",
         demo_credentials=_Creds(login=111, password="x", server="HFMarkets-Demo", label="DEMO"),
-        real_credentials=_Creds(login=222, password="y", server="HFMarkets-Live", label="REAL"),
         mt5_terminal=_MT5Cfg(terminal_path="/fake/terminal64.exe"),
         risk=_RiskCfg(),
         trading=_TradingCfg(),
@@ -411,7 +410,7 @@ if __name__ == "__main__":
         if name == "XAUUSD.m":
             return SimpleNamespace(
                 name="XAUUSD.m", visible=True, point=0.01,
-                trade_tick_value=1.0, trade_contract_size=100.0,
+                trade_tick_value=1.0, trade_tick_size=0.01, trade_contract_size=100.0,
                 volume_min=0.01, volume_max=50.0, volume_step=0.01,
                 filling_mode=2,  # IOC bit set
             )
@@ -433,7 +432,7 @@ if __name__ == "__main__":
     connector = HFM_MT5_Connector(am)
 
     print("=== Connect ===")
-    connector.connect(mode="DEMO", require_interactive_confirm=False)
+    connector.connect(mode="DEMO")
 
     print("\n=== Resolve symbol XAUUSD (harus ketemu XAUUSD.m) ===")
     res = connector.resolve_symbol("XAUUSD")

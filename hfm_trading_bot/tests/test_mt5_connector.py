@@ -43,7 +43,7 @@ class TestSymbolResolution:
 class TestFillingModeDetection:
     def test_ioc_selected_when_supported(self, connected_connector, mock_mt5):
         mock_mt5.symbol_info.return_value = SimpleNamespace(
-            name="XAUUSD.m", visible=True, point=0.01, trade_tick_value=1.0,
+            name="XAUUSD.m", visible=True, point=0.01, trade_tick_value=1.0, trade_tick_size=0.01,
             trade_contract_size=100.0, volume_min=0.01, volume_max=50.0,
             volume_step=0.01, filling_mode=2,  # bit IOC
         )
@@ -52,7 +52,7 @@ class TestFillingModeDetection:
 
     def test_fok_selected_when_only_fok_supported(self, connected_connector, mock_mt5):
         mock_mt5.symbol_info.return_value = SimpleNamespace(
-            name="XAUUSD.m", visible=True, point=0.01, trade_tick_value=1.0,
+            name="XAUUSD.m", visible=True, point=0.01, trade_tick_value=1.0, trade_tick_size=0.01,
             trade_contract_size=100.0, volume_min=0.01, volume_max=50.0,
             volume_step=0.01, filling_mode=1,  # bit FOK saja
         )
@@ -61,7 +61,7 @@ class TestFillingModeDetection:
 
     def test_fallback_to_return_when_no_bits_set(self, connected_connector, mock_mt5):
         mock_mt5.symbol_info.return_value = SimpleNamespace(
-            name="XAUUSD.m", visible=True, point=0.01, trade_tick_value=1.0,
+            name="XAUUSD.m", visible=True, point=0.01, trade_tick_value=1.0, trade_tick_size=0.01,
             trade_contract_size=100.0, volume_min=0.01, volume_max=50.0,
             volume_step=0.01, filling_mode=0,  # tidak ada bit
         )

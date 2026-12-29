@@ -46,3 +46,6 @@ hfm_trading_bot/.claude/
 *.joblib
 *.pdf
 hfm_trading_bot/ml_pipeline/data/*.csv
+
+# Downloaded data, re-synced every 24 h (a git checkout would make a stale copy look fresh)
+hfm_trading_bot/config/news_calendar.json

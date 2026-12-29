@@ -278,6 +278,7 @@ def main(argv=None) -> int:
                             )
                             out_rows.append({
                                 "deal_ticket": int(getattr(d, "ticket", 0)),
+                                "position_id": pid,
                                 "symbol": str(getattr(d, "symbol", a.symbol)),
                                 "direction": direction,
                                 "open_price": float(getattr(ent, "price", 0.0) or 0.0) if ent else None,

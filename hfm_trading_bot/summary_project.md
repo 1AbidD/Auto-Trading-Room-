@@ -53,8 +53,7 @@ hfm_trading_bot/
 
 ### 1. Koneksi & Safety Akun
 - Auto-connect ke MT5, auto-detect symbol suffix broker (`.m`, `.b`, dll) dan filling mode (IOC/FOK/RETURN).
-- Switch DEMO/REAL dengan validasi ketat — `trade_mode` dicek setelah connect, auto-abort kalau tidak sesuai yang diminta.
-- Konfirmasi manual wajib (ketik `"SAYA YAKIN LIVE"`) sebelum bot boleh live trading di akun REAL.
+- Khusus akun DEMO — `trade_mode` dicek setelah connect dan sebelum setiap order, auto-abort kalau akun yang aktif bukan DEMO.
 - Lock file (`run_bot.lock`) mencegah 2 instance bot jalan bersamaan ke akun yang sama — akar masalah bug "double order".
 
 ### 2. Sinyal Trading
@@ -92,7 +91,7 @@ hfm_trading_bot/
 | `train_export_onnx.py` | Training XGBoost + cross-validation, export ke model `.onnx` |
 
 ### 7. Multi-Strategy Live Engine (SNR, FVG, OB, Liquidity, Elliott Wave)
-- Menjalankan multi-strategi secara **real-time live** langsung ke akun MT5 (DEMO / REAL) dengan eksekusi independen.
+- Menjalankan multi-strategi secara **real-time live** langsung ke akun MT5 DEMO dengan eksekusi independen.
 - **5 Strategi Utama**:
   - **SNR**: Support & Resistance bounce / rejection candle.
   - **FVG**: Fair Value Gap / Imbalance 3-candle price action fill.
@@ -108,7 +107,7 @@ Dashboard lokal modern (`http://localhost:5000`), auto-refresh tiap 4 detik, ber
 - **Info akun live**: balance, equity, floating P/L, mode DEMO/REAL.
 - **Matriks Performa Strategi**: Kartu ringkasan win rate %, profit, total trade, dan switch toggle ON/OFF untuk masing-masing strategi.
 - **Posisi Terbuka Real-Time**: Tampilan label strategi per posisi, tombol manual **Close** per order, dan tombol **Close All Positions** (Emergency).
-- **Kontrol Bot Lengkap**: Start (DEMO / REAL dengan konfirmasi pengaman), Stop, dan live terminal log.
+- **Kontrol Bot Lengkap**: Start (khusus DEMO), Stop, dan live terminal log.
 - **Kalender Berita & Auto-Sync**: Jadwal high-impact news, status blackout, dan tombol **Sync News** langsung dari UI.
 
 ### 9. Kalender Berita

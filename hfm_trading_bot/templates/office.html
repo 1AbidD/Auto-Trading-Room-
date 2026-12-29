@@ -16,6 +16,7 @@
   </script>
   <style>
     :root {
+      color-scheme: dark;
       --bg-deep: #09101C;
       --bg: #0C1423;
       --surface: #131F35;
@@ -627,7 +628,7 @@
       font-size: 0.75rem;
       line-height: 1.38;
       color: var(--ink);
-      background: var(--surface-2);
+      background: var(--surface-hi);
       border: 1px solid var(--border);
       border-radius: var(--r-sm);
       padding: 8px 9px;
@@ -669,7 +670,7 @@
       gap: 2px;
       cursor: pointer;
     }
-    .debate-btn:hover { background: var(--surface-2); }
+    .debate-btn:hover { background: var(--surface-hi); }
     .debate-btn:focus-visible { outline: 2px solid var(--cobalt-label); outline-offset: -2px; }
     .debate-speaker {
       font-family: var(--font-mono);
@@ -698,7 +699,7 @@
       overflow-y: auto;
     }
     .archive-card {
-      background: var(--surface-2);
+      background: var(--surface-hi);
       border: 1px solid var(--border);
       border-radius: var(--r-sm);
     }
@@ -869,6 +870,37 @@
     .bubble[data-mood="calmed"] .bubble-role { color: var(--emerald-label); }
     .bubble[hidden] { display: none; }
 
+    /* Agent report card: beside the person on wide stages, bottom sheet on narrow ones */
+    .agent-card {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 296px;
+      max-height: calc(100% - 20px);
+      overflow-y: auto;
+      padding: 12px 14px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+    .agent-card[hidden] { display: none; }
+    .agent-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .agent-card h2 { margin: 0; font-size: 1.05rem; }
+    .agent-card h3 { margin: 12px 0 3px; font-size: 0.8125rem; color: var(--cobalt-label); }
+    .agent-card p { margin: 0 0 4px; overflow-wrap: anywhere; }
+    .agent-card .agent-job, .agent-card .agent-note { color: var(--muted); }
+    .agent-card .agent-note { font-size: 0.75rem; margin-top: 8px; }
+    .agent-stats { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
+    .agent-stats dt { color: var(--muted); }
+    .agent-stats dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .agent-calls { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.75rem; }
+    .agent-calls li { padding: 2px 6px; border: 1px solid currentColor; border-radius: var(--r-sm); }
+    .shell.is-portrait .agent-card { top: auto; bottom: 10px; left: 10px; width: auto; max-height: 58%; }
+    @media (max-width: 959px) { .agent-card { top: auto; bottom: 10px; left: 10px; width: auto; max-height: 58%; } }
+    .agent-pick { align-self: center; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+
     /* Stage corner legend */
     .room-caption {
       position: absolute;
@@ -897,9 +929,7 @@
     .ctrl-row {
       display: flex;
       gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: thin;
-      padding-bottom: 2px;
+      flex-wrap: wrap;
     }
 
     .btn-ctrl {
@@ -1061,9 +1091,9 @@
         <section class="legends-panel" aria-label="Dewan 8 Tokoh Legenda Forex">
           <div class="health-head">
             <h2 class="health-title">Dewan 8 Tokoh Legenda</h2>
-            <span class="tag tag-demo" id="legendsModeTag">DUEL</span>
+            <span class="tag tag-demo" id="legendsModeTag">DEWAN</span>
           </div>
-          <p class="health-detail" id="legendsMatchup">Otomatis memilih 2 tokoh saat rapat M5 dimulai · Risk: Paul Tudor Jones</p>
+          <p class="health-detail" id="legendsMatchup">Semua tokoh memilih saat rapat dimulai.</p>
           <ul class="legends-grid" id="legendsGrid"></ul>
         </section>
 
@@ -1090,7 +1120,7 @@
         <section class="pelajar-panel" aria-label="Pelajar RL dan buku pelajaran">
           <div class="health-head">
             <h2 class="health-title">Pelajar · RL &amp; Pelajaran</h2>
-            <span class="tag tag-signal" id="pelajarDealsTag">0 deal RL</span>
+            <span class="tag tag-signal" id="pelajarDealsTag">0 rapat dinilai</span>
           </div>
           <p class="health-detail" id="pelajarSummary">Memuat statistik bandit RL dan pelajaran evaluasi...</p>
           <p class="pelajar-bcast" id="pelajarBroadcast">Pelajar siap mencatat hasil trade benar atau salah untuk tim.</p>
@@ -1113,22 +1143,25 @@
 
       <div class="office-column">
         <section class="office-stage" aria-label="Kantor 3D isometrik HFM Desk">
-          <canvas id="officeCanvas" aria-label="Tampilan 3D kantor HFM Desk dengan 5 ruangan dan 15 karakter chibi"></canvas>
-          <div class="room-caption" id="roomCaption">5 Ruang · 15 Agen (Tim Inti + Pelajar + Planner + 8 Legenda)</div>
-          <div class="bubble-layer" id="bubbleLayer" aria-live="polite">
+          <canvas id="officeCanvas" aria-label="Kantor 3D HFM Desk dengan 15 agen. Pilihan Lihat agen di bawah membuka rapor yang sama tanpa mouse."></canvas>
+          <div class="room-caption" id="roomCaption">Pilih orangnya untuk melihat rapornya</div>
+          <div class="bubble-layer" id="bubbleLayer">
             <div class="bubble" id="focusBubble" hidden>
               <span class="bubble-role" id="focusBubbleRole">Pemantau</span>
               <span id="focusBubbleText">-</span>
             </div>
-            <div class="bubble" id="bossBubble" hidden>
-              <span class="bubble-role" id="bossBubbleRole">Bos</span>
-              <span id="bossBubbleText">-</span>
-            </div>
           </div>
           <div class="webgl-fallback" id="webglFallback" hidden>
             <strong>Tampilan 3D tidak tersedia</strong>
-            <span id="webglFallbackMsg">WebGL atau Three.js CDN gagal dimuat. Panel status runner tetap aktif.</span>
+            <span id="webglFallbackMsg">WebGL atau Three.js CDN gagal dimuat. Panel status dan rapor agen tetap berjalan.</span>
           </div>
+          <section class="agent-card" id="agentCard" aria-labelledby="agentCardName" hidden>
+            <div class="agent-card-head">
+              <h2 id="agentCardName">-</h2>
+              <button type="button" class="btn-retry" id="closeAgentCardBtn">Tutup</button>
+            </div>
+            <div id="agentCardBody"></div>
+          </section>
         </section>
 
         <nav class="controls-bar" aria-label="Kontrol tampilan kantor 3D">
@@ -1136,28 +1169,14 @@
             <button type="button" class="btn-ctrl" data-cam="all" aria-pressed="true">Semua</button>
             <button type="button" class="btn-ctrl" data-cam="meeting" aria-pressed="false">Rapat</button>
             <button type="button" class="btn-ctrl" data-cam="work" aria-pressed="false">Kerja</button>
+            <button type="button" class="btn-ctrl" data-cam="learn" aria-pressed="false">Belajar</button>
             <button type="button" class="btn-ctrl" data-cam="boss" aria-pressed="false">Bos</button>
             <button type="button" class="btn-ctrl btn-pause" id="pauseMotionBtn" aria-pressed="false">Jeda Gerak</button>
           </div>
-          <div class="ctrl-row" role="group" aria-label="Fokus tim inti">
-            <button type="button" class="btn-ctrl" data-role="pemantau" aria-pressed="true">Pemantau</button>
-            <button type="button" class="btn-ctrl" data-role="berita" aria-pressed="false">Berita</button>
-            <button type="button" class="btn-ctrl" data-role="analis" aria-pressed="false">Analis</button>
-            <button type="button" class="btn-ctrl" data-role="trader" aria-pressed="false">Trader</button>
-            <button type="button" class="btn-ctrl" data-role="pelajar" aria-pressed="false">Pelajar</button>
-            <button type="button" class="btn-ctrl" data-role="planner" aria-pressed="false">Planner</button>
-            <button type="button" class="btn-ctrl" data-role="risk" aria-pressed="false">Risk (PTJ)</button>
-            <button type="button" class="btn-ctrl" data-role="bos" aria-pressed="false">Bos</button>
+          <div class="ctrl-row">
+            <label class="agent-pick" for="agentSelect">Lihat agen</label>
+            <select class="btn-ctrl" id="agentSelect"><option value="">Pilih nama</option></select>
             <button type="button" class="btn-ctrl" id="toggleEvalBtn" aria-pressed="false" hidden>Evaluasi</button>
-          </div>
-          <div class="ctrl-row" role="group" aria-label="Fokus 7 legenda ruang rapat">
-            <button type="button" class="btn-ctrl" data-role="soros" aria-pressed="false">Soros</button>
-            <button type="button" class="btn-ctrl" data-role="druckenmiller" aria-pressed="false">Druckenmiller</button>
-            <button type="button" class="btn-ctrl" data-role="kovner" aria-pressed="false">Kovner</button>
-            <button type="button" class="btn-ctrl" data-role="lipschutz" aria-pressed="false">Lipschutz</button>
-            <button type="button" class="btn-ctrl" data-role="krieger" aria-pressed="false">Krieger</button>
-            <button type="button" class="btn-ctrl" data-role="marcus" aria-pressed="false">Marcus</button>
-            <button type="button" class="btn-ctrl" data-role="lien" aria-pressed="false">Lien</button>
           </div>
         </nav>
 
@@ -1169,12 +1188,12 @@
   <script>
     const ROLE_LABELS = {
       pemantau: "Pemantau",
-      berita: "Berita (pencari-berita)",
-      analis: "Analis (analis-gerakan)",
-      trader: "Trader (karyawan-trading)",
-      pelajar: "Pelajar (pelajar-rl)",
-      planner: "Planner (forex-trading-planner)",
-      risk: "Risk · Paul Tudor Jones",
+      berita: "Berita",
+      analis: "Analis",
+      trader: "Trader",
+      pelajar: "Pelajar",
+      planner: "Planner",
+      risk: "Risk, Paul Tudor Jones",
       bos: "Bos",
       soros: "George Soros",
       druckenmiller: "Stanley Druckenmiller",
@@ -1185,13 +1204,80 @@
       lien: "Kathy Lien",
     };
 
+    const AGENT_JOB = {
+      pemantau: "Membaca candle M5 dan memberi sinyal awal BUY, SELL, atau HOLD.",
+      berita: "Membaca berita dan menahan order di sekitar rilis besar.",
+      analis: "Membaca struktur harga dan arah timeframe besar.",
+      trader: "Merangkum suara dewan menjadi satu usulan.",
+      pelajar: "Mencatat hasil trade dan rapat supaya tim tidak mengulang kesalahan.",
+      planner: "Menjaga rencana risiko. Hasil belajar tidak pernah menaikkan lot.",
+      risk: "Boleh memveto usulan yang terlalu berisiko.",
+      bos: "Memutuskan akhir. Kalau tim tidak sepakat, jawabannya HOLD.",
+    };
+
+    function mk(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
     function selectCharacter(roleId) {
-      window.__selectedRole = roleId;
-      window.__lastRolePickAt = performance.now();
+      window.__selectedRole = roleId || null;
       document.querySelectorAll("[data-role]").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.role === roleId));
       });
+      document.getElementById("agentSelect").value = roleId || "";
+      renderAgentCard();
       if (window.__officeHooks) window.__officeHooks.focusRole(roleId);
+    }
+
+    function renderAgentCard() {
+      const d = window.__officeData;
+      const id = window.__selectedRole;
+      const card = document.getElementById("agentCard");
+      card.hidden = !id || !d;
+      if (card.hidden) return;
+      const legend = (d.legends?.roster || []).find((p) => p.id === (id === "risk" ? "ptj" : id));
+      const vote = (d.council?.votes || []).find((v) => v.id === legend?.id);
+      const learn = d.learning || { scored: 0, pending: 0, needed: 20, curve: { bos: [], pemantau: [] } };
+      const out = [mk("p", "agent-job", AGENT_JOB[id] || legend?.style || "")];
+
+      out.push(mk("h3", "", "Rapor"));
+      const c = (d.report_cards || {})[id];
+      if (id === "planner") {
+        out.push(mk("p", "", `Mode ${d.planner?.mode || d.mode}, hanya akun demo. HALT ${d.halt ? "sedang aktif" : "tidak aktif"}.`));
+      } else if (id === "pelajar") {
+        out.push(mk("p", "", `${learn.scored} rapat sudah dinilai, ${learn.pending} menunggu harga. ${d.pelajar?.lessons_count || 0} catatan trade.`));
+        if (learn.scored) {
+          out.push(mk("p", "", `Hasil kumulatif: tim ${fmtSigned(learn.curve.bos.at(-1))}R, sinyal mentah ${fmtSigned(learn.curve.pemantau.at(-1))}R.`));
+        }
+      } else if (!c) {
+        out.push(mk("p", "", "Belum ada data. Rapor terisi setelah rapat dinilai dari harga sesudahnya, paling lama 4 jam."));
+      } else {
+        const dl = mk("dl", "agent-stats");
+        const row = (k, v) => dl.append(mk("dt", "", k), mk("dd", "", v));
+        row("Benar", `${c.correct} dari ${c.n} (${Math.round((100 * c.correct) / c.n)}%)`);
+        row("Rata-rata", `${fmtSigned(c.avg_r, 2)}R`);
+        if (c.best_session) row("Paling cocok", `${c.best_session.label} (${fmtSigned(c.best_session.avg_r, 2)}R)`);
+        if (vote) row("Bobot suara", `${(d.report_cards[legend.id]?.weight ?? 1).toFixed(2)}x`);
+        const calls = mk("ul", "agent-calls");
+        for (const r of [...c.recent].reverse()) calls.append(mk("li", r.ok ? "pos" : "neg", `${r.call} ${r.ok ? "benar" : "salah"}`));
+        out.push(dl, calls);
+        const early = c.n < learn.needed ? `Baru ${c.n} dari ${learn.needed} penilaian, jadi suaranya masih berbobot sama. ` : "";
+        out.push(mk("p", "agent-note", `${early}1R sama dengan risiko satu trade. HOLD dinilai benar kalau usulan yang ditahan ternyata rugi.`));
+      }
+
+      out.push(mk("h3", "", "Pendapat terakhir"));
+      out.push(mk("p", "", vote ? `${vote.action}. ${vote.reason}` : (d.bubbles?.[id] || "Belum ada pendapat.")));
+
+      out.push(mk("h3", "", "Pelajaran tim"));
+      const lessons = (d.recent_lessons || []).slice(0, id === "pelajar" ? 5 : 1);
+      if (!lessons.length) out.push(mk("p", "", "Belum ada catatan trade."));
+      for (const l of lessons) out.push(mk("p", "", l.lesson));
+
+      document.getElementById("agentCardName").textContent = ROLE_LABELS[id];
+      document.getElementById("agentCardBody").replaceChildren(...out);
     }
 
     const STAGE_TONE = {
@@ -1211,8 +1297,7 @@
     window.__runnerBusy = false;
 
     window.__officeData = null;
-    window.__selectedRole = "pemantau";
-    window.__lastRolePickAt = 0;
+    window.__selectedRole = null;
     window.__openMeetingIds = new Set();
     window.__lastArchiveSig = "";
     window.__showEval = false;
@@ -1363,7 +1448,7 @@
       ctx.fillText(refP.toFixed(2), w - padR + 5, ly + 3);
     }
 
-    function renderLegends(lg) {
+    function renderLegends(lg, council, stage) {
       const tag = document.getElementById("legendsModeTag");
       const summary = document.getElementById("legendsMatchup");
       const grid = document.getElementById("legendsGrid");
@@ -1373,10 +1458,15 @@
       const bearId = lg.bear && lg.bear.id ? lg.bear.id : null;
       const riskId = lg.risk && lg.risk.id ? lg.risk.id : "ptj";
       const riskName = lg.risk && lg.risk.name ? lg.risk.name : "Paul Tudor Jones";
-      if (lg.bull && lg.bear) {
+      const votes = Object.fromEntries((council?.votes || []).map((v) => [v.id, v]));
+      const tally = council?.tally;
+      if (council) {
+        const last = tally ? `Suara berbobot rapat terakhir: BUY ${tally.BUY}, SELL ${tally.SELL}, HOLD ${tally.HOLD}.` : "Suara rapat terakhir.";
+        summary.textContent = stage === "RAPAT" ? "Rapat sedang berjalan, suara dihitung nanti." : `${last} Order butuh dukungan suara terbanyak.`;
+      } else if (lg.bull && lg.bear) {
         summary.textContent = `Duel aktif: ${lg.bull.name} (Bull) vs ${lg.bear.name} (Bear) · Risk: ${riskName}`;
       } else {
-        summary.textContent = `Otomatis memilih 2 tokoh saat rapat M5 dimulai · Risk: ${riskName}`;
+        summary.textContent = "Semua tokoh memilih saat rapat dimulai.";
       }
       grid.textContent = "";
       for (const p of lg.roster) {
@@ -1390,7 +1480,12 @@
         let roleLbl = "Siaga";
         if (p.id === bullId) { cls += " is-bull"; roleLbl = "BULL"; }
         else if (p.id === bearId) { cls += " is-bear"; roleLbl = "BEAR"; }
-        else if (p.id === riskId) { cls += " is-risk"; roleLbl = "RISK"; }
+        else if (p.id === riskId && !council) { cls += " is-risk"; roleLbl = "RISK"; }
+        const v = votes[p.id];
+        if (v) {
+          cls += { BUY: " is-bull", SELL: " is-bear" }[v.action] || "";
+          roleLbl = `${v.action}, bobot ${Number(v.weight).toFixed(2)}`;
+        }
         btn.className = cls;
         btn.addEventListener("click", () => selectCharacter(targetRole));
         const nm = document.createElement("span");
@@ -1461,8 +1556,11 @@
         };
         addLine("Alur Keputusan", `Quant ${m.quant_action} -> Usulan ${m.raw_action} -> Akhir ${act} (${m.mode})`);
         addLine("Ringkasan Tim", m.debate_summary);
-        addLine(`Kubu Bull (${m.bull_name || "Bull"})`, m.bull_summary);
-        addLine(`Kubu Bear (${m.bear_name || "Bear"})`, m.bear_summary);
+        if (m.votes) addLine("Suara Dewan", m.votes);
+        else {
+          addLine(`Kubu Bull (${m.bull_name || "Bull"})`, m.bull_summary);
+          addLine(`Kubu Bear (${m.bear_name || "Bear"})`, m.bear_summary);
+        }
         addLine("Risk (PTJ)", m.risk_notes || m.risk_verdict);
         addLine("Catatan", m.blocked_reason);
 
@@ -1490,7 +1588,7 @@
       const topic = String(items[0].topic || "BUKA POSISI");
       tag.textContent = topic;
       tag.className = "tag " + (topic === "TUTUP POSISI" ? "tag-auto" : "tag-demo");
-      for (const turn of items.slice(0, 9)) {
+      for (const turn of items) {
         const li = document.createElement("li");
         li.className = "debate-item";
         const btn = document.createElement("button");
@@ -1510,7 +1608,7 @@
       }
     }
 
-    function renderPelajar(pj, lessons, pl, bcast) {
+    function renderPelajar(pj, lessons, pl, bcast, learning) {
       const tag = document.getElementById("pelajarDealsTag");
       const sum = document.getElementById("pelajarSummary");
       const bc = document.getElementById("pelajarBroadcast");
@@ -1519,7 +1617,7 @@
       const avgR = pj ? Number(pj.avg_r || 0) : 0;
       const topArm = (pj && Array.isArray(pj.top_arms) && pj.top_arms.length > 0) ? pj.top_arms[0] : null;
       const mtgs = pl ? Number(pl.meetings_count || 0) : 0;
-      tag.textContent = `${deals} deal RL`;
+      tag.textContent = `${learning?.scored || 0} rapat dinilai`;
       sum.textContent = topArm
         ? `Avg ${avgR >= 0 ? "+" : ""}${avgR.toFixed(2)}R · Top: ${topArm.tactic} · Rapat: ${mtgs}`
         : `Avg ${avgR.toFixed(2)}R · Belum ada arm teratas · Rapat: ${mtgs}`;
@@ -1656,10 +1754,11 @@
         }
       }
       renderActivityLog(d.activity_log || []);
-      renderLegends(d.legends || null);
+      renderLegends(d.legends || null, d.council, stage);
       renderDebateFeed(d.debate_feed || []);
       renderMeetingArchive(d.meetings_archive || []);
-      renderPelajar(d.pelajar || null, d.recent_lessons || [], d.planner || null, d.pelajar_broadcast || "");
+      renderPelajar(d.pelajar || null, d.recent_lessons || [], d.planner || null, d.pelajar_broadcast || "", d.learning);
+      renderAgentCard();
       const rLogPre = document.getElementById("runnerLogPre");
       const rLines = Array.isArray(d.runner_log) ? d.runner_log : [];
       rLogPre.textContent = rLines.length > 0 ? rLines.join("\n") : "Belum ada output log terminal runner.";
@@ -1798,9 +1897,19 @@
       });
     });
 
-    document.querySelectorAll("[data-role]").forEach((btn) => {
-      btn.addEventListener("click", () => selectCharacter(btn.dataset.role));
-    });
+    const agentSelect = document.getElementById("agentSelect");
+    for (const [label, ids] of [
+      ["Tim inti", Object.keys(AGENT_JOB)],
+      ["Dewan legenda", Object.keys(ROLE_LABELS).filter((id) => !(id in AGENT_JOB))],
+    ]) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      group.append(...ids.map((id) => new Option(ROLE_LABELS[id], id)));
+      agentSelect.append(group);
+    }
+    agentSelect.addEventListener("change", () => selectCharacter(agentSelect.value));
+    document.getElementById("closeAgentCardBtn").addEventListener("click", () => { selectCharacter(null); agentSelect.focus(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && window.__selectedRole) selectCharacter(null); });
 
     fetchOfficeState();
     setInterval(fetchOfficeState, 4000);
@@ -1811,19 +1920,17 @@
     const canvas = document.getElementById("officeCanvas");
     const fallbackEl = document.getElementById("webglFallback");
     const fallbackMsg = document.getElementById("webglFallbackMsg");
-    const focusBubble = document.getElementById("focusBubble");
-    const focusBubbleRole = document.getElementById("focusBubbleRole");
-    const focusBubbleText = document.getElementById("focusBubbleText");
-    const bossBubble = document.getElementById("bossBubble");
-    const bossBubbleRole = document.getElementById("bossBubbleRole");
-    const bossBubbleText = document.getElementById("bossBubbleText");
+    const bubble = document.getElementById("focusBubble");
+    const bubbleRole = document.getElementById("focusBubbleRole");
+    const bubbleText = document.getElementById("focusBubbleText");
+    const captionEl = document.getElementById("roomCaption");
     const pauseBtn = document.getElementById("pauseMotionBtn");
 
     let THREE;
     try {
       THREE = await import("three");
     } catch (e) {
-      fallbackMsg.textContent = "Library 3D Three.js dari CDN belum bisa dimuat (cek koneksi internet). Panel status runner tetap berjalan.";
+      fallbackMsg.textContent = "Library 3D Three.js dari CDN belum bisa dimuat (cek koneksi internet). Panel status dan rapor agen tetap berjalan.";
       fallbackEl.hidden = false;
       throw e;
     }
@@ -1832,7 +1939,7 @@
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     } catch (e) {
-      fallbackMsg.textContent = "WebGL tidak didukung browser ini.";
+      fallbackMsg.textContent = "WebGL tidak didukung browser ini. Panel status dan rapor agen tetap berjalan.";
       fallbackEl.hidden = false;
       throw e;
     }
@@ -1841,152 +1948,283 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.24;
+    renderer.toneMappingExposure = 1.2;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x132238);
 
-    // Orthographic isometric camera fitted so ALL 5 rooms and 15-seat Grand Ruang Rapat are visible cleanly
-    let baseViewSize = 11.4;
-    const camera = new THREE.OrthographicCamera(-baseViewSize, baseViewSize, baseViewSize, -baseViewSize, 0.1, 120);
+    // ---------- Camera ----------
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
     const camOffset = new THREE.Vector3(19, 20.5, 19);
-    const camTarget = new THREE.Vector3(0.0, 0.7, -0.1);
-    const camDesiredTarget = new THREE.Vector3(0.0, 0.7, -0.1);
-    let desiredZoom = 1.0;
+    const SCREEN_RIGHT = new THREE.Vector3(Math.SQRT1_2, 0, -Math.SQRT1_2);
+    const SCREEN_DOWN = new THREE.Vector3(Math.SQRT1_2, 0, Math.SQRT1_2);
+    const CAM_PRESETS = {
+      all: { target: [-1.3, 0.7, -1.7], zoom: 1.0 },
+      meeting: { target: [3.4, 1.2, -4.7], zoom: 1.75 },
+      work: { target: [-2.6, 0.8, 3.4], zoom: 1.85 },
+      learn: { target: [4.6, 0.9, 2.2], zoom: 2.3 },
+      boss: { target: [-7.8, 1.3, -4.8], zoom: 1.95 },
+    };
+    let viewSize = 10;
+    let zoomTo = 1;
+    let follow = null;
+    const camTarget = new THREE.Vector3(...CAM_PRESETS.all.target);
+    const camGoal = camTarget.clone();
 
     function sizeRenderer() {
       const w = Math.max(200, stageEl.clientWidth);
       const h = Math.max(260, stageEl.clientHeight);
       renderer.setSize(w, h, false);
       const aspect = w / h;
-      baseViewSize = aspect < 0.85 ? 15.0 : (aspect < 1.2 ? 12.6 : 11.4);
-      camera.left = -baseViewSize * aspect;
-      camera.right = baseViewSize * aspect;
-      camera.top = baseViewSize;
-      camera.bottom = -baseViewSize;
+      viewSize = Math.max(10.1, 13.4 / aspect);
+      camera.left = -viewSize * aspect;
+      camera.right = viewSize * aspect;
+      camera.top = viewSize;
+      camera.bottom = -viewSize;
       camera.updateProjectionMatrix();
     }
+    const unitsPerPx = () => (2 * viewSize) / camera.zoom / Math.max(1, stageEl.clientHeight);
 
-    // Bright, warm cozy architectural studio lighting (NOT dark dungeon!)
+    // ---------- Light: follows the WIB hour ----------
     const hemi = new THREE.HemisphereLight(0xFFFDF8, 0x3D5573, 1.85);
-    scene.add(hemi);
     const keyLight = new THREE.DirectionalLight(0xFFF6E8, 1.75);
-    keyLight.position.set(14, 24, 16);
+    keyLight.position.set(12, 24, 17);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.left = -16;
-    keyLight.shadow.camera.right = 16;
-    keyLight.shadow.camera.top = 16;
-    keyLight.shadow.camera.bottom = -16;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    Object.assign(keyLight.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17 });
     keyLight.shadow.bias = -0.0006;
-    scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xB8D4FF, 0.75);
-    fillLight.position.set(-14, 12, -10);
-    scene.add(fillLight);
+    const fillLight = new THREE.DirectionalLight(0xB8D4FF, 0.7);
+    fillLight.position.set(-14, 12, 10);
+    scene.add(hemi, keyLight, fillLight);
+    const lamps = [[-7.8, 3.4, -4.0], [4.4, 3.8, -3.6], [-2.2, 3.4, 4.2], [4.6, 3.2, 3.4]].map(([x, y, z]) => {
+      const l = new THREE.PointLight(0xFFD9A0, 0, 11, 1.6);
+      l.position.set(x, y, z);
+      scene.add(l);
+      return l;
+    });
 
-    // Subtle tile texture for warm light-stone walkway
-    function makeWalkTileTex() {
+    // ---------- Canvas textures ----------
+    const textures = [];
+    function canvasTex(w, h, draw, ...first) {
       const c = document.createElement("canvas");
-      c.width = 256; c.height = 256;
-      const g = c.getContext("2d");
-      g.fillStyle = "#CFC7B8";
-      g.fillRect(0, 0, 256, 256);
-      g.strokeStyle = "#BDB3A2";
-      g.lineWidth = 2;
-      for (let i = 0; i <= 256; i += 64) {
-        g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
-        g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+      c.width = w; c.height = h;
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      let args = first;
+      tex.redraw = (...next) => {
+        if (next.length) args = next;
+        const g = c.getContext("2d");
+        g.save();
+        draw(g, w, h, ...args);
+        g.restore();
+        tex.needsUpdate = true;
+      };
+      tex.redraw();
+      textures.push(tex);
+      return tex;
+    }
+    const UI = '"Barlow", sans-serif';
+    const MONO = '"Red Hat Mono", monospace';
+    // Canvas text drawn before the web fonts arrive would keep the fallback face.
+    Promise.allSettled([document.fonts.load(`700 20px ${UI}`), document.fonts.load(`700 20px ${MONO}`)])
+      .then(() => textures.forEach((t) => t.redraw()));
+
+    const ACTION = {
+      BUY: { fill: "#42D48A", ink: "#06200F" },
+      SELL: { fill: "#FF8591", ink: "#2A070C" },
+      HOLD: { fill: "#A8BAD6", ink: "#0C1423" },
+    };
+    const signed = (v, d = 1) => `${v > 0 ? "+" : ""}${Number(v).toFixed(d)}`;
+    const noise = (i) => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+
+    const SKY = [ // WIB hour, sky, horizon, daylight
+      [0, "#0A1226", "#1B2748", 0], [5, "#16224A", "#4A3F63", 0.08], [6, "#5E86C0", "#F5B98A", 0.55],
+      [8, "#6FA9E3", "#D9ECF8", 1], [16, "#7DB4EA", "#E9E4D6", 1], [17.7, "#5566A0", "#F2935C", 0.5],
+      [19, "#121B3C", "#3A3760", 0.05], [24, "#0A1226", "#1B2748", 0],
+    ];
+    function skyAt(hour) {
+      const i = SKY.findIndex((s) => s[0] > hour);
+      const [a, b] = [SKY[i - 1], SKY[i]];
+      const t = (hour - a[0]) / (b[0] - a[0]);
+      const mix = (k) => new THREE.Color(a[k]).lerp(new THREE.Color(b[k]), t).getStyle();
+      return { top: mix(1), low: mix(2), day: a[3] + (b[3] - a[3]) * t };
+    }
+
+    function drawCity(g, w, h, hour) {
+      const { top, low, day } = skyAt(hour);
+      const sky = g.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, top); sky.addColorStop(1, low);
+      g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      if (day < 0.3) {
+        g.fillStyle = "#DCE6F7";
+        for (let i = 0; i < 60; i++) g.fillRect(noise(i) * w, noise(i + 90) * h * 0.5, 2, 2);
       }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(6, 5);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    function makePlaqueTex(text, bg = "#1A5945", fg = "#F4F7FB") {
-      const c = document.createElement("canvas");
-      c.width = 256; c.height = 64;
-      const g = c.getContext("2d");
-      g.fillStyle = bg; g.fillRect(0, 0, 256, 64);
-      g.strokeStyle = "#4EC99E"; g.lineWidth = 3;
-      g.strokeRect(3, 3, 250, 58);
-      g.fillStyle = fg; g.font = '700 26px "Red Hat Mono", monospace';
-      g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText(text, 128, 34, 236);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    function makeSignTexture(text, sub) {
-      const c = document.createElement("canvas");
-      c.width = 512; c.height = 128;
-      const g = c.getContext("2d");
-      g.fillStyle = "#1A5945"; g.fillRect(0, 0, 512, 128);
-      g.fillStyle = "#FFFFFF"; g.font = '700 60px "Barlow", sans-serif';
-      g.textAlign = "center"; g.fillText(text, 256, 68);
-      g.fillStyle = "#A9F2D4"; g.font = '600 22px "Red Hat Mono", monospace';
-      g.fillText(sub, 256, 102);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    function makeSmallChartTex(accent) {
-      const c = document.createElement("canvas");
-      c.width = 128; c.height = 80;
-      const g = c.getContext("2d");
-      g.fillStyle = "#0B1524"; g.fillRect(0, 0, 128, 80);
-      g.strokeStyle = "#223654"; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(0, 40); g.lineTo(128, 40); g.stroke();
-      g.strokeStyle = accent; g.lineWidth = 3;
+      const arc = day > 0.3 ? (hour - 5.5) / 12.5 : ((hour + 6) % 24) / 12;
+      g.fillStyle = day > 0.3 ? "#FFF3C9" : "#EEF3FB";
       g.beginPath();
-      const pts = [58, 52, 55, 42, 46, 34, 30, 38, 22, 18];
-      pts.forEach((y, i) => (i === 0 ? g.moveTo(8 + i * 12, y) : g.lineTo(8 + i * 12, y)));
-      g.stroke();
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
+      g.arc(w * (0.08 + 0.84 * arc), h * (0.62 - 0.44 * Math.sin(Math.PI * arc)), day > 0.3 ? 26 : 18, 0, Math.PI * 2);
+      g.fill();
+      for (const [seed, step, tall, shade] of [[400, 54, 0.62, 0.72], [900, 78, 0.5, 0.45]]) {
+        const wall = new THREE.Color(shade > 0.6 ? 0x7D95B8 : 0x4A6186).lerp(new THREE.Color(0x0E182C), 1 - day * 0.85).getStyle();
+        for (let i = 0, x = -10; x < w; i++) {
+          const bw = step * (0.6 + noise(seed + i) * 0.7);
+          const bh = h * tall * (0.45 + noise(seed + i * 3) * 0.75);
+          g.fillStyle = wall;
+          g.fillRect(x, h - bh, bw - 4, bh);
+          g.fillStyle = day > 0.4 ? "rgba(255,255,255,0.20)" : "#FFD98C";
+          for (let wy = h - bh + 10, n = 0; wy < h - 8; wy += 15) {
+            for (let wx = x + 7; wx < x + bw - 13; wx += 13, n++) {
+              if (day > 0.4 || noise(seed + i * 41 + n) > 0.62) g.fillRect(wx, wy, 6, 8);
+            }
+          }
+          x += bw;
+        }
+      }
+      // Monas, so the skyline is Jakarta and not a stock city
+      const mx = w * 0.63;
+      g.fillStyle = day > 0.4 ? "#EEF1F4" : "#8D9BB4";
+      g.beginPath(); g.moveTo(mx - 34, h); g.lineTo(mx - 24, h - 34); g.lineTo(mx + 24, h - 34); g.lineTo(mx + 34, h); g.fill();
+      g.beginPath(); g.moveTo(mx - 9, h - 34); g.lineTo(mx - 4, h - 196); g.lineTo(mx + 4, h - 196); g.lineTo(mx + 9, h - 34); g.fill();
+      g.fillStyle = "#F2BA56";
+      g.beginPath(); g.ellipse(mx, h - 206, 7, 13, 0, 0, Math.PI * 2); g.fill();
     }
 
-    // Shared warm cozy studio materials (created ONCE)
+    function drawPriceWall(g, w, h, candles, symbol, price) {
+      g.scale(w / 512, h / 240);
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, 512, 240);
+      g.fillStyle = "#F4F7FB"; g.font = `700 20px ${MONO}`;
+      g.fillText(`${symbol} M15`, 18, 32);
+      if (Number.isFinite(price)) {
+        g.textAlign = "right"; g.font = `700 26px ${MONO}`;
+        g.fillText(price.toFixed(2), 494, 34);
+        g.textAlign = "left";
+      }
+      if (!candles.length) {
+        g.fillStyle = "#A8BAD6"; g.font = `600 18px ${UI}`;
+        g.fillText("Belum ada harga. Buka terminal MT5 dulu.", 18, 130);
+        return;
+      }
+      const bars = candles.slice(-40);
+      const lo = Math.min(...bars.map((b) => b.l));
+      const hi = Math.max(...bars.map((b) => b.h));
+      const yOf = (p) => 218 - ((p - lo) / Math.max(0.01, hi - lo)) * 162;
+      const step = 476 / bars.length;
+      g.lineWidth = 1.6;
+      bars.forEach((b, i) => {
+        const x = 18 + step * (i + 0.5);
+        const up = b.c >= b.o;
+        const y = yOf(Math.max(b.o, b.c));
+        const bh = Math.max(2, Math.abs(yOf(b.c) - yOf(b.o)));
+        g.strokeStyle = up ? "#42D48A" : "#FF8591";
+        g.beginPath(); g.moveTo(x, yOf(b.h)); g.lineTo(x, yOf(b.l)); g.stroke();
+        g.fillStyle = up ? "#42D48A" : "#08101C";
+        g.fillRect(x - 3.6, y, 7.2, bh);
+        if (!up) g.strokeRect(x - 3.6, y, 7.2, bh);
+      });
+    }
+
+    function drawTally(g, w, h, tally, note) {
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#F4F7FB"; g.font = `700 34px ${UI}`; g.fillText("Suara dewan", 26, 54);
+      g.fillStyle = "#A8BAD6"; g.font = `500 21px ${UI}`; g.fillText(note, 26, 84, w - 52);
+      if (!tally) return;
+      const most = Math.max(...Object.values(tally), 1);
+      Object.keys(ACTION).forEach((k, i) => {
+        const y = 118 + i * 92;
+        g.fillStyle = "#F4F7FB"; g.font = `700 27px ${MONO}`;
+        g.fillText(k, 26, y + 26);
+        g.textAlign = "right"; g.fillText(Number(tally[k] || 0).toFixed(1), w - 26, y + 26); g.textAlign = "left";
+        g.fillStyle = "#1A2945"; g.fillRect(26, y + 40, w - 52, 20);
+        g.fillStyle = ACTION[k].fill; g.fillRect(26, y + 40, (w - 52) * (tally[k] || 0) / most, 20);
+      });
+    }
+
+    function drawReportBoard(g, w, h, learning) {
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#F4F7FB"; g.font = `700 36px ${UI}`; g.fillText("Rapor tim", 30, 54);
+      g.fillStyle = "#A8BAD6"; g.font = `500 23px ${UI}`;
+      const n = learning ? learning.scored : 0;
+      if (!n) {
+        g.font = `600 30px ${UI}`; g.fillText("Belum ada data", 30, 190);
+        g.font = `500 23px ${UI}`;
+        g.fillText("Rapat dinilai dari harga sesudahnya,", 30, 230);
+        g.fillText("paling lama 4 jam setelah rapat.", 30, 262);
+        return;
+      }
+      g.fillText(`${n} rapat dinilai, hasil kumulatif (R)`, 30, 88);
+      const lines = [["Tim", learning.curve.bos, "#5C9AFF"], ["Sinyal", learning.curve.pemantau, "#C98F2B"]];
+      const all = [0, ...lines.flatMap((l) => l[1])];
+      const [lo, hi] = [Math.min(...all), Math.max(...all)];
+      const [x0, x1, y0, y1] = [30, w - 186, 126, h - 34];
+      const yOf = (v) => y1 - ((v - lo) / Math.max(0.5, hi - lo)) * (y1 - y0);
+      g.strokeStyle = "#33496F"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x0, yOf(0)); g.lineTo(x1, yOf(0)); g.stroke();
+      const ends = lines.map(([, pts]) => yOf(pts[pts.length - 1]));
+      if (Math.abs(ends[0] - ends[1]) < 40) {
+        const mid = (ends[0] + ends[1]) / 2;
+        const dir = ends[0] <= ends[1] ? 1 : -1;
+        ends[0] = mid - 20 * dir; ends[1] = mid + 20 * dir;
+      }
+      lines.forEach(([name, pts, col], i) => {
+        const xOf = (k) => (pts.length === 1 ? x1 : x0 + ((x1 - x0) * k) / (pts.length - 1));
+        g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 5; g.lineJoin = "round";
+        g.beginPath();
+        pts.forEach((v, k) => (k ? g.lineTo(xOf(k), yOf(v)) : g.moveTo(xOf(k), yOf(v))));
+        g.stroke();
+        g.beginPath(); g.arc(x1, yOf(pts[pts.length - 1]), 8, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#F4F7FB"; g.font = `700 25px ${UI}`;
+        g.fillText(`${name} ${signed(pts[pts.length - 1])}`, x1 + 18, ends[i] + 9, w - x1 - 24);
+      });
+    }
+
+    function drawGuard(g, w, h, halted) {
+      g.fillStyle = halted ? "#321C2A" : "#142F35"; g.fillRect(0, 0, w, h);
+      g.fillStyle = halted ? "#FFA3AC" : "#5AE09B";
+      g.textAlign = "center"; g.font = `700 60px ${UI}`; g.fillText(halted ? "HALT" : "AMAN", w / 2, 74);
+      g.font = `600 23px ${UI}`; g.fillText(halted ? "Semua order dihentikan" : "Pagar risiko aktif", w / 2, 112);
+    }
+
+    function drawPlate(g, w, h, title, sub, bg) {
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#F4F7FB"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = `700 ${Math.round(h * (sub ? 0.42 : 0.56))}px ${UI}`;
+      g.fillText(title, w / 2, sub ? h * 0.4 : h * 0.54, w * 0.92);
+      if (sub) { g.font = `600 ${Math.round(h * 0.17)}px ${UI}`; g.fillText(sub, w / 2, h * 0.76, w * 0.92); }
+    }
+
+    // ---------- Shared materials ----------
+    const std = (color, roughness = 0.76, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+    const paints = {};
+    const paint = (hex) => (paints[hex] ??= std(hex, 0.72));
+    const flat = (map) => new THREE.MeshBasicMaterial({ map, toneMapped: false });
+    const tile = canvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = "#CFC7B8"; g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#BDB3A2"; g.lineWidth = 2;
+      for (let i = 0; i <= 256; i += 64) { g.strokeRect(i, -4, 64, 264); g.strokeRect(-4, i, 264, 64); }
+    });
+    tile.wrapS = tile.wrapT = THREE.RepeatWrapping;
+    tile.repeat.set(7, 4.5);
     const M = {
-      plinth: new THREE.MeshStandardMaterial({ color: 0x22334D, roughness: 0.85, metalness: 0.05 }),
-      floorWalk: new THREE.MeshStandardMaterial({ map: makeWalkTileTex(), roughness: 0.82, metalness: 0.02 }),
-      carpet: new THREE.MeshStandardMaterial({ color: 0x1F6F54, roughness: 0.92 }),
-      carpetBoss: new THREE.MeshStandardMaterial({ color: 0x2E4A6F, roughness: 0.9 }),
-      carpetNews: new THREE.MeshStandardMaterial({ color: 0x255373, roughness: 0.9 }),
-      carpetRisk: new THREE.MeshStandardMaterial({ color: 0x563547, roughness: 0.9 }),
-      wallBack: new THREE.MeshStandardMaterial({ color: 0xE3DDD2, roughness: 0.86 }),
-      baseboard: new THREE.MeshStandardMaterial({ color: 0x263852, roughness: 0.72 }),
-      wallEmerald: new THREE.MeshStandardMaterial({ color: 0x1A5945, roughness: 0.76 }),
-      rib: new THREE.MeshStandardMaterial({ color: 0x25745B, roughness: 0.74 }),
-      frame: new THREE.MeshStandardMaterial({ color: 0x4EC99E, roughness: 0.45, metalness: 0.2 }),
-      glass: new THREE.MeshStandardMaterial({ color: 0xB8F0DE, transparent: true, opacity: 0.24, roughness: 0.15 }),
-      lightStrip: new THREE.MeshStandardMaterial({ color: 0xFFF7E4, emissive: 0xFFEAC2, emissiveIntensity: 0.65, roughness: 0.3 }),
-      oak: new THREE.MeshStandardMaterial({ color: 0xDFBC8A, roughness: 0.68 }),
-      oakDark: new THREE.MeshStandardMaterial({ color: 0xB38A58, roughness: 0.74 }),
-      chair: new THREE.MeshStandardMaterial({ color: 0x243040, roughness: 0.74 }),
-      screenBezel: new THREE.MeshStandardMaterial({ color: 0x141C2B, roughness: 0.45, metalness: 0.25 }),
-      pot: new THREE.MeshStandardMaterial({ color: 0xF1F4F8, roughness: 0.55 }),
-      leaf: new THREE.MeshStandardMaterial({ color: 0x35A872, roughness: 0.66 }),
-      leafDark: new THREE.MeshStandardMaterial({ color: 0x247E55, roughness: 0.7 }),
-      mug: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.45 }),
-      paper: new THREE.MeshStandardMaterial({ color: 0xF9F6EE, roughness: 0.8 }),
-      keycap: new THREE.MeshStandardMaterial({ color: 0xF2F5F9, roughness: 0.55 }),
-      lampWarm: new THREE.MeshStandardMaterial({ color: 0xF5C261, emissive: 0xF5C261, emissiveIntensity: 0.55, roughness: 0.35 }),
-      server: new THREE.MeshStandardMaterial({ color: 0x222D40, roughness: 0.5, metalness: 0.22 }),
-      shelf: new THREE.MeshStandardMaterial({ color: 0xA88255, roughness: 0.78 }),
-      beaconOk: new THREE.MeshStandardMaterial({ color: 0x42D48A, emissive: 0x42D48A, emissiveIntensity: 0.6, roughness: 0.25 }),
-      beaconHalt: new THREE.MeshStandardMaterial({ color: 0xFF8591, emissive: 0xFF8591, emissiveIntensity: 0.85, roughness: 0.25 }),
-      shadowDisc: new THREE.MeshBasicMaterial({ color: 0x182334, transparent: true, opacity: 0.26, depthWrite: false }),
-      skin: new THREE.MeshStandardMaterial({ color: 0xF7D3B5, roughness: 0.68 }),
-      cheek: new THREE.MeshStandardMaterial({ color: 0xF29AA0, roughness: 0.75 }),
-      eye: new THREE.MeshStandardMaterial({ color: 0x181E28, roughness: 0.35 }),
-      steam: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.88, roughness: 0.85 }),
+      plinth: std(0x22334D, 0.85), floor: new THREE.MeshStandardMaterial({ map: tile, roughness: 0.82 }),
+      wall: std(0xE3DDD2, 0.86), base: std(0x263852), emerald: std(0x1A5945), rib: std(0x25745B),
+      frame: std(0x4EC99E, 0.45), glass: std(0xB8F0DE, 0.15, { transparent: true, opacity: 0.2, depthWrite: false }),
+      strip: std(0xFFF7E4, 0.3, { emissive: 0xFFEAC2, emissiveIntensity: 0.6 }),
+      oak: std(0xDFBC8A, 0.68), oakDark: std(0xB38A58), walnut: std(0x7A5636), chair: std(0x2B3A50), dark: std(0x222D40, 0.5),
+      bezel: std(0x141C2B, 0.45), laptop: std(0xB9C4D3, 0.4), logo: std(0x42D48A, 0.4, { emissive: 0x42D48A, emissiveIntensity: 0.9 }),
+      pot: std(0xF1F4F8, 0.55), leaf: std(0x35A872), leafDark: std(0x247E55), mug: std(0xFFFFFF, 0.45), paper: std(0xF9F6EE, 0.8),
+      sofa: std(0x33507D, 0.9), lamp: std(0xF5C261, 0.35, { emissive: 0xF5C261, emissiveIntensity: 0.7 }),
+      beaconOk: std(0x42D48A, 0.25, { emissive: 0x42D48A, emissiveIntensity: 0.6 }),
+      beaconHalt: std(0xFF5C6C, 0.25, { emissive: 0xFF5C6C, emissiveIntensity: 1.6 }),
+      marker: std(0x5C9AFF, 0.4, { emissive: 0x5C9AFF, emissiveIntensity: 0.5 }),
+      eye: std(0x181E28, 0.3), cheek: std(0xF29AA0), white: std(0xFFFFFF, 0.5), mouth: std(0x7A2F35, 0.6),
+      steam: std(0xFFFFFF, 0.85, { transparent: true, opacity: 0.85 }),
+      disc: new THREE.MeshBasicMaterial({ color: 0x182334, transparent: true, opacity: 0.24, depthWrite: false }),
     };
 
+    // ---------- Room: 22 x 14.1, every seat is turned towards the camera ----------
+    const office = new THREE.Group();
+    scene.add(office);
     function addBox(parent, w, h, d, mat, x, y, z, shadow = true) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
       m.position.set(x, y, z);
@@ -1995,353 +2233,488 @@
       parent.add(m);
       return m;
     }
-
-    // Live wall screen texture in Ruang Rapat
-    const wallCanvas = document.createElement("canvas");
-    wallCanvas.width = 512; wallCanvas.height = 240;
-    const wallTex = new THREE.CanvasTexture(wallCanvas);
-    wallTex.colorSpace = THREE.SRGBColorSpace;
-
-    function drawWallChart(candles, symbol = "XAUUSD", price = null) {
-      const g = wallCanvas.getContext("2d");
-      g.fillStyle = "#08101C"; g.fillRect(0, 0, 512, 240);
-      g.strokeStyle = "#2A4369"; g.lineWidth = 3;
-      g.strokeRect(4, 4, 504, 232);
-      g.fillStyle = "#F4F7FB"; g.font = '700 22px "Red Hat Mono", monospace';
-      g.fillText(`${symbol} · M15`, 20, 34);
-      if (price !== null && price !== undefined && Number.isFinite(Number(price))) {
-        g.fillStyle = "#5AE09B";
-        g.textAlign = "right";
-        g.fillText(Number(price).toFixed(2), 490, 34);
-        g.textAlign = "left";
-      }
-      if (!Array.isArray(candles) || candles.length === 0) {
-        g.fillStyle = "#A8BAD6"; g.font = '600 18px "Barlow", sans-serif';
-        g.fillText("Menunggu feed candle MT5...", 20, 128);
-        wallTex.needsUpdate = true;
-        return;
-      }
-      const sub = candles.slice(-34);
-      let lo = Infinity, hi = -Infinity;
-      for (const b of sub) { if (b.l < lo) lo = b.l; if (b.h > hi) hi = b.h; }
-      const span = Math.max(0.01, hi - lo);
-      const yOf = (p) => 210 - ((p - lo) / span) * 150;
-      const step = 468 / sub.length;
-      sub.forEach((b, i) => {
-        const x = 22 + i * step + step * 0.5;
-        const bull = b.c >= b.o;
-        const col = bull ? "#42D48A" : "#FF8591";
-        g.strokeStyle = col; g.lineWidth = 2;
-        g.beginPath(); g.moveTo(x, yOf(b.h)); g.lineTo(x, yOf(b.l)); g.stroke();
-        const top = Math.min(yOf(b.o), yOf(b.c));
-        const bh = Math.max(3, Math.abs(yOf(b.c) - yOf(b.o)));
-        if (bull) { g.fillStyle = col; g.fillRect(x - 4, top, 8, bh); }
-        else { g.fillStyle = "#08101C"; g.fillRect(x - 4, top, 8, bh); g.strokeRect(x - 4, top, 8, bh); }
-      });
-      wallTex.needsUpdate = true;
-    }
-    drawWallChart([], "XAUUSD", null);
-
-    // ---------- Build Bright 5-Room Cutaway Office (20.0 x 14.4, 15-Seat Grand Ruang Rapat) ----------
-    const office = new THREE.Group();
-    scene.add(office);
-
-    addBox(office, 20.6, 0.65, 15.0, M.plinth, 0, -0.37, 0, false);
-    addBox(office, 20.0, 0.12, 14.4, M.floorWalk, 0, 0, 0, false);
-
-    // Warm cream architectural back walls + dark baseboard + warm light strips
-    addBox(office, 20.0, 3.7, 0.24, M.wallBack, 0, 1.85, -7.12, true);
-    addBox(office, 0.24, 3.7, 14.4, M.wallBack, -9.92, 1.85, 0, true);
-    addBox(office, 20.0, 0.2, 0.28, M.baseboard, 0, 0.16, -7.1, false);
-    addBox(office, 0.28, 0.2, 14.4, M.baseboard, -9.9, 0.16, 0, false);
-    addBox(office, 19.2, 0.1, 0.14, M.lightStrip, 0.1, 3.6, -6.94, false);
-    addBox(office, 0.14, 0.1, 13.6, M.lightStrip, -9.74, 3.6, 0.1, false);
-
-    // Cozy vibrant carpets for all 5 rooms
-    addBox(office, 7.6, 0.05, 6.1, M.carpetBoss, -5.8, 0.08, -3.85, false);
-    addBox(office, 11.0, 0.05, 6.3, M.carpet, 4.1, 0.08, -3.75, false);
-    addBox(office, 5.2, 0.05, 5.2, M.carpetNews, -7.0, 0.08, 4.1, false);
-    addBox(office, 7.4, 0.05, 5.2, M.carpet, 0.0, 0.08, 4.1, false);
-    addBox(office, 5.2, 0.05, 5.2, M.carpetRisk, 7.0, 0.08, 4.1, false);
-
-    // Floor room plaques so every room is immediately legible
-    function addFloorPlaque(text, x, z, bg = "#1A5945") {
-      const m = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.1, 0.5),
-        new THREE.MeshBasicMaterial({ map: makePlaqueTex(text, bg) }),
-      );
-      m.rotation.x = -Math.PI / 2;
-      m.position.set(x, 0.12, z);
+    function addPanel(tex, w, h, x, y, z, rotY = 0) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flat(tex));
+      m.position.set(x, y, z);
+      m.rotation.y = rotY;
       office.add(m);
     }
-    addFloorPlaque("RUANG BOS", -5.8, -1.25, "#233C5E");
-    addFloorPlaque("RUANG RAPAT · 15", 4.1, -1.1, "#1A5945");
-    addFloorPlaque("RUANG BERITA", -7.0, 6.2, "#1E4561");
-    addFloorPlaque("RUANG KERJA", 0.0, 6.2, "#1A5945");
-    addFloorPlaque("POS RISK", 7.0, 6.2, "#4E2B3E");
 
-    // Back-left emerald ribbed wall + "HFM DESK" sign
-    addBox(office, 6.2, 3.3, 0.16, M.wallEmerald, -5.9, 1.72, -6.96, false);
-    for (let i = -2.6; i <= 2.6; i += 0.52) {
-      addBox(office, 0.15, 3.2, 0.09, M.rib, -5.9 + i, 1.72, -6.84, false);
+    addBox(office, 22.6, 0.65, 14.7, M.plinth, 0, -0.37, -0.45, false);
+    addBox(office, 22, 0.12, 14.1, M.floor, 0, 0, -0.45, false);
+    addBox(office, 22, 4.6, 0.24, M.wall, 0, 2.3, -7.62);
+    addBox(office, 0.24, 4.6, 14.1, M.wall, -11.12, 2.3, -0.45);
+    addBox(office, 22, 0.2, 0.06, M.base, 0, 0.16, -7.47, false);
+    addBox(office, 0.06, 0.2, 14.1, M.base, -10.97, 0.16, -0.45, false);
+    addBox(office, 21.4, 0.09, 0.12, M.strip, 0.2, 4.45, -7.44, false);
+
+    // City window along the left wall
+    const wibHour = () => { const n = new Date(); return ((n.getUTCHours() + 7) % 24) + n.getUTCMinutes() / 60; };
+    const cityTex = canvasTex(1400, 290, drawCity, wibHour());
+    addPanel(cityTex, 13, 2.7, -10.96, 2.5, -0.5, Math.PI / 2);
+    addBox(office, 0.1, 0.12, 13.2, M.frame, -10.93, 3.9, -0.5, false);
+    addBox(office, 0.34, 0.12, 13.2, M.oak, -10.84, 1.1, -0.5, false);
+    for (let i = 0; i <= 5; i++) addBox(office, 0.08, 2.75, 0.09, M.frame, -10.92, 2.5, -7 + i * 2.6, false);
+
+    function applyDaylight() {
+      const { day } = skyAt(wibHour());
+      cityTex.redraw(wibHour());
+      hemi.intensity = 0.95 + 0.9 * day;
+      keyLight.intensity = 0.55 + 1.2 * day;
+      keyLight.color.set(0x9DB8E8).lerp(new THREE.Color(0xFFF3E0), day);
+      lamps.forEach((l) => { l.intensity = 16 * (1 - day); });
     }
-    const signMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.3, 1.05),
-      new THREE.MeshBasicMaterial({ map: makeSignTexture("HFM DESK", "AI TRADING OFFICE · DEMO") }),
-    );
-    signMesh.position.set(-5.9, 2.42, -6.75);
-    office.add(signMesh);
+    applyDaylight();
+    setInterval(applyDaylight, 60000);
 
-    // Large live XAUUSD M15 screen (Grand Ruang Rapat)
-    addBox(office, 7.6, 2.9, 0.18, M.screenBezel, 4.1, 2.15, -6.92, true);
-    const wallScreen = new THREE.Mesh(
-      new THREE.PlaneGeometry(7.2, 2.6),
-      new THREE.MeshBasicMaterial({ map: wallTex }),
-    );
-    wallScreen.position.set(4.1, 2.15, -6.81);
-    office.add(wallScreen);
-
-    // Mint-framed glass partitions with wide open doorways to central corridor
-    function addGlassWall(x, z, w, d) {
-      addBox(office, w, 1.7, d, M.glass, x, 0.96, z, false);
-      addBox(office, w + 0.08, 0.09, d + 0.08, M.frame, x, 1.84, z, false);
-      addBox(office, w + 0.08, 0.09, d + 0.08, M.frame, x, 0.1, z, false);
-    }
-    addGlassWall(-1.7, -3.75, 0.08, 6.0);
-    addGlassWall(-6.35, -0.75, 6.4, 0.08);
-    addGlassWall(5.2, -0.55, 8.4, 0.08);
-    addGlassWall(-4.05, 4.1, 0.08, 4.8);
-    addGlassWall(4.05, 4.1, 0.08, 4.8);
-
-    function addChair(x, z, rotY = 0) {
-      const g = new THREE.Group();
-      g.position.set(x, 0.1, z);
-      g.rotation.y = rotY;
-      addBox(g, 0.56, 0.09, 0.54, M.chair, 0, 0.42, 0);
-      addBox(g, 0.56, 0.56, 0.09, M.chair, 0, 0.72, -0.24);
-      addBox(g, 0.1, 0.38, 0.1, M.server, 0, 0.2, 0);
-      addBox(g, 0.46, 0.06, 0.46, M.server, 0, 0.03, 0);
-      office.add(g);
+    // Carpets and floor names
+    const ROOMS = [
+      ["Ruang Bos", -7.8, -4.2, 6.2, 6.3, 0x2E4A6F, "#233C5E", -8.9, -1.45],
+      ["Ruang Rapat", 3.4, -4.2, 14.8, 6.3, 0x1F6F54, "#1A5945", 4.4, -1.45],
+      ["Berita", -8.5, 3.7, 4.7, 5.4, 0x255373, "#1E4561", -8.6, 5.9],
+      ["Ruang Kerja", -2.1, 3.7, 7.3, 5.4, 0x2A6B58, "#1A5945", -2.2, 5.9],
+      ["Pojok Belajar", 4.2, 3.7, 4.5, 5.4, 0x6A5230, "#4C3A20", 4.2, 5.9],
+      ["Pos Risk", 8.9, 3.7, 4.0, 5.4, 0x563547, "#4E2B3E", 8.9, 5.9],
+    ];
+    for (const [name, x, z, w, d, carpet, bg, px, pz] of ROOMS) {
+      addBox(office, w, 0.05, d, std(carpet, 0.92), x, 0.075, z, false);
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.56), flat(canvasTex(400, 90, drawPlate, name, "", bg)));
+      plate.rotation.x = -Math.PI / 2;
+      plate.position.set(px, 0.11, pz);
+      office.add(plate);
     }
 
-    function addMonitor(parent, x, y, z, rotY, accentHex) {
+    function addGlass(x, z, w, d, h) {
+      addBox(office, w, h, d, M.glass, x, 0.1 + h / 2, z, false);
+      addBox(office, w + 0.06, 0.07, d + 0.06, M.frame, x, 0.1 + h, z, false);
+    }
+    addGlass(-4.5, -4.2, 0.07, 6.3, 1.7);
+    addGlass(4.3, -0.85, 13.4, 0.07, 0.85);
+    addGlass(-8.3, -0.85, 5.2, 0.07, 0.85);
+    for (const x of [-6.0, 1.75, 6.7]) addGlass(x, 3.9, 0.07, 5.0, 1.0);
+
+    function addChair(x, y, z, rotY = 0, mat = M.chair) {
       const g = new THREE.Group();
       g.position.set(x, y, z);
       g.rotation.y = rotY;
-      addBox(g, 0.84, 0.52, 0.05, M.screenBezel, 0, 0.36, 0);
-      const sc = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.76, 0.44),
-        new THREE.MeshBasicMaterial({ map: makeSmallChartTex(accentHex) }),
-      );
-      sc.position.set(0, 0.36, 0.03);
-      g.add(sc);
-      addBox(g, 0.08, 0.16, 0.06, M.server, 0, 0.08, 0);
-      parent.add(g);
+      addBox(g, 0.62, 0.1, 0.56, mat, 0, 0.36, 0);
+      addBox(g, 0.62, 0.74, 0.1, mat, 0, 0.76, -0.31);
+      addBox(g, 0.1, 0.32, 0.1, M.dark, 0, 0.18, 0);
+      addBox(g, 0.48, 0.05, 0.48, M.dark, 0, 0.03, 0);
+      office.add(g);
     }
-
-    function addPlant(x, z, scale = 1.0) {
+    function addDesk(x, z, w, d = 1.0) {
+      addBox(office, w, 0.1, d, M.oak, x, 0.83, z);
+      for (const s of [-1, 1]) addBox(office, 0.1, 0.7, d * 0.86, M.oakDark, x + s * (w / 2 - 0.14), 0.44, z);
+    }
+    function addLaptop(x, z) {
+      addBox(office, 0.62, 0.035, 0.42, M.laptop, x, 0.9, z, false);
+      const lid = new THREE.Group();
+      lid.position.set(x, 0.91, z + 0.21);
+      lid.rotation.x = 0.22;
+      addBox(lid, 0.62, 0.36, 0.03, M.laptop, 0, 0.18, 0);
+      const logo = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), M.logo);
+      logo.position.set(0, 0.19, 0.017);
+      lid.add(logo);
+      office.add(lid);
+    }
+    function addMug(x, y, z) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.14, 12), M.mug);
+      m.position.set(x, y + 0.07, z);
+      m.castShadow = true;
+      office.add(m);
+    }
+    const leafGeo = new THREE.ConeGeometry(0.12, 0.88, 6);
+    const potGeo = new THREE.CylinderGeometry(0.28, 0.21, 0.46, 14);
+    function addPlant(x, z, scale = 1) {
       const g = new THREE.Group();
       g.position.set(x, 0.1, z);
       g.scale.setScalar(scale);
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.23, 0.48, 12), M.pot);
-      pot.position.y = 0.24; pot.castShadow = true; pot.receiveShadow = true;
+      const pot = new THREE.Mesh(potGeo, M.pot);
+      pot.position.y = 0.23; pot.castShadow = true;
       g.add(pot);
-      const leafGeo = new THREE.ConeGeometry(0.12, 0.88, 6);
-      for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * Math.PI * 2;
-        const leaf = new THREE.Mesh(leafGeo, i % 2 === 0 ? M.leaf : M.leafDark);
-        leaf.position.set(Math.cos(ang) * 0.1, 0.74, Math.sin(ang) * 0.1);
-        leaf.rotation.z = Math.cos(ang) * 0.28;
-        leaf.rotation.x = Math.sin(ang) * 0.28;
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        const leaf = new THREE.Mesh(leafGeo, i % 2 ? M.leafDark : M.leaf);
+        leaf.position.set(Math.cos(a) * 0.14, 0.76, Math.sin(a) * 0.14);
+        leaf.rotation.set(Math.sin(a) * 0.36, 0, -Math.cos(a) * 0.36);
         leaf.castShadow = true;
         g.add(leaf);
       }
       office.add(g);
     }
 
-    // 1. Ruang Bos (desk, dual monitors, bookshelf w/ colored books, coffee mug, Planner side desk)
-    addBox(office, 2.9, 0.11, 1.25, M.oak, -6.4, 0.83, -3.85);
-    addBox(office, 0.12, 0.78, 1.06, M.oakDark, -7.72, 0.42, -3.85);
-    addBox(office, 0.12, 0.78, 1.06, M.oakDark, -5.08, 0.42, -3.85);
-    addMonitor(office, -6.9, 0.88, -4.12, 0.12, "#5C9AFF");
-    addMonitor(office, -5.9, 0.88, -4.12, -0.12, "#42D48A");
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.16, 10), M.mug);
-    mug.position.set(-5.35, 0.96, -3.55); office.add(mug);
-    // Bookshelf
-    addBox(office, 0.65, 1.9, 1.9, M.shelf, -9.15, 1.02, -3.6);
-    const bookColors = [0x42D48A, 0x5C9AFF, 0xF2BA56, 0xFF8591, 0xDDE4ED];
-    for (let i = 0; i < 5; i++) {
-      addBox(office, 0.36, 0.32, 0.18, new THREE.MeshStandardMaterial({ color: bookColors[i], roughness: 0.72 }), -8.92, 1.48, -4.15 + i * 0.25, false);
+    // Ruang Bos
+    addBox(office, 6.3, 4.1, 0.1, M.emerald, -7.75, 2.2, -7.45, false);
+    for (let x = -10.7; x <= -4.8; x += 0.52) addBox(office, 0.14, 4.0, 0.06, M.rib, x, 2.2, -7.37, false);
+    addPanel(canvasTex(720, 200, drawPlate, "HFM Desk", "Tim AI, akun demo", "#1A5945"), 4.3, 1.2, -7.75, 3.0, -7.3);
+    addDesk(-8.9, -4.2, 2.6, 1.05);
+    addChair(-8.9, 0.1, -5.15, 0, std(0x4B3560, 0.8));
+    addLaptop(-8.9, -4.2);
+    addMug(-7.95, 0.88, -4.2);
+    addBox(office, 0.12, 0.3, 0.12, M.lamp, -9.95, 1.03, -4.3, false);
+    addDesk(-6.3, -4.2, 1.8);
+    addChair(-6.3, 0.1, -5.15);
+    addLaptop(-6.3, -4.2);
+    addBox(office, 0.55, 0.02, 0.4, std(0x5C9AFF, 0.8), -5.72, 0.89, -4.1, false);
+    addBox(office, 0.95, 0.32, 1.9, M.sofa, -10.2, 0.28, -2.4);
+    addBox(office, 0.24, 0.72, 1.9, M.sofa, -10.62, 0.55, -2.4);
+    addPlant(-10.45, -1.15, 0.9);
+    addPlant(-5.0, -6.9, 0.95);
+
+    // Ruang Rapat: the council sits on a raised bench behind the desk team
+    addBox(office, 11.4, 0.34, 2.15, M.walnut, 4.7, 0.24, -6.3);
+    addBox(office, 10.6, 0.7, 0.12, M.emerald, 4.7, 0.75, -5.32);
+    addBox(office, 10.8, 0.08, 0.6, M.oak, 4.7, 1.13, -5.5);
+    addBox(office, 10.6, 0.05, 0.03, M.frame, 4.7, 0.98, -5.245, false);
+    addBox(office, 10.4, 0.11, 1.3, M.oak, 4.4, 0.83, -2.85);
+    for (const x of [-0.4, 4.4, 9.2]) addBox(office, 0.16, 0.7, 1.0, M.oakDark, x, 0.44, -2.85);
+    for (const x of [1.6, 3.0, 5.8, 7.2]) addBox(office, 0.42, 0.015, 0.3, M.paper, x, 0.895, -3.05, false);
+    addMug(2.3, 0.885, -2.9);
+    addMug(6.5, 0.885, -2.75);
+    const priceTex = canvasTex(1024, 480, drawPriceWall, [], "XAUUSD", NaN);
+    addBox(office, 5.8, 2.8, 0.12, M.bezel, 3.4, 3.0, -7.44, false);
+    addPanel(priceTex, 5.6, 2.62, 3.4, 3.0, -7.37);
+    const tallyTex = canvasTex(400, 420, drawTally, null, "Belum ada rapat dewan");
+    addBox(office, 2.7, 2.8, 0.12, M.bezel, 8.2, 3.0, -7.44, false);
+    addPanel(tallyTex, 2.5, 2.62, 8.2, 3.0, -7.37);
+    addPlant(10.4, -3.0, 1.2);
+    addPlant(-3.8, -6.9, 1.05);
+
+    // Berita
+    addDesk(-8.6, 4.5, 2.9);
+    addChair(-8.6, 0.1, 3.55);
+    addLaptop(-8.6, 4.45);
+    addBox(office, 0.05, 0.42, 0.05, M.bezel, -7.75, 1.08, 4.35, false);
+    addBox(office, 0.13, 0.17, 0.13, M.bezel, -7.75, 1.34, 4.35, false);
+    addBox(office, 2.7, 1.25, 0.1, M.bezel, -8.1, 1.05, 1.2);
+    addPanel(canvasTex(620, 270, drawPlate, "Berita", "Tahan order 30 menit di sekitar rilis besar", "#1E4561"), 2.55, 1.11, -8.1, 1.05, 1.26);
+
+    // Ruang Kerja
+    addDesk(-2.2, 4.5, 7.0);
+    for (const x of [-4.6, -2.2, 0.2]) { addChair(x, 0.1, 3.55); addLaptop(x, 4.45); }
+    addMug(-3.6, 0.88, 4.3);
+    addMug(1.0, 0.88, 4.3);
+    addPlant(-5.5, 1.5, 0.95);
+    addPlant(1.25, 1.5, 0.95);
+
+    // Pojok Belajar: one real book per scored meeting or trade lesson
+    addBox(office, 2.0, 1.95, 0.06, M.walnut, 3.05, 1.05, 0.98);
+    for (const s of [-1, 1]) addBox(office, 0.06, 1.95, 0.42, M.walnut, 3.05 + s * 0.98, 1.05, 1.18);
+    for (let i = 0; i <= 4; i++) addBox(office, 2.0, 0.05, 0.42, M.walnut, 3.05, 0.13 + i * 0.47, 1.18, false);
+    const SHELF_ROW = 14;
+    const SHELF_MAX = SHELF_ROW * 4; // shortcut: the shelf is full after 56 books, add a second shelf if that matters
+    const books = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.34, 0.28), std(0xFFFFFF, 0.75), SHELF_MAX);
+    const spines = [0x42D48A, 0x5C9AFF, 0xF2BA56, 0xFF8591, 0xDDE4ED, 0x8560CC];
+    for (let i = 0; i < SHELF_MAX; i++) {
+      const tall = 0.8 + noise(i) * 0.25;
+      books.setMatrixAt(i, new THREE.Matrix4().makeScale(1, tall, 1)
+        .setPosition(2.2 + (i % SHELF_ROW) * 0.131, 0.155 + (3 - Math.floor(i / SHELF_ROW)) * 0.47 + 0.17 * tall, 1.2));
+      books.setColorAt(i, new THREE.Color(spines[Math.floor(noise(i + 300) * spines.length)]));
     }
-    addChair(-6.4, -4.85, 0);
-    // Planner side blueprint desk in Ruang Bos
-    addBox(office, 1.5, 0.1, 0.9, M.oak, -3.4, 0.8, -4.45);
-    addBox(office, 0.1, 0.72, 0.74, M.oakDark, -4.05, 0.4, -4.45);
-    addBox(office, 0.1, 0.72, 0.74, M.oakDark, -2.75, 0.4, -4.45);
-    addMonitor(office, -3.4, 0.85, -4.65, 0, "#5C9AFF");
-    addChair(-3.4, -3.55, Math.PI);
-    addPlant(-2.5, -6.1, 1.05);
+    books.count = 0;
+    office.add(books);
+    const boardTex = canvasTex(640, 400, drawReportBoard, null);
+    addBox(office, 2.36, 1.5, 0.08, M.bezel, 5.35, 1.35, 1.15);
+    addPanel(boardTex, 2.24, 1.4, 5.35, 1.35, 1.2);
+    for (const s of [-1, 1]) addBox(office, 0.07, 0.6, 0.3, M.dark, 5.35 + s * 0.8, 0.38, 1.15);
+    addDesk(4.2, 4.5, 2.1);
+    addChair(4.2, 0.1, 3.55);
+    for (const [i, c] of [0x5C9AFF, 0xF2BA56, 0x42D48A].entries()) addBox(office, 0.42, 0.09, 0.3, paint(c), 4.92, 0.93 + i * 0.09, 4.45);
+    addBox(office, 0.62, 0.03, 0.4, M.paper, 4.2, 0.9, 4.25, false);
 
-    // 2. Grand Ruang Rapat (15-seat conference table + papers + corner plants)
-    addBox(office, 7.6, 0.12, 2.5, M.oak, 4.1, 0.83, -3.65);
-    addBox(office, 0.18, 0.78, 2.0, M.oakDark, 0.95, 0.42, -3.65);
-    addBox(office, 0.18, 0.78, 2.0, M.oakDark, 4.1, 0.42, -3.65);
-    addBox(office, 0.18, 0.78, 2.0, M.oakDark, 7.25, 0.42, -3.65);
-    addBox(office, 0.52, 0.02, 0.36, M.paper, 2.1, 0.9, -4.1, false);
-    addBox(office, 0.52, 0.02, 0.36, M.paper, 4.2, 0.9, -3.25, false);
-    addBox(office, 0.52, 0.02, 0.36, M.paper, 6.2, 0.9, -4.0, false);
-    // Head Left (Bos) + Head Right (Lien)
-    addChair(-0.35, -3.65, Math.PI / 2);
-    addChair(8.55, -3.65, -Math.PI / 2);
-    // Back Row (7 chairs: Planner, Soros, Druckenmiller, Kovner, Lipschutz, Krieger, Marcus)
-    for (const cx of [0.65, 1.80, 2.95, 4.10, 5.25, 6.40, 7.55]) addChair(cx, -5.45, 0);
-    // Front Row (6 chairs: Berita, Pemantau, Analis, Trader, Pelajar, Risk)
-    for (const cx of [1.20, 2.35, 3.50, 4.65, 5.80, 6.95]) addChair(cx, -1.85, Math.PI);
-    addPlant(8.95, -6.15, 1.15);
+    // Pos Risk
+    addBox(office, 0.95, 2.0, 0.8, M.dark, 10.25, 1.1, 1.35);
+    for (let i = 0; i < 5; i++) addBox(office, 0.7, 0.03, 0.02, M.logo, 10.25, 0.5 + i * 0.32, 1.76, false);
+    const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.21, 0.32, 16), M.beaconOk);
+    beacon.position.set(10.25, 2.26, 1.35);
+    office.add(beacon);
+    const guardTex = canvasTex(340, 140, drawGuard, false);
+    addBox(office, 1.9, 0.86, 0.08, M.bezel, 8.35, 1.5, 1.2);
+    addPanel(guardTex, 1.8, 0.76, 8.35, 1.5, 1.25);
+    addBox(office, 0.09, 1.0, 0.09, M.dark, 8.35, 0.58, 1.2);
+    addDesk(8.8, 4.5, 2.4);
+    addChair(8.8, 0.1, 3.55);
+    addLaptop(8.8, 4.45);
+    addPlant(10.4, 5.9, 0.85);
 
-    // 3. Ruang Kerja Utama (4-seat oak island + monitors + keyboards)
-    addBox(office, 3.9, 0.11, 1.9, M.oak, 0.0, 0.83, 4.0);
-    addBox(office, 0.14, 0.78, 1.55, M.oakDark, -1.78, 0.42, 4.0);
-    addBox(office, 0.14, 0.78, 1.55, M.oakDark, 1.78, 0.42, 4.0);
-    addMonitor(office, -0.95, 0.88, 3.72, Math.PI, "#42D48A");
-    addMonitor(office, 0.95, 0.88, 3.72, Math.PI, "#5C9AFF");
-    addMonitor(office, -0.95, 0.88, 4.28, 0, "#F2BA56");
-    addMonitor(office, 0.95, 0.88, 4.28, 0, "#FF8591");
-    addBox(office, 0.56, 0.03, 0.2, M.keycap, -0.95, 0.9, 3.35, false);
-    addBox(office, 0.56, 0.03, 0.2, M.keycap, 0.95, 0.9, 3.35, false);
-    addBox(office, 0.56, 0.03, 0.2, M.keycap, -0.95, 0.9, 4.65, false);
-    addBox(office, 0.56, 0.03, 0.2, M.keycap, 0.95, 0.9, 4.65, false);
-    addChair(-0.95, 2.75, 0);
-    addChair(0.95, 2.75, 0);
-    addChair(-0.95, 5.25, Math.PI);
-    addChair(0.95, 5.25, Math.PI);
-    addPlant(3.0, 5.9, 0.95);
+    // Coffee corner by the window
+    addBox(office, 0.7, 0.8, 0.7, M.oakDark, -10.45, 0.5, 0.05);
+    addBox(office, 0.44, 0.52, 0.4, paint(0x8E3B46), -10.45, 1.16, 0.0);
+    addBox(office, 0.3, 0.2, 0.05, M.bezel, -10.45, 1.24, 0.21, false);
+    addMug(-10.2, 0.9, 0.32);
 
-    // 4. Ruang Berita
-    addBox(office, 2.4, 0.11, 1.1, M.oak, -7.0, 0.83, 3.9);
-    addBox(office, 0.12, 0.78, 0.9, M.oakDark, -8.08, 0.42, 3.9);
-    addBox(office, 0.12, 0.78, 0.9, M.oakDark, -5.92, 0.42, 3.9);
-    addMonitor(office, -7.52, 0.88, 3.65, 0.12, "#5C9AFF");
-    addMonitor(office, -6.48, 0.88, 3.65, -0.12, "#F2BA56");
-    addBox(office, 0.18, 0.26, 0.18, M.lampWarm, -6.08, 1.01, 4.18, false);
-    addChair(-7.0, 4.9, Math.PI);
-    addPlant(-9.0, 2.2, 0.95);
-
-    // 5. Pos Risk & HALT
-    addBox(office, 1.1, 2.3, 0.92, M.server, 8.3, 1.2, 2.8, true);
-    addBox(office, 2.1, 0.11, 1.05, M.oak, 6.5, 0.83, 3.9);
-    addBox(office, 0.12, 0.78, 0.88, M.oakDark, 5.56, 0.42, 3.9);
-    addBox(office, 0.12, 0.78, 0.88, M.oakDark, 7.44, 0.42, 3.9);
-    addMonitor(office, 6.5, 0.88, 3.68, 0, "#FF8591");
-    addChair(6.5, 4.9, Math.PI);
-    const haltBeacon = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.36, 14), M.beaconOk);
-    haltBeacon.position.set(8.3, 2.52, 2.8);
-    office.add(haltBeacon);
-
-    // ---------- 15 Vivid Stylized Chibi Characters (ALL user subagents!) ----------
-    const ROLE_CONFIG = {
-      // Core 8 agents (walk to their assigned chairs in the 15-seat Grand Ruang Rapat when meeting/eval starts)
-      pemantau: { shirt: 0x26B38C, accent: 0x164437, hair: 0x4E3424, pants: 0x222D3D, home: [-0.95, 2.75], meet: [2.35, -1.85], homeFace: 0, meetFace: Math.PI, headset: true },
-      berita:   { shirt: 0x52B2F2, accent: 0x1E3D66, hair: 0x2C211F, pants: 0x283242, home: [-7.0, 4.9], meet: [1.20, -1.85], homeFace: Math.PI, meetFace: Math.PI, headset: true },
-      analis:   { shirt: 0x4688F0, accent: 0xF4F7FB, hair: 0x1F2430, pants: 0x252E3C, home: [0.95, 2.75], meet: [3.50, -1.85], homeFace: 0, meetFace: Math.PI, glasses: true },
-      trader:   { shirt: 0x354357, accent: 0xF5C261, hair: 0x1F222A, pants: 0x212936, home: [0.95, 5.25], meet: [4.65, -1.85], homeFace: Math.PI, meetFace: Math.PI, headset: true },
-      pelajar:  { shirt: 0x1F9D85, accent: 0xF5C261, hair: 0x4A3122, pants: 0x222A36, home: [-0.95, 5.25], meet: [5.80, -1.85], homeFace: Math.PI, meetFace: Math.PI, glasses: true },
-      planner:  { shirt: 0x2F5FA8, accent: 0x9BC4FF, hair: 0x1F2633, pants: 0x212836, home: [-3.4, -3.55], meet: [0.65, -5.45], homeFace: Math.PI, meetFace: 0, glasses: true },
-      risk:     { shirt: 0x343B4B, accent: 0xFF6B7B, hair: 0x6E645D, pants: 0x1F2633, home: [6.5, 4.9], meet: [6.95, -1.85], homeFace: Math.PI, meetFace: Math.PI },
-      bos:      { shirt: 0x8560CC, accent: 0xFFFFFF, hair: 0xE6EBF2, pants: 0x242C3D, home: [-6.4, -4.85], meet: [-0.35, -3.65], homeFace: 0, meetFace: Math.PI / 2, isBoss: true },
-      // 7 Forex Legends permanently seated in Dewan Ahli (Grand Ruang Rapat)
-      soros:         { shirt: 0x1E6B52, accent: 0xE8EEF5, hair: 0xCDD4DF, pants: 0x202836, home: [1.80, -5.45], meet: [1.80, -5.45], homeFace: 0, meetFace: 0 },
-      druckenmiller: { shirt: 0x254A80, accent: 0xDCE8FF, hair: 0x9EA3AD, pants: 0x1D2533, home: [2.95, -5.45], meet: [2.95, -5.45], homeFace: 0, meetFace: 0 },
-      kovner:        { shirt: 0x3A414E, accent: 0x42D48A, hair: 0x5E6068, pants: 0x1C222D, home: [4.10, -5.45], meet: [4.10, -5.45], homeFace: 0, meetFace: 0, glasses: true },
-      lipschutz:     { shirt: 0x3A6899, accent: 0xF2BA56, hair: 0x66402B, pants: 0x222938, home: [5.25, -5.45], meet: [5.25, -5.45], homeFace: 0, meetFace: 0 },
-      krieger:       { shirt: 0x6E2E3B, accent: 0xFF8591, hair: 0x221E1F, pants: 0x1E232E, home: [6.40, -5.45], meet: [6.40, -5.45], homeFace: 0, meetFace: 0 },
-      marcus:        { shirt: 0x4D5E46, accent: 0xF4F7FB, hair: 0x593A27, pants: 0x242B36, home: [7.55, -5.45], meet: [7.55, -5.45], homeFace: 0, meetFace: 0 },
-      lien:          { shirt: 0x4F83D9, accent: 0xFFFFFF, hair: 0x241B1A, pants: 0x1F2736, home: [8.55, -3.65], meet: [8.55, -3.65], homeFace: -Math.PI / 2, meetFace: -Math.PI / 2, ponytail: true },
+    // ---------- People ----------
+    const SKIN = [0xF7D3B5, 0xEDBE98, 0xD9A074, 0xF2C9A8].map((c) => std(c, 0.68));
+    const GEO = {
+      head: new THREE.SphereGeometry(0.36, 26, 20),
+      ball: new THREE.SphereGeometry(1, 16, 12),
+      cap: new THREE.SphereGeometry(0.388, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
+      torso: new THREE.CylinderGeometry(0.19, 0.27, 0.5, 18),
+      upperArm: new THREE.CapsuleGeometry(0.075, 0.15, 4, 10).translate(0, -0.11, 0),
+      foreArm: new THREE.CapsuleGeometry(0.066, 0.13, 4, 10).translate(0, -0.1, 0),
+      leg: new THREE.CapsuleGeometry(0.09, 0.1, 4, 10).translate(0, -0.09, 0),
+      collar: new THREE.TorusGeometry(0.16, 0.045, 8, 18),
+      mouth: new THREE.TorusGeometry(0.06, 0.014, 6, 14, Math.PI),
+      brow: new THREE.CapsuleGeometry(0.017, 0.09, 3, 6).rotateZ(Math.PI / 2),
+      lens: new THREE.TorusGeometry(0.095, 0.017, 8, 20),
+      band: new THREE.TorusGeometry(0.4, 0.032, 6, 20, Math.PI),
+      spike: new THREE.ConeGeometry(0.1, 0.24, 7),
+      ring: new THREE.TorusGeometry(0.31, 0.1, 10, 20, Math.PI * 1.15),
+      disc: new THREE.CircleGeometry(0.42, 20),
+      hit: new THREE.CylinderGeometry(0.5, 0.5, 1.75, 8),
+    };
+    function part(parent, geometry, mat, x = 0, y = 0, z = 0) {
+      const m = new THREE.Mesh(geometry, mat);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      parent.add(m);
+      return m;
+    }
+    function blob(parent, mat, x, y, z, sx, sy = sx, sz = sx) {
+      const m = part(parent, GEO.ball, mat, x, y, z);
+      m.scale.set(sx, sy, sz);
+      return m;
+    }
+    const cap = (h, m) => { part(h, GEO.cap, m, 0, 0.01, -0.01).rotation.x = -0.42; };
+    const HAIR = {
+      short: (h, m) => { cap(h, m); blob(h, m, -0.13, 0.2, 0.25, 0.17, 0.08, 0.1); blob(h, m, 0.12, 0.21, 0.25, 0.17, 0.08, 0.1); },
+      side: (h, m) => { cap(h, m); blob(h, m, 0.07, 0.25, 0.2, 0.27, 0.12, 0.16).rotation.z = -0.28; },
+      slick: (h, m) => { cap(h, m); blob(h, m, 0, 0.29, -0.02, 0.24, 0.13, 0.32); },
+      spiky: (h, m) => {
+        cap(h, m);
+        for (const [x, y, z, a, b] of [[-0.2, 0.34, 0.1, 0.5, 0.35], [0, 0.4, 0.14, 0, 0.45], [0.2, 0.34, 0.1, -0.5, 0.35], [-0.12, 0.4, -0.1, 0.3, -0.3], [0.12, 0.4, -0.1, -0.3, -0.3]]) {
+          part(h, GEO.spike, m, x, y, z).rotation.set(b, 0, a);
+        }
+      },
+      curly: (h, m) => { cap(h, m); for (let i = 0; i < 13; i++) { const a = i * 2.4, r = 0.1 + (i / 13) * 0.24; blob(h, m, Math.cos(a) * r, 0.37 - r * 0.62, Math.sin(a) * r, 0.115); } },
+      bob: (h, m) => { cap(h, m); for (const s of [-1, 1]) blob(h, m, s * 0.33, -0.1, -0.03, 0.1, 0.26, 0.2); blob(h, m, 0, -0.1, -0.24, 0.32, 0.27, 0.16); blob(h, m, -0.08, 0.21, 0.24, 0.25, 0.08, 0.11); },
+      pony: (h, m) => { cap(h, m); blob(h, m, 0.05, 0.22, 0.23, 0.25, 0.09, 0.12).rotation.z = -0.2; blob(h, m, 0.24, 0.12, -0.36, 0.12); blob(h, m, 0.33, -0.1, -0.38, 0.1, 0.22, 0.1); },
+      bald: (h, m) => { const r = part(h, GEO.ring, m, 0, 0.0, -0.03); r.rotation.set(-Math.PI / 2, 0, -Math.PI * 0.075); },
+    };
+    const WEAR = {
+      suit: (b, c) => {
+        const shirt = part(b, new THREE.BoxGeometry(0.15, 0.36, 0.03), M.white, 0, 0.06, 0.222); shirt.rotation.x = -0.16;
+        const tie = part(b, new THREE.BoxGeometry(0.055, 0.31, 0.03), paint(c.trim), 0, 0.05, 0.24); tie.rotation.x = -0.16;
+      },
+      hoodie: (b, c) => {
+        const hood = part(b, GEO.collar, paint(c.trim), 0, 0.24, -0.05); hood.rotation.x = Math.PI / 2 - 0.35; hood.scale.setScalar(1.25);
+        blob(b, paint(c.trim), 0, -0.13, 0.2, 0.15, 0.08, 0.07);
+      },
+      vest: (b, c) => {
+        const front = part(b, new THREE.BoxGeometry(0.17, 0.3, 0.03), M.white, 0, 0.09, 0.218); front.rotation.x = -0.16;
+        blob(b, paint(c.trim), 0, 0.22, 0.2, 0.09, 0.045, 0.04);
+      },
+      sweater: (b, c) => {
+        part(b, GEO.collar, paint(c.trim), 0, 0.25, 0).rotation.x = Math.PI / 2;
+        const band = part(b, new THREE.CylinderGeometry(0.236, 0.246, 0.09, 18), paint(c.trim), 0, -0.05, 0); band.castShadow = false;
+      },
     };
 
-    const headGeo = new THREE.SphereGeometry(0.37, 18, 16);
-    const hairGeo = new THREE.SphereGeometry(0.39, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.62);
-    const bodyGeo = new THREE.CylinderGeometry(0.22, 0.27, 0.56, 12);
-    const limbGeo = new THREE.CapsuleGeometry(0.08, 0.22, 4, 8);
-    const eyeGeo = new THREE.SphereGeometry(0.044, 8, 8);
-    const cheekGeo = new THREE.SphereGeometry(0.042, 8, 8);
-    const browGeo = new THREE.BoxGeometry(0.14, 0.032, 0.035);
-    const discGeo = new THREE.CircleGeometry(0.4, 16);
-    const steamGeo = new THREE.SphereGeometry(0.13, 10, 10);
+    // home and meet are [x, z, facing]; door is where a seat's aisle meets the corridor
+    const CAST = {
+      pemantau: { top: 0x26B38C, trim: 0x164437, hair: 0x4E3424, cut: "spiky", wear: "hoodie", skin: 1, headset: true, home: [-4.6, 3.6, 0], meet: [3.0, -3.85, 0] },
+      berita: { top: 0x52B2F2, trim: 0xF4F7FB, hair: 0x2C211F, cut: "bob", wear: "sweater", skin: 0, headset: true, home: [-8.6, 3.6, 0], door: -6.4, meet: [1.6, -3.85, 0] },
+      analis: { top: 0x4688F0, sleeve: 0xF4F7FB, trim: 0x1E3D66, hair: 0x1F2430, cut: "side", wear: "vest", skin: 3, glasses: true, home: [-2.2, 3.6, 0], meet: [4.4, -3.85, 0] },
+      trader: { top: 0x354357, trim: 0xF5C261, hair: 0x1F222A, cut: "slick", wear: "suit", skin: 2, home: [0.2, 3.6, 0], meet: [5.8, -3.85, 0] },
+      pelajar: { top: 0xF2BA56, trim: 0x8A5A1C, hair: 0x4A3122, cut: "curly", wear: "hoodie", skin: 1, glasses: true, home: [4.2, 3.6, 0], door: 6.95, meet: [7.2, -3.85, 0] },
+      planner: { top: 0x2F5FA8, sleeve: 0x9BC4FF, trim: 0xF2BA56, hair: 0x1F2633, cut: "short", wear: "vest", skin: 0, home: [-6.3, -5.1, 0], door: -4.95, meet: [0.2, -3.85, 0] },
+      risk: { top: 0x343B4B, trim: 0xFF6B7B, hair: 0x8D847C, cut: "side", wear: "suit", skin: 0, home: [8.8, 3.6, 0], door: 7.15, meet: [8.6, -3.85, 0] },
+      bos: { top: 0x6E4BB0, trim: 0xF2BA56, hair: 0xE6EBF2, cut: "slick", wear: "suit", skin: 1, beard: true, home: [-8.9, -5.1, 0], door: -4.95, meet: [-1.65, -2.85, Math.PI / 2] },
+      soros: { top: 0x1E6B52, trim: 0xE8EEF5, hair: 0xCDD4DF, cut: "bald", wear: "suit", skin: 0, glasses: true },
+      druckenmiller: { top: 0x254A80, trim: 0x9BC4FF, hair: 0x9EA3AD, cut: "short", wear: "suit", skin: 3 },
+      kovner: { top: 0x4A515E, trim: 0x42D48A, hair: 0x5E6068, cut: "bald", wear: "sweater", skin: 0, glasses: true, beard: true },
+      lipschutz: { top: 0x3A6899, sleeve: 0xF4F7FB, trim: 0xF2BA56, hair: 0x66402B, cut: "curly", wear: "vest", skin: 3 },
+      krieger: { top: 0x7E3040, trim: 0xFF8591, hair: 0x221E1F, cut: "slick", wear: "suit", skin: 0 },
+      marcus: { top: 0x5E7355, trim: 0xF4F7FB, hair: 0x593A27, cut: "side", wear: "sweater", skin: 1, beard: true },
+      lien: { top: 0x4F83D9, trim: 0xFFFFFF, hair: 0x241B1A, cut: "pony", wear: "vest", skin: 0 },
+    };
+    const COUNCIL = ["soros", "druckenmiller", "kovner", "lipschutz", "krieger", "marcus", "lien"];
+    COUNCIL.forEach((id, i) => {
+      CAST[id].home = CAST[id].meet = [0.2 + i * 1.5, -6.35, 0];
+      CAST[id].bench = true;
+      addChair(0.2 + i * 1.5, 0.41, -6.4, 0, M.emerald);
+    });
+    for (const c of Object.values(CAST)) if (!c.bench) addChair(c.meet[0] - Math.sin(c.meet[2]) * 0.05, 0.1, c.meet[1] - Math.cos(c.meet[2]) * 0.05, c.meet[2]);
 
+    const paddleMats = Object.fromEntries(Object.entries(ACTION).map(([k, c]) => [k, {
+      side: paint(new THREE.Color(c.fill).getHex()),
+      face: flat(canvasTex(200, 116, (g, w, h) => {
+        g.fillStyle = c.fill; g.fillRect(0, 0, w, h);
+        g.fillStyle = c.ink; g.font = `700 66px ${UI}`; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(k, w / 2, h / 2 + 4);
+      })),
+    }]));
+    const paddleBox = new THREE.BoxGeometry(0.52, 0.3, 0.04);
+    const paddleFace = new THREE.PlaneGeometry(0.5, 0.28);
+
+    const SCALE = 1.18;
     const chars = {};
-    for (const [id, cfg] of Object.entries(ROLE_CONFIG)) {
+    const hits = [];
+    Object.entries(CAST).forEach(([id, c], index) => {
       const root = new THREE.Group();
-      root.position.set(cfg.home[0], 0.1, cfg.home[1]);
-      root.rotation.y = cfg.homeFace;
-
-      const disc = new THREE.Mesh(discGeo, M.shadowDisc);
-      disc.rotation.x = -Math.PI / 2;
-      disc.position.y = 0.01;
-      root.add(disc);
-
-      const shirtMat = new THREE.MeshStandardMaterial({ color: cfg.shirt, roughness: 0.68 });
-      const pantsMat = new THREE.MeshStandardMaterial({ color: cfg.pants, roughness: 0.78 });
-      const hairMat = new THREE.MeshStandardMaterial({ color: cfg.hair, roughness: 0.74 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: cfg.accent, roughness: 0.6 });
-
+      root.scale.setScalar(SCALE);
+      root.position.set(c.home[0], c.bench ? 0.41 : 0.1, c.home[1]);
+      root.rotation.y = c.home[2];
+      const shade = new THREE.Mesh(GEO.disc, M.disc);
+      shade.rotation.x = -Math.PI / 2; shade.position.y = 0.01;
+      root.add(shade);
       const rig = new THREE.Group();
       root.add(rig);
 
-      const legL = new THREE.Mesh(limbGeo, pantsMat); legL.position.set(-0.11, 0.22, 0); legL.castShadow = true; rig.add(legL);
-      const legR = new THREE.Mesh(limbGeo, pantsMat); legR.position.set(0.11, 0.22, 0); legR.castShadow = true; rig.add(legR);
-      const body = new THREE.Mesh(bodyGeo, shirtMat); body.position.y = 0.64; body.castShadow = true; rig.add(body);
-      const armL = new THREE.Mesh(limbGeo, cfg.accentR ? accentMat : shirtMat); armL.position.set(-0.3, 0.64, 0); armL.castShadow = true; rig.add(armL);
-      const armR = new THREE.Mesh(limbGeo, cfg.accentR ? new THREE.MeshStandardMaterial({ color: cfg.accentR, roughness: 0.6 }) : shirtMat);
-      armR.position.set(0.3, 0.64, 0); armR.castShadow = true; rig.add(armR);
+      const top = paint(c.top), sleeve = paint(c.sleeve ?? c.top), hair = paint(c.hair), skin = SKIN[c.skin], pants = paint(0x222D3D);
+      const body = new THREE.Group(); body.position.y = 0.66; rig.add(body);
+      part(body, GEO.torso, top);
+      blob(body, top, 0, 0.23, 0, 0.2, 0.07, 0.19);
+      WEAR[c.wear](body, c);
 
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.04, 8, 16), accentMat);
-      collar.rotation.x = Math.PI / 2; collar.position.y = 0.9; rig.add(collar);
+      const limb = (x, y, upperGeo, lowerGeo, mat, len) => {
+        const a = new THREE.Group(); a.position.set(x, y, 0); rig.add(a);
+        part(a, upperGeo, mat);
+        const b = new THREE.Group(); b.position.y = -len; a.add(b);
+        part(b, lowerGeo, mat);
+        return [a, b];
+      };
+      const [armL, elbowL] = limb(-0.26, 0.87, GEO.upperArm, GEO.foreArm, sleeve, 0.23);
+      const [armR, elbowR] = limb(0.26, 0.87, GEO.upperArm, GEO.foreArm, sleeve, 0.23);
+      const [legL, kneeL] = limb(-0.115, 0.42, GEO.leg, GEO.leg, pants, 0.19);
+      const [legR, kneeR] = limb(0.115, 0.42, GEO.leg, GEO.leg, pants, 0.19);
+      for (const e of [elbowL, elbowR]) blob(e, skin, 0, -0.22, 0, 0.075);
+      for (const k of [kneeL, kneeR]) blob(k, M.eye, 0, -0.18, 0.045, 0.095, 0.06, 0.14);
 
-      const headGrp = new THREE.Group(); headGrp.position.y = 1.25; rig.add(headGrp);
-      const head = new THREE.Mesh(headGeo, M.skin); head.castShadow = true; headGrp.add(head);
-      const hair = new THREE.Mesh(hairGeo, hairMat); hair.position.y = 0.04; hair.castShadow = true; headGrp.add(hair);
-
-      if (cfg.ponytail) {
-        const tail = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), hairMat);
-        tail.position.set(0, 0.02, -0.37); headGrp.add(tail);
+      const head = new THREE.Group(); head.position.y = 1.25; rig.add(head);
+      part(head, GEO.head, skin).scale.set(1, 0.96, 0.97);
+      for (const s of [-1, 1]) blob(head, skin, s * 0.355, -0.03, 0, 0.055, 0.075, 0.05);
+      blob(head, skin, 0, -0.06, 0.35, 0.034, 0.028, 0.03);
+      HAIR[c.cut](head, hair);
+      const eyes = new THREE.Group(); eyes.position.set(0, -0.015, 0.318); head.add(eyes);
+      const brows = [];
+      for (const s of [-1, 1]) {
+        blob(eyes, M.eye, s * 0.125, 0, 0, 0.044, 0.062, 0.03);
+        blob(eyes, M.white, s * 0.125 + 0.014, 0.022, 0.026, 0.013);
+        blob(head, M.cheek, s * 0.21, -0.105, 0.262, 0.05, 0.028, 0.03).castShadow = false;
+        const brow = part(head, GEO.brow, hair, s * 0.125, 0.092, 0.33); brow.rotation.y = s * 0.3;
+        brows.push(brow);
+        if (c.glasses) part(head, GEO.lens, M.bezel, s * 0.125, -0.012, 0.345).rotation.y = s * 0.24;
       }
-      if (cfg.headset) {
-        const band = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.034, 6, 16, Math.PI), accentMat);
-        band.position.y = 0.04; headGrp.add(band);
-        const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 10), accentMat);
-        ear.rotation.z = Math.PI / 2; ear.position.set(0.38, 0.0, 0); headGrp.add(ear);
-      }
-      if (cfg.glasses) {
-        const gl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, 0.05), M.screenBezel);
-        gl.position.set(0, 0.02, 0.35); headGrp.add(gl);
-      }
-
-      const eyeL = new THREE.Mesh(eyeGeo, M.eye); eyeL.position.set(-0.12, -0.01, 0.345); headGrp.add(eyeL);
-      const eyeR = new THREE.Mesh(eyeGeo, M.eye); eyeR.position.set(0.12, -0.01, 0.345); headGrp.add(eyeR);
-      const chL = new THREE.Mesh(cheekGeo, M.cheek); chL.position.set(-0.2, -0.08, 0.31); chL.scale.set(1, 0.55, 0.5); headGrp.add(chL);
-      const chR = new THREE.Mesh(cheekGeo, M.cheek); chR.position.set(0.2, -0.08, 0.31); chR.scale.set(1, 0.55, 0.5); headGrp.add(chR);
-      const browL = new THREE.Mesh(browGeo, hairMat); browL.position.set(-0.12, 0.09, 0.355); headGrp.add(browL);
-      const browR = new THREE.Mesh(browGeo, hairMat); browR.position.set(0.12, 0.09, 0.355); headGrp.add(browR);
-
-      let steam = null;
-      if (cfg.isBoss) {
-        steam = [new THREE.Mesh(steamGeo, M.steam), new THREE.Mesh(steamGeo, M.steam)];
-        steam.forEach((s) => { s.visible = false; headGrp.add(s); });
+      if (c.glasses) blob(head, M.bezel, 0, -0.005, 0.368, 0.035, 0.013, 0.013);
+      if (c.beard) blob(head, hair, 0, -0.235, 0.15, 0.2, 0.12, 0.19);
+      const smile = part(head, GEO.mouth, M.mouth, 0, -0.15, 0.335);
+      const talk = blob(head, M.mouth, 0, -0.17, 0.33, 0.05, 0.04, 0.025);
+      if (c.headset) {
+        part(head, GEO.band, paint(0x1B2433), 0, 0.02, -0.02);
+        for (const s of [-1, 1]) blob(head, paint(c.trim), s * 0.39, -0.02, -0.02, 0.055, 0.1, 0.1);
+        const mic = part(head, GEO.brow, paint(0x1B2433), 0.27, -0.17, 0.24); mic.rotation.set(0, -0.9, -0.3); mic.scale.setScalar(1.6);
       }
 
+      const paddle = new THREE.Group(); paddle.visible = false; rig.add(paddle);
+      const stick = part(paddle, new THREE.CylinderGeometry(0.02, 0.02, 0.3, 8), M.oakDark, 0, -0.26, 0);
+      const board = part(paddle, paddleBox, paddleMats.HOLD.side);
+      const face = new THREE.Mesh(paddleFace, paddleMats.HOLD.face); face.position.z = 0.022; paddle.add(face);
+
+      const cup = part(elbowR, new THREE.CylinderGeometry(0.065, 0.055, 0.13, 10), M.mug, 0, -0.27, 0.05); cup.visible = false;
+      const steam = id === "bos" ? [-1, 1].map((s) => { const m = blob(head, M.steam, s * 0.36, 0.34, 0, 0.12); m.visible = false; return m; }) : [];
+
+      const hit = new THREE.Mesh(GEO.hit, M.disc); hit.position.y = 0.86; hit.visible = false; hit.userData.id = id;
+      root.add(hit); hits.push(hit);
       office.add(root);
       chars[id] = {
-        id, cfg, root, rig, headGrp, legL, legR, armL, armR, browL, browR, steam,
-        pos: new THREE.Vector3(cfg.home[0], 0.1, cfg.home[1]),
-        waypoints: [],
-        finalFace: cfg.homeFace,
-        phase: Math.random() * Math.PI * 2,
-        atMeeting: false,
+        id, cfg: c, root, rig, head, eyes, brows, smile, talk, cup, steam, paddle, stick, board, face,
+        armL, armR, elbowL, elbowR, legL, legR, kneeL, kneeR,
+        phase: index * 1.7, lane: ((index % 3) - 1) * 0.3, path: [], place: "home", vote: null,
       };
+    });
+    const marker = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.26, 4), M.marker);
+    marker.rotation.x = Math.PI;
+    marker.visible = false;
+    office.add(marker);
+
+    // ---------- Walking: every route is corridor -> aisle -> seat, and the way out is the same route reversed ----------
+    const MEETING_AISLE = -4.72;
+    function legsTo(ch, place) {
+      if (place === "coffee") return [[-9.35, 0.1]];
+      const [x, z] = ch.cfg[place];
+      const [door, aisle] = place === "meet" ? [-3.3, z < -3.5 ? MEETING_AISLE : z] : [ch.cfg.door ?? x, z > 0 ? 2.5 : -6.05];
+      return [[door, ch.lane], [door, aisle], [x, aisle], [x, z]];
+    }
+    function go(ch, place) {
+      if (ch.place === place || ch.cfg.bench) return;
+      const out = ch.path.length ? [[ch.root.position.x, ch.lane]] : legsTo(ch, ch.place).slice(0, -1).reverse();
+      ch.path = [...out, ...legsTo(ch, place)];
+      ch.place = place;
+    }
+    const facing = (ch) => (ch.place === "coffee" ? Math.PI / 4 : ch.cfg[ch.place][2]);
+
+    // ---------- State from the desk ----------
+    const CORE = ["pemantau", "berita", "analis", "trader", "pelajar", "planner", "risk", "bos"];
+    const LINE_MS = 5000;
+    const SIT_DOWN_MS = 9000; // the longest walk to the table
+    let state = {};
+    let stage = "PANTAU";
+    let online = false;
+    let replayFrom = null;
+    let lastFeed = null;
+    let lastLesson = null;
+    let reaction = { mood: null, until: 0 };
+    let coffeeAt = performance.now() + 20000;
+
+    function applyState(d) {
+      state = d;
+      stage = d.halt ? "HALTED" : (d.stage || "PANTAU");
+      online = d.runner_health?.status === "ONLINE";
+      priceTex.redraw(d.candles_m15 || [], d.symbol || "XAUUSD", d.price ?? NaN);
+      const votes = d.council?.votes || [];
+      const counts = { BUY: 0, SELL: 0, HOLD: 0 };
+      votes.forEach((v) => { counts[v.action] += v.weight; });
+      if (stage === "RAPAT") tallyTex.redraw(null, "Rapat berjalan, suara dihitung nanti");
+      else if (votes.length) tallyTex.redraw(d.council.tally || counts, "Rapat terakhir, sesuai bobot rapor");
+      else tallyTex.redraw(null, "Belum ada rapat dewan");
+      boardTex.redraw(d.learning || null);
+      books.count = Math.min(SHELF_MAX, d.learning?.books || 0);
+      beacon.material = d.halt ? M.beaconHalt : M.beaconOk;
+      guardTex.redraw(Boolean(d.halt));
+      M.logo.color.set(online ? 0x42D48A : 0x55657F);
+      M.logo.emissiveIntensity = online ? 0.9 : 0;
+
+      for (const ch of Object.values(chars)) {
+        ch.vote = stage === "RAPAT" ? null : votes.find((v) => v.id === (ch.id === "risk" ? "ptj" : ch.id))?.action || null;
+        if (ch.vote) { ch.board.material = paddleMats[ch.vote].side; ch.face.material = paddleMats[ch.vote].face; }
+      }
+
+      const now = performance.now();
+      const feed = JSON.stringify(d.debate_feed || []);
+      if (lastFeed !== null && feed !== lastFeed && (d.debate_feed || []).length) replayFrom = now + SIT_DOWN_MS;
+      lastFeed = feed;
+      const lesson = JSON.stringify(d.recent_lessons?.[0] || null);
+      if (lastLesson !== null && lesson !== lastLesson && d.recent_lessons?.length) {
+        reaction = { mood: d.recent_lessons[0].verdict === "good_win" ? "joy" : "sad", until: now + 9000 };
+      }
+      lastLesson = lesson;
     }
 
-    // Reactive prefers-reduced-motion
+    const restingMood = () => { const p = state.daily_stats?.net_pnl || 0; return p > 0 ? "happy" : p < 0 ? "worried" : "calm"; };
+    const bossMood = () => (stage !== "EVALUASI" || !state.last_evaluation ? null : state.last_evaluation.boss_mood === "calmed" ? "happy" : "angry");
+
+    /** Who is talking now. Only text the desk really produced; nothing is invented for idle agents. */
+    function currentLine(now, still) {
+      const picked = window.__selectedRole;
+      const own = (role) => ({ role, text: state.bubbles?.[role] });
+      if (still) return picked ? own(picked) : null;
+      const ev = state.last_evaluation;
+      if (stage === "EVALUASI" && ev) {
+        return [{ role: "bos", text: ev.initial_boss_line }, { role: "trader", text: ev.team_defense }, { role: "bos", text: ev.boss_reply }][Math.floor(now / 6000) % 3];
+      }
+      if (replayFrom !== null) {
+        if (now < replayFrom) return null;
+        const i = Math.floor((now - replayFrom) / LINE_MS);
+        if (i < state.debate_feed.length) return { ...state.debate_feed[i], turn: i };
+        replayFrom = null;
+      }
+      if (picked) return own(picked);
+      return own(CORE[Math.floor(now / 7000) % CORE.length]);
+    }
+
+    // ---------- Motion ----------
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let osReduced = reducedMq.matches;
     let userPaused = false;
@@ -2352,242 +2725,231 @@
       pauseBtn.textContent = userPaused ? "Lanjut Gerak" : "Jeda Gerak";
     });
 
-    const CAM_PRESETS = {
-      all:     { target: [0.0, 0.7, -0.1], zoom: 1.0 },
-      meeting: { target: [4.1, 0.9, -3.65], zoom: 1.55 },
-      work:    { target: [0.0, 0.7, 4.1], zoom: 1.6 },
-      boss:    { target: [-5.8, 0.9, -4.0], zoom: 1.6 },
-    };
+    const turnBy = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
+    function walk(ch, dt, still) {
+      const p = ch.root.position;
+      if (still && ch.path.length) { const [x, z] = ch.path.at(-1); p.x = x; p.z = z; ch.path = []; }
+      let left = 2.7 * dt;
+      while (ch.path.length && left > 0) {
+        const [x, z] = ch.path[0];
+        const dx = x - p.x, dz = z - p.z, dist = Math.hypot(dx, dz);
+        if (dist > 0.02) ch.heading = Math.atan2(dx, dz);
+        const step = Math.min(left, dist);
+        if (dist > 0) { p.x += (dx / dist) * step; p.z += (dz / dist) * step; }
+        left -= step;
+        if (dist <= step + 1e-6) ch.path.shift(); else break;
+      }
+      const goal = ch.path.length ? ch.heading : facing(ch);
+      ch.root.rotation.y += turnBy(ch.root.rotation.y, goal) * (still ? 1 : Math.min(1, dt * 10));
+      return ch.path.length > 0;
+    }
+
+    function pose(ch, t, dt, still, walking, line, spoken) {
+      const k = still ? 1 : 1 - Math.exp(-dt * 11);
+      const ease = (o, axis, v) => { o.rotation[axis] += (v - o.rotation[axis]) * k; };
+      const wave = (speed, amp, shift = 0) => (still ? 0 : Math.sin(t * speed + ch.phase + shift) * amp);
+      const seated = !walking && ch.place !== "coffee";
+      const speaking = line?.role === ch.id;
+      const joy = reaction.mood === "joy", sad = reaction.mood === "sad";
+      const raised = Boolean(ch.vote) && seated && (ch.cfg.bench || ch.place === "meet") && (spoken.has(ch.id) || stage === "KEPUTUSAN");
+      const typing = seated && ch.place === "home" && online && !ch.cfg.bench && ch.id !== "pelajar" && !speaking;
+      const reading = seated && ch.place === "home" && ch.id === "pelajar" && !speaking;
+
+      const toCam = turnBy(ch.root.rotation.y, Math.PI / 4);
+      let armL = -0.5, armR = -0.5, elbL = -1.0, elbR = -1.0, outR = 0, lift = 0, nod = -0.1 + wave(1.6, 0.025), look = toCam * 0.57; // idle heads turn to the camera
+      if (walking) {
+        const s = Math.sin(t * 10 + ch.phase);
+        ease(ch.legL, "x", s * 0.65); ease(ch.legR, "x", -s * 0.65);
+        ease(ch.kneeL, "x", Math.max(0, -s) * 0.7); ease(ch.kneeR, "x", Math.max(0, s) * 0.7);
+        armL = -s * 0.55; armR = s * 0.55; elbL = elbR = -0.35;
+        lift = Math.abs(s) * 0.045; nod = look = 0;
+      } else {
+        ease(ch.legL, "x", seated ? -1.45 : 0); ease(ch.legR, "x", seated ? -1.45 : 0);
+        ease(ch.kneeL, "x", seated ? 1.4 : 0); ease(ch.kneeR, "x", seated ? 1.4 : 0);
+        lift = wave(2.0, 0.008);
+      }
+      if (typing) { armL = armR = -0.62; elbL = -0.95 + wave(13, 0.1); elbR = -0.95 + wave(13, 0.1, 1.9); nod = 0.04 + wave(1.1, 0.03); look = 0.3; }
+      if (reading) { armL = armR = -0.7; elbL = elbR = -1.0; nod = 0.2; look = 0.2 + wave(0.6, 0.16); }
+      if (!walking && !seated) { armL = 0; elbL = -0.1; armR = -0.55; elbR = -1.45 + wave(0.8, 0.25); }
+      if (speaking && !walking) { armR = -0.85 + wave(3.1, 0.22); elbR = -1.25 + wave(4.3, 0.3); nod = wave(3.4, 0.07); }
+      else if (line && chars[line.role] && (ch.place === "meet" || ch.cfg.bench) && !walking) {
+        const o = chars[line.role].root.position;
+        const turn = turnBy(ch.root.rotation.y, Math.atan2(o.x - ch.root.position.x, o.z - ch.root.position.z));
+        // Look towards the speaker, but never so far that the face leaves the camera.
+        look = THREE.MathUtils.clamp(turn, Math.max(-0.95, toCam - 1.2), Math.min(0.95, toCam + 1.2));
+      }
+      if (raised) { armR = -2.75; elbR = -0.2; outR = 0.5; }
+      if (sad && !walking) { nod = 0.38; armL = armR = -0.35; }
+      if (joy && !walking && !raised) { armL = armR = -2.8; elbL = elbR = -0.3; outR = 0.4; lift = still ? 0 : Math.abs(Math.sin(t * 7 + ch.phase)) * 0.12; }
+
+      const mood = ch.id === "bos" && bossMood() ? bossMood() : joy ? "happy" : sad ? "worried" : restingMood();
+      if (mood === "angry") { look += wave(16, 0.09); lift += still ? 0 : Math.abs(Math.sin(t * 9)) * 0.05; }
+      ease(ch.armL, "x", armL); ease(ch.armR, "x", armR); ease(ch.elbowL, "x", elbL); ease(ch.elbowR, "x", elbR);
+      ease(ch.armR, "z", outR); ease(ch.armL, "z", joy ? -0.4 : 0);
+      ease(ch.head, "x", nod); ease(ch.head, "y", look);
+      ch.rig.position.y = lift;
+
+      const tilt = { angry: -0.42, worried: 0.3, happy: 0.06, calm: 0 }[mood];
+      ch.brows.forEach((b, i) => { b.rotation.z = i ? -tilt : tilt; b.position.y = mood === "angry" ? 0.075 : 0.092; });
+      ch.smile.rotation.z = mood === "angry" || mood === "worried" ? 0 : Math.PI;
+      ch.smile.scale.set(1, mood === "calm" ? 0.55 : 1, 1);
+      ch.talk.visible = speaking && !still && Math.sin(t * 11) > -0.2;
+      ch.smile.visible = !ch.talk.visible;
+      ch.eyes.scale.y = !still && (t + ch.phase * 2.3) % 4.4 < 0.13 ? 0.1 : 1;
+      ch.cup.visible = ch.place === "coffee" && !walking;
+      ch.steam.forEach((m, i) => {
+        m.visible = mood === "angry";
+        const p = (t * 0.9 + i * 0.5) % 1;
+        m.position.y = 0.34 + p * 0.5;
+        m.scale.setScalar(0.08 + p * 0.07);
+      });
+
+      // Votes rest on the desk in front of each voter and go up when that voter speaks.
+      ch.paddle.visible = Boolean(ch.vote) && seated && (ch.cfg.bench || ch.place === "meet");
+      const [px, py, pz] = raised ? [0.52, 1.62, 0.05] : [0.0, 0.82, 0.62];
+      const pk = still ? 1 : 1 - Math.exp(-dt * 7);
+      ch.paddle.position.x += (px - ch.paddle.position.x) * pk;
+      ch.paddle.position.y += (py - ch.paddle.position.y) * pk;
+      ch.paddle.position.z += (pz - ch.paddle.position.z) * pk;
+      ch.stick.visible = raised;
+      ch.paddle.rotation.y = Math.PI / 4 - ch.root.rotation.y;
+    }
+
+    // ---------- Camera and picking ----------
     function setCamera(name) {
       const p = CAM_PRESETS[name] || CAM_PRESETS.all;
-      camDesiredTarget.set(p.target[0], p.target[1], p.target[2]);
-      desiredZoom = p.zoom;
+      follow = null;
+      camGoal.set(...p.target);
+      zoomTo = p.zoom;
     }
-
     function focusRole(id) {
-      const ch = chars[id];
-      if (!ch) return;
-      camDesiredTarget.set(ch.pos.x, 0.9, ch.pos.z);
-      desiredZoom = 1.55;
+      follow = chars[id] ? id : null;
+      if (follow) zoomTo = Math.max(zoomTo, 1.7);
     }
-
-    let dragging = false;
-    let lastPtr = { x: 0, y: 0 };
+    function trackFollowed() {
+      if (!follow) return;
+      const p = chars[follow].root.position;
+      camGoal.set(p.x, p.y + 1.1, p.z);
+      const card = document.getElementById("agentCard");
+      if (card.hidden) return;
+      // Keep the person beside the card, not under it.
+      const wide = card.offsetWidth < stageEl.clientWidth * 0.6;
+      if (wide) camGoal.addScaledVector(SCREEN_RIGHT, (card.offsetWidth / 2) * unitsPerPx());
+      else camGoal.addScaledVector(SCREEN_DOWN, (card.offsetHeight / 2) * unitsPerPx() / 0.606);
+    }
+    const ray = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+    function personAt(e) {
+      const r = canvas.getBoundingClientRect();
+      ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ptr, camera);
+      return ray.intersectObjects(hits, false)[0]?.object.userData.id || null;
+    }
+    let drag = null;
     canvas.addEventListener("pointerdown", (e) => {
-      dragging = true; lastPtr = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, moved: 0 };
+      canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = (e.clientX - lastPtr.x) * 0.032 / camera.zoom;
-      const dy = (e.clientY - lastPtr.y) * 0.032 / camera.zoom;
-      lastPtr = { x: e.clientX, y: e.clientY };
-      camDesiredTarget.x = Math.max(-9, Math.min(9, camDesiredTarget.x - dx * 0.72 - dy * 0.72));
-      camDesiredTarget.z = Math.max(-7, Math.min(7, camDesiredTarget.z + dx * 0.72 - dy * 0.72));
-    });
-    canvas.addEventListener("pointerup", () => { dragging = false; });
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      desiredZoom = Math.max(0.75, Math.min(2.3, desiredZoom - e.deltaY * 0.001));
-    }, { passive: false });
-
-    let liveStage = "PANTAU";
-    let bossMood = "neutral";
-    let currentBubbles = {};
-    let currentEval = null;
-    let currentDebateFeed = [];
-
-    const MEET_PATHS = {
-      bos:      [[-4.6, -4.85], [-4.6, -2.2], [-2.45, -2.2], [-2.45, 0.35], [-0.35, 0.35], [-0.35, -3.65]],
-      planner:  [[-2.45, -3.55], [-2.45, 0.35], [-0.95, 0.35], [-0.95, -6.25], [0.65, -6.25], [0.65, -5.45]],
-      berita:   [[-5.2, 4.9], [-5.2, 0.35], [-0.35, 0.35], [-0.35, -1.05], [1.20, -1.05], [1.20, -1.85]],
-      pemantau: [[-0.95, 0.35], [-0.35, 0.35], [-0.35, -1.05], [2.35, -1.05], [2.35, -1.85]],
-      analis:   [[0.95, 0.35], [-0.35, 0.35], [-0.35, -1.05], [3.50, -1.05], [3.50, -1.85]],
-      pelajar:  [[-2.65, 5.25], [-2.65, 0.35], [-0.35, 0.35], [-0.35, -1.05], [5.80, -1.05], [5.80, -1.85]],
-      trader:   [[2.65, 5.25], [2.65, 0.35], [-0.35, 0.35], [-0.35, -1.05], [4.65, -1.05], [4.65, -1.85]],
-      risk:     [[4.9, 4.9], [4.9, 0.35], [-0.35, 0.35], [-0.35, -1.05], [6.95, -1.05], [6.95, -1.85]],
-    };
-
-    function routeTo(ch, toMeeting) {
-      if (ch.cfg.home[0] === ch.cfg.meet[0] && ch.cfg.home[1] === ch.cfg.meet[1]) return;
-      if (ch.atMeeting === toMeeting) return;
-      ch.atMeeting = toMeeting;
-      ch.finalFace = toMeeting ? ch.cfg.meetFace : ch.cfg.homeFace;
-      const base = MEET_PATHS[ch.id];
-      if (!base) {
-        const dest = toMeeting ? ch.cfg.meet : ch.cfg.home;
-        ch.waypoints = [new THREE.Vector3(dest[0], 0.1, dest[1])];
+      if (!drag) {
+        const id = personAt(e);
+        canvas.style.cursor = id ? "pointer" : "";
+        canvas.title = id ? ROLE_LABELS[id] : "";
         return;
       }
-      if (toMeeting) {
-        ch.waypoints = base.map(([x, z]) => new THREE.Vector3(x, 0.1, z));
-      } else {
-        const rev = base.slice(0, -1).reverse();
-        ch.waypoints = [
-          ...rev.map(([x, z]) => new THREE.Vector3(x, 0.1, z)),
-          new THREE.Vector3(ch.cfg.home[0], 0.1, ch.cfg.home[1]),
-        ];
-      }
-    }
-
-    function applyState(d) {
-      liveStage = d.halt ? "HALTED" : (d.stage || "PANTAU");
-      currentBubbles = d.bubbles || {};
-      currentEval = d.last_evaluation || null;
-      currentDebateFeed = Array.isArray(d.debate_feed) ? d.debate_feed : [];
-      drawWallChart(d.candles_m15 || [], d.symbol || "XAUUSD", d.price);
-      haltBeacon.material = d.halt ? M.beaconHalt : M.beaconOk;
-
-      const meetingActive = (liveStage === "RAPAT" || liveStage === "KEPUTUSAN" || liveStage === "EVALUASI");
-      Object.values(chars).forEach((ch) => routeTo(ch, meetingActive));
-
-      if (liveStage === "EVALUASI" && currentEval) {
-        bossMood = currentEval.boss_mood === "calmed" ? "calmed" : "angry";
-      } else {
-        bossMood = "neutral";
-      }
-    }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      Object.assign(drag, { x: e.clientX, y: e.clientY, moved: drag.moved + Math.abs(dx) + Math.abs(dy) });
+      if (drag.moved < 6) return;
+      follow = null;
+      camGoal.addScaledVector(SCREEN_RIGHT, -dx * unitsPerPx()).addScaledVector(SCREEN_DOWN, (-dy * unitsPerPx()) / 0.606);
+      camGoal.x = THREE.MathUtils.clamp(camGoal.x, -11, 11);
+      camGoal.z = THREE.MathUtils.clamp(camGoal.z, -8, 7);
+    });
+    canvas.addEventListener("pointerup", (e) => {
+      const id = drag && drag.moved < 6 ? personAt(e) : null;
+      drag = null;
+      if (id) selectCharacter(id);
+    });
+    canvas.addEventListener("pointercancel", () => { drag = null; });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoomTo = THREE.MathUtils.clamp(zoomTo - e.deltaY * 0.0012, 0.8, 3.2);
+    }, { passive: false });
 
     window.__officeHooks = { setCamera, focusRole, applyState };
     if (window.__officeData) applyState(window.__officeData);
 
-    const projVec = new THREE.Vector3();
-    function placeBubble(el, roleEl, textEl, ch, text, mood, yMin) {
-      if (!ch || !text) { el.hidden = true; return; }
-      const w = stageEl.clientWidth;
-      const h = stageEl.clientHeight;
-      projVec.set(ch.pos.x, ch.pos.y + 1.92, ch.pos.z);
-      projVec.project(camera);
-      const sx = (projVec.x * 0.5 + 0.5) * w;
-      const sy = (-projVec.y * 0.5 + 0.5) * h;
-      el.style.left = `${Math.max(114, Math.min(w - 114, sx))}px`;
-      el.style.top = `${Math.max(yMin, Math.min(h - 14, sy))}px`;
-      el.dataset.mood = mood || "";
-      roleEl.textContent = ROLE_LABELS[ch.id] || ch.id;
-      textEl.textContent = text;
-      el.hidden = false;
+    const above = new THREE.Vector3();
+    function placeBubble(line) {
+      const ch = line && chars[line.role];
+      const card = document.getElementById("agentCard");
+      const covered = !card.hidden && card.offsetWidth > stageEl.clientWidth * 0.6; // the bottom sheet already shows this text
+      bubble.hidden = !ch || !line.text || covered;
+      if (bubble.hidden) return;
+      if (bubbleText.textContent !== line.text) bubbleText.textContent = line.text;
+      bubbleRole.textContent = ROLE_LABELS[ch.id];
+      const mood = ch.id === "bos" ? bossMood() : null;
+      bubble.dataset.mood = mood === "happy" ? "calmed" : mood || "";
+      above.copy(ch.root.position).y += (ch.paddle.visible && ch.paddle.position.y > 1.4 ? 1.95 : 1.72) * SCALE;
+      above.project(camera);
+      if (Math.abs(above.x) > 1.05 || Math.abs(above.y) > 1.2) { bubble.hidden = true; return; }
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      const half = bubble.offsetWidth / 2 + 8;
+      bubble.style.left = `${THREE.MathUtils.clamp((above.x * 0.5 + 0.5) * w, half, w - half)}px`;
+      bubble.style.top = `${THREE.MathUtils.clamp((0.5 - above.y * 0.5) * h, bubble.offsetHeight + 8, h - 10)}px`;
     }
 
     sizeRenderer();
     window.addEventListener("resize", sizeRenderer);
-    let lastTs = performance.now();
+    new ResizeObserver(sizeRenderer).observe(stageEl);
 
+    let lastTs = performance.now();
     function animate(ts) {
       requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      const dt = Math.min(0.3, Math.max(0, ts - lastTs) / 1000);
       lastTs = ts;
-      const noMotion = userPaused || osReduced;
+      const still = userPaused || osReduced;
+      const t = ts / 1000;
+      const line = currentLine(ts, still);
+      const replaying = replayFrom !== null;
+      const gathered = replaying || ["RAPAT", "KEPUTUSAN", "EVALUASI"].includes(stage);
+      const spoken = new Set(replaying && line ? state.debate_feed.slice(0, line.turn + 1).map((x) => x.role) : line ? [line.role] : []);
+      if (ts > reaction.until) reaction.mood = null;
 
-      const lerpAmt = noMotion ? 1.0 : Math.min(1.0, dt * 6.0);
-      camTarget.lerp(camDesiredTarget, lerpAmt);
-      camera.zoom += (desiredZoom - camera.zoom) * lerpAmt;
+      if (!gathered && !still && ts > coffeeAt) {
+        const ch = chars[CORE[Math.floor(Math.random() * CORE.length)]];
+        if (ch.id !== follow && !ch.path.length) { go(ch, "coffee"); ch.breakUntil = ts + 16000; }
+        coffeeAt = ts + 40000;
+      }
+      captionEl.textContent = stage === "RAPAT" ? "Rapat sedang berjalan" : stage === "EVALUASI" ? "Bos dan tim membedah trade rugi"
+        : replaying ? (line ? "Memutar ulang debat rapat terakhir" : "Tim berkumpul membahas rapat terakhir") : "Pilih orangnya untuk melihat rapornya";
+
+      for (const ch of Object.values(chars)) {
+        if (gathered) go(ch, "meet");
+        else if (ch.place === "meet" || (ch.place === "coffee" && (still || ts > ch.breakUntil))) go(ch, "home");
+        pose(ch, t, dt, still, walk(ch, dt, still), line, spoken);
+      }
+
+      const picked = chars[window.__selectedRole];
+      marker.visible = Boolean(picked);
+      if (picked) {
+        marker.position.copy(picked.root.position).y += 2.25 + (still ? 0 : Math.sin(t * 3) * 0.06);
+        marker.rotation.y = still ? 0 : t;
+      }
+      if (beacon.material === M.beaconHalt && !still) M.beaconHalt.emissiveIntensity = 1.2 + Math.sin(t * 5) * 0.8;
+
+      trackFollowed();
+      const k = still ? 1 : 1 - Math.exp(-dt * 6);
+      camTarget.lerp(camGoal, k);
+      camera.zoom += (zoomTo - camera.zoom) * k;
       camera.position.copy(camTarget).add(camOffset);
       camera.lookAt(camTarget);
       camera.updateProjectionMatrix();
-
-      const tSec = ts * 0.001;
-      for (const ch of Object.values(chars)) {
-        let walking = false;
-        if (ch.waypoints.length > 0) {
-          const wp = ch.waypoints[0];
-          const dx = wp.x - ch.pos.x;
-          const dz = wp.z - ch.pos.z;
-          const dist = Math.hypot(dx, dz);
-          if (noMotion || dist < 0.08) {
-            ch.pos.set(wp.x, 0.1, wp.z);
-            ch.waypoints.shift();
-          } else {
-            const speed = 2.6 * dt;
-            ch.pos.x += (dx / dist) * Math.min(speed, dist);
-            ch.pos.z += (dz / dist) * Math.min(speed, dist);
-            const targetRot = Math.atan2(dx, dz);
-            let rDiff = targetRot - ch.root.rotation.y;
-            while (rDiff > Math.PI) rDiff -= Math.PI * 2;
-            while (rDiff < -Math.PI) rDiff += Math.PI * 2;
-            ch.root.rotation.y += rDiff * Math.min(1.0, dt * 10.0);
-            walking = true;
-          }
-        } else {
-          let diff = ch.finalFace - ch.root.rotation.y;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          ch.root.rotation.y += noMotion ? diff : diff * Math.min(1.0, dt * 8.0);
-        }
-        ch.root.position.copy(ch.pos);
-
-        if (walking && !noMotion) {
-          const sw = Math.sin(tSec * 11 + ch.phase) * 0.48;
-          ch.legL.rotation.x = sw; ch.legR.rotation.x = -sw;
-          ch.armL.rotation.x = -sw * 0.7; ch.armR.rotation.x = sw * 0.7;
-          ch.rig.position.y = Math.abs(Math.sin(tSec * 11 + ch.phase)) * 0.07;
-        } else {
-          ch.legL.rotation.x = 0; ch.legR.rotation.x = 0;
-          ch.armL.rotation.x = 0; ch.armR.rotation.x = 0;
-          ch.rig.position.y = noMotion ? 0 : Math.sin(tSec * 2.2 + ch.phase) * 0.018;
-        }
-
-        if (ch.cfg.isBoss) {
-          if (bossMood === "angry") {
-            ch.browL.rotation.z = -0.42; ch.browR.rotation.z = 0.42;
-            ch.headGrp.rotation.x = 0;
-            ch.headGrp.rotation.z = noMotion ? 0 : Math.sin(tSec * 18) * 0.07;
-            ch.rig.position.y = noMotion ? 0 : Math.abs(Math.sin(tSec * 8)) * 0.08;
-            if (ch.steam) {
-              ch.steam.forEach((s, i) => {
-                s.visible = true;
-                const p = (tSec * 0.9 + i * 0.5) % 1;
-                s.position.set(i === 0 ? -0.35 : 0.35, 0.34 + p * 0.54, 0);
-                s.scale.setScalar(0.7 + p * 0.65);
-              });
-            }
-          } else if (bossMood === "calmed") {
-            ch.browL.rotation.z = 0.08; ch.browR.rotation.z = -0.08;
-            ch.headGrp.rotation.z = 0;
-            ch.headGrp.rotation.x = noMotion ? 0 : Math.sin(tSec * 3.0) * 0.1;
-            if (ch.steam) ch.steam.forEach((s) => { s.visible = false; });
-          } else {
-            ch.browL.rotation.z = 0; ch.browR.rotation.z = 0;
-            ch.headGrp.rotation.x = 0; ch.headGrp.rotation.z = 0;
-            if (ch.steam) ch.steam.forEach((s) => { s.visible = false; });
-          }
-        }
-      }
-
-      let sel = window.__selectedRole || "pemantau";
-      let cycleText = null;
-      const autoCycle = currentDebateFeed.length > 0
-        && !noMotion
-        && (liveStage === "RAPAT" || liveStage === "DEMO" || (ts - (window.__lastRolePickAt || 0)) > 12000);
-      if (autoCycle) {
-        const turn = currentDebateFeed[Math.floor(tSec / 4.5) % currentDebateFeed.length];
-        if (turn && chars[turn.role]) {
-          sel = turn.role;
-          cycleText = turn.text;
-        }
-      }
-      const showBossAuto = (liveStage === "EVALUASI" || liveStage === "RAPAT" || sel === "bos");
-      if (showBossAuto) {
-        const bText = liveStage === "EVALUASI" && currentEval
-          ? (bossMood === "calmed" ? currentEval.boss_reply : currentEval.initial_boss_line)
-          : (cycleText && sel === "bos" ? cycleText : (currentBubbles.bos || "Awasi proses, bukan emosi."));
-        placeBubble(bossBubble, bossBubbleRole, bossBubbleText, chars.bos, bText, bossMood === "neutral" ? "" : bossMood, 82);
-      } else {
-        bossBubble.hidden = true;
-      }
-
-      if (sel !== "bos") {
-        const fText = cycleText
-          || ((liveStage === "EVALUASI" && currentEval && sel === "trader")
-            ? currentEval.team_defense
-            : (currentBubbles[sel] || "Siaga memantau..."));
-        placeBubble(focusBubble, focusBubbleRole, focusBubbleText, chars[sel], fText, "", showBossAuto ? 148 : 82);
-      } else {
-        focusBubble.hidden = true;
-      }
-
+      camera.updateMatrixWorld();
+      placeBubble(line);
       renderer.render(scene, camera);
     }
-
     requestAnimationFrame(animate);
   </script>
 </body>

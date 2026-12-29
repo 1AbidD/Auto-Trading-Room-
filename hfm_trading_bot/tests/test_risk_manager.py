@@ -8,6 +8,7 @@ news blackout, gap anomaly).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -52,7 +53,7 @@ def compliance_guard(risk_config) -> ComplianceGuard:
 @pytest.fixture
 def xauusd_symbol_info() -> SymbolInfoLite:
     return SymbolInfoLite(
-        name="XAUUSD", point=0.01, trade_tick_value=1.0, trade_contract_size=100.0,
+        name="XAUUSD", point=0.01, trade_tick_value=1.0, trade_tick_size=0.01, trade_contract_size=100.0,
         volume_min=0.01, volume_max=50.0, volume_step=0.01,
     )
 
@@ -65,9 +66,23 @@ class TestPositionSizing:
         volume = risk_manager.calculate_position_size(
             equity=1000.0, sl_distance_price=5.25, symbol_info=xauusd_symbol_info
         )
-        assert volume > 0
-        assert volume >= xauusd_symbol_info.volume_min
-        assert volume <= xauusd_symbol_info.volume_max
+        # Risiko $10; SL $5.25 = $525 per lot -> 0.019 lot, dibulatkan TURUN
+        assert volume == 0.01
+
+    def test_position_size_risks_the_configured_percent(self, risk_manager, xauusd_symbol_info):
+        # 1% dari $10,000 = $100; SL $5 = $500 per lot -> 0.20 lot
+        assert risk_manager.calculate_position_size(10_000.0, 5.0, xauusd_symbol_info) == 0.20
+
+    def test_position_size_uses_tick_size_not_point(self, risk_manager, xauusd_symbol_info):
+        # Tick 10x lebih besar dari point: $1 per 0.10 -> SL $5 = $50 per lot -> 2 lot
+        info = replace(xauusd_symbol_info, trade_tick_size=0.10)
+        assert risk_manager.calculate_position_size(10_000.0, 5.0, info) == 2.0
+
+    def test_blocks_when_minimum_lot_exceeds_risk(self, risk_manager, xauusd_symbol_info):
+        # Akun $200: target risiko $2, tapi lot minimum sudah merisikokan $5
+        with pytest.raises(TradeBlockedError) as exc_info:
+            risk_manager.calculate_position_size(200.0, 5.0, xauusd_symbol_info)
+        assert exc_info.value.reason == BlockReason.MIN_LOT_EXCEEDS_RISK
 
     def test_invalid_sl_distance_raises(self, risk_manager, xauusd_symbol_info):
         with pytest.raises(TradeBlockedError) as exc_info:

@@ -288,7 +288,7 @@ def main() -> None:
     account_manager = AccountManager(cfg)
     connector = HFM_MT5_Connector(account_manager)
     try:
-        connector.connect(mode="DEMO", require_interactive_confirm=False)
+        connector.connect(mode="DEMO")
     except AccountManagerError as e:
         logger.critical(f"Gagal connect ke MT5: {e}")
         sys.exit(1)

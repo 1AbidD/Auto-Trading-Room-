@@ -5,8 +5,7 @@ Entry point utama HFM Trading Bot.
 
 Urutan startup:
     1. Load & validasi config dari .env (config/config.py).
-    2. Prompt pemilihan mode akun (Demo/Real) via CLI, kecuali sudah
-       ditentukan lewat argumen --mode.
+    2. Connect ke akun DEMO (akun REAL ditolak).
     3. Bangun semua komponen: AccountManager -> HFM_MT5_Connector ->
        FeatureEngine -> RiskManager + ComplianceGuard -> ExecutionEngine ->
        LocalAIEngine (dengan fallback EmaCrossoverSignalProvider kalau model
@@ -15,9 +14,7 @@ Urutan startup:
     5. Jalankan MainLoop secara blocking.
 
 Cara pakai:
-    python run_bot.py                  # prompt interaktif Demo/Real
-    python run_bot.py --mode DEMO      # langsung DEMO, tanpa prompt
-    python run_bot.py --mode REAL      # langsung ke alur konfirmasi REAL
+    python run_bot.py
     python run_bot.py --symbol EURUSD --timeframe M5
 """
 
@@ -33,14 +30,15 @@ import psutil
 
 from ai_engine.local_ai_engine import AIEngineConfig, LocalAIEngine, ONNXSignalModel
 from config.config import ConfigError, load_config
-from core.account_manager import AccountManager, AccountManagerError, prompt_account_mode_cli
+from core.account_manager import AccountManager, AccountManagerError
 from core.execution_engine import ExecutionConfig, ExecutionEngine
 from core.feature_engine import FeatureEngine
 from core.main_loop import EmaCrossoverSignalProvider, MainLoop, MainLoopConfig
 from core.mt5_connector import HFM_MT5_Connector, MT5ConnectorError
-from core.news_calendar import DEFAULT_CALENDAR_PATH, load_news_calendar
+from core.news_calendar import DEFAULT_CALENDAR_PATH
 from core.risk_manager import ComplianceGuard, RiskManager
 from core.trade_tracker import TradeOutcomeTracker
+from scripts.sync_news_calendar import fresh_news_calendar
 from strategies.elliott_wave import ElliottWaveStrategy
 from strategies.fvg import FVGStrategy
 from strategies.liquidity import LiquidityStrategy
@@ -63,8 +61,8 @@ logger = logging.getLogger("run_bot")
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="HFM MT5 Algorithmic Trading Bot")
     parser.add_argument(
-        "--mode", choices=["DEMO", "REAL"], default=None,
-        help="Mode akun. Kalau tidak diisi, akan prompt interaktif (default: DEMO).",
+        "--mode", choices=["DEMO"], default="DEMO",
+        help="Mode akun. Hanya DEMO yang didukung.",
     )
     parser.add_argument(
         "--symbol", default=None,
@@ -138,11 +136,6 @@ def parse_args() -> argparse.Namespace:
         "--poll-interval", type=float, default=10.0,
         help="Interval polling candle-close dalam detik (default: 10).",
     )
-    parser.add_argument(
-        "--no-interactive-confirm", action="store_true",
-        help="Lewati konfirmasi manual 'SAYA YAKIN LIVE' untuk mode REAL. "
-             "HANYA untuk automated testing -- JANGAN dipakai untuk live trading sungguhan.",
-    )
     return parser.parse_args()
 
 
@@ -160,11 +153,6 @@ def build_bot(args: argparse.Namespace):
     symbol = args.symbol or cfg.trading.symbol
     timeframe = args.timeframe or cfg.trading.timeframe
 
-    # --- Tentukan mode akun ---
-    mode = args.mode
-    if mode is None:
-        mode = prompt_account_mode_cli(default_mode=cfg.account_mode)
-
     # --- Account Manager & Connector ---
     account_manager = AccountManager(cfg)
     connector = HFM_MT5_Connector(
@@ -173,10 +161,7 @@ def build_bot(args: argparse.Namespace):
     )
 
     try:
-        connector.connect(
-            mode=mode,
-            require_interactive_confirm=not args.no_interactive_confirm,
-        )
+        connector.connect(mode=args.mode)
     except AccountManagerError as e:
         logger.critical(f"Gagal connect ke MT5: {e}")
         sys.exit(1)
@@ -201,6 +186,9 @@ def build_bot(args: argparse.Namespace):
 
     risk_manager = RiskManager(risk_cfg)
     compliance_guard = ComplianceGuard(risk_cfg)
+    news_events_provider = (
+        (lambda: fresh_news_calendar(args.news_calendar)) if risk_cfg.enable_news_blackout else None
+    )
 
     # --- Execution Engine ---
     execution_engine = ExecutionEngine(
@@ -264,7 +252,7 @@ def build_bot(args: argparse.Namespace):
             compliance_guard=compliance_guard,
             signal_provider=ai_engine,
             trade_tracker=trade_tracker,
-            news_events_provider=lambda: load_news_calendar(args.news_calendar),
+            news_events_provider=news_events_provider,
             max_positions_per_strategy=max_per_strat,
         )
         # Terapkan pilihan strategi aktif dari argumen CLI
@@ -314,7 +302,7 @@ def build_bot(args: argparse.Namespace):
         signal_provider=ai_engine,
         config=loop_config,
         trade_tracker=trade_tracker,
-        news_events_provider=lambda: load_news_calendar(args.news_calendar),
+        news_events_provider=news_events_provider,
         strategy_observer=strategy_observer,
         multi_strategy_engine=multi_strategy_engine,
     )

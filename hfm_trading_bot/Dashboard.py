@@ -10,7 +10,7 @@ Fitur:
     3. Info akun (balance, equity, floating P/L, mode DEMO/REAL) -- live dari MT5.
     4. Posisi terbuka saat ini lengkap dengan tag strategi, symbol, dan tombol CLOSE manual.
     5. Histori trade closed & performa per strategi (Win Rate %, Total P/L, Profit Factor).
-    6. Kontrol bot lengkap: Start (DEMO / REAL dengan pilihan symbol/timeframe), Stop, dan Restart.
+    6. Kontrol bot lengkap: Start (khusus DEMO, dengan pilihan symbol/timeframe), Stop, dan Restart.
     7. Toggle strategi aktif secara dinamis (SNR, FVG, OB, Liquidity, Elliott Wave, AI_ML).
     8. Kalender berita, banner blackout guard, dan tombol sync berita langsung dari web.
     9. Streaming live terminal log.
@@ -153,7 +153,7 @@ def _init_connection() -> None:
 
     account_manager = AccountManager(cfg)
     _connector = HFM_MT5_Connector(account_manager)
-    _connector.connect(mode="DEMO", require_interactive_confirm=False)
+    _connector.connect(mode="DEMO")
 
     risk_manager = RiskManager(cfg.risk)
     compliance_guard = ComplianceGuard(cfg.risk)
@@ -857,21 +857,19 @@ def api_strategy():
 def api_news_sync():
     """Sync ForexFactory news feed di background."""
     try:
-        project_root = Path(__file__).resolve().parent
-        script_path = project_root / "scripts" / "sync_news_calendar.py"
         res = subprocess.run(
-            [sys.executable, str(script_path)],
-            cwd=str(project_root),
+            [sys.executable, "-m", "scripts.sync_news_calendar"],
+            cwd=str(Path(__file__).resolve().parent),
             capture_output=True,
             text=True,
             timeout=20,
         )
         return jsonify({
-            "status": "success",
+            "status": "error" if res.returncode else "success",
             "returncode": res.returncode,
             "stdout": res.stdout,
             "stderr": res.stderr,
-        })
+        }), 500 if res.returncode else 200
     except Exception as e:
         logger.error(f"Gagal sync kalender berita: {e}")
         return jsonify({"error": str(e)}), 500
@@ -905,13 +903,8 @@ def api_bot_start():
     sym = body.get("symbol", _symbol).strip().upper()
     tf = body.get("timeframe", _timeframe).strip().upper()
 
-    # Safety check mode REAL
-    if mode == "REAL":
-        confirm_live = body.get("confirm_live", "")
-        if confirm_live != "SAYA YAKIN LIVE":
-            return jsonify({
-                "error": "Konfirmasi mode REAL wajib: masukkan teks 'SAYA YAKIN LIVE' untuk melanjutkan."
-            }), 400
+    if mode != "DEMO":
+        return jsonify({"error": "Hanya mode DEMO yang didukung."}), 400
 
     max_per_strat = int(body.get("max_positions_per_strategy", 1))
     max_total = int(body.get("max_concurrent_positions", 10))
@@ -928,9 +921,6 @@ def api_bot_start():
         "--use-llm-confirmation",
         "--ollama-model", "qwen2.5:3b",
     ]
-
-    if mode == "REAL":
-        cmd += ["--no-interactive-confirm"]
 
     # Filter strategi aktif
     enabled_strats = [name for name, act in _enabled_strategies.items() if act]

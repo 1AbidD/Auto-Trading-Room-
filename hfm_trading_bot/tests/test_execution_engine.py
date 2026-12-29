@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from core.account_manager import AccountModeMismatchError
 from core.execution_engine import ExecutionConfig, ExecutionEngine, RateLimitExceededError
 from core.risk_manager import ComplianceGuard, RiskConfig, RiskManager, TradeBlockedError, TradeDirection
 
@@ -62,6 +63,30 @@ class TestGuardIntegration:
         engine, *_ = execution_setup
         with pytest.raises(TradeBlockedError):
             engine.execute_signal("XAUUSD", TradeDirection.BUY, equity=960.0, atr_value=3.5)  # rugi 4%
+
+    def test_min_lot_over_risk_is_reported_as_blocked(self, execution_setup):
+        engine, _, compliance_guard, mock_mt5 = execution_setup
+        with pytest.raises(TradeBlockedError):  # target risiko $10, lot minimum merisikokan $105
+            engine.execute_signal("XAUUSD", TradeDirection.BUY, equity=1000.0, atr_value=70.0)
+        assert "MIN_LOT_EXCEEDS_RISK" in compliance_guard._audit_path.read_text()
+        mock_mt5.order_send.assert_not_called()
+
+    @pytest.mark.parametrize("write", [
+        lambda e: e.execute_signal("XAUUSD", TradeDirection.BUY, equity=1000.0, atr_value=3.5),
+        lambda e: e.update_trailing_stops("XAUUSD"),
+        lambda e: e.close_position(1),
+    ])
+    def test_no_order_after_terminal_switches_to_real(self, execution_setup, write):
+        engine, _, _, mock_mt5 = execution_setup
+        mock_mt5.symbol_info_tick.return_value = SimpleNamespace(bid=2409.0, ask=2409.2)
+        mock_mt5.positions_get.return_value = [
+            SimpleNamespace(ticket=1, symbol="XAUUSD.m", type=0, volume=0.01,
+                             price_open=2400.0, sl=2394.75, tp=2410.5)
+        ]
+        mock_mt5.account_info.return_value = SimpleNamespace(login=222, trade_mode=2)
+        with pytest.raises(AccountModeMismatchError):
+            write(engine)
+        mock_mt5.order_send.assert_not_called()
 
     def test_blocked_by_opposite_position(self, execution_setup):
         engine, _, _, mock_mt5 = execution_setup

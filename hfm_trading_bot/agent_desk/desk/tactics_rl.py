@@ -157,6 +157,8 @@ def sync_closed_deals(mt5_mod, cfg: dict, store) -> int:
     eq = float(getattr(acc, "equity", 10000.0) or 10000.0)
     default_risk = max(1.0, eq * (float(cfg["risk"].get("max_risk_per_trade_pct", 0.25)) / 100.0))
     desk_magic = int(cfg["risk"].get("magic") or 0)
+    offset_s = float((cfg.get("broker") or {}).get("server_utc_offset_hours") or 0.0) * 3600  # deal times are broker time
+    since = float(store.get_kv("learning:since") or 0.0)
 
     opens: dict[int, dict] = {}
     for d in deals:
@@ -175,7 +177,8 @@ def sync_closed_deals(mt5_mod, cfg: dict, store) -> int:
         if entry not in (1, 2, 3) or dtype not in (0, 1):
             continue
         deal_tkt = int(getattr(d, "ticket", 0) or 0)
-        if not deal_tkt:
+        closed_ts = float(getattr(d, "time", 0) or 0) - offset_s
+        if not deal_tkt or closed_ts < since:
             continue
         pos_id = int(getattr(d, "position_id", 0) or 0)
         op = opens.get(pos_id) or {}
@@ -196,13 +199,13 @@ def sync_closed_deals(mt5_mod, cfg: dict, store) -> int:
             tactic = str(oco_rec["tactic"])
             risk_amt = max(0.01, float(oco_rec["risk_amt"] or default_risk))
         else:
-            open_ts = int(op.get("time") or getattr(d, "time", 0) or 0)
-            sess_id, _, _ = classify_session(datetime.fromtimestamp(open_ts, timezone.utc) if open_ts else None)
+            open_ts = op["time"] - offset_s if op.get("time") else closed_ts
+            sess_id, _, _ = classify_session(datetime.fromtimestamp(open_ts, timezone.utc))
             ctx = f"{sess_id}|trend_aligned"
             tactic = "MARKET_SWING_RUNNER"
             risk_amt = default_risk
         r_mult = net / risk_amt
-        if store.record_rl_outcome(deal_tkt, ctx, tactic, r_mult, net, float(getattr(d, "time", 0) or now_dt.timestamp())):
+        if store.record_rl_outcome(deal_tkt, ctx, tactic, r_mult, net, closed_ts):
             learned += 1
     return learned
 

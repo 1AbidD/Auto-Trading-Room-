@@ -26,6 +26,7 @@
 | `hfm_trading_bot/agent_desk/desk/agents.py` | Multi-agent debate pipeline (8 Forex Legends + Trader + Paul Tudor Jones Risk Veto) |
 | `hfm_trading_bot/agent_desk/desk/executor.py` | Guarded DEMO-only order executor (`size_volume`, idempotent `intents`, OCO sibling auto-cancel, `HALT` latch) |
 | `hfm_trading_bot/agent_desk/desk/tactics_rl.py` | Contextual Thompson-Sampling RL bandit for SL/TP & order tactics (`MARKET`, `LIMIT_PULLBACK`, `OCO_BRACKET_2WAY`, etc.) |
+| `hfm_trading_bot/agent_desk/desk/scorecard.py` | Grades every meeting against later prices, per-agent report cards, weighted council vote (equal weights until 20 graded meetings; can only veto or pick tactics, never raise lot) |
 | `hfm_trading_bot/agent_desk/desk/runner.py` | CLI runner (`status`, `check-llm`, `office-step`, `office-watch`, `halt`, `resume`) |
 | `hfm_trading_bot/agent_desk/desk/web.py` | Sanitized `/api/desk/office-state` API + runner subprocess supervisor (`start`/`stop`) |
 | `hfm_trading_bot/agent_desk/desk/mcp_server.py` | Read-only MCP stdio server (`analyze_ticker`, `backtest_strategy`, `desk_status`) |

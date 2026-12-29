@@ -1,9 +1,8 @@
 """Deterministic DEMO executor: turns a validated daily decision into at most one guarded order.
 
 The LLM only supplies BUY/HOLD/SELL. Everything else (eligibility, sizing, SL/TP, limits,
-halt) is code driven by config. Semantics are long-only:
-  BUY  -> open ONE long if flat and every guard passes (never pyramid)
-  HOLD -> nothing          SELL -> close OUR long(s) (magic number), flat -> nothing
+halt) is code driven by config. BUY opens a long and SELL opens a short, each only if every
+guard passes; a decision the risk manager vetoed never executes.
 Any doubt (read error, unknown order state, identity change, loss limit) -> HALT latch.
 """
 from __future__ import annotations
@@ -105,6 +104,8 @@ class Executor:
     def _eligible(self, d: dict) -> tuple[dict | None, str | None]:
         if d.get("status") != "ok" or d.get("action") not in ("BUY", "HOLD", "SELL"):
             return None, "decision is not a valid ok analysis"
+        if d.get("risk_verdict") == "downgrade_to_hold":
+            return None, "veto: risk manager downgraded this decision to HOLD"
         now = self._now()
         if d["analysis_date"] != now.date().isoformat():
             return None, "decision is not for today (stale/cached historical signals never execute)"
@@ -142,9 +143,12 @@ class Executor:
             tick = self.broker.tick(symbol)
             live_snap = {**d["technical"], "bid": tick["bid"], "ask": tick["ask"], "close": (tick["bid"] + tick["ask"]) / 2}
             plan = tactics_rl.build_tactical_plan(
-                live_snap, d["action"], d.get("reports"), self.store, self.r,
-                now_utc=self._now(), override_tactic=override_tactic,
+                live_snap, d["action"], d.get("reports"), self.store, self.r, now_utc=self._now(),
+                # The tactic the meeting chose, or the bandit would learn from a plan nobody discussed.
+                override_tactic=override_tactic or (d.get("tactical_plan") or {}).get("tactic"),
             )
+            if not override_tactic and plan["recommended_tactic"] == "WAIT_BAD_TIMING":
+                return self._out("skipped", f"Tunda Entry ({plan['session_label']}): {plan['regime_reason']}.", tactical_plan=plan)
             if plan["timing_verdict"] == "SKIP_BAD_TIMING" or not plan["legs"]:
                 return self._out("skipped", plan["headline"], tactical_plan=plan)
             if plan["tactic"] in ("MARKET_SWING_RUNNER", "MARKET_RANGE_SCALP"):
@@ -322,7 +326,8 @@ class Executor:
             self.store.set_oco_leg_state(f"mkt{d['analysis_id'][:6]}", res["ticket"], "FILLED")
         if res["state"] == "UNKNOWN":
             return self._halt("order state UNKNOWN: check the terminal, then `resume`")
-        return self._out("sent" if res["state"] == "CONFIRMED" else "rejected", res["detail"], request=req)
+        return self._out("sent" if res["state"] == "CONFIRMED" else "rejected", res["detail"], request=req,
+                         tickets=[res["ticket"]] if res["ticket"] else [])
 
     def _place_pending_plan(self, d: dict, symbol: str, acct: dict, plan: dict) -> dict:
         r, day = self.r, self._now().date().isoformat()

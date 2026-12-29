@@ -431,7 +431,6 @@ if __name__ == "__main__":
     mock_config = _AppConfig(
         account_mode="DEMO",
         demo_credentials=_Creds(login=111, password="x", server="HFMarkets-Demo", label="DEMO"),
-        real_credentials=_Creds(login=222, password="y", server="HFMarkets-Live", label="REAL"),
         mt5_terminal=_MT5Cfg(terminal_path="/fake/terminal64.exe"),
         risk=_RiskCfg(),
         trading=_TradingCfg(),
@@ -457,7 +456,7 @@ if __name__ == "__main__":
     mock_mt5.terminal_info.return_value = SimpleNamespace(connected=True)
     mock_mt5.symbol_info.return_value = SimpleNamespace(
         name="XAUUSD.m", visible=True, point=0.01,
-        trade_tick_value=1.0, trade_contract_size=100.0,
+        trade_tick_value=1.0, trade_tick_size=0.01, trade_contract_size=100.0,
         volume_min=0.01, volume_max=50.0, volume_step=0.01, filling_mode=2,
     )
     mock_mt5.symbol_select.return_value = True
@@ -494,9 +493,9 @@ if __name__ == "__main__":
     mock_mt5.copy_rates_from_pos.side_effect = fake_copy_rates
 
     account_manager = AccountManager(mock_config, mt5_module=mock_mt5)
-    account_manager.connect(mode="DEMO", require_interactive_confirm=False)
+    account_manager.connect(mode="DEMO")
     connector = HFM_MT5_Connector(account_manager)
-    connector.connect(mode="DEMO", require_interactive_confirm=False)
+    connector.connect(mode="DEMO")
 
     feature_engine = FeatureEngine()
     risk_config = _RiskCfg(audit_log_path="/tmp/audit_trail_mainloop_test.log")
