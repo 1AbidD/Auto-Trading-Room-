@@ -224,6 +224,7 @@ class NineRouterClient(GeminiClient):
         }
         if getattr(self, "USE_JSON_FORMAT", False):
             body["response_format"] = {"type": "json_object"}
+            body["reasoning_effort"] = "none"  # Ollama only: a thinking model takes ~50 s per call, a meeting makes 12
         headers = {"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
         last = "no attempt"
         for attempt in range(self.cfg["retries"] + 1):
@@ -297,10 +298,12 @@ class OllamaClient(NineRouterClient):
 
     def __init__(self, llm_cfg: dict, store, post=requests.post, sleep=time.sleep,
                  clock: Callable[[], datetime] | None = None):
-        model = str(llm_cfg.get("ollama_model") or "hfm-trader:3b").strip()
+        model = str(llm_cfg.get("ollama_model") or "qwen35-latih:4b").strip()
         cfg_copy = {**llm_cfg, "quick_model": model, "deep_model": model}
         super().__init__("ollama", cfg_copy, store, post=post, sleep=sleep, clock=clock)
-        self.endpoint = _chat_completions_url(llm_cfg.get("ollama_base_url", "http://localhost:11434/v1"))
+        # Windows tries "localhost" over IPv6 first, where Ollama does not listen: 2 seconds lost on every call.
+        base = llm_cfg.get("ollama_base_url", "http://localhost:11434/v1").replace("//localhost", "//127.0.0.1")
+        self.endpoint = _chat_completions_url(base)
 
     def _reserve(self) -> None:
         self.calls += 1

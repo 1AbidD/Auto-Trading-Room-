@@ -38,9 +38,18 @@ def sha256_file(p: Path) -> str:
 
 
 def main() -> None:
-    # 1. Git status check
-    gs = subprocess.check_output(["git", "status", "-s"], cwd=str(ROOT), text=True).strip()
-    git_clean_only_riset = (gs == "?? riset/")
+    # 1. Git status check (zero modified/added/deleted files outside riset/)
+    gs = subprocess.check_output(["git", "status", "--porcelain"], cwd=str(ROOT), text=True).rstrip("\n")
+    non_riset_changes = []
+    for ln in gs.splitlines():
+        if not ln.strip():
+            continue
+        p_part = ln[3:].strip().strip('"')
+        if " -> " in p_part:
+            p_part = p_part.split(" -> ")[-1].strip('"')
+        if not (p_part == "riset/" or p_part.startswith("riset/")):
+            non_riset_changes.append(ln)
+    git_clean_only_riset = (len(non_riset_changes) == 0)
 
     # 2. Static code scan across all riset/**/*.py (exclude fase8_bantahan self-audit files)
     forbidden_hits = []
@@ -97,6 +106,7 @@ def main() -> None:
         "fase5": RISET / "fase5_strategi" / "percobaan_fase5.csv",
         "fase6": RISET / "fase6_ai" / "percobaan_fase6.csv",
         "fase7a": RISET / "fase7_ujian_akhir" / "percobaan_fase7_kuant.csv",
+        "fase7b": RISET / "fase7_ujian_akhir" / "percobaan_fase7_ai.csv",
     }
     per_phase_counts = {}
     all_phase_ids = []

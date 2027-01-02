@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import agents, backtest, local_onnx, market, scorecard, tactics_rl
+from . import agents, backtest, local_onnx, market, news, scorecard, tactics_rl
 from .analysis import AnalysisError, Analyzer, TICKER_RE, make_llm
 from .config import ConfigError, LLM_PROVIDERS, ROOT, auto_demo_blockers, load_config, load_env, validate
 from .store import Store
@@ -355,7 +355,7 @@ def api_state() -> dict:
             "provider": prov,
             "ninerouter_base_url": cfg["llm"].get("ninerouter_base_url", "http://localhost:20128/v1"),
             "ollama_base_url": cfg["llm"].get("ollama_base_url", "http://localhost:11434/v1"),
-            "ollama_model": cfg["llm"].get("ollama_model", "hfm-trader:3b"),
+            "ollama_model": cfg["llm"].get("ollama_model", "qwen35-latih:4b"),
             "quick_model": cfg["llm"]["quick_model"],
             "deep_model": cfg["llm"]["deep_model"],
             "debate_rounds": cfg["llm"]["debate_rounds"],
@@ -433,19 +433,7 @@ def _live_news_items(ticker: str) -> list[str]:
         except Exception:
             pass
     try:
-        import urllib.request
-        import xml.etree.ElementTree as ET
-        q = "Gold+XAUUSD+Federal+Reserve+USD" if "XAU" in ticker.upper() else f"{ticker}+forex+market"
-        req = urllib.request.Request(
-            f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en",
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=2.5) as resp:
-            root = ET.fromstring(resp.read())
-            for it in root.findall("./channel/item")[:5]:
-                title = (it.findtext("title") or "").strip()
-                if title:
-                    items.append(f"[LIVE WIRE] {title}")
+        items.extend(news.headlines(ticker))
     except Exception:
         pass
     return items[:8]
@@ -864,12 +852,10 @@ def api_office_state(body: dict | None = None) -> dict:
 
     ds_raw = live.get("daily_stats")
     if not isinstance(ds_raw, dict) or ds_raw.get("date_wib") != today_wib:
-        kv_raw = st.get_kv(f"office:daily_stats:{today_wib}")
-        if kv_raw:
-            try:
-                ds_raw = json.loads(kv_raw)
-            except Exception:
-                ds_raw = None
+        try:
+            ds_raw = json.loads(st.get_kv(f"office:daily_stats:{today_wib}") or "{}")
+        except Exception:
+            ds_raw = None
     daily_stats = {
         "date_wib": today_wib,
         "trades": int((ds_raw or {}).get("trades", 0)),
@@ -1234,6 +1220,7 @@ def api_office_state(body: dict | None = None) -> dict:
         "debate_feed": debate_feed,
         "pelajar_broadcast": pelajar_broadcast,
         "bubbles": bubbles,
+        "news": st.news_board(now_utc.timestamp()),
     }
 
 
@@ -1338,10 +1325,10 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         p = urlparse(self.path).path
-        if p in ("/", "/index.html"):
+        if p == "/analisis":
             html = HTML_PATH.read_bytes() if HTML_PATH.exists() else b"<h1>dashboard.html not found</h1>"
             return self._send(200, html, "text/html; charset=utf-8")
-        if p == "/office":
+        if p in ("/", "/index.html", "/office"):
             html = OFFICE_HTML_PATH.read_bytes() if OFFICE_HTML_PATH.exists() else b"<h1>office.html not found</h1>"
             return self._send(200, html, "text/html; charset=utf-8")
         if p == "/api/account":

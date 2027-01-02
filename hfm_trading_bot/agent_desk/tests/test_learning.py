@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from desk import agents, analysis, executor, market, office_workflow, scorecard, store, tactics_rl
+from desk import agents, analysis, executor, llm, market, office_workflow, practice, scorecard, store, tactics_rl, web
 from test_desk import _make_m5_bars, base_cfg, make_bars, ready_auto_cfg, script_llm, valid_decision
 
 NOW = datetime(2026, 12, 23, 8, 30, tzinfo=timezone.utc)
@@ -77,6 +77,23 @@ def test_report_card_credits_a_hold_or_veto_that_avoided_a_loss(office):
     assert cards["risk"]["correct"] == 0
 
 
+def test_a_lucky_streak_does_not_change_vote_weights(office):
+    """20 meetings overlap so much that they are worth about 6 separate results."""
+    _, st = office
+    for i in range(50):
+        _score(st, i + 1, "london_core|trend_aligned|BUY", {"soros": "BUY"}, r_buy=2.0, r_sell=-1.0)
+    assert scorecard.report_cards(st.meeting_scores())["soros"]["weight"] == 1.0
+
+
+def test_enough_meetings_are_kept_for_the_weights_to_start(office):
+    _, st = office
+    for i in range(scorecard.MIN_SCORES + 5):
+        # Kovner missed the last five meetings, and still needs MIN_SCORES results of their own.
+        calls = {"soros": "BUY"} | ({"kovner": "SELL"} if i < scorecard.MIN_SCORES else {})
+        _score(st, i + 1, "london_core|trend_aligned|BUY", calls, r_buy=2.0, r_sell=-1.0)
+    assert scorecard.report_cards(st.meeting_scores())["kovner"]["n"] == scorecard.MIN_SCORES
+
+
 def test_votes_weigh_the_same_until_there_is_enough_evidence(office):
     _, st = office
     calls = {"soros": "BUY", "kovner": "SELL"}
@@ -85,7 +102,7 @@ def test_votes_weigh_the_same_until_there_is_enough_evidence(office):
     cards = scorecard.report_cards(st.meeting_scores())
     assert cards["soros"]["weight"] == cards["kovner"]["weight"] == 1.0
 
-    _score(st, 99, "london_core|trend_aligned|BUY", calls, r_buy=2.0, r_sell=-1.0)
+    _score(st, scorecard.MIN_SCORES, "london_core|trend_aligned|BUY", calls, r_buy=2.0, r_sell=-1.0)
     cards = scorecard.report_cards(st.meeting_scores())
     assert cards["soros"]["weight"] == 2.0 and cards["kovner"]["weight"] < 0.5
     votes = [{"id": "soros", "action": "BUY"}, {"id": "kovner", "action": "SELL"}, {"id": "lien", "action": "SELL"}]
@@ -191,7 +208,7 @@ def _meeting_ctx(cfg, tmp_path) -> str:
 def test_setup_that_keeps_losing_is_refused_and_can_recover(office, tmp_path):
     cfg, st = office
     ctx = _meeting_ctx(cfg, tmp_path)
-    for i in range(scorecard.MIN_SCORES):
+    for i in range(20):
         _score(st, 1000 + i, ctx, {"trader": "BUY"}, r_buy=-1.0, r_sell=0.5)
     r = _workflow(cfg, st, NOW).step()
     assert r["action"] == "HOLD" and "sudah 20x dinilai" in r["blocked_reason"]
@@ -212,6 +229,24 @@ def test_meeting_brings_lessons_from_the_same_situation_first(office, tmp_path):
     assert len(lessons) == 5
     assert "3x dinilai" in lessons[0] and "+0.50R" in lessons[0]
     assert "Situasi sama" in lessons[:3]
+
+
+def test_trader_and_risk_are_told_the_signal_the_lessons_talk_about(office, tmp_path):
+    cfg, st = office
+    ctx = _meeting_ctx(cfg, tmp_path)
+    for i in range(5):
+        st.record_office_lesson(100 + i, "XAUUSD", 1.0 + i, -1.0, -1.0, "r", "w", "decision_error",
+                                f"Catatan {i}", "firm", "t", "b", ctx=ctx)
+    llm = script_llm()
+    _workflow(cfg, st, NOW, llm=llm).step()
+    detail = json.loads(st.office_meetings(1)[0]["detail_json"])
+    deep = [p for tier, p in llm.history if tier == "deep"]
+    assert len(deep) == 2  # trader, then risk manager
+    for p in deep:
+        assert f"sinyal quant sekarang {detail['quant_action']}." in p
+        # Every lesson once: none pushed out by the signal, none repeated (the model reads only 4096 tokens).
+        assert [p.count(f"Catatan {i}") for i in range(5)] == [1] * 5
+    assert not any("sinyal quant" in x for x in detail["lessons"])  # the room still shows real lessons
 
 
 # ---- honest loss reviews --------------------------------------------------------------------------
@@ -259,6 +294,15 @@ def test_deal_from_yesterday_is_not_counted_again_after_midnight_wib(office):
     wf.process_closed_deals([{**LOSS, "closed_at": closed.timestamp()}])
     assert wf._sanitized_daily_stats(just_after_midnight)["trades"] == 0
     assert len(st.recent_office_lessons(5)) == 1  # still a lesson
+
+
+def test_room_does_not_call_yesterdays_result_today_while_the_bot_is_off(office, monkeypatch):
+    cfg, st = office
+    monkeypatch.setattr(web, "_cfg_and_store", lambda: (cfg, st))
+    st.set_office_state({"daily_stats": {"date_wib": "2026-12-23", "trades": 2, "sl_count": 2, "pips": -97.6,
+                                         "net_pnl": -180448.0, "currency": "IDR"}})
+    today = web.api_office_state()["daily_stats"]
+    assert (today["trades"], today["sl_count"], today["pips"], today["net_pnl"]) == (0, 0, 0.0, 0.0)
 
 
 # ---- clean inputs -----------------------------------------------------------------------------------
@@ -321,6 +365,54 @@ def test_live_bad_timing_still_beats_the_chosen_tactic(tmp_path, monkeypatch):
     assert r["outcome"] == "skipped"
 
 
+# ---- what the 2026-12 research changed ---------------------------------------------------------------
+def _live_bars(closed: pd.DataFrame, forming_close: float) -> pd.DataFrame:
+    """What MT5 returns: closed candles plus one that is still moving."""
+    ts = closed.index[-1] + (closed.index[-1] - closed.index[-2])
+    forming = pd.DataFrame({"open": closed["close"].iloc[-1], "high": max(forming_close, closed["close"].iloc[-1]),
+                            "low": min(forming_close, closed["close"].iloc[-1]), "close": forming_close, "volume": 1.0}, index=[ts])
+    df = pd.concat([closed, forming])
+    df.attrs["hfm_live"] = {"bid": forming_close, "ask": forming_close + 0.3, "digits": 2, "timeframe": "M5", "spread_points": 30}
+    return df
+
+
+def test_meeting_reads_only_closed_candles_but_keeps_the_live_quote(monkeypatch):
+    closed = _make_m5_bars(NOW, n=220, direction="up")
+    crash = float(closed["close"].iloc[-1]) - 400  # a spike inside the unfinished candle
+    monkeypatch.setattr(market, "fetch_mt5_bars", lambda *a, **k: _live_bars(closed, crash))
+    cfg = {"_use_mt5": True, "_timeframe": "M5", "data": {"lookback_days": 400}}
+    snap, expected = market.snapshot(market.load_bars(cfg, "XAUUSD", NOW.date())), market.snapshot(closed)
+    assert (snap["close"], snap["rsi14"], snap["atr14"]) == (round(expected["close"], 2), expected["rsi14"], expected["atr14"])
+    assert (snap["bid"], snap["spread_points"]) == (crash, 30)
+    assert market.build_mtf_context("XAUUSD", "M5")["alignment"] == "strong_bullish_alignment"
+
+
+@pytest.mark.parametrize("wanted", [None, "STOP_BREAKOUT", "OCO_BRACKET_2WAY"])
+@pytest.mark.parametrize("action", ["BUY", "SELL", "HOLD"])
+def test_stop_and_two_way_orders_are_never_planned(action, wanted):
+    squeeze = {"close": 2000.0, "bid": 2000.0, "ask": 2000.3, "atr14": 6.0, "sma20": 2000.0, "sma50": 2000.0,
+               "rsi14": 50.0, "bb_upper": 2006.0, "bb_lower": 1994.0, "recent": [{"h": 2003.0, "l": 1997.0}]}
+    plan = tactics_rl.build_tactical_plan(squeeze, action, now_utc=NOW, override_tactic=wanted)
+    assert plan["regime"] == "squeeze_two_way"
+    assert plan["tactic"] == ("WAIT_BAD_TIMING" if action == "HOLD" else "MARKET_SWING_RUNNER")
+    assert [leg["side"] for leg in plan["legs"]] == ([] if action == "HOLD" else [action])
+
+
+@pytest.mark.parametrize("utc, session", [
+    # Winter: the hours the desk has always used.
+    ((2026, 12, 14, 6, 59), "asia_session"), ((2026, 12, 14, 7, 0), "london_core"), ((2026, 12, 14, 12, 0), "london_ny_overlap"),
+    ((2026, 12, 14, 16, 30), "ny_afternoon"), ((2026, 12, 14, 20, 30), "asia_session"),
+    ((2026, 12, 14, 21, 45), "rollover_dead"), ((2026, 12, 14, 23, 9), "rollover_dead"), ((2026, 12, 14, 23, 10), "asia_session"),
+    # Summer: London and New York open, and the broker rolls over, one hour earlier in UTC.
+    ((2027, 7, 14, 6, 0), "london_core"), ((2027, 7, 14, 11, 0), "london_ny_overlap"),
+    ((2027, 7, 14, 20, 50), "rollover_dead"), ((2027, 7, 14, 22, 30), "asia_session"),
+    # Mid-March: New York has already changed its clock, London has not.
+    ((2027, 3, 17, 6, 30), "asia_session"), ((2027, 3, 17, 11, 0), "london_ny_overlap"), ((2027, 3, 17, 20, 50), "rollover_dead"),
+])
+def test_sessions_follow_the_clocks_of_london_and_new_york(utc, session):
+    assert tactics_rl.classify_session(datetime(*utc, tzinfo=timezone.utc))[0] == session
+
+
 # ---- what the office page shows ----------------------------------------------------------------------
 def test_office_page_gets_report_cards_votes_and_the_team_curve(office, monkeypatch):
     from desk import web
@@ -341,3 +433,81 @@ def test_office_page_gets_report_cards_votes_and_the_team_curve(office, monkeypa
     assert len(s["council"]["votes"]) == 8 and s["council"]["votes"][0]["action"] == "BUY"
     assert " -> " not in s["council"]["votes"][0]["reason"]
     assert s["council"]["tally"]["BUY"] == 8.0
+
+
+# ---- practice on past candles ------------------------------------------------------------------------
+RISK = {"sl_atr_mult": 1.5, "tp_rr": 2, "max_spread_points": 80.0}
+
+
+def _frames(future_shift=0.0):
+    """Candles from 1 Oct; everything after the first practice meeting can be moved to fake another future."""
+    i = pd.date_range("2026-10-01", periods=3000, freq="5min")
+    c = 3600 + np.cumsum(np.random.default_rng(7).normal(0.05, 1.5, len(i)))
+    c[1000:] += future_shift
+    m5 = pd.DataFrame({"open": c, "high": c + 1, "low": c - 1, "close": c, "volume": 100.0}, index=i)
+    agg = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
+    return {"M5": m5, **{tf: m5.resample(rule).agg(agg) for tf, rule in (("M15", "15min"), ("M30", "30min"), ("H1", "1h"), ("H4", "4h"))}}
+
+
+def _practice(tmp_path, name, frames, start=999, end=1000):
+    st, model = store.Store(tmp_path / name), script_llm(action="SELL")
+    i = frames["M5"].index
+    practice.run(frames, model, st, RISK, i[start], i[end])
+    return st, model
+
+
+def test_practice_meeting_cannot_see_later_candles(tmp_path):
+    a, seen_a = _practice(tmp_path, "a", _frames())
+    b, seen_b = _practice(tmp_path, "b", _frames(future_shift=-500.0))
+    assert seen_a.history and seen_a.history == seen_b.history  # same prompts, whatever happens next
+    assert a.meeting_scores()[0]["r_buy"] != b.meeting_scores()[0]["r_buy"]  # but the future does decide the score
+
+
+def test_practice_scores_every_legend_and_continues_after_a_stop(tmp_path):
+    frames = _frames()
+    st, _ = _practice(tmp_path, "p", frames, 900, 1500)
+    rows = st.meeting_scores()
+    assert len(rows) > 5 and all(set(agents.FOREX_LEGENDS) <= set(r["calls"]) for r in rows)
+    assert not {"trader", "risk", "bos"} & set(rows[0]["calls"])  # they did not really vote here
+    assert all(r["meeting_id"] < 0 for r in rows)  # older than any live meeting
+    _, again = _practice(tmp_path, "p", frames, 900, 1500)
+    assert again.calls == 0 and len(st.meeting_scores()) == len(rows)
+
+
+def test_local_model_reasons_before_its_verdict_and_does_not_think_first(tmp_path):
+    sent = []
+
+    def post(url, json=None, **kw):
+        sent.append(json)
+        return SimpleNamespace(status_code=200, text="", json=lambda: {"choices": [{"message": {"content": '{"action": "HOLD"}'}}]})
+
+    client = llm.OllamaClient(base_cfg(tmp_path)["llm"], store.Store(tmp_path / "q"), post=post)
+    for schema, verdict in ((agents.TRADE, "action"), (agents.REPORT, "stance"), (agents.RISK, "verdict")):
+        client("s", "p", schema)
+        assert schema["required"][1] == list(schema["properties"])[1] == verdict  # right after the reasons
+    assert [b["reasoning_effort"] for b in sent] == ["none"] * 3
+
+
+def test_local_model_is_called_without_the_two_second_localhost_detour(tmp_path):
+    client = llm.OllamaClient({**base_cfg(tmp_path)["llm"], "ollama_base_url": "http://localhost:11434/v1"}, store.Store(tmp_path / "q"))
+    assert client.endpoint == "http://127.0.0.1:11434/v1/chat/completions"
+
+
+def _mirror(frames, i):
+    pivot = 2 * float(frames["M5"]["close"].iloc[i])
+    return {tf: d.assign(open=pivot - d["open"], high=pivot - d["low"], low=pivot - d["high"], close=pivot - d["close"])
+            for tf, d in frames.items()}
+
+
+def test_every_legend_is_told_a_direction_and_it_flips_with_the_chart():
+    # The small model does not turn raw numbers into a vote: without a stated direction four legends always voted BUY.
+    frames, flip = _frames(), {"bullish": "bearish", "bearish": "bullish", "ABOVE": "BELOW", "BELOW": "ABOVE"}
+    told = {pid: set() for pid in agents.FOREX_LEGENDS}
+    for i in range(900, 1500, 5):
+        here, upside_down = practice._snapshot(frames, i), practice._snapshot(_mirror(frames, i), i)
+        for pid in told:
+            a, b = (re.findall("bullish|bearish|neutral|mixed(?!_)|ABOVE|BELOW", agents._legend_angle(pid, s, {"technical": {"stance": t}}))
+                    for s, t in ((here, "bullish"), (upside_down, "bearish")))
+            assert [flip.get(w, w) for w in a] == b, pid
+            told[pid] |= set(a)
+    assert all({"bullish", "bearish"} <= words and "mixed" not in words for words in told.values()), told

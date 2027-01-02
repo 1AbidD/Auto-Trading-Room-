@@ -67,7 +67,7 @@ class Analyzer:
             lessons: list[str] | None = None) -> str:
         nh = hashlib.sha256("\n".join(news or []).encode()).hexdigest()[:8]
         p_suffix = "" if (debate_mode == "duel" and bull_persona == "auto" and bear_persona == "auto") else f"|{debate_mode}|{bull_persona}|{bear_persona}"
-        l_suffix = "" if not lessons else ("|l:" + hashlib.sha256("\n".join(lessons[:5]).encode()).hexdigest()[:8])
+        l_suffix = "" if not lessons else ("|l:" + hashlib.sha256("\n".join(lessons[:6]).encode()).hexdigest()[:8])
         return hashlib.sha256(f"{engine}|{ticker}|{day}|{fingerprint(self.cfg)}|{nh}{p_suffix}{l_suffix}".encode()).hexdigest()
 
     def analyze(self, ticker: str, day: str, news: list[str] | None = None, force: bool = False,
@@ -99,11 +99,11 @@ class Analyzer:
                        (prov_override or self.cfg["llm"].get("provider", "gemini")))
         q_model = ("colab-onnx" if engine == "local_onnx" else
                    "deterministic-quant" if engine == "quant" else
-                   self.cfg["llm"].get("ollama_model", "hfm-trader:3b") if active_prov == "ollama" else
+                   self.cfg["llm"].get("ollama_model", "qwen35-latih:4b") if active_prov == "ollama" else
                    self.cfg["llm"]["quick_model"])
         d_model = ("colab-onnx" if engine == "local_onnx" else
                    "deterministic-quant" if engine == "quant" else
-                   self.cfg["llm"].get("ollama_model", "hfm-trader:3b") if active_prov == "ollama" else
+                   self.cfg["llm"].get("ollama_model", "qwen35-latih:4b") if active_prov == "ollama" else
                    self.cfg["llm"]["deep_model"])
         out = {
             "schema_version": SCHEMA_VERSION, "analysis_id": key[:16], "status": "failed",

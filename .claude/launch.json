@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hfm-desk",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "hfm_trading_bot/Dashboard.py"
+      ],
+      "port": 5000
+    }
+  ]
+}

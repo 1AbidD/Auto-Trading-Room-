@@ -1,7 +1,7 @@
 {
-  "git_status_raw": "?? riset/",
+  "git_status_raw": " M riset/PROGRESS.md\n M riset/fase8_bantahan/LAPORAN_FASE8_BANTAHAN.md\n M riset/fase8_bantahan/audit_master_percobaan_and_integrity.py\n M riset/fase8_bantahan/master_integrity_audit.json\n D riset/fase8_bantahan/verify_fase7b_ai_clean.json\n D riset/fase8_bantahan/verify_fase7b_ai_clean.py\n M riset/percobaan.csv\n?? riset/LAPORAN.md\n?? riset/fase8_bantahan/verify_fase7b_ai.json\n?? riset/fase8_bantahan/verify_fase7b_ai.py",
   "git_clean_only_riset": true,
-  "py_scripts_scanned": 47,
+  "py_scripts_scanned": 50,
   "forbidden_code_hits": [],
   "cryptographic_sha256_all_pass": true,
   "sha256_details": {
@@ -11,15 +11,16 @@
     "holdout_block_csv_35722": true
   },
   "master_percobaan_audit": {
-    "master_rows": 100,
-    "sum_phase_csv_rows": 100,
+    "master_rows": 116,
+    "sum_phase_csv_rows": 116,
     "per_phase_csv_rows": {
       "fase1": 8,
       "fase2": 15,
       "fase3": 24,
       "fase5": 20,
       "fase6": 27,
-      "fase7a": 6
+      "fase7a": 6,
+      "fase7b": 16
     },
     "schema_16col_exact": true,
     "exp_id_unique": true,
@@ -37,14 +38,15 @@
       "script": 0
     },
     "status_distribution": {
-      "TERBANTAH": 77,
+      "TERBANTAH": 81,
       "TERBUKTI": 21,
-      "BELUM DIKETAHUI": 2
+      "BELUM DIKETAHUI": 14
     },
     "fase_distribution": {
       "fase6_ai": 27,
       "fase3": 24,
       "fase5": 20,
+      "fase7b_ai_clean": 16,
       "2": 15,
       "Fase 1": 8,
       "fase7": 6

@@ -331,12 +331,13 @@ def _get_calendar_data_dict() -> Dict[str, Any]:
         }
 
 
-@app.route("/")
+@app.route("/analisis")
 def index():
     initial_cal = _get_calendar_data_dict()
     return render_template("dashboard.html", initial_calendar=initial_cal)
 
 
+@app.route("/")
 @app.route("/office")
 def office():
     return render_template("office.html")
@@ -1259,7 +1260,7 @@ def api_ai_llm_status():
     vram_used_bytes = 0
 
     try:
-        req = urllib.request.urlopen("http://localhost:11434/api/ps", timeout=1.0)
+        req = urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=1.0)
         ps_data = json.loads(req.read().decode("utf-8"))
         server_online = True
         for m in ps_data.get("models", []):
@@ -1273,7 +1274,7 @@ def api_ai_llm_status():
 
     if server_online:
         try:
-            req2 = urllib.request.urlopen("http://localhost:11434/api/tags", timeout=1.0)
+            req2 = urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=1.0)
             tags_data = json.loads(req2.read().decode("utf-8"))
             available_models = [m.get("name", "") for m in tags_data.get("models", [])]
         except Exception:
@@ -1322,7 +1323,7 @@ def api_ai_llm_preload():
     import urllib.request
     try:
         req = urllib.request.Request(
-            "http://localhost:11434/api/generate",
+            "http://127.0.0.1:11434/api/generate",
             data=json.dumps({"model": "qwen2.5:3b", "prompt": "ping", "stream": False, "keep_alive": "15m"}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
         )

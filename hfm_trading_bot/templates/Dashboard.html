@@ -633,7 +633,7 @@
         <button type="button" class="nav-tab" role="tab" id="tabBtn-execution" aria-selected="false" aria-controls="tab-execution" onclick="switchTab('execution')">Eksekusi &amp; Ledger</button>
         <button type="button" class="nav-tab" role="tab" id="tabBtn-settings" aria-selected="false" aria-controls="tab-settings" onclick="switchTab('settings')">Pengaturan</button>
       </nav>
-      <a href="/office" class="nav-tab" style="text-decoration:none; display:inline-flex; align-items:center;">Ruangan AI</a>
+      <a href="/" class="nav-tab" style="text-decoration:none; display:inline-flex; align-items:center;">Ruangan AI</a>
     </div>
 
     <div class="tb-controls">
@@ -667,7 +667,7 @@
       <label for="engineSelect" class="sr-only">Mesin Analis</label>
       <select id="engineSelect" title="Pilih mesin analisis">
         <option value="local_onnx">Local ONNX (Colab)</option>
-        <option value="ollama">Local Ollama (hfm-trader:3b)</option>
+        <option value="ollama">Local Ollama (qwen35-latih:4b)</option>
         <option value="auto" selected>Auto (AI Aktif)</option>
         <option value="gemini">Google AI Studio</option>
         <option value="9router">9Router Gateway</option>
@@ -939,8 +939,6 @@
                 <option value="MARKET_SWING_RUNNER">Market Sekarang · Swing Runner (TP Lebar)</option>
                 <option value="MARKET_RANGE_SCALP">Market Sekarang · Range Target (TP Realistis)</option>
                 <option value="LIMIT_PULLBACK">Pending Limit · Tunggu Jemputan Pullback</option>
-                <option value="STOP_BREAKOUT">Pending Stop · Tunggu Tembus Breakout</option>
-                <option value="OCO_BRACKET_2WAY">Jebakan 2 Arah · OCO Buy Stop + Sell Stop</option>
               </select>
             </div>
             <div class="btn-pair">
@@ -1278,7 +1276,7 @@
               <div class="form-grid-2">
                 <div class="form-row" style="margin-bottom:0;">
                   <label for="cfgOllamaModel">Ollama Model</label>
-                  <input type="text" id="cfgOllamaModel" class="mono" value="hfm-trader:3b">
+                  <input type="text" id="cfgOllamaModel" class="mono" value="qwen35-latih:4b">
                 </div>
                 <div class="form-row" style="margin-bottom:0;">
                   <label for="cfgOllamaUrl">Ollama Base URL</label>
@@ -1672,7 +1670,7 @@ async function loadState() {
 
     const prov = s.llm.provider || 'gemini';
     const brainName = prov === 'ollama'
-      ? `Ollama (${s.llm.ollama_model || 'hfm-trader:3b'})`
+      ? `Ollama (${s.llm.ollama_model || 'qwen35-latih:4b'})`
       : (prov === '9router' ? `9Router (${s.llm.quick_model})` : `Gemini (${s.llm.quick_model})`);
     document.getElementById('activeBrainLbl').textContent = `Default: ${brainName}`;
 
@@ -1704,7 +1702,7 @@ async function loadState() {
     document.getElementById('cfgProvider').value = prov;
     document.getElementById('cfgNineRouterUrl').value = s.llm.ninerouter_base_url || 'http://localhost:20128/v1';
     document.getElementById('cfgOllamaUrl').value = s.llm.ollama_base_url || 'http://localhost:11434/v1';
-    document.getElementById('cfgOllamaModel').value = s.llm.ollama_model || 'hfm-trader:3b';
+    document.getElementById('cfgOllamaModel').value = s.llm.ollama_model || 'qwen35-latih:4b';
     document.getElementById('cfgQuickModel').value = s.llm.quick_model;
     document.getElementById('cfgDeepModel').value = s.llm.deep_model;
     document.getElementById('cfgRounds').value = String(s.llm.debate_rounds);
@@ -2361,7 +2359,7 @@ function _collectSettingsPayload() {
       provider: document.getElementById('cfgProvider').value,
       ninerouter_base_url: document.getElementById('cfgNineRouterUrl').value.trim() || 'http://localhost:20128/v1',
       ollama_base_url: document.getElementById('cfgOllamaUrl').value.trim() || 'http://localhost:11434/v1',
-      ollama_model: document.getElementById('cfgOllamaModel').value.trim() || 'hfm-trader:3b',
+      ollama_model: document.getElementById('cfgOllamaModel').value.trim() || 'qwen35-latih:4b',
       quick_model: document.getElementById('cfgQuickModel').value.trim(),
       deep_model: document.getElementById('cfgDeepModel').value.trim(),
       debate_rounds: parseInt(document.getElementById('cfgRounds').value, 10) || 1,

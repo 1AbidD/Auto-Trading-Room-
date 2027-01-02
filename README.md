@@ -1,6 +1,6 @@
 # HFM Desk - Auto Trading Room (DEMO) STILL IN TRAINING
 
-Ruangan trading AI otomatis multi-agen + visualisasi kantor 3D isometrik (`/office`) untuk akun **MetaTrader 5 DEMO**.
+Ruangan trading AI otomatis multi-agen + visualisasi kantor 3D isometrik (halaman utama `/`) untuk akun **MetaTrader 5 DEMO**.
 
 > **Disclaimer:** Proyek eksperimen dan riset trading, bukan nasihat finansial. Akun REAL ditolak otomatis oleh sistem. Selalu uji di akun DEMO terlebih dahulu.
 
@@ -20,10 +20,10 @@ Repo ini juga menyertakan **14 definisi sub-agent trading** di `.agents/agents/`
 
 ## Fitur Utama
 
-- **Workflow Kantor Otomatis (`hfm_trading_bot/agent_desk/desk/office_workflow.py`):** memantau candle M5 tertutup, memeriksa spread/berita ±30 menit/jeda/HALT, menjalankan debat multi-tokoh (8 Legenda Forex + Trader + Veto Risiko Paul Tudor Jones), mengeksekusi order DEMO terjaga lewat `Executor`, dan membatalkan order lawan otomatis pada plan 2-arah OCO (`OCO_BRACKET_2WAY`).
-- **Ruangan AI 3D (`/office`):** grafik live M15, tombol kontrol runner (`Jalankan Runner` / `Hentikan Runner`) + log terminal, **Debat Tim Live** (buka posisi, tunggu plan pending, OCO, tutup posisi), **Arsip Hasil Rapat** yang bisa dibuka detailnya, catatan **Pelajar** (profit & rugi) + **Contextual Bandit RL** (`tactics_rl.py`), dan 15 karakter chibi di 6 ruangan (tanpa tombol order, nomor akun, saldo, atau kredensial). Pilih karakternya untuk melihat rapornya.
-- **Rapor & Belajar (`hfm_trading_bot/agent_desk/desk/scorecard.py`):** setiap rapat, termasuk HOLD dan veto, dinilai dari harga sesudahnya. 8 legenda punya suara yang sama sampai 20 rapat dinilai, lalu bobotnya mengikuti rapor. Hasil belajar hanya memilih taktik atau menahan entry, tidak pernah menaikkan lot atau melewati guard.
-- **Meja Analisis & Kontrol (`/`):** dashboard lengkap 5 tahap analisis, kalender histori trade, backtest lab, ledger eksekusi, pengaturan, dan tombol darurat **HALT** (`hfm_trading_bot/Dashboard.py`).
+- **Workflow Kantor Otomatis (`hfm_trading_bot/agent_desk/desk/office_workflow.py`):** memantau candle M5 tertutup, memeriksa spread/berita ±30 menit/jeda/HALT, menjalankan debat multi-tokoh (8 Legenda Forex + Trader + Veto Risiko Paul Tudor Jones), lalu mengeksekusi order DEMO terjaga lewat `Executor` (market atau limit; order stop dan 2-arah sudah dihapus karena paling rugi di uji 17 bulan).
+- **Ruangan AI 3D (`/`):** halaman utama, satu layar penuh. Ruang rapat setengah lingkaran dengan maket candle M15 asli, papan nama berisi suara tiap orang, dan layar keputusan. Tombol **HALT**, laci **Setelan** (mode, risiko, AI, akun demo; dipakai saat runner dinyalakan berikutnya), dan laci **Catatan** berisi grafik live M15, tombol kontrol runner (`Jalankan Runner` / `Hentikan Runner`) + log terminal, **Debat Tim Live** (buka posisi, tunggu plan pending, tutup posisi), **Arsip Hasil Rapat** yang bisa dibuka detailnya, catatan **Pelajar** (profit & rugi) + **Contextual Bandit RL** (`tactics_rl.py`), dan 15 karakter chibi di 6 ruangan (tanpa tombol order, saldo, atau kredensial; nomor akun demo hanya ada di laci Setelan). Pilih karakternya untuk melihat rapornya.
+- **Rapor & Belajar (`hfm_trading_bot/agent_desk/desk/scorecard.py`):** setiap rapat, termasuk HOLD dan veto, dinilai dari harga sesudahnya. 8 legenda punya suara yang sama sampai 500 rapat dinilai (di bawah itu selisihnya masih kebetulan), lalu bobotnya mengikuti rapor. Hasil belajar hanya memilih taktik atau menahan entry, tidak pernah menaikkan lot atau melewati guard.
+- **Meja Analisis & Kontrol (`/analisis`):** dashboard lengkap 5 tahap analisis, kalender histori trade, backtest lab, ledger eksekusi, pengaturan, dan tombol darurat **HALT** (`hfm_trading_bot/Dashboard.py`).
 
 ---
 
@@ -46,7 +46,7 @@ Repo ini juga menyertakan **14 definisi sub-agent trading** di `.agents/agents/`
 3. **Jalankan server & buka browser:**
    - Pastikan MetaTrader 5 sudah terbuka dan login ke akun **DEMO**.
    - Klik dua kali `start_hfm_desk.bat` (atau jalankan `python Dashboard.py` dari folder `hfm_trading_bot\`).
-   - Buka `http://127.0.0.1:5000/office` (Ruangan AI 3D) atau `http://127.0.0.1:5000` (Meja Analisis).
+   - Buka `http://127.0.0.1:5000` (Ruangan AI 3D) atau `http://127.0.0.1:5000/analisis` (Meja Analisis).
 
 ---
 

@@ -9,7 +9,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import backtest, market
+from . import backtest, market, news
 from .analysis import TICKER_RE, Analyzer, AnalysisError, make_llm
 from .config import ConfigError, auto_demo_blockers, load_config
 from .store import Store
@@ -170,6 +170,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     sub.add_parser("check-llm")
+    sub.add_parser("news-log", help="save new headlines and calendar events with their times")
     p = sub.add_parser("analyze"); p.add_argument("ticker"); p.add_argument("--date", default=None)
     p.add_argument("--force", action="store_true")
     p = sub.add_parser("signal-run"); p.add_argument("--date", default=None)
@@ -208,7 +209,12 @@ def main(argv=None) -> int:
             print(json.dumps({"mode": cfg["mode"], "halt": store.halt_reason(),
                               "llm_calls_today": store.llm_calls(utc_today()),
                               "auto_blockers": auto_demo_blockers(cfg),
+                              "news_log": store.news_status(),
                               "recent_intents": store.intents(5)}, indent=2, default=str))
+        elif a.cmd == "news-log":
+            res = news.record(store)
+            print(json.dumps({**res, **store.news_status()}))
+            return 1 if len(res["failed"]) > len(news.FEEDS) else 0
         elif a.cmd == "check-llm":
             llm = make_llm(cfg, store)
             schema = {"type": "object", "required": ["ok"], "properties": {"ok": {"type": "boolean"}}}

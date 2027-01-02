@@ -20,13 +20,13 @@
 | Path | Role |
 |---|---|
 | `start_hfm_desk.bat` | One-click Windows launcher (`python Dashboard.py` on `http://127.0.0.1:5000`) |
-| `hfm_trading_bot/Dashboard.py` | Flask server hosting `/` (Analysis Cockpit) and `/office` (3D AI Trading Room) |
-| `hfm_trading_bot/templates/office.html` | Self-contained 3D isometric office UI (Three.js CDN, 15 chibi agents, live debates, meeting archive, runner start/stop, strictly read-only on account/orders) |
+| `hfm_trading_bot/Dashboard.py` | Flask server hosting `/` (3D AI Trading Room, also at `/office`) and `/analisis` (Analysis Cockpit) |
+| `hfm_trading_bot/templates/office.html` | Self-contained 3D isometric office UI (Three.js CDN, 15 chibi agents, live debates, meeting archive, runner start/stop, HALT/resume, settings drawer; never places or closes orders itself) |
 | `hfm_trading_bot/agent_desk/desk/office_workflow.py` | 8-step automated M5 workflow (`PANTAU -> SIAP_RAPAT -> RAPAT -> KEPUTUSAN -> DEMO -> TUTUP -> EVALUASI -> JEDA`), open/close/OCO debates, Pelajar win/loss lesson recording |
 | `hfm_trading_bot/agent_desk/desk/agents.py` | Multi-agent debate pipeline (8 Forex Legends + Trader + Paul Tudor Jones Risk Veto) |
 | `hfm_trading_bot/agent_desk/desk/executor.py` | Guarded DEMO-only order executor (`size_volume`, idempotent `intents`, OCO sibling auto-cancel, `HALT` latch) |
-| `hfm_trading_bot/agent_desk/desk/tactics_rl.py` | Contextual Thompson-Sampling RL bandit for SL/TP & order tactics (`MARKET`, `LIMIT_PULLBACK`, `OCO_BRACKET_2WAY`, etc.) |
-| `hfm_trading_bot/agent_desk/desk/scorecard.py` | Grades every meeting against later prices, per-agent report cards, weighted council vote (equal weights until 20 graded meetings; can only veto or pick tactics, never raise lot) |
+| `hfm_trading_bot/agent_desk/desk/tactics_rl.py` | Contextual Thompson-Sampling RL bandit for SL/TP & order tactics (`MARKET_SWING_RUNNER`, `MARKET_RANGE_SCALP`, `LIMIT_PULLBACK`; stop and two-way entries were removed because they lost the most) |
+| `hfm_trading_bot/agent_desk/desk/scorecard.py` | Grades every meeting against later prices, per-agent report cards, weighted council vote (equal weights until 500 graded meetings; can only veto or pick tactics, never raise lot) |
 | `hfm_trading_bot/agent_desk/desk/runner.py` | CLI runner (`status`, `check-llm`, `office-step`, `office-watch`, `halt`, `resume`) |
 | `hfm_trading_bot/agent_desk/desk/web.py` | Sanitized `/api/desk/office-state` API + runner subprocess supervisor (`start`/`stop`) |
 | `hfm_trading_bot/agent_desk/desk/mcp_server.py` | Read-only MCP stdio server (`analyze_ticker`, `backtest_strategy`, `desk_status`) |
@@ -116,8 +116,8 @@ $PY = ".\hfm_trading_bot\agent_desk\.venv\Scripts\python.exe"
 ### Step 5: Launch & Optional Integrations
 1. Run `start_hfm_desk.bat` (or `python Dashboard.py` from `hfm_trading_bot\`).
 2. Open:
-   - `http://127.0.0.1:5000/office` — 3D AI Trading Room (click **Jalankan Runner** to start `office-watch`).
-   - `http://127.0.0.1:5000` — Analysis Cockpit, Trade Calendar, Settings, and HALT switch.
+   - `http://127.0.0.1:5000` — 3D AI Trading Room with Settings and HALT (click **Jalankan Runner** to start `office-watch`; saved settings apply at the next start).
+   - `http://127.0.0.1:5000/analisis` — Analysis Cockpit, Trade Calendar, and Backtest Lab.
 3. **Optional — Register Read-Only MCP Server:**
    - Update paths in `hfm_trading_bot/agent_desk/mcp-client.example.json` to match the user's clone directory and merge into their MCP client config (read-only tools only: `analyze_ticker`, `backtest_strategy`, `desk_status`).
 4. **Optional — Use the 14 Subagents (`.agents/agents/*.md`):**

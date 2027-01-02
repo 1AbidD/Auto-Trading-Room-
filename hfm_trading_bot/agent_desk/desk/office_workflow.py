@@ -11,15 +11,13 @@ import json
 import subprocess
 import sys
 import time
-import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
 import pandas as pd
 
-from . import agents, market, scorecard, tactics_rl
+from . import agents, market, news, scorecard, tactics_rl
 from .analysis import Analyzer, make_llm
 from .config import ROOT, load_env
 
@@ -64,22 +62,6 @@ def _wib_str(ts_or_dt: float | datetime | None) -> str | None:
 
 def _get(obj, key: str, default=None):
     return obj.get(key, default) if isinstance(obj, dict) else getattr(obj, key, default)
-
-
-def _fetch_rss(ticker: str) -> list[str]:
-    q = "Gold+XAUUSD+Federal+Reserve+USD" if "XAU" in ticker.upper() else f"{ticker}+forex+market"
-    req = urllib.request.Request(
-        f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en",
-        headers={"User-Agent": "Mozilla/5.0"},
-    )
-    items: list[str] = []
-    with urllib.request.urlopen(req, timeout=2.5) as resp:
-        root = ET.fromstring(resp.read())
-        for it in root.findall("./channel/item")[:5]:
-            title = (it.findtext("title") or "").strip()
-            if title:
-                items.append(f"[LIVE WIRE] {title}")
-    return items
 
 
 def _calendar_fresh(cal_file: Path, now_utc: datetime) -> bool:
@@ -140,7 +122,7 @@ def check_news(ticker: str, now_utc: datetime, calendar_path: Path | None = None
     else:
         cal_err = "news_calendar.json missing"
 
-    fn_rss = rss_fetcher or _fetch_rss
+    fn_rss = rss_fetcher or news.headlines
     try:
         rss_items = fn_rss(ticker) or []
         items.extend(str(x) for x in rss_items[:5] if str(x).strip())
@@ -988,13 +970,13 @@ class OfficeWorkflow:
             if my_pending:
                 parts = [f"{_get(o, 'order_type', 'PENDING')} @ {float(_get(o, 'price', 0.0) or 0.0):.2f}" for o in my_pending[:2]]
                 summary = ", ".join(parts)
-                msg = f"Menunggu plan pending ({summary}); lawan otomatis batal saat 1 kena (OCO)"
+                msg = f"Menunggu plan pending ({summary})"
                 pend_feed = [
                     {"role": r_id, "label": self._debate_label(r_id), "topic": "PLAN PENDING", "text": self._clean_text(t_txt)}
                     for r_id, t_txt in (
                         ("pemantau", f"Plan aktif menunggu trigger: {summary}."),
                         ("analis", "Belum perlu rapat baru selama plan pending sebelumnya masih menunggu eksekusi."),
-                        ("trader", "Kalau salah satu plan tersentuh, order pasangannya otomatis dicabut (OCO)."),
+                        ("trader", "Kalau harga tidak menyentuhnya sampai batas waktu, order ini dicabut sendiri."),
                         ("risk", "Paul Tudor Jones: jaga maksimal 1 posisi aktif, tidak boleh dobel entry."),
                         ("pelajar", "Saya tunggu hasil trigger plan ini untuk dicatat saat posisi selesai."),
                         ("bos", "Sabar tunggu harga menjemput plan kita."),
@@ -1067,7 +1049,8 @@ class OfficeWorkflow:
             force=True,
             engine=engine,
             debate_mode="council",
-            lessons=lessons or None,
+            # Lessons say "BUY against a SELL signal"; without this line the trader never learns what the signal is.
+            lessons=[f"FAKTA RAPAT INI: sinyal quant sekarang {q_res['action']}.", *lessons],
         )
 
         # Step 4: KEPUTUSAN (fail-closed validation)

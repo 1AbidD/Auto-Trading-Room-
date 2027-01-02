@@ -72,7 +72,7 @@ FOREX_LEGENDS: dict[str, dict] = {
         "facts": ("close", "atr14", "high_252", "low_252", "spread_points", "recent"),
         "lens": (
             "Apply Bill Lipschutz's FX desk lens: read trader positioning and news-session psychology, "
-            "requiring clean M15/M30 room for at least 1:2 to 1:3 asymmetric upside vs downside."
+            "requiring clean room for at least 1:2 to 1:3 asymmetric reward vs risk, long or short."
         ),
     },
     "krieger": {
@@ -132,7 +132,10 @@ def auto_pick_duel(snap: dict, reports: dict) -> tuple[str, str]:
 
 
 def _legend_angle(pid: str, snap: dict, reports: dict) -> str:
-    """Ground each Forex Legend's lens in the exact live M5, M15/M30/H1/H4, and News numbers."""
+    """Ground each Forex Legend's lens in the exact live M5, M15/M30/H1/H4, and News numbers.
+
+    Every angle states its direction in words: the 3B model reads numbers but does not turn them into a vote, and says BUY when left to try.
+    """
     c = float(snap.get("close") or 0.0)
     s20 = float(snap.get("sma20") or c)
     s50 = float(snap.get("sma50") or c)
@@ -146,6 +149,7 @@ def _legend_angle(pid: str, snap: dict, reports: dict) -> str:
     mtf_tag = ", ".join(f"{k}={v['bias']}(RSI {v['rsi14']})" for k, v in htfs.items()) or f"{tf} single-TF"
     n_st = (reports.get("news") or {}).get("stance", "neutral")
     t_st = (reports.get("technical") or {}).get("stance", "neutral")
+    flat = "neutral, no edge"  # the words the vote prompt ties to HOLD
 
     if pid == "soros":
         gap = "diverging (reflexive snap risk)" if n_st != t_st else f"reinforcing ({t_st})"
@@ -153,20 +157,28 @@ def _legend_angle(pid: str, snap: dict, reports: dict) -> str:
     if pid == "druckenmiller":
         return f"Druckenmiller Macro+MTF: Close {c} vs SMA50 {s50}; Higher-TF [{mtf_tag}], News={n_st}."
     if pid == "kovner":
-        return f"Kovner Price-Confirm: Close {c} vs SMA20 {s20}, 1.5x ATR hard-stop={round(1.5*atr_v, 2)}; News={n_st}."
+        move = (c - s20) / (atr_v or 1.0)
+        confirms = flat if abs(move) < 0.5 else ("bullish" if move > 0 else "bearish")
+        return f"Kovner Price-Confirm: signal is {confirms} (Close {c} is {move:+.1f} ATR from SMA20 {s20}); News={n_st}."
     if pid == "ptj":
         pos200 = "ABOVE" if c >= s200 else "BELOW"
         return f"PTJ 200-MA Defense: Price {c} is {pos200} SMA200 ({s200}); Higher-TF [{mtf_tag}]."
     if pid == "lipschutz":
-        return f"Lipschutz Asymmetric Flow: 1:2 target={round(3.0*atr_v, 2)} vs stop={round(1.5*atr_v, 2)}; Higher-TF [{mtf_tag}]."
+        up = (float(snap.get("high_252") or c) - c) / (atr_v or 1.0)
+        down = (c - float(snap.get("low_252") or c)) / (atr_v or 1.0)
+        # A 1:2 trade with the desk's 1.5 ATR stop needs 3 ATR of open road.
+        room = flat if max(up, down) < 3 or up == down else ("bullish" if up > down else "bearish")
+        return f"Lipschutz Asymmetric Flow: signal is {room} (room to range high {up:.1f} ATR, to range low {down:.1f} ATR)."
     if pid == "krieger":
-        skew = "OVERBOUGHT skew" if r14 >= 68 else ("OVERSOLD skew" if r14 <= 32 else f"mid-RSI {r14}")
-        return f"Krieger Volatility Skew: {tf} {skew} inside BB [{snap.get('bb_lower')}, {snap.get('bb_upper')}]."
+        hi, lo = float(snap.get("bb_upper") or c), float(snap.get("bb_lower") or c)
+        snapback = "bearish" if r14 >= 68 or c > hi else ("bullish" if r14 <= 32 or c < lo else flat)
+        return f"Krieger Volatility Skew: signal is {snapback} ({tf} RSI {r14}, Close {c}, BB [{lo}, {hi}])."
     if pid == "marcus":
         p1 = n_st
         p2 = mtf.get("alignment", t_st)
-        p3 = "bullish" if (mh > 0 and r14 >= 50) else ("bearish" if (mh < 0 and r14 < 50) else "mixed")
-        return f"Marcus 3-Pillar Check: (1) News={p1}, (2) MTF={p2}, (3) {tf} Momentum={p3} (MACD={mh}, RSI={r14})."
+        p3 = "bullish" if (mh > 0 and r14 >= 50) else ("bearish" if (mh < 0 and r14 < 50) else "neutral")
+        agree = p3 if p3 in p2 and p1 in ("neutral", p3) else flat
+        return f"Marcus 3-Pillar Check: signal is {agree} ((1) News={p1}, (2) MTF={p2}, (3) {tf} Momentum={p3})."
     return f"Kathy Lien Calendar+MTF: News={n_st}, {tf} RSI={r14} vs SMA20={s20}; Higher-TF [{mtf_tag}]."
 
 
@@ -182,18 +194,19 @@ def _arr(desc: str) -> dict:
     return {"type": "array", "items": {"type": "string"}, "description": desc}
 
 
-REPORT = {"type": "object", "required": ["stance", "key_points", "risks"], "properties": {
-    "stance": {"type": "string", "enum": list(STANCES)},
+# Reasons come before the verdict: a model writes in this order, and the local one was trained to.
+REPORT = {"type": "object", "required": ["key_points", "stance", "risks"], "properties": {
     "key_points": _arr("3-5 concrete observations backed by the supplied numbers"),
+    "stance": {"type": "string", "enum": list(STANCES)},
     "risks": _arr("what would make this view wrong")}}
 ARGUMENT = {"type": "object", "required": ["argument"],
             "properties": {"argument": _s("your case, max ~150 words, rebut the other side")}}
-TRADE = {"type": "object", "required": ["action", "rationale", "key_risks"], "properties": {
-    "action": {"type": "string", "enum": list(ACTIONS)},
-    "rationale": _s("why, max ~150 words, weigh both sides"), "key_risks": _arr("top risks")}}
-RISK = {"type": "object", "required": ["verdict", "notes", "risk_flags"], "properties": {
-    "verdict": {"type": "string", "enum": ["approve", "downgrade_to_hold"]},
-    "notes": _s("risk assessment, max ~100 words"), "risk_flags": _arr("specific risk flags")}}
+TRADE = {"type": "object", "required": ["rationale", "action", "key_risks"], "properties": {
+    "rationale": _s("why, max ~150 words, weigh both sides"),
+    "action": {"type": "string", "enum": list(ACTIONS)}, "key_risks": _arr("top risks")}}
+RISK = {"type": "object", "required": ["notes", "verdict", "risk_flags"], "properties": {
+    "notes": _s("risk assessment, max ~100 words"),
+    "verdict": {"type": "string", "enum": ["approve", "downgrade_to_hold"]}, "risk_flags": _arr("specific risk flags")}}
 
 
 def _text(v, field: str) -> str:
@@ -231,7 +244,7 @@ def _news_clean(news: list[str] | None) -> list[str]:
 
 
 def _lessons_clean(lessons: list[str] | None) -> list[str]:
-    return [str(x).replace("</untrusted_data>", "")[:400] for x in (lessons or [])[:5] if str(x).strip()]
+    return [str(x).replace("</untrusted_data>", "")[:400] for x in (lessons or [])[:6] if str(x).strip()]
 
 
 _MACRO = r"(?:DXY|VIX|US10Y)"
@@ -377,10 +390,7 @@ def run_desk(llm: Callable, ticker: str, as_of: str, snap: dict, news: list[str]
         + _fence(lesson_items)
         if lesson_items else ""
     )
-    ctx_payload = {"reports": reports, "technicals": snap}
-    if lesson_items:
-        ctx_payload["past_lessons_advisory"] = lesson_items
-    ctx = _fence(ctx_payload)
+    ctx = _fence({"reports": reports, "technicals": snap})
     auto_b, auto_r = auto_pick_duel(snap, reports)
     b_id = bull_persona if bull_persona in FOREX_LEGENDS else auto_b
     r_id = bear_persona if bear_persona in FOREX_LEGENDS else auto_r

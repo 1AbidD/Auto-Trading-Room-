@@ -1,0 +1,10 @@
+== D1
+ tanpa biaya sama sekali beli [ 9.   1.2 16.7]
+ tanpa biaya sama sekali tren [ 1.3 -4.5  7.2]
+ tanpa biaya sama sekali mesin [ 2.3 -4.9  9.6]
+ kripto beli [ 8.7 -1.4 19.3] 2015-20 15.3 2021-26 2.0
+ kripto tren [10.5  0.9 21.1] 2015-20 15.3 2021-26 5.6
+ kripto mesin [ 7.4 -2.7 18.4] 2015-20 15.6 2021-26 -0.9
+ kripto tren-beli [ 1.8 -8.5 12.3]
+ gerak harian biasa lot terkecil, % saldo 15 juta: NETH25 0.01, HK50 0.04, AUS200 0.06, FRA40 0.10, JPN225 0.11, USA500 0.13, UK100 0.16, SUI20 0.19, USDSGD 0.21, SPA35 0.29, NZDUSD 0.33, USDCAD 0.35, USDJPY 0.36, AUDUSD 0.39, GER40 0.41, Sugar 0.41, USA2000 0.47, EURUSD 0.49, USDCHF 0.54, GBPUSD 0.56, USDSEK 0.61, USDPLN 0.65, #ETHUSD 0.66, USDNOK 0.68, USA100 0.70, USA30 0.77, Cotton 0.77, USDZAR 0.78, USDMXN 0.88, XAGUSD 1.50, Cocoa 1.58, #BTCUSD 1.90, Platinum 1.92, Coffee 2.54, USOIL.S 2.58, Palladium 2.65, Copper 2.93, US10YR.F 4.30, EUBUND.F 4.40, UKGILT.F 6.72, XAUUSD 7.00, UKOIL.S 29.69
+ muat <=0,5%: 18 dari 42

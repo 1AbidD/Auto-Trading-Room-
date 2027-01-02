@@ -46,6 +46,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     html, body {
       margin: 0;
@@ -58,110 +59,55 @@
     }
 
     body { font-size: 0.90625rem; }
-
     ::selection { background: var(--cobalt-wash); color: var(--ink); }
-
-    :focus-visible {
-      outline: 2px solid var(--cobalt);
-      outline-offset: 2px;
-    }
-
-    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
     button:disabled { cursor: not-allowed; opacity: 0.55; }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Shell: full-screen split on desktop, portrait 9:16 on toggle or mobile */
+    /* The room is the page. Status is a plate on top of it, everything longer sits in a drawer beside it. */
     .shell {
-      width: 100%;
-      min-height: 100dvh;
-      background: var(--bg);
+      container: shell / inline-size;
+      position: relative;
       display: flex;
-      flex-direction: column;
-    }
-
-    @media (min-width: 960px) {
-      .shell:not(.is-portrait) {
-        height: 100dvh;
-        overflow: hidden;
-      }
-      .shell:not(.is-portrait) main {
-        display: grid;
-        grid-template-columns: 390px minmax(0, 1fr);
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .shell:not(.is-portrait) .telemetry-deck {
-        border-bottom: 0;
-        border-right: 1px solid var(--border);
-        overflow-y: auto;
-        min-height: 0;
-      }
-      .shell:not(.is-portrait) .office-column {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        min-width: 0;
-      }
-      .shell:not(.is-portrait) .office-stage {
-        flex: 1;
-        min-height: 0;
-      }
-    }
-
-    .shell.is-portrait {
-      max-width: 460px;
+      height: 100dvh;
       margin: 0 auto;
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg);
     }
+    .shell.is-portrait { max-width: 460px; border-inline: 1px solid var(--border); }
 
-    @media (max-width: 959px) {
-      .shell {
-        max-width: 480px;
-        margin: 0 auto;
-      }
-    }
+    .office-stage { container: stage / inline-size; position: relative; flex: 1; min-width: 0; overflow: hidden; background: #132136; }
+    #officeCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    #officeCanvas:active { cursor: grabbing; }
 
-    /* Header */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px 12px;
+    .plate {
+      position: absolute;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-hi);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
       white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease;
     }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .btn:hover:not(:disabled) { background: var(--cobalt-wash); border-color: var(--cobalt); }
+    .btn[aria-pressed="true"], .btn[aria-expanded="true"] { background: var(--cobalt); border-color: var(--cobalt); color: var(--cobalt-ink); }
+    .btn-primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--cobalt-ink); font-weight: 700; }
+    .btn-primary:hover:not(:disabled) { background: var(--cobalt-label); border-color: var(--cobalt-label); }
+    .btn-danger, .btn-primary.is-stop { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); font-weight: 700; }
+    .btn-danger:hover:not(:disabled), .btn-primary.is-stop:hover:not(:disabled) { background: var(--surface-hi); border-color: var(--scarlet); }
+    .btn-danger.is-halted { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
 
     .tag {
       font-family: var(--font-mono);
@@ -174,76 +120,16 @@
       color: var(--ink);
       white-space: nowrap;
     }
-
     .tag-demo { background: var(--cobalt-wash); border-color: var(--cobalt); color: var(--cobalt-label); }
     .tag-signal { background: var(--emerald-wash); border-color: var(--emerald); color: var(--emerald-label); }
     .tag-auto { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
     .tag-halt { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
 
-    .clock-wib {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      padding: 0 4px;
-    }
-
-    .btn-top {
-      min-height: 44px;
-      padding: 6px 10px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-hi);
-      color: var(--ink);
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .btn-top:hover { background: var(--cobalt-wash); border-color: var(--cobalt); }
-    .btn-top[aria-pressed="true"] {
-      background: var(--cobalt);
-      border-color: var(--cobalt);
-      color: var(--cobalt-ink);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    /* Telemetry Deck */
-    .telemetry-deck {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sym-line {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
+    /* Status plate */
+    .hud { top: 12px; left: 12px; width: 308px; padding: 11px 14px 14px; display: grid; gap: 9px; }
+    .hud-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    h1 { margin: 0 auto 0 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
+    .hud-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
     .price-big {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -251,561 +137,93 @@
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.025em;
-      color: var(--ink);
     }
-
-    .quote-meta {
+    .hud-side {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.4;
       color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .stage-box {
       text-align: right;
-      min-width: 0;
-      max-width: 48%;
     }
-
+    .hud-side span { display: block; }
+    .hud-stage { display: flex; align-items: flex-start; gap: 8px; }
     .stage-pill {
-      display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: var(--r-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface-hi);
-      color: var(--ink);
+      white-space: nowrap;
     }
-
     .stage-pill[data-tone="ok"] { background: var(--emerald-wash); border-color: var(--emerald); color: var(--emerald-label); }
     .stage-pill[data-tone="warn"] { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
     .stage-pill[data-tone="danger"] { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
     .stage-pill[data-tone="info"] { background: var(--cobalt-wash); border-color: var(--cobalt); color: var(--cobalt-label); }
-
     .stage-headline {
-      margin: 4px 0 0;
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
-
-    /* 8-step workflow rail (2 rows of 4 for crisp legibility) */
-    .workflow-rail {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-      padding: 5px;
-      background: var(--route-band);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      list-style: none;
       margin: 0;
-    }
-
-    .wf-step {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 3px;
-      border-radius: var(--r-sm);
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wf-step.is-active { background: var(--cobalt-wash); border-color: var(--cobalt); color: var(--cobalt-label); }
-    .wf-step.is-eval { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
-    .wf-step.is-halt { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
-
-    /* M15 Chart */
-    .chart-wrap {
-      position: relative;
-      height: 146px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    #m15Canvas { display: block; width: 100%; height: 100%; }
-
-    .chart-caption {
-      position: absolute;
-      top: 5px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      pointer-events: none;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .chart-state {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px;
-      text-align: center;
-      background: rgba(9, 16, 28, 0.92);
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .chart-state[hidden] { display: none; }
-
-    /* Daily results strip */
-    .daily-strip {
-      display: grid;
-      grid-template-columns: 1.2fr 0.7fr 0.9fr 1.2fr;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-    }
-
-    .daily-cell {
-      padding: 7px 8px;
-      border-right: 1px solid var(--border);
-      min-width: 0;
-    }
-    .daily-cell:last-child { border-right: 0; }
-
-    .daily-k {
-      font-size: 0.75rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 1px;
-    }
-
-    .daily-v {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: block;
-    }
-
-    .pos { color: var(--emerald-label); }
-    .neg { color: var(--scarlet-label); }
-    .warn { color: var(--amber-label); }
-
-    /* Runner Health & Activity Log */
-    .health-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .health-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .health-title {
-      font-size: 0.875rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .health-detail {
-      margin: 0;
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.8125rem;
       line-height: 1.4;
       overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
     }
+    .hud-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 0.8125rem; }
+    .hud-facts dt { color: var(--muted); }
+    .hud-facts dd { margin: 0; text-align: right; }
+    .daily-v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+    .pos { color: var(--emerald-label); }
+    .neg { color: var(--scarlet-label); }
 
-    .runner-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-runner {
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--cobalt);
-      background: var(--cobalt);
-      color: var(--cobalt-ink);
-      font-size: 0.75rem;
-      font-weight: 700;
-      flex: 1;
-      white-space: nowrap;
-      transition: background 140ms ease, border-color 140ms ease;
-    }
-
-    .btn-runner:hover:not(:disabled) { background: var(--cobalt-label); border-color: var(--cobalt-label); }
-
-    .btn-runner.is-stop {
-      background: var(--scarlet-wash);
-      border-color: var(--scarlet);
-      color: var(--scarlet-label);
-    }
-
-    .btn-runner.is-stop:hover:not(:disabled) { background: var(--surface-hi); }
-
-    .btn-log-toggle {
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-hi);
-      color: var(--ink);
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .btn-log-toggle:hover { border-color: var(--cobalt); background: var(--cobalt-wash); }
-    .btn-log-toggle[aria-pressed="true"] { background: var(--cobalt-wash); border-color: var(--cobalt); color: var(--cobalt-label); }
-
-    .runner-err-box {
+    .banner {
       padding: 8px 10px;
       border-radius: var(--r-sm);
       border: 1px solid var(--scarlet);
       background: var(--scarlet-wash);
       color: var(--scarlet-label);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.75rem;
-    }
-    .runner-err-box[hidden] { display: none; }
-    .runner-err-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .runner-err-msg { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
-
-    .runner-log-pre {
-      margin: 0;
-      padding: 8px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-deep);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       line-height: 1.4;
-      white-space: pre-wrap;
       overflow-wrap: anywhere;
-      max-height: 170px;
-      overflow-y: auto;
     }
-    .runner-log-pre[hidden] { display: none; }
+    .banner .btn { margin-top: 8px; }
+    .banner p { margin: 0; }
 
-    .log-list {
-      margin: 2px 0 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--border);
-    }
+    .top-actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
 
-    .log-row {
-      display: grid;
-      grid-template-columns: 74px minmax(0, 1fr);
-      gap: 6px;
-      padding: 8px 0;
-      font-size: 0.75rem;
-      line-height: 1.35;
-    }
-
-    .log-row + .log-row { border-top: 1px solid var(--border); }
-
-    /* 8 Forex Legends Council panel */
-    .legends-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 9px 10px;
+    .dock {
+      bottom: 12px;
+      inset-inline: 12px;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin-inline: auto;
       display: flex;
-      flex-direction: column;
       gap: 6px;
+      padding: 6px;
+      overflow-x: auto;
     }
+    .dock > * { flex: none; }
+    .dock select { max-width: 190px; }
 
-    .legends-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .legend-chip {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px;
+    .room-caption {
+      position: absolute;
+      bottom: 82px;
+      inset-inline: 12px;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin-inline: auto;
+      padding: 4px 10px;
       border-radius: var(--r-sm);
+      background: rgba(19, 31, 53, 0.94);
       border: 1px solid var(--border);
-      background: var(--surface-hi);
-      font-size: 0.75rem;
-      line-height: 1.25;
-      color: var(--ink);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: border-color 140ms ease, background 140ms ease;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      pointer-events: none;
     }
-
-    .legend-chip:hover { border-color: var(--cobalt); background: var(--cobalt-wash); }
-
-    .legend-chip.is-bull { background: var(--emerald-wash); border-color: var(--emerald); color: var(--emerald-label); }
-    .legend-chip.is-bear { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
-    .legend-chip.is-risk { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
-
-    .legend-name { font-weight: 700; overflow-wrap: anywhere; }
-    .legend-role { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
-    .legend-chip.is-bull .legend-role { color: var(--emerald-label); }
-    .legend-chip.is-bear .legend-role { color: var(--scarlet-label); }
-    .legend-chip.is-risk .legend-role { color: var(--amber-label); }
-
-    /* Pelajar RL & Lessons panel */
-    .pelajar-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .lesson-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--border);
-    }
-
-    .lesson-row {
-      padding: 8px 0;
-      font-size: 0.75rem;
-      line-height: 1.35;
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-
-    .lesson-row + .lesson-row { border-top: 1px solid var(--border); }
-    .lesson-tag {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      margin-right: 5px;
-      color: var(--cobalt-label);
-    }
-    .lesson-tag.is-var { color: var(--emerald-label); }
-    .lesson-tag.is-ok { color: var(--emerald-label); }
-    .lesson-tag.is-err { color: var(--scarlet-label); }
-    .pelajar-bcast {
-      font-size: 0.75rem;
-      line-height: 1.38;
-      color: var(--ink);
-      background: var(--surface-hi);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 8px 9px;
-      margin: 0;
-      overflow-wrap: anywhere;
-    }
-    .debate-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .debate-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .debate-item + .debate-item { border-top: 1px solid var(--border); }
-    .debate-btn {
-      width: 100%;
-      min-height: 44px;
-      background: transparent;
-      border: 0;
-      color: var(--ink);
-      text-align: left;
-      padding: 8px 4px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      line-height: 1.35;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      cursor: pointer;
-    }
-    .debate-btn:hover { background: var(--surface-hi); }
-    .debate-btn:focus-visible { outline: 2px solid var(--cobalt-label); outline-offset: -2px; }
-    .debate-speaker {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.75rem;
-      color: var(--cobalt-label);
-    }
-    .debate-speaker.is-risk { color: var(--scarlet-label); }
-    .debate-speaker.is-pelajar { color: var(--emerald-label); }
-    .debate-speaker.is-bos { color: var(--amber-label); }
-    .debate-text { color: var(--ink); overflow-wrap: anywhere; }
-    .archive-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .archive-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-    .archive-card {
-      background: var(--surface-hi);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-    }
-    .archive-sum {
-      min-height: 44px;
-      padding: 8px 10px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      list-style: none;
-    }
-    .archive-sum::-webkit-details-marker { display: none; }
-    .archive-sum:hover { background: var(--surface); }
-    .archive-sum:focus-visible { outline: 2px solid var(--cobalt-label); outline-offset: -2px; }
-    .archive-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .archive-time {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.75rem;
-      color: var(--ink);
-    }
-    .archive-sub {
-      font-size: 0.75rem;
-      line-height: 1.35;
-      color: var(--muted);
-      overflow-wrap: anywhere;
-    }
-    .archive-body {
-      padding: 8px 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.75rem;
-      line-height: 1.4;
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-    .archive-body p { margin: 0; }
-    .log-time { font-family: var(--font-mono); color: var(--muted); white-space: nowrap; }
-    .log-msg { color: var(--ink); overflow-wrap: anywhere; }
-    .log-row.is-error .log-msg { color: var(--scarlet-label); }
-
-    /* Error / notice banners */
-    .banner {
-      padding: 8px 10px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-hi);
-      font-size: 0.75rem;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .banner-err { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
-    .banner[hidden] { display: none; }
-
-    /* Evaluation panel */
-    .eval-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 10px;
-      font-size: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .eval-panel[hidden] { display: none; }
-    .eval-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .eval-title { font-weight: 700; font-size: 0.875rem; margin: 0; }
-    .eval-line { margin: 0; color: var(--ink); }
-    .eval-line strong { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-right: 4px; }
-
-    /* 3D Office Column */
-    .office-column {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .office-stage {
-      position: relative;
-      flex: 1;
-      min-height: 440px;
-      background: #132136;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-
-    #officeCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: grab;
-    }
-    #officeCanvas:active { cursor: grabbing; }
 
     .webgl-fallback {
       position: absolute;
@@ -821,71 +239,39 @@
       gap: 8px;
       font-size: 0.875rem;
     }
-    .webgl-fallback[hidden] { display: none; }
 
-    /* Projected speech bubbles */
-    .bubble-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
+    /* Speech bubbles projected from the 3D scene */
+    .bubble-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .bubble {
       position: absolute;
-      max-width: 224px;
+      max-width: 240px;
       padding: 8px 10px;
       background: var(--ink);
       color: var(--cobalt-ink);
       border: 1px solid var(--emerald);
       border-radius: var(--r-md);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       line-height: 1.35;
       box-shadow: 0 6px 18px rgba(6, 12, 24, 0.35);
       transform: translate(-50%, -100%);
-      transition: opacity 160ms ease;
     }
-
-    .bubble[data-mood="angry"] {
-      background: var(--scarlet-wash);
-      border-color: var(--scarlet);
-      color: var(--scarlet-label);
-    }
-
-    .bubble[data-mood="calmed"] {
-      background: var(--emerald-wash);
-      border-color: var(--emerald);
-      color: var(--emerald-label);
-    }
-
-    .bubble-role {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--surface);
-      display: block;
-      margin-bottom: 2px;
-    }
+    .bubble[data-mood="angry"] { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
+    .bubble[data-mood="calmed"] { background: var(--emerald-wash); border-color: var(--emerald); color: var(--emerald-label); }
+    .bubble-role { font-weight: 700; color: var(--surface); display: block; }
     .bubble[data-mood="angry"] .bubble-role { color: var(--scarlet-label); }
     .bubble[data-mood="calmed"] .bubble-role { color: var(--emerald-label); }
-    .bubble[hidden] { display: none; }
 
     /* Agent report card: beside the person on wide stages, bottom sheet on narrow ones */
     .agent-card {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 296px;
-      max-height: calc(100% - 20px);
+      top: 68px;
+      right: 12px;
+      width: 304px;
+      max-height: calc(100% - 160px);
       overflow-y: auto;
       padding: 12px 14px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-md);
       font-size: 0.8125rem;
       line-height: 1.45;
     }
-    .agent-card[hidden] { display: none; }
     .agent-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .agent-card h2 { margin: 0; font-size: 1.05rem; }
     .agent-card h3 { margin: 12px 0 3px; font-size: 0.8125rem; color: var(--cobalt-label); }
@@ -897,126 +283,320 @@
     .agent-stats dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
     .agent-calls { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.75rem; }
     .agent-calls li { padding: 2px 6px; border: 1px solid currentColor; border-radius: var(--r-sm); }
-    .shell.is-portrait .agent-card { top: auto; bottom: 10px; left: 10px; width: auto; max-height: 58%; }
-    @media (max-width: 959px) { .agent-card { top: auto; bottom: 10px; left: 10px; width: auto; max-height: 58%; } }
-    .agent-pick { align-self: center; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
 
-    /* Stage corner legend */
-    .room-caption {
+    /* Drawers: push the room aside on wide screens, cover it on narrow ones */
+    .drawer {
+      flex: none;
+      width: 412px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 16px 16px;
+      background: var(--bg);
+      border-left: 1px solid var(--border-strong);
+    }
+    .drawer-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .drawer h3 { margin: 0; font-size: 0.90625rem; font-weight: 700; }
+    .note { padding: 14px 0; border-bottom: 1px solid var(--border); display: grid; gap: 8px; }
+    .note:last-child { border-bottom: 0; }
+    .note-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .health-detail { margin: 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+
+    .workflow-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .wf-step {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 3px;
+      border-radius: var(--r-sm);
+      color: var(--muted);
+      background: var(--route-band);
+      border: 1px solid transparent;
+    }
+    .wf-step.is-active { background: var(--cobalt-wash); border-color: var(--cobalt); color: var(--cobalt-label); }
+    .wf-step.is-eval { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
+    .wf-step.is-halt { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
+
+    .chart-wrap { position: relative; height: 158px; background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+    #m15Canvas { display: block; width: 100%; height: 100%; }
+    .chart-caption {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 8px;
-      border-radius: var(--r-sm);
-      background: rgba(19, 31, 53, 0.94);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink);
+      top: 5px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
       pointer-events: none;
-    }
-
-    /* Controls bar */
-    .controls-bar {
-      background: var(--surface);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .ctrl-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ctrl {
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-hi);
-      color: var(--ink);
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 140ms ease, border-color 140ms ease;
-    }
-
-    .btn-ctrl:hover { background: var(--cobalt-wash); border-color: var(--cobalt); }
-    .btn-ctrl:active { background: var(--bg-deep); }
-    .btn-ctrl[aria-pressed="true"] {
-      background: var(--cobalt);
-      border-color: var(--cobalt);
-      color: var(--cobalt-ink);
-    }
-
-    .btn-pause[aria-pressed="true"] {
-      background: var(--amber-wash);
-      border-color: var(--amber);
-      color: var(--amber-label);
-    }
-
-    .btn-retry {
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-hi);
-      color: var(--ink);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .btn-retry:hover { border-color: var(--cobalt); }
-
-    .footnote {
-      margin: 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
       color: var(--muted);
+    }
+    .chart-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
       text-align: center;
-      padding: 5px 10px 7px;
-      background: var(--bg-deep);
-      flex-shrink: 0;
+      background: rgba(9, 16, 28, 0.92);
+      color: var(--muted);
+      font-size: 0.875rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .bubble, .btn-ctrl { transition: none; }
+    .legends-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; list-style: none; margin: 0; padding: 0; }
+    .legend-chip {
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 9px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-hi);
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      text-align: left;
     }
+    .legend-chip:hover { border-color: var(--cobalt); background: var(--cobalt-wash); }
+    .legend-chip.is-bull { background: var(--emerald-wash); border-color: var(--emerald); color: var(--emerald-label); }
+    .legend-chip.is-bear { background: var(--scarlet-wash); border-color: var(--scarlet); color: var(--scarlet-label); }
+    .legend-chip.is-risk { background: var(--amber-wash); border-color: var(--amber); color: var(--amber-label); }
+    .legend-name { display: block; font-weight: 700; }
+    .legend-role { font-size: 0.75rem; }
+
+    .lesson-list, .log-list, .debate-list { list-style: none; margin: 0; padding: 0; }
+    .lesson-row, .log-row { padding: 7px 0; font-size: 0.8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .lesson-row + .lesson-row, .log-row + .log-row, .debate-item + .debate-item { border-top: 1px solid var(--border); }
+    .lesson-tag { font-weight: 700; margin-right: 5px; }
+    .lesson-tag.is-var, .lesson-tag.is-ok { color: var(--emerald-label); }
+    .lesson-tag.is-err { color: var(--scarlet-label); }
+    .pelajar-bcast { margin: 0; font-size: 0.8125rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+    .debate-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 0;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+    .debate-btn:hover { background: var(--surface); }
+    .debate-speaker { display: block; font-weight: 700; color: var(--cobalt-label); }
+    .debate-speaker.is-risk { color: var(--scarlet-label); }
+    .debate-speaker.is-pelajar { color: var(--emerald-label); }
+    .debate-speaker.is-bos { color: var(--amber-label); }
+    .debate-text { overflow-wrap: anywhere; }
+
+    .archive-list { display: grid; gap: 6px; max-height: 340px; overflow-y: auto; }
+    .archive-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); }
+    .archive-sum { min-height: 44px; padding: 8px 10px; cursor: pointer; display: grid; gap: 3px; list-style: none; }
+    .archive-sum::-webkit-details-marker { display: none; }
+    .archive-sum:hover { background: var(--surface-hi); }
+    .archive-sum:focus-visible { outline-offset: -2px; }
+    .archive-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .archive-time { font-weight: 700; font-size: 0.8125rem; }
+    .archive-sub { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+    .archive-body { padding: 8px 10px; border-top: 1px solid var(--border); display: grid; gap: 5px; font-size: 0.8125rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .archive-body p, .eval-line { margin: 0; }
+    .eval-line { font-size: 0.8125rem; line-height: 1.45; }
+    .eval-line strong { color: var(--muted); font-weight: 600; }
+
+    .log-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+    .log-time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    .log-row.is-error .log-msg { color: var(--scarlet-label); }
+    .runner-log-pre {
+      margin: 8px 0 0;
+      padding: 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    /* Settings */
+    .set-group { border-bottom: 1px solid var(--border); }
+    .set-group > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 700; list-style: none; }
+    .set-group > summary::-webkit-details-marker { display: none; }
+    .set-group > summary::after { content: "Buka"; font-size: 0.75rem; font-weight: 600; color: var(--cobalt-label); }
+    .set-group[open] > summary::after { content: "Tutup"; }
+    .set-body { display: grid; gap: 14px; padding: 2px 0 18px; }
+    .set-row { display: grid; gap: 5px; font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
+    .set-row input, .set-row select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .set-row input[type="number"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .set-row input:user-invalid { border-color: var(--scarlet); }
+    .set-hint { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+    .set-check { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; align-items: start; min-height: 44px; font-size: 0.8125rem; font-weight: 600; line-height: 1.45; cursor: pointer; }
+    .set-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--cobalt); }
+    .set-check .set-hint { grid-column: 2; }
+    .set-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .set-save { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--border-strong); display: grid; gap: 8px; }
+    .set-status { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+    .set-status.is-ok { color: var(--emerald-label); }
+    .set-status.is-err { color: var(--scarlet-label); }
+    .drawer a { color: var(--cobalt-label); }
+
+    @container stage (max-width: 660px) {
+      .hud { top: 8px; left: 8px; right: 8px; width: auto; gap: 7px; padding: 9px 12px 10px; }
+      .stage-headline { -webkit-line-clamp: 2; }
+      .top-actions { top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: 8px; right: 8px; }
+      .top-actions .btn { flex: 1; }
+      .dock { bottom: calc(60px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 16px); }
+      .room-caption { bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
+      .agent-card { top: auto; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); left: 8px; right: 8px; width: auto; max-height: 58%; }
+    }
+    @container shell (max-width: 760px) { .drawer { position: absolute; inset: 0; width: auto; border-left: 0; } }
+
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   </style>
 </head>
 <body>
   <div class="shell" id="appShell">
-    <header class="top-bar">
-      <div class="brand-group">
-        <h1>HFM Desk</h1>
-        <span class="tag tag-demo">AKUN DEMO</span>
-        <span class="tag tag-signal" id="modeBadge">SIGNAL</span>
-        <span class="clock-wib" id="clockWib" aria-live="off">--:--:-- WIB</span>
-      </div>
-      <div class="header-actions">
-        <a href="/" class="btn-top">Meja Analisis</a>
-        <button type="button" class="btn-top" id="togglePortraitBtn" aria-pressed="false">Mode 9:16</button>
-        <button type="button" class="btn-top" id="fullscreenBtn" aria-pressed="false">Layar Penuh</button>
-      </div>
-    </header>
-
-    <main>
-      <section class="telemetry-deck" aria-label="Status pasar, runner, dan alur kerja">
-        <div class="price-row">
-          <div>
-            <div class="sym-line" id="symbolLabel">XAUUSD · M15</div>
-            <div class="price-big" id="priceReadout">-</div>
-            <div class="quote-meta" id="quoteMeta">Bid - · Ask - · Spread -</div>
-          </div>
-          <div class="stage-box">
-            <span class="stage-pill" id="stagePill" data-tone="info">PANTAU</span>
-            <p class="stage-headline" id="stageHeadline">Memuat status HFM Desk...</p>
-          </div>
+    <main class="office-stage" id="officeStage" aria-label="Ruangan HFM Desk">
+      <canvas id="officeCanvas" aria-label="Kantor 3D HFM Desk dengan 15 agen. Pilihan Lihat orang di bawah membuka rapor yang sama tanpa mouse."></canvas>
+      <div class="bubble-layer" id="bubbleLayer">
+        <div class="bubble" id="focusBubble" hidden>
+          <span class="bubble-role" id="focusBubbleRole">Pemantau</span>
+          <span id="focusBubbleText">-</span>
         </div>
+      </div>
+      <div class="webgl-fallback" id="webglFallback" hidden>
+        <strong>Tampilan 3D tidak tersedia</strong>
+        <span id="webglFallbackMsg">WebGL atau Three.js CDN gagal dimuat. Status, catatan, dan setelan tetap berjalan.</span>
+      </div>
+      <div class="room-caption" id="roomCaption">Klik orangnya untuk melihat rapornya</div>
 
+      <section class="plate hud" aria-label="Status pasar dan bot">
+        <div class="hud-head">
+          <h1>HFM Desk</h1>
+          <span class="tag tag-demo">AKUN DEMO</span>
+          <span class="tag tag-signal" id="modeBadge">SIGNAL</span>
+        </div>
+        <div class="hud-price">
+          <span class="price-big" id="priceReadout">-</span>
+          <span class="hud-side">
+            <span id="symbolLabel">XAUUSD</span>
+            <span id="quoteMeta">Spread -</span>
+            <span id="clockWib" aria-live="off">--:--:-- WIB</span>
+          </span>
+        </div>
+        <div class="hud-stage">
+          <span class="stage-pill" id="stagePill" data-tone="info">MEMUAT</span>
+          <p class="stage-headline" id="stageHeadline">Membaca status meja...</p>
+        </div>
+        <dl class="hud-facts">
+          <dt>Hari ini</dt>
+          <dd><span class="daily-v" id="statTrades">0 trade</span>, kena SL <span class="daily-v" id="statSl">0</span></dd>
+          <dt>Hasil</dt>
+          <dd><span class="daily-v" id="statPnl">0</span> (<span class="daily-v" id="statPips">0.0</span> pips)</dd>
+          <dt>Posisi terbuka</dt>
+          <dd id="openPositions">-</dd>
+        </dl>
+        <button type="button" class="btn btn-primary" id="runnerToggleBtn">Jalankan Runner</button>
+        <div class="banner" id="runnerErrBox" role="alert" hidden>
+          <p id="runnerErrMsg"></p>
+          <pre class="runner-log-pre" id="runnerErrLog" hidden></pre>
+          <button type="button" class="btn" id="closeRunnerErrBtn">Tutup</button>
+        </div>
+        <div class="banner" id="errorBanner" role="alert" hidden>
+          <p id="errorText">Gagal memuat data status.</p>
+          <button type="button" class="btn" id="retryStateBtn">Coba Lagi</button>
+        </div>
+      </section>
+
+      <div class="top-actions">
+        <button type="button" class="btn" data-drawer="notesDrawer" aria-controls="notesDrawer" aria-expanded="false">Catatan</button>
+        <button type="button" class="btn" data-drawer="settingsDrawer" aria-controls="settingsDrawer" aria-expanded="false">Setelan</button>
+        <button type="button" class="btn btn-danger" id="haltBtn" title="Hentikan semua order baru sekarang juga">HALT</button>
+      </div>
+
+      <nav class="plate dock" aria-label="Kamera ruangan">
+        <button type="button" class="btn" data-cam="all" aria-pressed="true">Semua</button>
+        <button type="button" class="btn" data-cam="meeting" aria-pressed="false">Rapat</button>
+        <button type="button" class="btn" data-cam="boss" aria-pressed="false">Bos</button>
+        <button type="button" class="btn" data-cam="news" aria-pressed="false">Berita</button>
+        <button type="button" class="btn" data-cam="work" aria-pressed="false">Kerja</button>
+        <button type="button" class="btn" data-cam="learn" aria-pressed="false">Belajar</button>
+        <button type="button" class="btn" data-cam="risk" aria-pressed="false">Risk</button>
+        <select class="btn" id="agentSelect" aria-label="Lihat orang"><option value="">Lihat orang</option></select>
+      </nav>
+
+      <section class="plate agent-card" id="agentCard" aria-labelledby="agentCardName" hidden>
+        <div class="agent-card-head">
+          <h2 id="agentCardName">-</h2>
+          <button type="button" class="btn" id="closeAgentCardBtn">Tutup</button>
+        </div>
+        <div id="agentCardBody"></div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="notesDrawer" aria-label="Catatan meja" hidden>
+      <div class="drawer-head"><h2>Catatan</h2><button type="button" class="btn" data-close>Tutup</button></div>
+
+      <section class="note" id="evalPanel" aria-label="Evaluasi trade rugi terakhir" hidden>
+        <div class="note-head"><h3>Evaluasi rugi terakhir</h3><span class="tag" id="evalVerdictTag">-</span></div>
+        <p class="eval-line"><strong>Bos:</strong> <span id="evalBossInit">-</span></p>
+        <p class="eval-line"><strong>Tim:</strong> <span id="evalTeamDef">-</span></p>
+        <p class="eval-line"><strong>Putusan Bos:</strong> <span id="evalBossReply">-</span></p>
+        <p class="eval-line"><strong>Pelajaran:</strong> <span id="evalLesson">-</span></p>
+      </section>
+
+      <section class="note" aria-label="Dewan 8 Tokoh Legenda Forex">
+        <div class="note-head"><h3>Dewan 8 Tokoh Legenda</h3><span class="tag tag-demo" id="legendsModeTag">DEWAN</span></div>
+        <p class="health-detail" id="legendsMatchup">Semua tokoh memilih saat rapat dimulai.</p>
+        <ul class="legends-grid" id="legendsGrid"></ul>
+      </section>
+
+      <section class="note" aria-label="Debat tim buka dan tutup posisi">
+        <div class="note-head"><h3>Debat Tim</h3><span class="tag tag-signal" id="debateTopicTag">SIAGA</span></div>
+        <ul class="debate-list" id="debateFeedList"></ul>
+      </section>
+
+      <section class="note" aria-label="Arsip hasil rapat">
+        <div class="note-head"><h3>Arsip Hasil Rapat</h3><span class="tag tag-demo" id="archiveCountTag">0 rapat</span></div>
+        <div class="archive-list" id="meetingArchiveList"></div>
+      </section>
+
+      <section class="note" aria-label="Pelajar dan buku pelajaran">
+        <div class="note-head"><h3>Pelajar dan pelajaran tim</h3><span class="tag tag-signal" id="pelajarDealsTag">0 rapat dinilai</span></div>
+        <p class="health-detail" id="pelajarSummary">Memuat hasil belajar...</p>
+        <p class="pelajar-bcast" id="pelajarBroadcast"></p>
+        <ul class="lesson-list" id="pelajarLessonsList"></ul>
+      </section>
+
+      <section class="note" aria-label="Alur kerja dan grafik M15">
+        <h3>Alur kerja dan harga</h3>
         <ol class="workflow-rail" id="workflowRail" aria-label="8 tahap alur kerja">
           <li class="wf-step" data-step="PANTAU">Pantau</li>
           <li class="wf-step" data-step="SIAP_RAPAT">Siap</li>
@@ -1027,162 +607,56 @@
           <li class="wf-step" data-step="EVALUASI">Evaluasi</li>
           <li class="wf-step" data-step="JEDA">Jeda</li>
         </ol>
-
         <div class="chart-wrap">
-          <canvas id="m15Canvas" width="366" height="146" aria-label="Grafik candlestick M15 XAUUSD"></canvas>
-          <div class="chart-caption">
-            <span>M15</span>
-            <span id="ohlcText">O - H - L - C -</span>
-          </div>
+          <canvas id="m15Canvas" width="378" height="158" aria-label="Grafik candlestick M15 XAUUSD"></canvas>
+          <div class="chart-caption"><span>M15</span><span id="ohlcText">O - H - L - C -</span></div>
           <div class="chart-state" id="chartState">
             <span id="chartStateMsg">Memuat candle M15...</span>
-            <button type="button" class="btn-retry" id="chartRetryBtn" hidden>Muat Ulang</button>
+            <button type="button" class="btn" id="chartRetryBtn" hidden>Muat Ulang</button>
           </div>
         </div>
-
-        <div class="daily-strip" aria-label="Hasil hari ini WIB">
-          <div class="daily-cell">
-            <span class="daily-k">Hari ini</span>
-            <span class="daily-v" id="statTrades">0 trade</span>
-          </div>
-          <div class="daily-cell">
-            <span class="daily-k">SL</span>
-            <span class="daily-v" id="statSl">0</span>
-          </div>
-          <div class="daily-cell">
-            <span class="daily-k">Pips</span>
-            <span class="daily-v" id="statPips">0.0</span>
-          </div>
-          <div class="daily-cell">
-            <span class="daily-k">Hasil</span>
-            <span class="daily-v" id="statPnl">0</span>
-          </div>
-        </div>
-
-        <div class="banner banner-err" id="errorBanner" role="alert" hidden>
-          <span id="errorText">Gagal memuat data status.</span>
-          <button type="button" class="btn-retry" id="retryStateBtn">Coba Lagi</button>
-        </div>
-
-        <section class="health-panel" aria-label="Status mesin runner dan log aktivitas">
-          <div class="health-head">
-            <h2 class="health-title">Status Mesin Runner</h2>
-            <span class="tag tag-auto" id="healthBadge">CEK STATUS</span>
-          </div>
-          <p class="health-detail" id="healthDetail">Memeriksa detak terakhir dari runner office-watch...</p>
-          <div class="runner-actions">
-            <button type="button" class="btn-runner" id="runnerToggleBtn">Jalankan Runner</button>
-            <button type="button" class="btn-log-toggle" id="toggleRunnerLogBtn" aria-pressed="false">Log Runner</button>
-          </div>
-          <div class="runner-err-box" id="runnerErrBox" role="alert" hidden>
-            <div class="runner-err-head">
-              <strong id="runnerErrTitle">Error Runner</strong>
-              <button type="button" class="btn-retry" id="closeRunnerErrBtn">Tutup</button>
-            </div>
-            <p class="runner-err-msg" id="runnerErrMsg"></p>
-            <pre class="runner-log-pre" id="runnerErrLog" hidden></pre>
-          </div>
-          <pre class="runner-log-pre" id="runnerLogPre" aria-label="Output terminal runner" hidden>Belum ada output log terminal runner.</pre>
-          <ul class="log-list" id="activityLogList" aria-label="Log aktivitas terbaru">
-            <li class="log-row"><span class="log-time">--:--</span><span class="log-msg">Belum ada catatan aktivitas.</span></li>
-          </ul>
-        </section>
-
-        <section class="legends-panel" aria-label="Dewan 8 Tokoh Legenda Forex">
-          <div class="health-head">
-            <h2 class="health-title">Dewan 8 Tokoh Legenda</h2>
-            <span class="tag tag-demo" id="legendsModeTag">DEWAN</span>
-          </div>
-          <p class="health-detail" id="legendsMatchup">Semua tokoh memilih saat rapat dimulai.</p>
-          <ul class="legends-grid" id="legendsGrid"></ul>
-        </section>
-
-        <section class="debate-panel" aria-label="Debat tim buka dan tutup posisi">
-          <div class="health-head">
-            <h2 class="health-title">Debat Tim Live</h2>
-            <span class="tag tag-signal" id="debateTopicTag">SIAGA</span>
-          </div>
-          <ul class="debate-list" id="debateFeedList">
-            <li class="debate-item"><span class="health-detail">Belum ada debat aktif. Tim akan berdebat otomatis saat rapat buka atau memantau posisi terbuka.</span></li>
-          </ul>
-        </section>
-
-        <section class="archive-panel" aria-label="Arsip hasil rapat">
-          <div class="health-head">
-            <h2 class="health-title">Arsip Hasil Rapat</h2>
-            <span class="tag tag-demo" id="archiveCountTag">0 rapat</span>
-          </div>
-          <div class="archive-list" id="meetingArchiveList">
-            <p class="health-detail">Belum ada arsip rapat hari ini.</p>
-          </div>
-        </section>
-
-        <section class="pelajar-panel" aria-label="Pelajar RL dan buku pelajaran">
-          <div class="health-head">
-            <h2 class="health-title">Pelajar · RL &amp; Pelajaran</h2>
-            <span class="tag tag-signal" id="pelajarDealsTag">0 rapat dinilai</span>
-          </div>
-          <p class="health-detail" id="pelajarSummary">Memuat statistik bandit RL dan pelajaran evaluasi...</p>
-          <p class="pelajar-bcast" id="pelajarBroadcast">Pelajar siap mencatat hasil trade benar atau salah untuk tim.</p>
-          <ul class="lesson-list" id="pelajarLessonsList">
-            <li class="lesson-row">Belum ada catatan evaluasi rugi.</li>
-          </ul>
-        </section>
-
-        <section class="eval-panel" id="evalPanel" aria-label="Evaluasi trade rugi terakhir" hidden>
-          <div class="eval-head">
-            <h2 class="eval-title" id="evalTitle">Evaluasi Bos &amp; Tim</h2>
-            <span class="tag" id="evalVerdictTag">-</span>
-          </div>
-          <p class="eval-line"><strong>Bos:</strong> <span id="evalBossInit">-</span></p>
-          <p class="eval-line"><strong>Tim:</strong> <span id="evalTeamDef">-</span></p>
-          <p class="eval-line"><strong>Putusan Bos:</strong> <span id="evalBossReply">-</span></p>
-          <p class="eval-line"><strong>Pelajaran:</strong> <span id="evalLesson">-</span></p>
-        </section>
       </section>
 
-      <div class="office-column">
-        <section class="office-stage" aria-label="Kantor 3D isometrik HFM Desk">
-          <canvas id="officeCanvas" aria-label="Kantor 3D HFM Desk dengan 15 agen. Pilihan Lihat agen di bawah membuka rapor yang sama tanpa mouse."></canvas>
-          <div class="room-caption" id="roomCaption">Pilih orangnya untuk melihat rapornya</div>
-          <div class="bubble-layer" id="bubbleLayer">
-            <div class="bubble" id="focusBubble" hidden>
-              <span class="bubble-role" id="focusBubbleRole">Pemantau</span>
-              <span id="focusBubbleText">-</span>
-            </div>
-          </div>
-          <div class="webgl-fallback" id="webglFallback" hidden>
-            <strong>Tampilan 3D tidak tersedia</strong>
-            <span id="webglFallbackMsg">WebGL atau Three.js CDN gagal dimuat. Panel status dan rapor agen tetap berjalan.</span>
-          </div>
-          <section class="agent-card" id="agentCard" aria-labelledby="agentCardName" hidden>
-            <div class="agent-card-head">
-              <h2 id="agentCardName">-</h2>
-              <button type="button" class="btn-retry" id="closeAgentCardBtn">Tutup</button>
-            </div>
-            <div id="agentCardBody"></div>
-          </section>
-        </section>
+      <section class="note" aria-label="Status mesin runner dan log aktivitas">
+        <div class="note-head"><h3>Status Mesin Runner</h3><span class="tag tag-auto" id="healthBadge">CEK STATUS</span></div>
+        <p class="health-detail" id="healthDetail">Memeriksa detak terakhir dari runner...</p>
+        <ul class="log-list" id="activityLogList" aria-label="Log aktivitas terbaru"></ul>
+        <details>
+          <summary class="health-detail">Log Runner lengkap</summary>
+          <pre class="runner-log-pre" id="runnerLogPre" aria-label="Output terminal runner">Belum ada output log terminal runner.</pre>
+        </details>
+      </section>
+    </aside>
 
-        <nav class="controls-bar" aria-label="Kontrol tampilan kantor 3D">
-          <div class="ctrl-row" role="group" aria-label="Sudut kamera">
-            <button type="button" class="btn-ctrl" data-cam="all" aria-pressed="true">Semua</button>
-            <button type="button" class="btn-ctrl" data-cam="meeting" aria-pressed="false">Rapat</button>
-            <button type="button" class="btn-ctrl" data-cam="work" aria-pressed="false">Kerja</button>
-            <button type="button" class="btn-ctrl" data-cam="learn" aria-pressed="false">Belajar</button>
-            <button type="button" class="btn-ctrl" data-cam="boss" aria-pressed="false">Bos</button>
-            <button type="button" class="btn-ctrl btn-pause" id="pauseMotionBtn" aria-pressed="false">Jeda Gerak</button>
-          </div>
-          <div class="ctrl-row">
-            <label class="agent-pick" for="agentSelect">Lihat agen</label>
-            <select class="btn-ctrl" id="agentSelect"><option value="">Pilih nama</option></select>
-            <button type="button" class="btn-ctrl" id="toggleEvalBtn" aria-pressed="false" hidden>Evaluasi</button>
-          </div>
-        </nav>
+    <aside class="drawer" id="settingsDrawer" aria-label="Setelan" hidden>
+      <div class="drawer-head"><h2>Setelan</h2><button type="button" class="btn" data-close>Tutup</button></div>
 
-        <p class="footnote">Pantau &amp; kontrol runner (AKUN DEMO). Tidak ada tombol order, nomor akun, saldo, atau kredensial.</p>
-      </div>
-    </main>
+      <details class="set-group" open>
+        <summary>Tampilan ruangan</summary>
+        <div class="set-body">
+          <label class="set-check"><input type="checkbox" data-pref="hemat"><span>Hemat kartu grafis</span>
+            <span class="set-hint">Tanpa bayangan dan 30 gambar per detik. Nyalakan kalau laptop sambil dipakai main game.</span></label>
+          <label class="set-check"><input type="checkbox" data-pref="autoCam"><span>Kamera pindah ke ruang rapat saat rapat mulai</span></label>
+          <div class="set-actions">
+            <button type="button" class="btn" id="pauseMotionBtn" aria-pressed="false">Jeda Gerak</button>
+            <button type="button" class="btn" id="togglePortraitBtn" aria-pressed="false">Mode 9:16</button>
+            <button type="button" class="btn" id="fullscreenBtn" aria-pressed="false">Layar Penuh</button>
+          </div>
+        </div>
+      </details>
+
+      <form id="settingsForm">
+        <div class="set-actions" id="aiTestRow">
+          <button type="button" class="btn" id="aiTestBtn">Tes AI yang tersimpan</button>
+          <p class="set-status" id="aiTestStatus" aria-live="polite"></p>
+        </div>
+        <p class="health-detail" id="oldDeskLink" style="padding: 14px 0 20px">Kalender hasil, backtest, analisis manual, dan tes order ada di <a href="/analisis">meja analisis lama</a>.</p>
+        <div class="set-save">
+          <button type="submit" class="btn btn-primary" id="saveSettingsBtn" disabled>Simpan setelan</button>
+          <p class="set-status" id="settingsStatus" aria-live="polite">Membaca setelan...</p>
+        </div>
+      </form>
+    </aside>
   </div>
 
   <script>
@@ -1240,7 +714,7 @@
       if (card.hidden) return;
       const legend = (d.legends?.roster || []).find((p) => p.id === (id === "risk" ? "ptj" : id));
       const vote = (d.council?.votes || []).find((v) => v.id === legend?.id);
-      const learn = d.learning || { scored: 0, pending: 0, needed: 20, curve: { bos: [], pemantau: [] } };
+      const learn = d.learning || { scored: 0, pending: 0, needed: 500, curve: { bos: [], pemantau: [] } };
       const out = [mk("p", "agent-job", AGENT_JOB[id] || legend?.style || "")];
 
       out.push(mk("h3", "", "Rapor"));
@@ -1300,8 +774,9 @@
     window.__selectedRole = null;
     window.__openMeetingIds = new Set();
     window.__lastArchiveSig = "";
-    window.__showEval = false;
     window.__officeHooks = null;
+    window.__positions = [];
+    window.__prefs = { hemat: false, autoCam: true, ...JSON.parse(localStorage.getItem("hfm-room") || "{}") };
 
     function updateWibClock() {
       const now = new Date();
@@ -1512,7 +987,7 @@
       if (list.length === 0) {
         const p = document.createElement("p");
         p.className = "health-detail";
-        p.textContent = "Belum ada arsip rapat hari ini.";
+        p.textContent = "Belum ada rapat yang tersimpan.";
         wrap.appendChild(p);
         return;
       }
@@ -1531,7 +1006,7 @@
         top.className = "archive-top";
         const tm = document.createElement("span");
         tm.className = "archive-time";
-        tm.textContent = `Rapat #${m.id} · ${m.time_wib}`;
+        tm.textContent = `Rapat #${m.id}, ${m.time_wib}`;
         const badge = document.createElement("span");
         const act = String(m.final_action || "HOLD");
         badge.className = "tag " + (act === "BUY" ? "tag-signal" : (act === "SELL" ? "tag-halt" : "tag-auto"));
@@ -1688,19 +1163,25 @@
       modeEl.textContent = d.halt ? "HALT" : d.mode;
       modeEl.className = "tag " + (d.halt ? "tag-halt" : (d.mode === "AUTO_DEMO" ? "tag-auto" : "tag-signal"));
 
-      document.getElementById("symbolLabel").textContent = `${d.symbol || "XAUUSD"} · M15`;
+      document.getElementById("symbolLabel").textContent = d.symbol || "XAUUSD";
       document.getElementById("priceReadout").textContent = d.price !== null && d.price !== undefined
         ? fmtNum(d.price, 2)
         : (d.mt5_online ? "-" : "MT5 Offline");
 
-      const spTxt = d.spread_points !== null && d.spread_points !== undefined ? `${d.spread_points} pts` : "-";
-      document.getElementById("quoteMeta").textContent = `Bid ${fmtNum(d.bid, 2)} · Ask ${fmtNum(d.ask, 2)} · Spread ${spTxt}`;
+      document.getElementById("quoteMeta").textContent = `Spread ${d.spread_points ?? "-"} poin`;
 
-      const stage = d.halt ? "HALTED" : (d.stage || "PANTAU");
+      // A stopped runner leaves its last stage behind; that is history, not what the desk is doing now.
+      const botOff = !d.halt && ["OFFLINE", "STALE"].includes(d.runner_health?.status);
+      const stage = d.halt ? "HALTED" : botOff ? "BOT MATI" : (d.stage || "PANTAU");
       const pill = document.getElementById("stagePill");
       pill.textContent = stage;
-      pill.dataset.tone = STAGE_TONE[stage] || "info";
-      document.getElementById("stageHeadline").textContent = d.headline || "Siap memantau.";
+      pill.dataset.tone = botOff ? "warn" : STAGE_TONE[stage] || "info";
+      document.getElementById("stageHeadline").textContent = botOff
+        ? "Tidak ada yang memantau pasar. Jalankan Runner supaya tim mulai kerja."
+        : d.headline || "Siap memantau.";
+      const haltBtn = document.getElementById("haltBtn");
+      haltBtn.textContent = d.halt ? "Cabut HALT" : "HALT";
+      haltBtn.classList.toggle("is-halted", Boolean(d.halt));
 
       const isCooldown = Boolean(d.loss_cooldown_until_wib || d.cooldown_until_wib) && stage === "PANTAU";
       const activeStep = stage === "HALTED" ? "HALTED" : (isCooldown ? "JEDA" : stage);
@@ -1759,18 +1240,15 @@
       renderMeetingArchive(d.meetings_archive || []);
       renderPelajar(d.pelajar || null, d.recent_lessons || [], d.planner || null, d.pelajar_broadcast || "", d.learning);
       renderAgentCard();
-      const rLogPre = document.getElementById("runnerLogPre");
       const rLines = Array.isArray(d.runner_log) ? d.runner_log : [];
-      rLogPre.textContent = rLines.length > 0 ? rLines.join("\n") : "Belum ada output log terminal runner.";
+      document.getElementById("runnerLogPre").textContent = rLines.length > 0 ? rLines.join("\n") : "Belum ada output log terminal runner.";
 
       document.getElementById("errorBanner").hidden = true;
       drawM15Chart(d.candles_m15 || [], d.price);
 
       const ev = d.last_evaluation;
-      const evalBtn = document.getElementById("toggleEvalBtn");
-      const evalPanel = document.getElementById("evalPanel");
+      document.getElementById("evalPanel").hidden = !ev;
       if (ev) {
-        evalBtn.hidden = false;
         const isVar = ev.verdict === "market_variance";
         const tag = document.getElementById("evalVerdictTag");
         tag.textContent = isVar ? "VARIANS MARKET" : "SALAH KEPUTUSAN";
@@ -1779,17 +1257,42 @@
         document.getElementById("evalTeamDef").textContent = ev.team_defense || "-";
         document.getElementById("evalBossReply").textContent = ev.boss_reply || "-";
         document.getElementById("evalLesson").textContent = ev.lesson || "-";
-        if (stage === "EVALUASI") window.__showEval = true;
-        evalPanel.hidden = !window.__showEval;
-        evalBtn.setAttribute("aria-pressed", String(window.__showEval));
-      } else {
-        evalBtn.hidden = true;
-        evalPanel.hidden = true;
       }
 
       if (window.__officeHooks && typeof window.__officeHooks.applyState === "function") {
         window.__officeHooks.applyState(d);
       }
+    }
+
+    function showError(msg) {
+      document.getElementById("errorText").textContent = msg;
+      document.getElementById("errorBanner").hidden = false;
+    }
+
+    async function fetchPositions() {
+      const el = document.getElementById("openPositions");
+      try {
+        const res = await fetch("/api/positions", { cache: "no-store" });
+        const list = await res.json();
+        if (!Array.isArray(list)) throw new Error(list.error);
+        window.__positions = list;
+        el.replaceChildren(...list.map((p) => {
+          const line = mk("div", "", `${p.direction} ${p.volume} ${p.symbol} `);
+          line.append(mk("span", `daily-v ${p.profit > 0 ? "pos" : p.profit < 0 ? "neg" : ""}`, fmtSigned(p.profit, 0)));
+          return line;
+        }));
+        if (!list.length) el.textContent = "Tidak ada";
+      } catch (err) {
+        window.__positions = [];
+        el.textContent = "Tidak terbaca";
+      }
+    }
+
+    async function postJson(url, body) {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (data.status !== "ok") throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
     }
 
     async function fetchOfficeState() {
@@ -1800,8 +1303,7 @@
         if (data.status !== "ok") throw new Error(data.error || "Respons tidak valid");
         renderOfficeHud(data);
       } catch (err) {
-        document.getElementById("errorText").textContent = `Gagal memuat status (${err.message}).`;
-        document.getElementById("errorBanner").hidden = false;
+        showError(`Gagal memuat status (${err.message}).`);
         const chartState = document.getElementById("chartState");
         if (!window.__officeData || !(window.__officeData.candles_m15 || []).length) {
           document.getElementById("chartStateMsg").textContent = `Gagal memuat candle M15: ${err.message}`;
@@ -1828,14 +1330,6 @@
 
     document.getElementById("closeRunnerErrBtn").addEventListener("click", () => {
       document.getElementById("runnerErrBox").hidden = true;
-    });
-
-    document.getElementById("toggleRunnerLogBtn").addEventListener("click", () => {
-      const btn = document.getElementById("toggleRunnerLogBtn");
-      const pre = document.getElementById("runnerLogPre");
-      const next = pre.hidden;
-      pre.hidden = !next;
-      btn.setAttribute("aria-pressed", String(next));
     });
 
     document.getElementById("runnerToggleBtn").addEventListener("click", async () => {
@@ -1879,23 +1373,15 @@
         showRunnerError(`Gagal ${action === "stop" ? "menghentikan" : "menyalakan"} runner: ${err.message}`, null);
       }
     });
-    document.getElementById("toggleEvalBtn").addEventListener("click", () => {
-      window.__showEval = !window.__showEval;
-      document.getElementById("evalPanel").hidden = !window.__showEval;
-      document.getElementById("toggleEvalBtn").setAttribute("aria-pressed", String(window.__showEval));
-    });
-
     window.addEventListener("resize", () => {
       if (window.__officeData) drawM15Chart(window.__officeData.candles_m15 || [], window.__officeData.price);
     });
 
-    document.querySelectorAll("[data-cam]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-cam]").forEach((b) => b.setAttribute("aria-pressed", "false"));
-        btn.setAttribute("aria-pressed", "true");
-        if (window.__officeHooks) window.__officeHooks.setCamera(btn.dataset.cam);
-      });
-    });
+    function pressCamera(name) {
+      document.querySelectorAll("[data-cam]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cam === name)));
+      if (window.__officeHooks) window.__officeHooks.setCamera(name);
+    }
+    document.querySelectorAll("[data-cam]").forEach((btn) => btn.addEventListener("click", () => pressCamera(btn.dataset.cam)));
 
     const agentSelect = document.getElementById("agentSelect");
     for (const [label, ids] of [
@@ -1909,10 +1395,196 @@
     }
     agentSelect.addEventListener("change", () => selectCharacter(agentSelect.value));
     document.getElementById("closeAgentCardBtn").addEventListener("click", () => { selectCharacter(null); agentSelect.focus(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && window.__selectedRole) selectCharacter(null); });
 
-    fetchOfficeState();
-    setInterval(fetchOfficeState, 4000);
+    // ---------- Emergency stop: one click to stop, a question before orders may flow again ----------
+    document.getElementById("haltBtn").addEventListener("click", async () => {
+      const halted = Boolean(window.__officeData?.halt);
+      if (halted && !confirm("Cabut HALT? Kalau runner menyala, bot boleh membuka order demo lagi.")) return;
+      try {
+        await postJson(halted ? "/api/desk/resume" : "/api/desk/halt", { reason: "HALT dari ruangan" });
+        fetchOfficeState();
+      } catch (err) {
+        showError(`${halted ? "HALT belum dicabut" : "HALT GAGAL, order belum dihentikan"}: ${err.message}`);
+      }
+    });
+
+    // ---------- Drawers ----------
+    const drawerBtns = [...document.querySelectorAll("[data-drawer]")];
+    function showDrawer(id) {
+      const was = drawerBtns.find((b) => b.getAttribute("aria-expanded") === "true");
+      for (const b of drawerBtns) {
+        b.setAttribute("aria-expanded", String(b.dataset.drawer === id));
+        document.getElementById(b.dataset.drawer).hidden = b.dataset.drawer !== id;
+      }
+      document.getElementById("officeStage").inert = Boolean(id) && shell.clientWidth <= 760; // the drawer covers the room there
+      if (id) document.querySelector(`#${id} [data-close]`).focus();
+      else was?.focus();
+      if (id === "settingsDrawer") loadSettings();
+      window.dispatchEvent(new Event("resize"));
+    }
+    drawerBtns.forEach((b) => b.addEventListener("click", () => showDrawer(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.drawer)));
+    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => showDrawer(null)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (drawerBtns.some((b) => b.getAttribute("aria-expanded") === "true")) showDrawer(null);
+      else if (window.__selectedRole) selectCharacter(null);
+    });
+
+    // ---------- Settings: [config path, label, kind, hint]; kind is a select's options, [min, max, step], "text", "password" or "check" ----------
+    const SETTINGS = [
+      ["Cara kerja bot", [
+        ["mode", "Saat tim memutuskan BUY atau SELL", { SIGNAL: "Catat saja, jangan kirim order", AUTO_DEMO: "Kirim order ke akun demo" }],
+        ["auto_demo_approved", "Saya mengizinkan bot mengirim order ke akun demo", "check", "Tanpa centang ini bot tidak akan mengirim order, apa pun pilihan di atas."],
+        ["risk.max_entries_per_day", "Paling banyak buka trade per hari", [1, 50, 1]],
+      ]],
+      ["Batas risiko", [
+        ["risk.max_risk_per_trade_pct", "Risiko per trade (% modal)", [0.01, 2, "any"]],
+        ["risk.max_daily_loss_pct", "Berhenti kalau rugi sehari mencapai (% modal)", [0.1, 10, "any"]],
+        ["risk.lot_cap", "Lot paling besar", [0.001, 1, "any"]],
+        ["risk.sl_atr_mult", "Jarak stop loss (kali ATR)", [0.5, 10, "any"]],
+        ["risk.tp_rr", "Target untung (kali risiko)", [0.5, 10, "any"]],
+        ["risk.max_positions_account", "Posisi terbuka paling banyak, semua simbol", [1, 20, 1]],
+        ["risk.max_positions_per_symbol", "Posisi terbuka paling banyak per simbol", [1, 20, 1]],
+        ["risk.max_holding_days", "Paling lama menahan posisi (hari)", [1, 365, 1]],
+        ["risk.max_spread_points", "Spread paling lebar yang masih boleh (poin)", [1, "", "any"]],
+        ["risk.max_quote_age_s", "Umur harga paling tua yang masih boleh (detik)", [1, "", "any"]],
+        ["risk.deviation_points", "Selisih harga yang masih boleh saat order (poin)", [1, "", "any"]],
+      ]],
+      ["Otak AI", [
+        ["llm.provider", "AI yang dipakai rapat", { ollama: "Di laptop ini (Ollama)", gemini: "Google Gemini", "9router": "9Router" }],
+        ["llm.ollama_model", "Nama model di laptop", "text"],
+        ["llm.debate_rounds", "Putaran debat", [1, 3, 1], "Makin banyak putaran, makin lama rapatnya."],
+        ["llm.timeout_s", "Paling lama menunggu satu jawaban (detik)", [5, 600, 1]],
+        ["llm.max_output_tokens", "Panjang jawaban paling banyak (token)", [256, 65536, 1]],
+        ["llm.retries", "Ulang kalau gagal (kali)", [0, 5, 1]],
+      ]],
+      ["AI online (opsional)", [
+        ["gemini_api_key", "Kunci Google AI Studio", "password"],
+        ["ninerouter_api_key", "Kunci 9Router", "password"],
+        ["llm.quick_model", "Model cepat", "text"],
+        ["llm.deep_model", "Model teliti", "text"],
+        ["llm.max_calls_per_day", "Batas panggilan per hari (0 = tanpa batas)", [0, 1000000, 1]],
+        ["llm.max_calls_per_run", "Batas panggilan per rapat (0 = tanpa batas)", [0, 100000, 1]],
+        ["llm.ninerouter_base_url", "Alamat 9Router", "text"],
+      ]],
+      ["Akun MT5 demo", [
+        ["broker.expected_login", "Nomor akun demo", [1, "", 1], "Bot menolak jalan kalau akun yang terbuka di MT5 bukan nomor ini."],
+        ["broker.expected_server", "Nama server", "text"],
+        ["broker.server_utc_offset_hours", "Selisih jam server dari UTC", [-14, 14, "any"], "Sekarang 2. Ganti jadi 3 mulai 28 Maret 2027. Kalau salah, bot berhenti mengirim order."],
+        ["broker.terminal_path", "Letak program MT5", "text"],
+        ["risk.magic", "Nomor tanda order bot", [1, 2147483647, 1]],
+      ]],
+      ["Lainnya", [
+        ["watchlist", "Daftar simbol, pisahkan dengan koma", "text"],
+        ["analysis.restrict_to_watchlist", "Hanya boleh trading simbol di daftar itu", "check"],
+        ["analysis.max_signal_age_hours", "Umur sinyal paling tua yang masih dipakai (jam)", [1, 336, "any"]],
+        ["data.provider", "Sumber data backtest", { yfinance: "Yahoo Finance", csv: "File CSV di laptop" }],
+        ["data.lookback_days", "Panjang data backtest (hari)", [60, 5000, 1]],
+        ["scheduler.run_at_local", "Jam analisis harian", "text"],
+        ["scheduler.poll_seconds", "Jeda cek jadwal (detik)", [5, "", 1]],
+        ["llm.ollama_base_url", "Alamat Ollama", "text"],
+      ]],
+    ];
+    const form = document.getElementById("settingsForm");
+    const settingsStatus = document.getElementById("settingsStatus");
+    function say(el, text, tone = "") { el.textContent = text; el.className = `set-status ${tone}`; }
+
+    for (const [title, fields] of SETTINGS) {
+      const group = mk("details", "set-group"), body = mk("div", "set-body");
+      for (const [path, label, kind, hint] of fields) {
+        const input = mk(typeof kind === "object" && !Array.isArray(kind) ? "select" : "input");
+        input.name = path;
+        if (input.tagName === "SELECT") input.append(...Object.entries(kind).map(([v, t]) => new Option(t, v)));
+        else if (Array.isArray(kind)) Object.assign(input, { type: "number", min: kind[0], max: kind[1], step: kind[2] });
+        else Object.assign(input, { type: kind === "check" ? "checkbox" : kind, autocomplete: "off", spellcheck: false });
+        const row = mk("label", kind === "check" ? "set-check" : "set-row");
+        row.append(...(kind === "check" ? [input, mk("span", "", label)] : [mk("span", "", label), input]));
+        if (hint) row.append(mk("span", "set-hint", hint));
+        body.append(row);
+      }
+      if (title === "Otak AI") body.append(document.getElementById("aiTestRow"));
+      group.append(mk("summary", "", title), body);
+      form.insertBefore(group, document.getElementById("oldDeskLink"));
+    }
+    form.addEventListener("invalid", (e) => { e.target.closest("details").open = true; }, true); // a closed group cannot show its error
+
+    function fillSettings(state) {
+      for (const input of form.querySelectorAll("[name]")) {
+        const value = input.name.split(".").reduce((o, k) => o?.[k], state);
+        if (input.type === "checkbox") input.checked = Boolean(value);
+        else if (input.type === "password") {
+          input.value = "";
+          input.placeholder = state[input.name === "gemini_api_key" ? "has_gemini_key" : "has_ninerouter_key"] ? "Sudah tersimpan. Isi hanya untuk mengganti." : "Belum diisi";
+        } else input.value = Array.isArray(value) ? value.join(", ") : value ?? "";
+      }
+      document.getElementById("saveSettingsBtn").disabled = false;
+    }
+
+    function readSettings() {
+      const out = {};
+      for (const input of form.querySelectorAll("[name]")) {
+        const keys = input.name.split("."), last = keys.pop();
+        const target = keys.reduce((o, k) => (o[k] ??= {}), out);
+        target[last] = input.type === "checkbox" ? input.checked
+          : input.type === "number" ? input.valueAsNumber
+          : last === "watchlist" ? input.value.split(",").map((s) => s.trim()).filter(Boolean)
+          : input.value.trim() || null;
+      }
+      return out;
+    }
+
+    async function loadSettings() {
+      say(settingsStatus, "Membaca setelan...");
+      document.getElementById("saveSettingsBtn").disabled = true;
+      try {
+        const res = await fetch("/api/desk/state", { cache: "no-store" });
+        const state = await res.json();
+        if (state.status !== "ok") throw new Error(state.error || `HTTP ${res.status}`);
+        fillSettings(state);
+        say(settingsStatus, "Perubahan dipakai saat runner dinyalakan berikutnya.");
+      } catch (err) {
+        say(settingsStatus, `Setelan tidak terbaca: ${err.message}. Tutup lalu buka lagi menu ini.`, "is-err");
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      say(settingsStatus, "Menyimpan...");
+      try {
+        fillSettings(await postJson("/api/desk/config", readSettings()));
+        const running = ["ONLINE", "STARTING"].includes(window.__officeData?.runner_health?.status);
+        say(settingsStatus, running ? "Tersimpan. Hentikan lalu jalankan lagi runner supaya dipakai." : "Tersimpan. Dipakai saat runner dijalankan.", "is-ok");
+        fetchOfficeState();
+      } catch (err) {
+        say(settingsStatus, `Belum tersimpan: ${err.message}`, "is-err");
+      }
+    });
+
+    document.getElementById("aiTestBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget, out = document.getElementById("aiTestStatus");
+      btn.disabled = true;
+      say(out, "Menunggu jawaban AI...");
+      try {
+        const r = await postJson("/api/desk/check-llm", {});
+        say(out, `AI menjawab (${r.provider}).`, "is-ok");
+      } catch (err) {
+        say(out, `AI tidak menjawab: ${err.message}`, "is-err");
+      }
+      btn.disabled = false;
+    });
+
+    for (const box of document.querySelectorAll("[data-pref]")) {
+      box.checked = window.__prefs[box.dataset.pref];
+      box.addEventListener("change", () => {
+        window.__prefs[box.dataset.pref] = box.checked;
+        localStorage.setItem("hfm-room", JSON.stringify(window.__prefs));
+        window.__officeHooks?.applyPrefs();
+      });
+    }
+
+    async function poll() { await fetchPositions(); await fetchOfficeState(); }
+    poll();
+    setInterval(poll, 4000);
   </script>
 
   <script type="module">
@@ -1930,7 +1602,7 @@
     try {
       THREE = await import("three");
     } catch (e) {
-      fallbackMsg.textContent = "Library 3D Three.js dari CDN belum bisa dimuat (cek koneksi internet). Panel status dan rapor agen tetap berjalan.";
+      fallbackMsg.textContent = "Library 3D Three.js dari CDN belum bisa dimuat (cek koneksi internet). Status, catatan, dan setelan tetap berjalan.";
       fallbackEl.hidden = false;
       throw e;
     }
@@ -1939,12 +1611,11 @@
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     } catch (e) {
-      fallbackMsg.textContent = "WebGL tidak didukung browser ini. Panel status dan rapor agen tetap berjalan.";
+      fallbackMsg.textContent = "WebGL tidak didukung browser ini. Status, catatan, dan setelan tetap berjalan.";
       fallbackEl.hidden = false;
       throw e;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1959,11 +1630,13 @@
     const SCREEN_RIGHT = new THREE.Vector3(Math.SQRT1_2, 0, -Math.SQRT1_2);
     const SCREEN_DOWN = new THREE.Vector3(Math.SQRT1_2, 0, Math.SQRT1_2);
     const CAM_PRESETS = {
-      all: { target: [-1.3, 0.7, -1.7], zoom: 1.0 },
-      meeting: { target: [3.4, 1.2, -4.7], zoom: 1.75 },
-      work: { target: [-2.6, 0.8, 3.4], zoom: 1.85 },
-      learn: { target: [4.6, 0.9, 2.2], zoom: 2.3 },
-      boss: { target: [-7.8, 1.3, -4.8], zoom: 1.95 },
+      all: { target: [-1.7, 0.9, -1.4], zoom: 1.0 },
+      meeting: { target: [4.3, 1.4, -5.0], zoom: 1.65 },
+      boss: { target: [-7.7, 1.4, -5.9], zoom: 1.85 },
+      news: { target: [-8.1, 1.0, 3.0], zoom: 2.3 },
+      work: { target: [-2.6, 0.8, 3.4], zoom: 1.95 },
+      learn: { target: [4.6, 0.9, 2.6], zoom: 2.4 },
+      risk: { target: [9.2, 0.9, 2.9], zoom: 2.4 },
     };
     let viewSize = 10;
     let zoomTo = 1;
@@ -1976,7 +1649,7 @@
       const h = Math.max(260, stageEl.clientHeight);
       renderer.setSize(w, h, false);
       const aspect = w / h;
-      viewSize = Math.max(10.1, 13.4 / aspect);
+      viewSize = Math.max(11.6, 14.4 / aspect);
       camera.left = -viewSize * aspect;
       camera.right = viewSize * aspect;
       camera.top = viewSize;
@@ -1991,17 +1664,23 @@
     keyLight.position.set(12, 24, 17);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
-    Object.assign(keyLight.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17 });
+    Object.assign(keyLight.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18 });
     keyLight.shadow.bias = -0.0006;
     const fillLight = new THREE.DirectionalLight(0xB8D4FF, 0.7);
     fillLight.position.set(-14, 12, 10);
     scene.add(hemi, keyLight, fillLight);
-    const lamps = [[-7.8, 3.4, -4.0], [4.4, 3.8, -3.6], [-2.2, 3.4, 4.2], [4.6, 3.2, 3.4]].map(([x, y, z]) => {
+    const lamps = [[-7.8, 3.4, -5.4], [4.8, 4.0, -5.4], [-2.2, 3.4, 4.2], [4.6, 3.2, 3.4]].map(([x, y, z]) => {
       const l = new THREE.PointLight(0xFFD9A0, 0, 11, 1.6);
       l.position.set(x, y, z);
       scene.add(l);
       return l;
     });
+
+    // Warm light over the hall table; the rest of the building dims while the team is in a meeting.
+    const hallLight = new THREE.SpotLight(0xFFE3B4, 0, 20, 0.66, 0.55, 1);
+    hallLight.position.set(6.2, 10, -1.6);
+    hallLight.target.position.set(4.6, 0, -4.6);
+    scene.add(hallLight, hallLight.target);
 
     // ---------- Canvas textures ----------
     const textures = [];
@@ -2090,7 +1769,16 @@
       g.beginPath(); g.ellipse(mx, h - 206, 7, 13, 0, 0, Math.PI * 2); g.fill();
     }
 
-    function drawPriceWall(g, w, h, candles, symbol, price) {
+    /** Open position levels, drawn on the wall chart and on the table model. */
+    const LEVELS = [["price_open", "Masuk", "#F4F7FB"], ["sl", "SL", "#FF8591"], ["tp", "TP", "#42D48A"]];
+    const levelsOf = (positions, symbol) => positions.filter((p) => p.symbol.startsWith(symbol))
+      .flatMap((p) => LEVELS.filter(([k]) => p[k] > 0).map(([k, name, color]) => ({ name, color, price: p[k] })));
+    function rangeOf(bars, levels) {
+      const all = [...bars.flatMap((b) => [b.l, b.h]), ...levels.map((l) => l.price)];
+      return [Math.min(...all), Math.max(...all)];
+    }
+
+    function drawPriceWall(g, w, h, candles, symbol, price, levels) {
       g.scale(w / 512, h / 240);
       g.fillStyle = "#08101C"; g.fillRect(0, 0, 512, 240);
       g.fillStyle = "#F4F7FB"; g.font = `700 20px ${MONO}`;
@@ -2106,8 +1794,7 @@
         return;
       }
       const bars = candles.slice(-40);
-      const lo = Math.min(...bars.map((b) => b.l));
-      const hi = Math.max(...bars.map((b) => b.h));
+      const [lo, hi] = rangeOf(bars, levels);
       const yOf = (p) => 218 - ((p - lo) / Math.max(0.01, hi - lo)) * 162;
       const step = 476 / bars.length;
       g.lineWidth = 1.6;
@@ -2122,6 +1809,94 @@
         g.fillRect(x - 3.6, y, 7.2, bh);
         if (!up) g.strokeRect(x - 3.6, y, 7.2, bh);
       });
+      g.setLineDash([6, 4]); g.font = `700 13px ${UI}`;
+      for (const l of levels) {
+        g.strokeStyle = g.fillStyle = l.color;
+        g.beginPath(); g.moveTo(18, yOf(l.price)); g.lineTo(494, yOf(l.price)); g.stroke();
+        g.fillText(`${l.name} ${l.price.toFixed(2)}`, 22, yOf(l.price) - 5);
+      }
+    }
+
+    const clock = (timeZone, at = new Date()) => at.toLocaleTimeString("en-GB", { timeZone, hour: "2-digit", minute: "2-digit" });
+
+    function drawDecision(g, w, h, m, running) {
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#F4F7FB"; g.font = `700 34px ${UI}`; g.fillText(running ? "Rapat berjalan" : "Keputusan terakhir", 26, 54);
+      g.fillStyle = "#A8BAD6"; g.font = `500 21px ${UI}`;
+      g.fillText(running ? "Menunggu suara tim dan keputusan Bos" : m ? `Rapat #${m.id}, ${m.date_wib} ${m.time_wib}` : "Belum ada rapat", 26, 84, w - 52);
+      if (running || !m) return;
+      const c = ACTION[m.final_action] || ACTION.HOLD;
+      g.fillStyle = c.fill; g.fillRect(26, 110, w - 52, 126);
+      g.fillStyle = c.ink; g.font = `700 92px ${UI}`; g.textAlign = "center"; g.fillText(m.final_action, w / 2, 206);
+      [["Sinyal awal", m.quant_action], ["Usulan tim", m.raw_action], ["Hasil", m.outcome_label]].forEach(([k, v], i) => {
+        const y = 288 + i * 46;
+        g.textAlign = "left"; g.fillStyle = "#A8BAD6"; g.font = `500 24px ${UI}`; g.fillText(k, 26, y);
+        g.textAlign = "right"; g.fillStyle = "#F4F7FB"; g.font = `700 24px ${UI}`; g.fillText(v, w - 26, y, w - 190);
+      });
+    }
+
+    const CITIES = [["Jakarta", "Asia/Jakarta"], ["London", "Europe/London"], ["New York", "America/New_York"]];
+    function drawClocks(g, w, h) {
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, w, h);
+      g.textAlign = "center"; g.lineCap = "round";
+      CITIES.forEach(([name, zone], i) => {
+        const [x, y, r, time] = [(w * (i + 0.5)) / 3, h * 0.37, h * 0.29, clock(zone)];
+        const [hh, mm] = time.split(":").map(Number);
+        g.fillStyle = "#F4F7FB"; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#0C1423";
+        for (const [turn, len, width] of [[(hh + mm / 60) / 12, 0.5, 9], [mm / 60, 0.78, 5]]) {
+          const a = turn * Math.PI * 2;
+          g.lineWidth = width; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * r * len, y - Math.cos(a) * r * len); g.stroke();
+        }
+        g.fillStyle = "#F4F7FB"; g.font = `700 30px ${UI}`; g.fillText(name, x, h * 0.82);
+        g.fillStyle = "#A8BAD6"; g.font = `600 24px ${MONO}`; g.fillText(time, x, h * 0.94);
+      });
+    }
+
+    function drawNews(g, w, h, news) {
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#F4F7FB"; g.font = `700 38px ${UI}`; g.fillText("Berita emas", 30, 56);
+      const list = news?.headlines || [];
+      if (!list.length) { g.fillStyle = "#A8BAD6"; g.font = `500 27px ${UI}`; g.fillText("Belum ada berita yang tercatat.", 30, 130); }
+      let y = 104;
+      for (const n of list) {
+        const [, title, from] = n.title.match(/^(.*) - (.*)$/) || [0, n.title, ""];
+        g.fillStyle = "#F2BA56"; g.font = `600 23px ${MONO}`; g.fillText(clock("Asia/Jakarta", new Date(n.published * 1000)), 30, y);
+        g.fillStyle = "#A8BAD6"; g.font = `500 23px ${UI}`; g.fillText(from, 112, y, w - 142);
+        g.fillStyle = "#F4F7FB"; g.font = `600 27px ${UI}`;
+        let line = "", lines = 0;
+        for (const word of title.split(" ")) {
+          if (line && g.measureText(`${line} ${word}`).width > w - 60) {
+            if (++lines === 2) { line += "..."; break; }
+            g.fillText(line, 30, (y += 31)); line = word;
+          } else line = line ? `${line} ${word}` : word;
+        }
+        g.fillText(line, 30, (y += 31), w - 60);
+        y += 42;
+      }
+      g.fillStyle = "#1A2945"; g.fillRect(0, h - 58, w, 58);
+      g.fillStyle = "#F7C86E"; g.font = `600 24px ${UI}`;
+      const next = news?.next_event, at = next && new Date(next.published * 1000);
+      g.fillText(next ? `Rilis besar berikutnya: ${next.title}, ${at.toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "short", day: "numeric", month: "short" })} ${clock("Asia/Jakarta", at)}`
+        : "Order ditahan 30 menit di sekitar rilis besar", 30, h - 20, w - 60);
+    }
+
+    function drawVault(g, w, h, stats) {
+      const p = stats?.net_pnl || 0;
+      g.fillStyle = "#08101C"; g.fillRect(0, 0, w, h);
+      g.textAlign = "center";
+      g.fillStyle = "#A8BAD6"; g.font = `600 30px ${UI}`; g.fillText("Hasil hari ini", w / 2, 46);
+      g.fillStyle = p > 0 ? "#5AE09B" : p < 0 ? "#FFA3AC" : "#F4F7FB"; g.font = `700 54px ${MONO}`;
+      g.fillText(`${p > 0 ? "+" : ""}${p.toLocaleString("en-US", { maximumFractionDigits: 0 })}`, w / 2, 112, w - 40);
+      g.fillStyle = "#A8BAD6"; g.font = `500 26px ${UI}`; g.fillText(`${stats?.currency || ""} dari ${stats?.trades || 0} trade`, w / 2, 152);
+    }
+
+    function drawName(g, w, h, name, vote) {
+      const c = ACTION[vote] || { fill: "#1A2945", ink: "#F4F7FB" };
+      g.fillStyle = c.fill; g.fillRect(0, 0, w, h);
+      g.fillStyle = c.ink; g.textBaseline = "middle"; g.textAlign = "center";
+      g.font = `700 54px ${UI}`; g.fillText(name, w / 2, vote ? h * 0.3 : h * 0.54, w - 20);
+      if (vote) { g.font = `700 48px ${MONO}`; g.fillText(vote, w / 2, h * 0.76); }
     }
 
     function drawTally(g, w, h, tally, note) {
@@ -2204,7 +1979,7 @@
       for (let i = 0; i <= 256; i += 64) { g.strokeRect(i, -4, 64, 264); g.strokeRect(-4, i, 264, 64); }
     });
     tile.wrapS = tile.wrapT = THREE.RepeatWrapping;
-    tile.repeat.set(7, 4.5);
+    tile.repeat.set(7, 5.1);
     const M = {
       plinth: std(0x22334D, 0.85), floor: new THREE.MeshStandardMaterial({ map: tile, roughness: 0.82 }),
       wall: std(0xE3DDD2, 0.86), base: std(0x263852), emerald: std(0x1A5945), rib: std(0x25745B),
@@ -2212,6 +1987,8 @@
       strip: std(0xFFF7E4, 0.3, { emissive: 0xFFEAC2, emissiveIntensity: 0.6 }),
       oak: std(0xDFBC8A, 0.68), oakDark: std(0xB38A58), walnut: std(0x7A5636), chair: std(0x2B3A50), dark: std(0x222D40, 0.5),
       bezel: std(0x141C2B, 0.45), laptop: std(0xB9C4D3, 0.4), logo: std(0x42D48A, 0.4, { emissive: 0x42D48A, emissiveIntensity: 0.9 }),
+      brass: std(0xD9A441, 0.35, { metalness: 0.55 }), steel: std(0x5A6A82, 0.4, { metalness: 0.45 }), ring: std(0x164A3A, 0.95),
+      tableStrip: std(0x5C9AFF, 0.4, { emissive: 0x5C9AFF, emissiveIntensity: 0.3 }),
       pot: std(0xF1F4F8, 0.55), leaf: std(0x35A872), leafDark: std(0x247E55), mug: std(0xFFFFFF, 0.45), paper: std(0xF9F6EE, 0.8),
       sofa: std(0x33507D, 0.9), lamp: std(0xF5C261, 0.35, { emissive: 0xF5C261, emissiveIntensity: 0.7 }),
       beaconOk: std(0x42D48A, 0.25, { emissive: 0x42D48A, emissiveIntensity: 0.6 }),
@@ -2222,7 +1999,7 @@
       disc: new THREE.MeshBasicMaterial({ color: 0x182334, transparent: true, opacity: 0.24, depthWrite: false }),
     };
 
-    // ---------- Room: 22 x 14.1, every seat is turned towards the camera ----------
+    // ---------- Room: 22 x 16.1, back wall at z = -9.5; faces stay turned towards the camera ----------
     const office = new THREE.Group();
     scene.add(office);
     function addBox(parent, w, h, d, mat, x, y, z, shadow = true) {
@@ -2240,37 +2017,38 @@
       office.add(m);
     }
 
-    addBox(office, 22.6, 0.65, 14.7, M.plinth, 0, -0.37, -0.45, false);
-    addBox(office, 22, 0.12, 14.1, M.floor, 0, 0, -0.45, false);
-    addBox(office, 22, 4.6, 0.24, M.wall, 0, 2.3, -7.62);
-    addBox(office, 0.24, 4.6, 14.1, M.wall, -11.12, 2.3, -0.45);
-    addBox(office, 22, 0.2, 0.06, M.base, 0, 0.16, -7.47, false);
-    addBox(office, 0.06, 0.2, 14.1, M.base, -10.97, 0.16, -0.45, false);
-    addBox(office, 21.4, 0.09, 0.12, M.strip, 0.2, 4.45, -7.44, false);
+    addBox(office, 22.6, 0.65, 16.7, M.plinth, 0, -0.37, -1.45, false);
+    addBox(office, 22, 0.12, 16.1, M.floor, 0, 0, -1.45, false);
+    addBox(office, 22, 4.6, 0.24, M.wall, 0, 2.3, -9.62);
+    addBox(office, 0.24, 4.6, 16.1, M.wall, -11.12, 2.3, -1.45);
+    addBox(office, 22, 0.2, 0.06, M.base, 0, 0.16, -9.47, false);
+    addBox(office, 0.06, 0.2, 16.1, M.base, -10.97, 0.16, -1.45, false);
+    addBox(office, 21.4, 0.09, 0.12, M.strip, 0.2, 4.45, -9.44, false);
 
     // City window along the left wall
     const wibHour = () => { const n = new Date(); return ((n.getUTCHours() + 7) % 24) + n.getUTCMinutes() / 60; };
-    const cityTex = canvasTex(1400, 290, drawCity, wibHour());
-    addPanel(cityTex, 13, 2.7, -10.96, 2.5, -0.5, Math.PI / 2);
-    addBox(office, 0.1, 0.12, 13.2, M.frame, -10.93, 3.9, -0.5, false);
-    addBox(office, 0.34, 0.12, 13.2, M.oak, -10.84, 1.1, -0.5, false);
-    for (let i = 0; i <= 5; i++) addBox(office, 0.08, 2.75, 0.09, M.frame, -10.92, 2.5, -7 + i * 2.6, false);
+    const cityTex = canvasTex(1620, 290, drawCity, wibHour());
+    addPanel(cityTex, 15, 2.7, -10.96, 2.5, -1.5, Math.PI / 2);
+    addBox(office, 0.1, 0.12, 15.2, M.frame, -10.93, 3.9, -1.5, false);
+    addBox(office, 0.34, 0.12, 15.2, M.oak, -10.84, 1.1, -1.5, false);
+    for (let i = 0; i <= 6; i++) addBox(office, 0.08, 2.75, 0.09, M.frame, -10.92, 2.5, -9 + i * 2.5, false);
 
+    const daylight = {};
     function applyDaylight() {
       const { day } = skyAt(wibHour());
       cityTex.redraw(wibHour());
-      hemi.intensity = 0.95 + 0.9 * day;
-      keyLight.intensity = 0.55 + 1.2 * day;
+      daylight.hemi = 0.95 + 0.9 * day;
+      daylight.key = 0.55 + 1.2 * day;
+      daylight.lamp = 16 * (1 - day);
       keyLight.color.set(0x9DB8E8).lerp(new THREE.Color(0xFFF3E0), day);
-      lamps.forEach((l) => { l.intensity = 16 * (1 - day); });
     }
     applyDaylight();
     setInterval(applyDaylight, 60000);
 
     // Carpets and floor names
     const ROOMS = [
-      ["Ruang Bos", -7.8, -4.2, 6.2, 6.3, 0x2E4A6F, "#233C5E", -8.9, -1.45],
-      ["Ruang Rapat", 3.4, -4.2, 14.8, 6.3, 0x1F6F54, "#1A5945", 4.4, -1.45],
+      ["Ruang Bos", -7.8, -5.2, 6.2, 8.3, 0x2E4A6F, "#233C5E", -6.9, -3.2],
+      ["Ruang Rapat", 3.4, -5.2, 14.8, 8.3, 0x1F6F54, "#1A5945", 7.9, -1.9],
       ["Berita", -8.5, 3.7, 4.7, 5.4, 0x255373, "#1E4561", -8.6, 5.9],
       ["Ruang Kerja", -2.1, 3.7, 7.3, 5.4, 0x2A6B58, "#1A5945", -2.2, 5.9],
       ["Pojok Belajar", 4.2, 3.7, 4.5, 5.4, 0x6A5230, "#4C3A20", 4.2, 5.9],
@@ -2288,7 +2066,7 @@
       addBox(office, w, h, d, M.glass, x, 0.1 + h / 2, z, false);
       addBox(office, w + 0.06, 0.07, d + 0.06, M.frame, x, 0.1 + h, z, false);
     }
-    addGlass(-4.5, -4.2, 0.07, 6.3, 1.7);
+    addGlass(-4.5, -5.2, 0.07, 8.3, 1.7);
     addGlass(4.3, -0.85, 13.4, 0.07, 0.85);
     addGlass(-8.3, -0.85, 5.2, 0.07, 0.85);
     for (const x of [-6.0, 1.75, 6.7]) addGlass(x, 3.9, 0.07, 5.0, 1.0);
@@ -2345,41 +2123,132 @@
     }
 
     // Ruang Bos
-    addBox(office, 6.3, 4.1, 0.1, M.emerald, -7.75, 2.2, -7.45, false);
-    for (let x = -10.7; x <= -4.8; x += 0.52) addBox(office, 0.14, 4.0, 0.06, M.rib, x, 2.2, -7.37, false);
-    addPanel(canvasTex(720, 200, drawPlate, "HFM Desk", "Tim AI, akun demo", "#1A5945"), 4.3, 1.2, -7.75, 3.0, -7.3);
-    addDesk(-8.9, -4.2, 2.6, 1.05);
-    addChair(-8.9, 0.1, -5.15, 0, std(0x4B3560, 0.8));
-    addLaptop(-8.9, -4.2);
-    addMug(-7.95, 0.88, -4.2);
-    addBox(office, 0.12, 0.3, 0.12, M.lamp, -9.95, 1.03, -4.3, false);
-    addDesk(-6.3, -4.2, 1.8);
-    addChair(-6.3, 0.1, -5.15);
-    addLaptop(-6.3, -4.2);
-    addBox(office, 0.55, 0.02, 0.4, std(0x5C9AFF, 0.8), -5.72, 0.89, -4.1, false);
-    addBox(office, 0.95, 0.32, 1.9, M.sofa, -10.2, 0.28, -2.4);
-    addBox(office, 0.24, 0.72, 1.9, M.sofa, -10.62, 0.55, -2.4);
+    addBox(office, 6.3, 4.1, 0.1, M.emerald, -7.75, 2.2, -9.45, false);
+    for (let x = -10.7; x <= -4.8; x += 0.52) addBox(office, 0.14, 4.0, 0.06, M.rib, x, 2.2, -9.37, false);
+    addPanel(canvasTex(720, 200, drawPlate, "HFM Desk", "Tim AI, akun demo", "#1A5945"), 4.3, 1.2, -8.3, 3.2, -9.3);
+    addDesk(-8.9, -5.6, 2.6, 1.05);
+    addChair(-8.9, 0.1, -6.55, 0, std(0x4B3560, 0.8));
+    addLaptop(-8.9, -5.6);
+    addMug(-7.95, 0.88, -5.6);
+    addBox(office, 0.12, 0.3, 0.12, M.lamp, -9.95, 1.03, -5.7, false);
+    addDesk(-6.3, -5.6, 1.8);
+    addChair(-6.3, 0.1, -6.55);
+    addLaptop(-6.3, -5.6);
+    addBox(office, 0.55, 0.02, 0.4, std(0x5C9AFF, 0.8), -5.72, 0.89, -5.5, false);
+    // The company safe: its screen shows what the desk really made or lost today
+    addBox(office, 1.5, 1.45, 0.95, M.steel, -5.65, 0.83, -8.85);
+    addBox(office, 1.24, 1.18, 0.05, M.dark, -5.65, 0.83, -8.36, false);
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 8, 24), M.brass);
+    wheel.position.set(-5.65, 0.83, -8.28);
+    office.add(wheel);
+    for (const a of [0, Math.PI / 3, -Math.PI / 3]) addBox(office, 0.46, 0.04, 0.04, M.brass, -5.65, 0.83, -8.28, false).rotation.z = a;
+    const vaultTex = canvasTex(400, 176, drawVault, null);
+    addBox(office, 1.62, 0.78, 0.08, M.bezel, -5.65, 1.98, -8.7);
+    addPanel(vaultTex, 1.52, 0.68, -5.65, 1.98, -8.65);
+    addBox(office, 0.95, 0.32, 1.9, M.sofa, -10.2, 0.28, -2.6);
+    addBox(office, 0.24, 0.72, 1.9, M.sofa, -10.62, 0.55, -2.6);
+    addBox(office, 0.8, 0.28, 0.8, M.oak, -8.9, 0.25, -2.6);
+    addMug(-8.9, 0.39, -2.5);
     addPlant(-10.45, -1.15, 0.9);
-    addPlant(-5.0, -6.9, 0.95);
+    addPlant(-10.4, -8.8, 1.05);
 
-    // Ruang Rapat: the council sits on a raised bench behind the desk team
-    addBox(office, 11.4, 0.34, 2.15, M.walnut, 4.7, 0.24, -6.3);
-    addBox(office, 10.6, 0.7, 0.12, M.emerald, 4.7, 0.75, -5.32);
-    addBox(office, 10.8, 0.08, 0.6, M.oak, 4.7, 1.13, -5.5);
-    addBox(office, 10.6, 0.05, 0.03, M.frame, 4.7, 0.98, -5.245, false);
-    addBox(office, 10.4, 0.11, 1.3, M.oak, 4.4, 0.83, -2.85);
-    for (const x of [-0.4, 4.4, 9.2]) addBox(office, 0.16, 0.7, 1.0, M.oakDark, x, 0.44, -2.85);
-    for (const x of [1.6, 3.0, 5.8, 7.2]) addBox(office, 0.42, 0.015, 0.3, M.paper, x, 0.895, -3.05, false);
-    addMug(2.3, 0.885, -2.9);
-    addMug(6.5, 0.885, -2.75);
-    const priceTex = canvasTex(1024, 480, drawPriceWall, [], "XAUUSD", NaN);
-    addBox(office, 5.8, 2.8, 0.12, M.bezel, 3.4, 3.0, -7.44, false);
-    addPanel(priceTex, 5.6, 2.62, 3.4, 3.0, -7.37);
-    const tallyTex = canvasTex(400, 420, drawTally, null, "Belum ada rapat dewan");
-    addBox(office, 2.7, 2.8, 0.12, M.bezel, 8.2, 3.0, -7.44, false);
-    addPanel(tallyTex, 2.5, 2.62, 8.2, 3.0, -7.37);
-    addPlant(10.4, -3.0, 1.2);
-    addPlant(-3.8, -6.9, 1.05);
+    // Ruang Rapat: two arcs of seats around a model of the gold price, opened towards the camera
+    const HALL = { x: 5.0, z: -2.9 };
+    const onArc = (a, b, deg) => {
+      const p = (deg * Math.PI) / 180;
+      const [x, z] = [HALL.x - a * Math.sin(p), HALL.z - b * Math.cos(p)];
+      return [x, z, Math.atan2(HALL.x - x, HALL.z - z)];
+    };
+    const [ARC_FROM, ARC_TO] = [97, -37];
+    function addArc(mat, inner, outer, y, h, shadow = true) {
+      const edge = ([a, b]) => Array.from({ length: 46 }, (_, i) => onArc(a, b, ARC_FROM + ((ARC_TO - ARC_FROM) * i) / 45)).map(([x, z]) => new THREE.Vector2(x, -z));
+      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape([...edge(inner).reverse(), ...edge(outer)]), { depth: h, bevelEnabled: false }), mat);
+      m.rotation.x = -Math.PI / 2;
+      m.position.y = y;
+      m.castShadow = shadow; m.receiveShadow = true;
+      office.add(m);
+    }
+    addArc(M.ring, [0.01, 0.01], [5.9, 4.7], 0.1, 0.015, false);
+    addArc(M.walnut, [6.07, 4.87], [7.75, 6.4], 0.08, 0.33);
+    addArc(M.emerald, [5.95, 4.75], [6.07, 4.87], 0.1, 1.0);
+    addArc(M.oak, [5.88, 4.68], [6.48, 5.28], 1.1, 0.08);
+    addArc(M.walnut, [3.3, 2.35], [3.42, 2.47], 0.1, 0.73);
+    addArc(M.oak, [3.02, 2.07], [4.14, 3.14], 0.83, 0.09);
+    addArc(M.tableStrip, [3.02, 2.07], [3.09, 2.14], 0.921, 0.012, false);
+
+    // The price model: one block per real M15 candle, read left to right from where the camera stands
+    const MODEL_BARS = 24;
+    const model = new THREE.Group();
+    model.position.set(HALL.x, 0, HALL.z);
+    model.rotation.y = Math.PI / 4;
+    office.add(model);
+    const round = (top, bottom, h, mat, y) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, h, 56), mat);
+      m.position.y = y; m.scale.z = 0.5; m.castShadow = m.receiveShadow = true;
+      model.add(m);
+    };
+    round(1.9, 2.0, 0.46, M.walnut, 0.33);
+    round(1.95, 1.95, 0.05, M.brass, 0.58);
+    round(1.87, 1.87, 0.05, M.bezel, 0.6);
+    const MODEL_FLOOR = 0.66, MODEL_TALL = 2.0, MODEL_STEP = 0.136;
+    const blockGeo = new THREE.BoxGeometry(1, 1, 1);
+    const blocks = new THREE.InstancedMesh(blockGeo, std(0xFFFFFF, 0.5), MODEL_BARS * 2); // body and wick of each candle
+    blocks.castShadow = true;
+    blocks.frustumCulled = false;
+    blocks.count = 0;
+    model.add(blocks);
+    const modelLines = [0, 1, 2, 3].map(() => {
+      const m = new THREE.Mesh(blockGeo, new THREE.MeshBasicMaterial({ toneMapped: false }));
+      m.scale.set(MODEL_STEP * MODEL_BARS + 0.12, 0.014, 0.014);
+      model.add(m);
+      return m;
+    });
+    const modelTex = canvasTex(520, 110, drawPlate, "Belum ada harga", "", "#1A2945");
+    const modelPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.32), flat(modelTex));
+    modelPlate.position.set(0, 0.74, 0.66);
+    modelPlate.rotation.x = -0.75;
+    model.add(modelPlate);
+    const tint = new THREE.Color(), place3 = new THREE.Matrix4();
+    function buildModel(candles, symbol, price, levels) {
+      const bars = candles.slice(-MODEL_BARS);
+      blocks.count = bars.length * 2;
+      const [lo, hi] = bars.length ? rangeOf(bars, levels) : [0, 1];
+      const yOf = (p) => MODEL_FLOOR + ((p - lo) / Math.max(0.01, hi - lo)) * MODEL_TALL;
+      bars.forEach((b, i) => {
+        const x = (i - (bars.length - 1) / 2) * MODEL_STEP;
+        tint.set(b.c >= b.o ? 0x42D48A : 0xFF7886);
+        [[b.o, b.c, 0.102], [b.l, b.h, 0.026]].forEach(([p, q, wide], k) => {
+          place3.makeScale(wide, Math.max(0.016, Math.abs(yOf(p) - yOf(q))), wide).setPosition(x, (yOf(p) + yOf(q)) / 2, 0);
+          blocks.setMatrixAt(i * 2 + k, place3);
+          blocks.setColorAt(i * 2 + k, tint);
+        });
+      });
+      blocks.instanceMatrix.needsUpdate = true;
+      if (blocks.instanceColor) blocks.instanceColor.needsUpdate = true;
+      const lines = bars.length ? [...(price >= lo && price <= hi ? [{ color: "#F2BA56", price }] : []), ...levels] : [];
+      modelLines.forEach((m, i) => {
+        m.visible = Boolean(lines[i]); // shortcut: four lines, so only the first open position is complete; add more if the desk ever holds two
+        if (m.visible) { m.material.color.set(lines[i].color); m.position.y = yOf(lines[i].price); }
+      });
+      modelTex.redraw(bars.length && Number.isFinite(price) ? `${symbol} ${price.toFixed(2)}` : "Belum ada harga", bars.length ? `${bars.length / 4} jam terakhir, M15` : "", "#1A2945");
+    }
+
+    // Back wall: decision, price, votes, and the clocks of the three cities that move gold
+    addBox(office, 14.7, 1.35, 0.08, M.walnut, 3.4, 0.78, -9.45, false);
+    addBox(office, 11.9, 2.86, 0.12, M.bezel, 4.75, 3.02, -9.44, false);
+    const decisionTex = canvasTex(430, 420, drawDecision, null, false);
+    const priceTex = canvasTex(1024, 480, drawPriceWall, [], "XAUUSD", NaN, []);
+    const tallyTex = canvasTex(430, 420, drawTally, null, "Belum ada rapat dewan");
+    addPanel(decisionTex, 2.72, 2.62, 0.38, 3.02, -9.37);
+    addPanel(priceTex, 5.6, 2.62, 4.75, 3.02, -9.37);
+    addPanel(tallyTex, 2.72, 2.62, 9.12, 3.02, -9.37);
+    const clocksTex = canvasTex(620, 290, drawClocks);
+    setInterval(() => clocksTex.redraw(), 20000);
+    addBox(office, 2.66, 1.3, 0.1, M.bezel, -2.85, 3.3, -9.44, false);
+    addPanel(clocksTex, 2.56, 1.2, -2.85, 3.3, -9.38);
+    addPlant(10.3, -1.9, 1.1);
+    addPlant(-3.8, -8.8, 1.2);
+    addPlant(10.3, -8.7, 1.2);
 
     // Berita
     addDesk(-8.6, 4.5, 2.9);
@@ -2387,8 +2256,10 @@
     addLaptop(-8.6, 4.45);
     addBox(office, 0.05, 0.42, 0.05, M.bezel, -7.75, 1.08, 4.35, false);
     addBox(office, 0.13, 0.17, 0.13, M.bezel, -7.75, 1.34, 4.35, false);
-    addBox(office, 2.7, 1.25, 0.1, M.bezel, -8.1, 1.05, 1.2);
-    addPanel(canvasTex(620, 270, drawPlate, "Berita", "Tahan order 30 menit di sekitar rilis besar", "#1E4561"), 2.55, 1.11, -8.1, 1.05, 1.26);
+    const newsTex = canvasTex(900, 450, drawNews, null);
+    addBox(office, 3.5, 1.8, 0.1, M.bezel, -8.3, 1.45, 1.2);
+    addPanel(newsTex, 3.38, 1.69, -8.3, 1.45, 1.26);
+    for (const s of [-1, 1]) addBox(office, 0.07, 0.6, 0.3, M.dark, -8.3 + s * 1.3, 0.36, 1.2);
 
     // Ruang Kerja
     addDesk(-2.2, 4.5, 7.0);
@@ -2511,16 +2382,16 @@
       },
     };
 
-    // home and meet are [x, z, facing]; door is where a seat's aisle meets the corridor
+    // home and meet are [x, z, facing]; door is where a seat's aisle meets the corridor; seat is the place on the arc in degrees
     const CAST = {
-      pemantau: { top: 0x26B38C, trim: 0x164437, hair: 0x4E3424, cut: "spiky", wear: "hoodie", skin: 1, headset: true, home: [-4.6, 3.6, 0], meet: [3.0, -3.85, 0] },
-      berita: { top: 0x52B2F2, trim: 0xF4F7FB, hair: 0x2C211F, cut: "bob", wear: "sweater", skin: 0, headset: true, home: [-8.6, 3.6, 0], door: -6.4, meet: [1.6, -3.85, 0] },
-      analis: { top: 0x4688F0, sleeve: 0xF4F7FB, trim: 0x1E3D66, hair: 0x1F2430, cut: "side", wear: "vest", skin: 3, glasses: true, home: [-2.2, 3.6, 0], meet: [4.4, -3.85, 0] },
-      trader: { top: 0x354357, trim: 0xF5C261, hair: 0x1F222A, cut: "slick", wear: "suit", skin: 2, home: [0.2, 3.6, 0], meet: [5.8, -3.85, 0] },
-      pelajar: { top: 0xF2BA56, trim: 0x8A5A1C, hair: 0x4A3122, cut: "curly", wear: "hoodie", skin: 1, glasses: true, home: [4.2, 3.6, 0], door: 6.95, meet: [7.2, -3.85, 0] },
-      planner: { top: 0x2F5FA8, sleeve: 0x9BC4FF, trim: 0xF2BA56, hair: 0x1F2633, cut: "short", wear: "vest", skin: 0, home: [-6.3, -5.1, 0], door: -4.95, meet: [0.2, -3.85, 0] },
-      risk: { top: 0x343B4B, trim: 0xFF6B7B, hair: 0x8D847C, cut: "side", wear: "suit", skin: 0, home: [8.8, 3.6, 0], door: 7.15, meet: [8.6, -3.85, 0] },
-      bos: { top: 0x6E4BB0, trim: 0xF2BA56, hair: 0xE6EBF2, cut: "slick", wear: "suit", skin: 1, beard: true, home: [-8.9, -5.1, 0], door: -4.95, meet: [-1.65, -2.85, Math.PI / 2] },
+      pemantau: { top: 0x26B38C, trim: 0x164437, hair: 0x4E3424, cut: "spiky", wear: "hoodie", skin: 1, headset: true, home: [-4.6, 3.6, 0] },
+      berita: { top: 0x52B2F2, trim: 0xF4F7FB, hair: 0x2C211F, cut: "bob", wear: "sweater", skin: 0, headset: true, home: [-8.6, 3.6, 0], door: -6.4 },
+      analis: { top: 0x4688F0, sleeve: 0xF4F7FB, trim: 0x1E3D66, hair: 0x1F2430, cut: "side", wear: "vest", skin: 3, glasses: true, home: [-2.2, 3.6, 0] },
+      trader: { top: 0x354357, trim: 0xF5C261, hair: 0x1F222A, cut: "slick", wear: "suit", skin: 2, home: [0.2, 3.6, 0] },
+      pelajar: { top: 0xF2BA56, trim: 0x8A5A1C, hair: 0x4A3122, cut: "curly", wear: "hoodie", skin: 1, glasses: true, home: [4.2, 3.6, 0], door: 6.95 },
+      planner: { top: 0x2F5FA8, sleeve: 0x9BC4FF, trim: 0xF2BA56, hair: 0x1F2633, cut: "short", wear: "vest", skin: 0, home: [-6.3, -6.5, 0], door: -4.95 },
+      risk: { top: 0x343B4B, trim: 0xFF6B7B, hair: 0x8D847C, cut: "side", wear: "suit", skin: 0, home: [8.8, 3.6, 0], door: 7.15 },
+      bos: { top: 0x6E4BB0, trim: 0xF2BA56, hair: 0xE6EBF2, cut: "slick", wear: "suit", skin: 1, beard: true, home: [-8.9, -6.5, 0], door: -4.95 },
       soros: { top: 0x1E6B52, trim: 0xE8EEF5, hair: 0xCDD4DF, cut: "bald", wear: "suit", skin: 0, glasses: true },
       druckenmiller: { top: 0x254A80, trim: 0x9BC4FF, hair: 0x9EA3AD, cut: "short", wear: "suit", skin: 3 },
       kovner: { top: 0x4A515E, trim: 0x42D48A, hair: 0x5E6068, cut: "bald", wear: "sweater", skin: 0, glasses: true, beard: true },
@@ -2531,11 +2402,36 @@
     };
     const COUNCIL = ["soros", "druckenmiller", "kovner", "lipschutz", "krieger", "marcus", "lien"];
     COUNCIL.forEach((id, i) => {
-      CAST[id].home = CAST[id].meet = [0.2 + i * 1.5, -6.35, 0];
+      CAST[id].home = CAST[id].meet = onArc(6.95, 5.7, 91 - i * 20.3);
       CAST[id].bench = true;
-      addChair(0.2 + i * 1.5, 0.41, -6.4, 0, M.emerald);
     });
-    for (const c of Object.values(CAST)) if (!c.bench) addChair(c.meet[0] - Math.sin(c.meet[2]) * 0.05, 0.1, c.meet[1] - Math.cos(c.meet[2]) * 0.05, c.meet[2]);
+    ["planner", "berita", "pemantau", "bos", "analis", "trader", "pelajar", "risk"].forEach((id, i) => {
+      CAST[id].seat = 91 - i * 17.3;
+      CAST[id].meet = onArc(4.55, 3.55, CAST[id].seat);
+      const [px, pz] = onArc(3.75, 2.8, CAST[id].seat);
+      addBox(office, 0.3, 0.015, 0.4, M.paper, px, 0.925, pz, false).rotation.y = CAST[id].meet[2];
+      if (i % 2) addMug(...[onArc(3.5, 2.55, CAST[id].seat + 7)].flatMap(([x, z]) => [x, 0.92, z]));
+    });
+    for (const c of Object.values(CAST)) {
+      const [x, z, turn] = c.meet;
+      addChair(x - Math.sin(turn) * 0.05, c.bench ? 0.41 : 0.1, z - Math.cos(turn) * 0.05, turn, c.bench ? M.emerald : c === CAST.bos ? paint(0x4B3560) : M.chair);
+    }
+
+    // Name cards. In the hall a card also takes the colour of that person's last vote.
+    const namePlane = new THREE.PlaneGeometry(0.96, 0.4);
+    for (const [id, c] of Object.entries(CAST)) {
+      c.short = id === "risk" ? "Risk" : ROLE_LABELS[id].split(" ").at(-1);
+      c.nameTex = canvasTex(288, 120, drawName, c.short, null);
+      const spots = c.bench ? [[...onArc(6.05, 4.85, 91 - COUNCIL.indexOf(id) * 20.3).slice(0, 2), 1.38]]
+        : [[...onArc(3.2, 2.25, c.seat).slice(0, 2), 1.12], [c.home[0] + 0.62, c.home[1] + 1.22, 1.08]];
+      for (const [x, z, y] of spots) {
+        const card = new THREE.Mesh(namePlane, flat(c.nameTex));
+        card.rotation.set(-0.3, Math.PI / 4, 0, "YXZ");
+        card.position.set(x, y, z);
+        if (!c.bench) card.scale.setScalar(0.72);
+        office.add(card);
+      }
+    }
 
     const paddleMats = Object.fromEntries(Object.entries(ACTION).map(([k, c]) => [k, {
       side: paint(new THREE.Color(c.fill).getHex()),
@@ -2630,11 +2526,15 @@
     office.add(marker);
 
     // ---------- Walking: every route is corridor -> aisle -> seat, and the way out is the same route reversed ----------
-    const MEETING_AISLE = -4.72;
     function legsTo(ch, place) {
       if (place === "coffee") return [[-9.35, 0.1]];
       const [x, z] = ch.cfg[place];
-      const [door, aisle] = place === "meet" ? [-3.3, z < -3.5 ? MEETING_AISLE : z] : [ch.cfg.door ?? x, z > 0 ? 2.5 : -6.05];
+      if (place === "meet") { // in through the glass door, then along the aisle between the two arcs
+        const aisle = [];
+        for (let deg = 97; deg > ch.cfg.seat; deg -= 9) aisle.push(onArc(5.42, 4.3, deg));
+        return [[-3.45, ch.lane], [-3.45, -1.6], [-0.4, -1.6], ...aisle, onArc(5.42, 4.3, ch.cfg.seat), [x, z]];
+      }
+      const door = ch.cfg.door ?? x, aisle = z > 0 ? 2.5 : -7.45;
       return [[door, ch.lane], [door, aisle], [x, aisle], [x, z]];
     }
     function go(ch, place) {
@@ -2648,7 +2548,7 @@
     // ---------- State from the desk ----------
     const CORE = ["pemantau", "berita", "analis", "trader", "pelajar", "planner", "risk", "bos"];
     const LINE_MS = 5000;
-    const SIT_DOWN_MS = 9000; // the longest walk to the table
+    const SIT_DOWN_MS = 11000; // the longest walk to the table
     let state = {};
     let stage = "PANTAU";
     let online = false;
@@ -2660,9 +2560,19 @@
 
     function applyState(d) {
       state = d;
-      stage = d.halt ? "HALTED" : (d.stage || "PANTAU");
-      online = d.runner_health?.status === "ONLINE";
-      priceTex.redraw(d.candles_m15 || [], d.symbol || "XAUUSD", d.price ?? NaN);
+      const status = d.runner_health?.status;
+      online = status === "ONLINE";
+      // A stopped runner leaves its last stage and last words behind; the room must not act them out.
+      stage = d.halt ? "HALTED" : ["OFFLINE", "STALE"].includes(status) ? "PANTAU" : (d.stage || "PANTAU");
+      const symbol = d.symbol || "XAUUSD", candles = d.candles_m15 || [], levels = levelsOf(window.__positions, symbol);
+      priceTex.redraw(candles, symbol, d.price ?? NaN, levels);
+      buildModel(candles, symbol, d.price ?? NaN, levels);
+      const last = d.meetings_archive?.[0];
+      decisionTex.redraw(last, stage === "RAPAT");
+      M.tableStrip.color.set(stage === "RAPAT" ? 0x5C9AFF : ACTION[last?.final_action]?.fill || 0x5475AB);
+      M.tableStrip.emissive.copy(M.tableStrip.color);
+      newsTex.redraw(d.news);
+      vaultTex.redraw(d.daily_stats);
       const votes = d.council?.votes || [];
       const counts = { BUY: 0, SELL: 0, HOLD: 0 };
       votes.forEach((v) => { counts[v.action] += v.weight; });
@@ -2679,6 +2589,9 @@
       for (const ch of Object.values(chars)) {
         ch.vote = stage === "RAPAT" ? null : votes.find((v) => v.id === (ch.id === "risk" ? "ptj" : ch.id))?.action || null;
         if (ch.vote) { ch.board.material = paddleMats[ch.vote].side; ch.face.material = paddleMats[ch.vote].face; }
+        const part = { pemantau: "quant_action", trader: "raw_action", bos: "effective_action" }[ch.id];
+        const shown = ch.vote || (stage === "RAPAT" ? null : d.last_meeting?.[part]) || null;
+        if (shown !== ch.shown) ch.cfg.nameTex.redraw(ch.cfg.short, (ch.shown = shown));
       }
 
       const now = performance.now();
@@ -2711,6 +2624,7 @@
         replayFrom = null;
       }
       if (picked) return own(picked);
+      if (!online) return null;
       return own(CORE[Math.floor(now / 7000) % CORE.length]);
     }
 
@@ -2730,7 +2644,7 @@
     function walk(ch, dt, still) {
       const p = ch.root.position;
       if (still && ch.path.length) { const [x, z] = ch.path.at(-1); p.x = x; p.z = z; ch.path = []; }
-      let left = 2.7 * dt;
+      let left = 3.1 * dt;
       while (ch.path.length && left > 0) {
         const [x, z] = ch.path[0];
         const dx = x - p.x, dz = z - p.z, dist = Math.hypot(dx, dz);
@@ -2805,8 +2719,8 @@
         m.scale.setScalar(0.08 + p * 0.07);
       });
 
-      // Votes rest on the desk in front of each voter and go up when that voter speaks.
-      ch.paddle.visible = Boolean(ch.vote) && seated && (ch.cfg.bench || ch.place === "meet");
+      // The name card keeps the vote; the paddle only goes up when that voter speaks.
+      ch.paddle.visible = Boolean(ch.vote) && seated && (raised || ch.paddle.position.y > 0.95);
       const [px, py, pz] = raised ? [0.52, 1.62, 0.05] : [0.0, 0.82, 0.62];
       const pk = still ? 1 : 1 - Math.exp(-dt * 7);
       ch.paddle.position.x += (px - ch.paddle.position.x) * pk;
@@ -2877,7 +2791,15 @@
       zoomTo = THREE.MathUtils.clamp(zoomTo - e.deltaY * 0.0012, 0.8, 3.2);
     }, { passive: false });
 
-    window.__officeHooks = { setCamera, focusRole, applyState };
+    function applyPrefs() {
+      const { hemat } = window.__prefs;
+      renderer.setPixelRatio(hemat ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      keyLight.castShadow = !hemat;
+      sizeRenderer();
+    }
+    applyPrefs();
+    window.__officeHooks = { setCamera, focusRole, applyState, applyPrefs };
+    if (stageEl.clientWidth < 760) pressCamera("meeting"); // the whole building is unreadable on a phone
     if (window.__officeData) applyState(window.__officeData);
 
     const above = new THREE.Vector3();
@@ -2900,13 +2822,15 @@
       bubble.style.top = `${THREE.MathUtils.clamp((0.5 - above.y * 0.5) * h, bubble.offsetHeight + 8, h - 10)}px`;
     }
 
-    sizeRenderer();
     window.addEventListener("resize", sizeRenderer);
     new ResizeObserver(sizeRenderer).observe(stageEl);
 
     let lastTs = performance.now();
+    let wasGathered = false;
+    let focus = 0; // 0 = ordinary working light, 1 = meeting light
     function animate(ts) {
       requestAnimationFrame(animate);
+      if (window.__prefs.hemat && ts - lastTs < 30) return;
       const dt = Math.min(0.3, Math.max(0, ts - lastTs) / 1000);
       lastTs = ts;
       const still = userPaused || osReduced;
@@ -2914,6 +2838,16 @@
       const line = currentLine(ts, still);
       const replaying = replayFrom !== null;
       const gathered = replaying || ["RAPAT", "KEPUTUSAN", "EVALUASI"].includes(stage);
+      if (gathered !== wasGathered) {
+        wasGathered = gathered;
+        if (window.__prefs.autoCam && !follow) pressCamera(gathered ? "meeting" : "all");
+      }
+      focus += ((gathered ? 1 : 0) - focus) * (still ? 1 : 1 - Math.exp(-dt * 1.6));
+      hemi.intensity = daylight.hemi * (1 - 0.45 * focus);
+      keyLight.intensity = daylight.key * (1 - 0.35 * focus);
+      lamps.forEach((l) => { l.intensity = daylight.lamp * (1 - 0.5 * focus); });
+      hallLight.intensity = 62 * focus;
+      M.tableStrip.emissiveIntensity = 0.3 + 0.9 * focus;
       const spoken = new Set(replaying && line ? state.debate_feed.slice(0, line.turn + 1).map((x) => x.role) : line ? [line.role] : []);
       if (ts > reaction.until) reaction.mood = null;
 
@@ -2923,7 +2857,7 @@
         coffeeAt = ts + 40000;
       }
       captionEl.textContent = stage === "RAPAT" ? "Rapat sedang berjalan" : stage === "EVALUASI" ? "Bos dan tim membedah trade rugi"
-        : replaying ? (line ? "Memutar ulang debat rapat terakhir" : "Tim berkumpul membahas rapat terakhir") : "Pilih orangnya untuk melihat rapornya";
+        : replaying ? (line ? "Memutar ulang debat rapat terakhir" : "Tim berkumpul membahas rapat terakhir") : "Klik orangnya untuk melihat rapornya";
 
       for (const ch of Object.values(chars)) {
         if (gathered) go(ch, "meet");

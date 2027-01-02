@@ -29,8 +29,8 @@ def mock_snapshot():
 
 @pytest.fixture
 def mock_trust_manager(tmp_path):
-    import numpy as np
-    np.random.seed(42)
+    import random
+    random.seed(42)  # the trust manager draws with random, not numpy
     tm = StrategyTrustManager(state_path=tmp_path / "trust.json", vault_path=tmp_path / "vault")
     tm.dossiers["DONCHIAN_BREAKOUT"] = StrategyDossier(
         strategy_name="DONCHIAN_BREAKOUT", trust_score=150.0, net_profit=200000.0, bandit_alpha=15.0, bandit_beta=3.0

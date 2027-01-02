@@ -1,0 +1,28 @@
+terjawab 857 rusak 0
+nilai yang diberikan {-2: 61, -1: 179, 0: 448, 1: 61, 2: 108}
+pemeriksaan alat, hubungan nilai dengan hari beritanya: +0.276; dengan 24 jam berikutnya: +0.103 (kebetulan: sekitar +-0.067)
+arah benar 54.0% dari 409 tebakan berarah; pasar naik 50.6%
+                   rata  bawah   atas
+AI bersih         0.047 -0.006  0.105
+AI sebelum biaya  0.060  0.007  0.118
+selalu BUY       -0.070 -0.160  0.016
+ikut 24 jam      -0.028 -0.088  0.035
+PUTUSAN: belum terbukti
+per pasar, hanya untuk dilihat: {'#BTCUSD': (218, 0.028), 'USA500': (211, 0.033), 'USOIL.S': (216, 0.157), 'XAUUSD': (212, 0.02)}
+lolos: 0 dari 40 acak; 216 hari emas; {'spread': 0.0087, 'inap_beli': 0.0157, 'inap_jual': 0.0}
+1. hasil rata-rata per 4 jam sesudah keputusan: {'0-4j': 0.004, '4-8j': 0.013, '8-12j': 0.02, '12-16j': 0.014, '16-20j': -0.005, '20-24j': 0.013, '24-28j': -0.011, '28-32j': -0.005, '32-36j': 0.008, '36-40j': 0.002, '40-44j': -0.0, '44-48j': 0.003}
+2. masuk 4 jam lebih lambat 0.045 hubungan 0.077
+2. masuk 24 jam lebih lambat -0.003 hubungan -0.006
+3. tanpa biaya, rata-rata 0.06 | tanpa 3 minggu terbaik 0.023 | Mar-Jul 0.052 | Agu-Des 0.068
+4. #BTCUSD {'AI bersih': [0.004, -0.065, 0.081], 'selalu BUY': [-0.128, -0.297, 0.045], 'ikut 24 jam': [0.061, -0.08, 0.223]} hubungan 0.04
+4. USA500 {'AI bersih': [0.027, -0.021, 0.079], 'selalu BUY': [-0.035, -0.184, 0.102], 'ikut 24 jam': [-0.119, -0.269, 0.019]} hubungan 0.07
+4. USOIL.S {'AI bersih': [0.14, -0.009, 0.337], 'selalu BUY': [0.006, -0.158, 0.214], 'ikut 24 jam': [-0.048, -0.18, 0.088]} hubungan 0.193
+4. XAUUSD {'AI bersih': [0.016, -0.062, 0.103], 'selalu BUY': [-0.123, -0.253, 0.003], 'ikut 24 jam': [-0.008, -0.119, 0.1]} hubungan 0.034
+5. judul yang menyebut tanggal dekat: 1163 dari 17423; menyebut tanggal SESUDAH label: 18; sebelum: 11
+(1, '2026-10-09', 'Bitcoin Price Ahead of Oct. 10: What Happens to BTC as Flash Crash Anniversary Nears? - CoinCod')
+   (1, '2026-12-23', 'Brent crude oil price on Dec 24, 2026 at 5:00 PM EST - Robinhood')
+   (1, '2026-11-19', 'Is the stock market in a correction? Yes: the Dow and S&P 500 joined the Nasdaq on November 20 ')
+   (1, '2026-12-27', 'Stock Market News for Dec 28, 2026 - Yahoo Finance')
+   (3, '2026-09-08', 'Bitcoin Price Holds Near $80K as XRP Eyes $1.50 Ahead of Sept. 11 Test - Bitcoin News')
+   (1, '2026-07-13', 'The Fed Is Split 9 to 8. Gold and Silver Are Paying the Price — Until July 14. - GoldSilver')
+   (1, '2026-06-15', 'June 16 May be a Big Day for the Stock Market and Set the Stage for What Happens Next. - The Mo')

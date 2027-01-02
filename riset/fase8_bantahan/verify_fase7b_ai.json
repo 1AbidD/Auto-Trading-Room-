@@ -7,9 +7,45 @@
       "n_rows": 30,
       "n_contaminated_bars": 0,
       "min_spacing_bars": 480,
+      "max_spacing_bars": 551,
       "ts_idx_mismatches": 0,
       "clean_bars": 14624,
       "clean_bh_pct": -12.56
+    },
+    "causality": {
+      "prefix_truncation_tested_n": 3,
+      "prefix_truncation_leaks": 0,
+      "scorecard_horizon_bars": 48,
+      "min_spacing_bars": 480,
+      "min_settlement_margin_before_next_meeting_bars": 432,
+      "scorecard_wf_causal": true
+    },
+    "moment_selection_bias": {
+      "deterministic_30_idx_match": true,
+      "all_clean_quant_signals_n": 10595,
+      "all_clean_quant_buruk_mean_r": -0.0596,
+      "all_clean_quant_buy_mean_r": -0.1589,
+      "all_clean_quant_sell_mean_r": 0.0038,
+      "nonoverlap_pool_n": 297,
+      "nonoverlap_pool_buruk_mean_r": -0.1051,
+      "nonoverlap_pool_buruk_sd_r": 1.3772,
+      "selected_30_linspace_buruk_mean_r": 0.2258,
+      "p_random_30_from_pool_ge_linspace": 0.0858,
+      "phase_shift_30_means": [
+        -0.0075,
+        -0.0714,
+        -0.3356,
+        -0.193,
+        -0.3896,
+        -0.1389,
+        -0.2098,
+        -0.0268,
+        0.1511
+      ],
+      "phase_shift_min_max": [
+        -0.3896,
+        0.1511
+      ]
     },
     "ablation_parity": {
       "max_diff_mean_r": 0.0,
@@ -100,10 +136,40 @@
             "total_r": 1.399
           }
         }
+      },
+      "independent_mc_10k": {
+        "buruk": {
+          "c_single_ai": {
+            "p_rf_10k": null,
+            "p_dm_10k": 0.0567
+          },
+          "d_council_equal_weight": {
+            "p_rf_10k": 0.0948,
+            "p_dm_10k": 0.0751
+          },
+          "e_council_scorecard_walkforward": {
+            "p_rf_10k": 0.5317,
+            "p_dm_10k": 0.2313
+          }
+        },
+        "buruk_delay1": {
+          "c_single_ai": {
+            "p_rf_10k": null,
+            "p_dm_10k": 0.1963
+          },
+          "d_council_equal_weight": {
+            "p_rf_10k": 0.4707,
+            "p_dm_10k": 0.2342
+          },
+          "e_council_scorecard_walkforward": {
+            "p_rf_10k": 0.6044,
+            "p_dm_10k": 0.3448
+          }
+        }
       }
     },
-    "telemetry": {
-      "n_calls": 390,
+    "telemetry_and_structural": {
+      "n_http_calls": 390,
       "non_200_errors": 0,
       "exact_13_call_role_cadence": true,
       "council_runs_halluc": "24/30",
@@ -113,9 +179,7 @@
         "DXY": 41,
         "VIX": 36,
         "US10Y": 10
-      }
-    },
-    "structural": {
+      },
       "total_votes": 240,
       "BUY": 168,
       "SELL": 65,

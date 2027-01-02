@@ -33,7 +33,7 @@ DEFAULTS: dict = {
         "provider": "gemini",  # "gemini", "9router", or "ollama" (local fine-tuned Qwen2.5-3B)
         "ninerouter_base_url": "http://localhost:20128/v1",
         "ollama_base_url": "http://localhost:11434/v1",
-        "ollama_model": "hfm-trader:3b",
+        "ollama_model": "qwen35-latih:4b",
         "quick_model": "gemini-3.5-flash-lite",
         "deep_model": "gemini-3.8-flash",
         "api_revision": "2026-05-20",

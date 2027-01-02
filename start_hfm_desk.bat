@@ -8,7 +8,7 @@ echo ==================================================
 echo   Checklist sebelum klik Jalankan Analisis / Order:
 echo   1. MetaTrader 5 (HFM) sudah terbuka dan login
 echo      (aktifkan tombol Algo Trading jika mau eksekusi)
-echo   2. Aplikasi Ollama sudah dibuka (hfm-trader:3b)
+echo   2. Aplikasi Ollama sudah dibuka (qwen35-latih:4b)
 echo ==================================================
 echo.
 

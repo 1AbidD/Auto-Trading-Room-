@@ -427,7 +427,7 @@ def test_executor_refuses_vetoed_decision(tmp_path, action):
 
     # A manual tactic must not get around the veto either
     out = ex.handle({**valid_decision(now, action), "risk_verdict": "downgrade_to_hold"},
-                    override_tactic="OCO_BRACKET_2WAY")
+                    override_tactic="MARKET_RANGE_SCALP")
     assert out["outcome"] == "skipped" and "veto" in out["reasons"][0]
     assert f_mt5.sent_orders == []
 
@@ -633,6 +633,16 @@ def test_mtf_top_down_context_and_eight_forex_legends_duel_and_council():
             "Bill Lipschutz", "Andrew Krieger", "Michael Marcus", "Kathy Lien"} == names
 
 
+def _send_two_way_pair(ex, d, mid):
+    """A BUY_STOP + SELL_STOP pair. No longer planned, but a pair still open at the broker must stay managed."""
+    legs = [{"order_type": f"{side}_STOP", "side": side, "entry_price": mid + sign * 4, "sl": mid - sign * 2,
+             "tp": mid + sign * 18, "sl_atr_mult": 1.0, "tp_rr": 2.3, "expiry_minutes": 90}
+            for side, sign in (("BUY", 1), ("SELL", -1))]
+    return ex._place_pending_plan(d, "XAUUSD", ex.broker.verify(), {
+        "tactic": "OCO_BRACKET_2WAY", "context_key": "london_core|squeeze_two_way", "headline": "",
+        "expiry_minutes": 90, "legs": legs})
+
+
 def test_tactical_rl_dynamic_sl_tp_pending_oco_and_bandit_learning(tmp_path):
     from desk import tactics_rl
 
@@ -678,15 +688,10 @@ def test_tactical_rl_dynamic_sl_tp_pending_oco_and_bandit_learning(tmp_path):
     st.cancel_oco_by_ticket(777001)
     assert len(f_mt5.orders_list) == 0
 
-    # 3. 2-Way OCO Bracket places BUY_STOP + SELL_STOP; when BUY_STOP triggers, SELL_STOP is auto-cancelled!
+    # 3. When one leg of an open BUY_STOP + SELL_STOP pair triggers, the other is auto-cancelled
     d_oco = valid_decision(killzone_now, "HOLD")
     d_oco["analysis_id"] = "oco9999888877776"
-    d_oco["technical"] = {
-        "close": 2000.10, "atr14": 6.0, "sma20": 2000.0, "sma50": 2000.0, "rsi14": 50.0,
-        "bb_upper": 2006.0, "bb_lower": 1994.0,
-        "recent": [{"h": 2003.0, "l": 1997.0}],
-    }
-    r_oco = ex.handle(d_oco, override_tactic="OCO_BRACKET_2WAY")
+    r_oco = _send_two_way_pair(ex, d_oco, 2000.0)
     assert r_oco["outcome"] == "sent" and len(r_oco["tickets"]) == 2
     assert len(f_mt5.orders_list) == 2
     buy_stop_tkt, sell_stop_tkt = r_oco["tickets"]
@@ -709,13 +714,13 @@ def test_tactical_rl_dynamic_sl_tp_pending_oco_and_bandit_learning(tmp_path):
 
     for i in range(5):
         assert st.record_rl_outcome(5000 + i, ctx, "MARKET_SWING_RUNNER", -1.0, -50.0) is True
-        assert st.record_rl_outcome(6000 + i, ctx, "STOP_BREAKOUT", 2.4, 120.0) is True
+        assert st.record_rl_outcome(6000 + i, ctx, "LIMIT_PULLBACK", 2.4, 120.0) is True
     # Duplicate deal ticket is idempotently ignored
-    assert st.record_rl_outcome(6000, ctx, "STOP_BREAKOUT", 2.4, 120.0) is False
+    assert st.record_rl_outcome(6000, ctx, "LIMIT_PULLBACK", 2.4, 120.0) is False
 
     after_best, diag = tactics_rl._pick_bandit_tactic(ctx, "trend_aligned", "BUY", st)
-    assert after_best == "STOP_BREAKOUT"
-    assert diag["scores"]["STOP_BREAKOUT"] > diag["scores"]["MARKET_SWING_RUNNER"]
+    assert after_best == "LIMIT_PULLBACK"
+    assert diag["scores"]["LIMIT_PULLBACK"] > diag["scores"]["MARKET_SWING_RUNNER"]
     summary = st.rl_summary()
     assert summary["learned_trades"] == 10 and summary["learned_net_pnl"] == 350.0
 
@@ -1229,13 +1234,17 @@ def test_office_state_api_is_read_only_sanitized_and_serves_office_html(tmp_path
     assert 'id="agentSelect"' in html
     # Drawn first, so the report card stays readable on devices without WebGL.
     assert html.index('id="webglFallback"') < html.index('id="agentCard"')
-    for bad_endpoint in ("/api/desk/execute-demo", "/api/desk/halt", "/api/desk/resume", "/api/positions/close"):
+    for bad_endpoint in ("/api/desk/execute-demo", "/api/positions/close", "/api/desk/auto-config-demo"):
         assert bad_endpoint not in html
+    # The room is the main page now, so the emergency stop and every setting must be reachable from it.
+    assert "/api/desk/halt" in html and "/api/desk/resume" in html and "/api/desk/config" in html
+    from desk.config import DEFAULTS
+    not_editable = {"llm.api_revision", "llm.thinking_level", "data.csv_dir"}
+    for section in ("llm", "data", "analysis", "risk", "broker", "scheduler"):
+        for key in DEFAULTS[section]:
+            assert f"{section}.{key}" in not_editable or f'"{section}.{key}"' in html, f"{section}.{key}"
+    assert payload["news"] == {"headlines": [], "next_event": None}
 
-    # Verify Dashboard.py declares Flask /office route (flask itself runs in main env, not agent_desk venv)
-    dash_src = (html_path.parent.parent / "Dashboard.py").read_text(encoding="utf-8")
-    assert '@app.route("/office")' in dash_src
-    assert 'render_template("office.html")' in dash_src
 
 
 def test_office_workflow_auto_demo_fake_broker_debates_and_pelajar_win_loss(tmp_path):
@@ -1422,12 +1431,7 @@ def test_office_oco_auto_cancel_sibling_and_pending_waiting_debate(tmp_path):
     # Place 2-plan OCO bracket (BUY_STOP + SELL_STOP)
     d_oco = valid_decision(now_utc, "BUY")
     d_oco["ticker"] = "XAUUSD"
-    d_oco["technical"] = {
-        "close": close_px, "sma20": close_px, "sma50": close_px, "atr14": 3.0,
-        "rsi14": 50.0, "macd_hist": 0.0, "bb_upper": close_px + 4.0, "bb_lower": close_px - 4.0,
-        "recent": [{"h": close_px + 3.0, "l": close_px - 3.0}],
-    }
-    r_oco = ex.handle(d_oco, override_tactic="OCO_BRACKET_2WAY")
+    r_oco = _send_two_way_pair(ex, d_oco, close_px)
     assert r_oco["outcome"] == "sent" and len(r_oco["tickets"]) == 2
     buy_stop_tkt, sell_stop_tkt = r_oco["tickets"]
 

@@ -169,7 +169,8 @@ def load_bars(cfg: dict, ticker: str, end: date, start: date | None = None) -> p
     if cfg.get("_use_mt5"):
         tf_name = str(cfg.get("_timeframe") or "M5").upper()
         try:
-            return fetch_mt5_bars(ticker, timeframe=tf_name, count=cfg["data"]["lookback_days"])
+            # Without the unfinished candle, whose close and range still change; the live quote stays in attrs.
+            return fetch_mt5_bars(ticker, timeframe=tf_name, count=cfg["data"]["lookback_days"]).iloc[:-1]
         except Exception:
             pass  # fallback to Yahoo Finance if symbol is not in MT5 (e.g. AAPL)
 
@@ -331,7 +332,7 @@ def build_mtf_context(ticker: str, primary_tf: str = "M5",
     bull_n = bear_n = 0
     for tf_name in htfs:
         try:
-            hdf = fn(ticker, timeframe=tf_name, count=220)
+            hdf = fn(ticker, timeframe=tf_name, count=220).iloc[:-1]  # closed candles only
             nd = int((getattr(hdf, "attrs", {}).get("hfm_live") or {}).get("digits", 2))
             info = summarize_tf_df(hdf, tf_name, digits=nd)
             frames[tf_name] = info

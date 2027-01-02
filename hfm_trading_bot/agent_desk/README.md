@@ -35,6 +35,21 @@ All commands run from `D:\trading + github\hfm_trading_bot\agent_desk` using `.\
 .\.venv\Scripts\python.exe -m desk.runner status
 ```
 
+### News Log (no orders, no LLM)
+Save new headlines and calendar events with their publish time into `runtime/state.db`. Run it every hour: older stories lose their exact time at the source. `status` shows the row count and the time of the last new row.
+```powershell
+.\.venv\Scripts\python.exe -m desk.runner news-log
+```
+To run it every hour while you are logged in to Windows:
+```powershell
+$d = "D:\trading + github\hfm_trading_bot\agent_desk"
+Register-ScheduledTask -TaskName "HFM News Log" `
+  -Action (New-ScheduledTaskAction -Execute "$d\.venv\Scripts\pythonw.exe" -Argument "-m desk.runner news-log" -WorkingDirectory $d) `
+  -Trigger (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Hours 1)) `
+  -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5))
+```
+Remove it with `Unregister-ScheduledTask -TaskName "HFM News Log"`.
+
 ### B. Mode 1: `SIGNAL` (Default — Analysis & Reports Only, Zero Orders)
 Analyze a single ticker for today (or a specific `--date YYYY-MM-DD`):
 ```powershell
@@ -61,7 +76,7 @@ See `mcp-client.example.json` to register `desk.mcp_server` in Claude Desktop, C
 
 ### E. Mode 2: `AUTO_DEMO` (Guarded HFM DEMO Execution)
 `AUTO_DEMO` is blocked by default until you explicitly configure and verify:
-1. `config.json`: set `"mode": "AUTO_DEMO"`, fill `broker.expected_login`, `broker.expected_server`, `broker.terminal_path`, `broker.server_utc_offset_hours`, and `risk.max_spread_points`, `risk.max_quote_age_s`, `risk.deviation_points`, `risk.magic`.
+1. `config.json`: set `"mode": "AUTO_DEMO"`, fill `broker.expected_login`, `broker.expected_server`, `broker.terminal_path`, `broker.server_utc_offset_hours` (HFM follows Eastern European time: `2` in winter, `3` in summer; a wrong value makes every order fail the quote-age check), and `risk.max_spread_points`, `risk.max_quote_age_s`, `risk.deviation_points`, `risk.magic`.
 2. `symbol_map.json`: copy from `symbol_map.example.json` and set `"verified": true, "auto_eligible": true` only for instruments whose exact HFM DEMO symbol and contract specs you have verified in MT5.
 3. Run a **dry-run** first (verifies DEMO account, quotes, spreads, ATR% SL/TP, and lot sizing without sending orders):
    ```powershell
@@ -76,6 +91,12 @@ See `mcp-client.example.json` to register `desk.mcp_server` in Claude Desktop, C
    .\.venv\Scripts\python.exe -m desk.runner halt "manual stop"
    .\.venv\Scripts\python.exe -m desk.runner resume
    ```
+
+### F. Practice on Past Candles (No Orders)
+```powershell
+.\.venv\Scripts\python -m desk.practice
+```
+The eight legends vote on past XAUUSD candles that the local model was not trained on, and each vote is scored like a live meeting. Needs MT5 and Ollama open; `qwen35-latih:4b` needs about 40 seconds per meeting on an RTX 3050, so several hours in total, and continues where it stopped. Scores stay in `runtime/practice`, apart from the live report cards. The scores there now are from `hfm-trader:3b`: move the folder away before practising with another model, or its meetings count as done.
 
 ---
 

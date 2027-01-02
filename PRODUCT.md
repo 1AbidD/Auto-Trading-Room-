@@ -20,7 +20,7 @@ Unlike generic cloud trading dashboards or prompt-only AI wrappers, this desk ru
 
 ## Operating Context
 
-- Served locally via Flask (`hfm_trading_bot/Dashboard.py`) at `http://127.0.0.1:5000` from a single template (`hfm_trading_bot/templates/dashboard.html`).
+- Served locally via Flask (`hfm_trading_bot/Dashboard.py`) at `http://127.0.0.1:5000`: the 3D room (`hfm_trading_bot/templates/office.html`) is the main page, the analysis desk (`hfm_trading_bot/templates/dashboard.html`) is at `/analisis`.
 - Polls live HFM MT5 tick & multi-timeframe RSI every 2 seconds (`/api/desk/live-tick`) and live MT5 account/positions every 5 seconds (`/api/account`, `/api/positions`).
 - Used primarily in dim rooms or at night for multi-hour monitoring while live DEMO orders are open, requiring controlled dark surfaces without eye-searing glare or neon bloom.
 - Indonesian-language operator copy.
@@ -29,7 +29,7 @@ Unlike generic cloud trading dashboards or prompt-only AI wrappers, this desk ru
 
 - **Must preserve every working endpoint and control:** instrument selector (`XAUUSD`, `EURUSD`, `GBPUSD`, `USDJPY`, `#BTCUSD`, `#ETHUSD`, `AAPL`, `NVDA`, custom), HFM timeframe selector (`M1`, `M5`, `M15`, `M30`, `H1`, `H4`, `D1`), analysis date, engine selector (`local_onnx`, `ollama`, `auto`, `gemini`, `9router`, `quant`), Run Analysis, Dry-Run, Guarded Execute DEMO, Sync Auto-Demo Config, Emergency HALT / Resume, Settings modal (Gemini, 9Router, Ollama, debate rounds, SIGNAL/AUTO_DEMO mode, test connection), 5-stage TradingAgents detail view, Vibe-Trading backtest lab (4 strategies, SVG equity curve, trade history), and HFM DEMO safety gate blockers + open positions + SQLite order intents ledger.
 - **Hard safety boundary:** `SIGNAL` and `AUTO_DEMO` only; REAL execution is strictly unsupported.
-- **Single-file Flask template:** `hfm_trading_bot/templates/dashboard.html` must stay self-contained without introducing a frontend build step.
+- **Single-file Flask templates:** `office.html` and `dashboard.html` in `hfm_trading_bot/templates/` must each stay self-contained without introducing a frontend build step.
 - **No invented data:** every displayed price, spread, RSI, equity, position, blocker, or backtest metric must come from live API responses or render an honest empty/loading/error state.
 
 ## Brand Commitments

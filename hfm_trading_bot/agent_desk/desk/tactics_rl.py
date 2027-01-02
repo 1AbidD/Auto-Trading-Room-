@@ -1,4 +1,4 @@
-"""Contextual Bandit Reinforcement Learning for Dynamic SL/TP, Entry Timing & OCO Tactics.
+"""Contextual Bandit Reinforcement Learning for Dynamic SL/TP & Entry Timing.
 
 Combines real candle structure (Swing High/Low, Bollinger, SMA20/50, ATR, Spread, Session Killzone,
 and Higher-TF M15/M30/H1 alignment) with an online Thompson-Sampling Contextual Bandit persisted in
@@ -9,37 +9,37 @@ from __future__ import annotations
 
 import random
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
+# Stop and two-way (OCO) entries are gone: 17 months of HFM M5 candles show them losing far more than a market order.
 TACTICS = (
     "MARKET_SWING_RUNNER",   # Trend aligned: SL behind swing (1.1-2.1x ATR), TP wide (2.5-3.2R)
     "MARKET_RANGE_SCALP",    # Ranging/mean-rev: tight SL (0.85-1.25x ATR), quick TP (1.35-1.60R)
     "LIMIT_PULLBACK",        # Extended price: wait for pullback (BUY_LIMIT / SELL_LIMIT)
-    "STOP_BREAKOUT",         # Pre-breakout: wait for level break (BUY_STOP / SELL_STOP)
-    "OCO_BRACKET_2WAY",      # Coiled compression / 2-way setup: BUY_STOP above + SELL_STOP below (OCO)
     "WAIT_BAD_TIMING",       # Rollover spread spike / dead chop / imminent high-impact news blackout
 )
 
 # Domain-informed priors per regime before live deals accumulate
 PRIOR_BIAS: dict[str, dict[str, float]] = {
     "trend_aligned": {
-        "MARKET_SWING_RUNNER": 0.85, "LIMIT_PULLBACK": 0.70, "STOP_BREAKOUT": 0.55,
-        "MARKET_RANGE_SCALP": 0.25, "OCO_BRACKET_2WAY": 0.15, "WAIT_BAD_TIMING": -0.50,
+        "MARKET_SWING_RUNNER": 0.85, "LIMIT_PULLBACK": 0.70,
+        "MARKET_RANGE_SCALP": 0.25, "WAIT_BAD_TIMING": -0.50,
     },
     "trend_overextended": {
         "LIMIT_PULLBACK": 0.95, "MARKET_RANGE_SCALP": 0.40, "MARKET_SWING_RUNNER": 0.20,
-        "STOP_BREAKOUT": 0.15, "OCO_BRACKET_2WAY": 0.10, "WAIT_BAD_TIMING": 0.10,
+        "WAIT_BAD_TIMING": 0.10,
     },
     "range_mean_rev": {
-        "MARKET_RANGE_SCALP": 0.80, "LIMIT_PULLBACK": 0.85, "OCO_BRACKET_2WAY": 0.45,
-        "MARKET_SWING_RUNNER": 0.10, "STOP_BREAKOUT": 0.20, "WAIT_BAD_TIMING": 0.15,
+        "MARKET_RANGE_SCALP": 0.80, "LIMIT_PULLBACK": 0.85,
+        "MARKET_SWING_RUNNER": 0.10, "WAIT_BAD_TIMING": 0.15,
     },
     "squeeze_two_way": {
-        "OCO_BRACKET_2WAY": 0.95, "STOP_BREAKOUT": 0.75, "LIMIT_PULLBACK": 0.40,
-        "MARKET_RANGE_SCALP": 0.30, "MARKET_SWING_RUNNER": 0.20, "WAIT_BAD_TIMING": 0.20,
+        "MARKET_SWING_RUNNER": 0.75, "LIMIT_PULLBACK": 0.40,
+        "MARKET_RANGE_SCALP": 0.30, "WAIT_BAD_TIMING": 0.20,
     },
     "bad_timing_chop": {
-        "WAIT_BAD_TIMING": 1.20, "OCO_BRACKET_2WAY": 0.30, "LIMIT_PULLBACK": 0.25,
-        "MARKET_RANGE_SCALP": -0.30, "MARKET_SWING_RUNNER": -0.50, "STOP_BREAKOUT": -0.20,
+        "WAIT_BAD_TIMING": 1.20, "LIMIT_PULLBACK": 0.25,
+        "MARKET_RANGE_SCALP": -0.30, "MARKET_SWING_RUNNER": -0.50,
     },
 }
 
@@ -47,14 +47,15 @@ PRIOR_BIAS: dict[str, dict[str, float]] = {
 def classify_session(now_utc: datetime | None = None) -> tuple[str, int, str]:
     """Return (session_bucket, base_timing_score 0-100, human_label)."""
     dt = now_utc or datetime.now(timezone.utc)
-    h = dt.hour + dt.minute / 60.0
-    if 21.75 <= h <= 23.15:
-        return "rollover_dead", 22, "Rollover Spread Lebar (22:00 UTC)"
-    if 12.0 <= h < 16.5:
+    # Local clocks, because London, New York and the 17:00 New York rollover move with daylight saving.
+    ny, london = (t.hour + t.minute / 60.0 for t in (dt.astimezone(ZoneInfo(z)) for z in ("America/New_York", "Europe/London")))
+    if 16.75 <= ny <= 18.15:
+        return "rollover_dead", 22, "Rollover Spread Lebar (17:00 New York)"
+    if 7.0 <= ny < 11.5:
         return "london_ny_overlap", 92, "London-NY Killzone (Likuiditas Puncak)"
-    if 7.0 <= h < 12.0:
+    if london >= 7.0 and ny < 7.0:
         return "london_core", 84, "Sesi London Utama"
-    if 16.5 <= h < 20.5:
+    if 11.5 <= ny < 15.5:
         return "ny_afternoon", 72, "Sesi New York Siang"
     return "asia_session", 56, "Sesi Asia (Range / Likuiditas Sedang)"
 
@@ -83,10 +84,10 @@ def classify_regime(snap: dict, action: str, reports: dict | None = None,
     bb_width_atr = (bb_u - bb_l) / atr if atr > 0 else 4.0
     dist_s20_atr = abs(c - s20) / atr if atr > 0 else 0.0
 
-    # 2. Coiled squeeze or neutral/HOLD decision where 2-way breakout trap shines
+    # 2. Coiled squeeze or neutral/HOLD decision
     if action == "HOLD" or bb_width_atr <= 2.35 or (align == "mixed_conflict" and 44.0 <= r14 <= 56.0):
         if bb_width_atr <= 2.6 or align == "mixed_conflict":
-            return "squeeze_two_way", 6, f"Range menyempit / konflik MTF (BB {bb_width_atr:.1f}x ATR) -> cocok jebakan 2 arah / tunggu breakout"
+            return "squeeze_two_way", 6, f"Range menyempit / konflik MTF (BB {bb_width_atr:.1f}x ATR)"
         return "bad_timing_chop", -20, "Struktur dead-chop tanpa momentum bersih"
 
     # 3. Directional check: is M5 aligned with M15/M30/H1, and is price already stretched?
@@ -121,7 +122,7 @@ def _pick_bandit_tactic(ctx: str, regime: str, action: str, store,
     sampler = (rng or random.Random()) if explore else None
     scores: dict[str, float] = {}
     for tac in TACTICS:
-        if action == "HOLD" and tac not in ("OCO_BRACKET_2WAY", "WAIT_BAD_TIMING"):
+        if action == "HOLD" and tac != "WAIT_BAD_TIMING":
             continue
         base = priors.get(tac, 0.0)
         arm = arms.get(tac)
@@ -216,7 +217,7 @@ def build_tactical_plan(snap: dict, action: str, reports: dict | None = None,
                         override_tactic: str | None = None,
                         explore: bool = False,
                         rng: random.Random | None = None) -> dict:
-    """Compute AI + Bandit RL dynamic SL/TP levels, entry timing score, and Market/Pending/OCO legs."""
+    """Compute AI + Bandit RL dynamic SL/TP levels, entry timing score, and the Market/Limit leg."""
     r_cfg = risk_cfg or {}
     c = float(snap.get("close") or 0.0)
     bid = float(snap.get("bid") or c)
@@ -244,19 +245,16 @@ def build_tactical_plan(snap: dict, action: str, reports: dict | None = None,
     legs: list[dict] = []
 
     def _mk_leg(order_kind: str, side: str, entry_p: float, sl_mult_lo: float, sl_mult_hi: float,
-                rr_target: float, use_swing: bool = True) -> dict:
+                rr_target: float) -> dict:
         is_b = (side == "BUY")
-        if use_swing:
-            raw_dist = (entry_p - (sw_low - buf)) if is_b else ((sw_high + buf) - entry_p)
-        else:
-            raw_dist = sl_mult_lo * atr
+        raw_dist = (entry_p - (sw_low - buf)) if is_b else ((sw_high + buf) - entry_p)
         sl_dist = max(sl_mult_lo * atr, min(sl_mult_hi * atr, raw_dist))
         sl_dist = max(sl_dist, spread * 2.5)
         tp_dist = sl_dist * rr_target
         sl_p = round(entry_p - sl_dist if is_b else entry_p + sl_dist, nd)
         tp_p = round(entry_p + tp_dist if is_b else max(0.0001, entry_p - tp_dist), nd)
         return {
-            "order_type": order_kind,  # MARKET | BUY_LIMIT | SELL_LIMIT | BUY_STOP | SELL_STOP
+            "order_type": order_kind,  # MARKET | BUY_LIMIT | SELL_LIMIT
             "side": side,
             "entry_price": round(entry_p, nd),
             "sl": sl_p,
@@ -275,39 +273,22 @@ def build_tactical_plan(snap: dict, action: str, reports: dict | None = None,
         verdict = "OPTIMAL_NOW"
         ep = ask if dir_side == "BUY" else bid
         rr = 2.8 if timing_score >= 80 else 2.4
-        legs.append(_mk_leg("MARKET", dir_side, ep, 1.05, 2.10, rr, use_swing=True))
+        legs.append(_mk_leg("MARKET", dir_side, ep, 1.05, 2.10, rr))
         headline = f"Market Trend Runner ({dir_side}): SL struktur Swing ({legs[0]['sl_atr_mult']}x ATR), TP lebar {rr}R."
     elif tactic == "MARKET_RANGE_SCALP":
         verdict = "OPTIMAL_NOW"
         ep = ask if dir_side == "BUY" else bid
-        legs.append(_mk_leg("MARKET", dir_side, ep, 0.85, 1.30, 1.45, use_swing=True))
+        legs.append(_mk_leg("MARKET", dir_side, ep, 0.85, 1.30, 1.45))
         headline = f"Market Range Target ({dir_side}): SL ketat ({legs[0]['sl_atr_mult']}x ATR), TP realistis 1.45R anti-balik arah."
-    elif tactic == "LIMIT_PULLBACK":
+    else:  # LIMIT_PULLBACK
         verdict = "WAIT_LEVEL"
         if dir_side == "BUY":
             pull_p = min(bid - max(0.45 * atr, spread * 2.0), max(sw_low + 0.15 * atr, min(s20, bid - 0.35 * atr)))
-            legs.append(_mk_leg("BUY_LIMIT", "BUY", pull_p, 0.95, 1.65, 2.25, use_swing=True))
+            legs.append(_mk_leg("BUY_LIMIT", "BUY", pull_p, 0.95, 1.65, 2.25))
         else:
             pull_p = max(ask + max(0.45 * atr, spread * 2.0), min(sw_high - 0.15 * atr, max(s20, ask + 0.35 * atr)))
-            legs.append(_mk_leg("SELL_LIMIT", "SELL", pull_p, 0.95, 1.65, 2.25, use_swing=True))
+            legs.append(_mk_leg("SELL_LIMIT", "SELL", pull_p, 0.95, 1.65, 2.25))
         headline = f"Tunggu Jemputan ({legs[0]['order_type']} @ {legs[0]['entry_price']}): jangan kejar harga pucuk, exp {expiry_min}m."
-    elif tactic == "STOP_BREAKOUT":
-        verdict = "WAIT_LEVEL"
-        if dir_side == "BUY":
-            brk_p = max(ask + max(0.35 * atr, spread * 2.0), sw_high + 0.12 * atr)
-            legs.append(_mk_leg("BUY_STOP", "BUY", brk_p, 1.00, 1.75, 2.40, use_swing=False))
-        else:
-            brk_p = min(bid - max(0.35 * atr, spread * 2.0), sw_low - 0.12 * atr)
-            legs.append(_mk_leg("SELL_STOP", "SELL", brk_p, 1.00, 1.75, 2.40, use_swing=False))
-        headline = f"Konfirmasi Breakout ({legs[0]['order_type']} @ {legs[0]['entry_price']}): aktif hanya jika level tembus, exp {expiry_min}m."
-    else:  # OCO_BRACKET_2WAY
-        verdict = "BRACKET_2WAY"
-        buy_brk = max(ask + max(0.40 * atr, spread * 2.5), sw_high + 0.12 * atr)
-        sell_brk = min(bid - max(0.40 * atr, spread * 2.5), sw_low - 0.12 * atr)
-        legs.append(_mk_leg("BUY_STOP", "BUY", buy_brk, 1.00, 1.60, 2.30, use_swing=False))
-        legs.append(_mk_leg("SELL_STOP", "SELL", sell_brk, 1.00, 1.60, 2.30, use_swing=False))
-        headline = (f"Jebakan 2 Arah OCO: BUY STOP @ {legs[0]['entry_price']} ATAU SELL STOP @ {legs[1]['entry_price']} "
-                    f"(salah satu aktif -> arah lawan otomatis batal, exp {expiry_min}m).")
 
     primary = legs[0] if legs else None
     return {
@@ -323,7 +304,7 @@ def build_tactical_plan(snap: dict, action: str, reports: dict | None = None,
         "headline": headline,
         "sl_atr_eff": primary["sl_atr_mult"] if primary else None,
         "tp_rr_eff": primary["tp_rr"] if primary else None,
-        "expiry_minutes": expiry_min if verdict in ("WAIT_LEVEL", "BRACKET_2WAY") else 0,
+        "expiry_minutes": expiry_min if verdict == "WAIT_LEVEL" else 0,
         "legs": legs,
         "rl": rl_diag,
     }

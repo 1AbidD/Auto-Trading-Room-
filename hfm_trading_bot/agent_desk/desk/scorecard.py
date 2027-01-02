@@ -6,7 +6,9 @@ Results only re-weigh votes or refuse a setup: nothing here can raise a lot or l
 from __future__ import annotations
 
 HORIZON_BARS = 48  # 4 hours of M5
-MIN_SCORES = 20  # with fewer results a record is mostly luck
+# Meetings overlap (4-hour outcomes, minutes apart), so 20 scores hold about 6 separate results: mostly luck.
+MIN_SCORES = 500  # before a record may change a vote's weight
+SETUP_REFUSE_N = 20  # refusing needs less proof: it can only skip a trade
 SETUP_REFUSE_R = -0.2
 
 SESSION_LABELS = {
@@ -97,4 +99,4 @@ def setup_record(rows: list[dict], ctx: str, side: str) -> tuple[int, float]:
 
 
 def setup_refused(n: int, avg_r: float) -> bool:
-    return n >= MIN_SCORES and _shrunk(n, n * avg_r) <= SETUP_REFUSE_R
+    return n >= SETUP_REFUSE_N and _shrunk(n, n * avg_r) <= SETUP_REFUSE_R

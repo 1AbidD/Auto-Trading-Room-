@@ -65,6 +65,10 @@ CREATE TABLE IF NOT EXISTS office_lessons(
 CREATE TABLE IF NOT EXISTS meeting_scores(
   meeting_id INTEGER PRIMARY KEY, ctx TEXT NOT NULL, proposed TEXT NOT NULL,
   r_buy REAL NOT NULL, r_sell REAL NOT NULL, calls TEXT NOT NULL, scored_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS news_log(
+  uid TEXT PRIMARY KEY, source TEXT NOT NULL, published REAL NOT NULL, seen REAL NOT NULL,
+  title TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS news_log_published ON news_log(published);
 """
 
 
@@ -373,13 +377,38 @@ class Store:
                              (symbol, float(since_ts))).fetchall()
         return [dict(r) for r in rows]
 
+    # ---- news log ---------------------------------------------------------------------
+    def add_news(self, rows: list[dict], seen: float) -> int:
+        """Keep the first version of each row; returns how many were new."""
+        with self._c() as c:
+            before = c.total_changes
+            c.execute("BEGIN IMMEDIATE")
+            c.executemany("INSERT OR IGNORE INTO news_log VALUES(?,?,?,?,?,?)",
+                          [(r["uid"], r["source"], r["published"], seen, r["title"], json.dumps(r["detail"])) for r in rows])
+            c.execute("COMMIT")
+            return c.total_changes - before
+
+    def news_status(self) -> dict:
+        with self._c() as c:
+            return dict(c.execute("SELECT COUNT(*) AS rows, MAX(seen) AS last_seen FROM news_log").fetchone())
+
+    def news_board(self, now: float) -> dict:
+        """Three newest gold headlines and the next high-impact USD release, for the news room screen."""
+        with self._c() as c:
+            gold = c.execute("SELECT title, published FROM news_log WHERE source LIKE 'gold+price%' AND published<=? "
+                             "ORDER BY published DESC LIMIT 3", (now,)).fetchall()
+            nxt = c.execute("SELECT title, published FROM news_log WHERE published>? AND source='calendar' "
+                            "AND json_extract(detail,'$.impact')='High' AND json_extract(detail,'$.country')='USD' "
+                            "ORDER BY published LIMIT 1", (now,)).fetchone()
+        return {"headlines": [dict(r) for r in gold], "next_event": dict(nxt) if nxt else None}
+
     def record_meeting_score(self, meeting_id: int, ctx: str, proposed: str, r_buy: float, r_sell: float,
                              calls: dict, scored_at: float) -> None:
         with self._c() as c:
             c.execute("INSERT OR IGNORE INTO meeting_scores VALUES(?,?,?,?,?,?,?)",
                       (int(meeting_id), ctx, proposed, float(r_buy), float(r_sell), json.dumps(calls), float(scored_at)))
 
-    def meeting_scores(self, limit: int = 500) -> list[dict]:
+    def meeting_scores(self, limit: int = 2000) -> list[dict]:
         """Latest scores, oldest first; the window lets records follow a changing market."""
         with self._c() as c:
             rows = c.execute("SELECT * FROM meeting_scores ORDER BY meeting_id DESC LIMIT ?", (int(limit),)).fetchall()
